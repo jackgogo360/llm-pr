@@ -12,9 +12,9 @@
       "branch": "fix/rerank-top-n-validation",
       "branch_url": "https://github.com/jackgogo360/inference/tree/fix/rerank-top-n-validation",
       "compare_url": "https://github.com/xorbitsai/inference/compare/main...jackgogo360:inference:fix/rerank-top-n-validation?expand=1",
-      "pr_number": null,
-      "pr_url": null,
-      "status": "pushed_ready_for_pr",
+      "pr_number": 6563,
+      "pr_url": "https://github.com/xorbitsai/inference/pull/6563",
+      "status": "open",
       "commit_sha": "1a1003f0b61b68232e6d8c8fa8ec4ffbbfd0cdde",
       "pr_title": "fix(rerank): reject negative top_n in RerankRequest schema",
       "modified_files": [
@@ -38,9 +38,9 @@
       "branch": "fix/anthropic-tool-choice-none",
       "branch_url": "https://github.com/jackgogo360/lmdeploy/tree/fix/anthropic-tool-choice-none",
       "compare_url": "https://github.com/InternLM/lmdeploy/compare/main...jackgogo360:lmdeploy:fix/anthropic-tool-choice-none?expand=1",
-      "pr_number": null,
-      "pr_url": null,
-      "status": "pushed_ready_for_pr",
+      "pr_number": 5375,
+      "pr_url": "https://github.com/InternLM/lmdeploy/pull/5375",
+      "status": "open",
       "commit_sha": "623b484d19f3cd5758d0c97d8c0bd8adf3acadf7",
       "pr_title": "fix(anthropic): support tool_choice='none' in /v1/messages",
       "modified_files": [
@@ -52,6 +52,148 @@
       "verification": [
         "pytest tests/test_lmdeploy/serve/anthropic/ -q (228 passed)",
         "ruff check passed"
+      ]
+    },
+    {
+      "id": "PR-03",
+      "upstream_repo": "EleutherAI/lm-evaluation-harness",
+      "issue_number": 4894,
+      "issue_url": "https://github.com/EleutherAI/lm-evaluation-harness/issues/4894",
+      "issue_title": "afrimgsm groups aggregate acc, but their tasks only report exact_match",
+      "fork_repo": "jackgogo360/lm-evaluation-harness",
+      "fork_url": "https://github.com/jackgogo360/lm-evaluation-harness",
+      "branch": "fix/afrimgsm-group-metric",
+      "branch_url": "https://github.com/jackgogo360/lm-evaluation-harness/tree/fix/afrimgsm-group-metric",
+      "compare_url": "https://github.com/EleutherAI/lm-evaluation-harness/compare/main...jackgogo360:lm-evaluation-harness:fix/afrimgsm-group-metric?expand=1",
+      "pr_number": 4895,
+      "pr_url": "https://github.com/EleutherAI/lm-evaluation-harness/pull/4895",
+      "status": "open",
+      "commit_sha": "3f52a39cfe3e72cac6fb10302f33b29b3456b4b8",
+      "pr_title": "fix(afrimgsm): aggregate exact_match instead of acc in group configs",
+      "modified_files": [
+        "lm_eval/tasks/afrimgsm/direct/afrimgsm.yaml",
+        "lm_eval/tasks/afrimgsm/direct_cot/afrimgsm_cot.yaml",
+        "lm_eval/tasks/afrimgsm/translate/afrimgsm_tt.yaml",
+        "lm_eval/tasks/afrimgsm/translate_cot/afrimgsm_tt_cot.yaml",
+        "tests/test_group.py"
+      ],
+      "verification": [
+        "pytest tests/test_group.py -q (57 passed)",
+        "ruff check tests/test_group.py passed"
+      ]
+    },
+    {
+      "id": "PR-04",
+      "upstream_repo": "MoonshotAI/kimi-code",
+      "issue_number": 6570,
+      "issue_url": "https://github.com/MoonshotAI/kimi-code/issues/6570",
+      "issue_title": "自定义 registry：api.json 的 name 字段被强校验但从未写入配置，UI 回退显示 provider id",
+      "fork_repo": "jackgogo360/kimi-code",
+      "fork_url": "https://github.com/jackgogo360/kimi-code",
+      "branch": "fix/custom-registry-provider-display-name",
+      "branch_url": "https://github.com/jackgogo360/kimi-code/tree/fix/custom-registry-provider-display-name",
+      "compare_url": "https://github.com/MoonshotAI/kimi-code/compare/main...jackgogo360:kimi-code:fix/custom-registry-provider-display-name?expand=1",
+      "pr_number": 6585,
+      "pr_url": "https://github.com/MoonshotAI/kimi-code/pull/6585",
+      "status": "open",
+      "commit_sha": "2593269fffbec101cfede6de9399e8dd42bd44b8",
+      "pr_title": "fix(account): preserve custom registry entry name as provider displayName",
+      "modified_files": [
+        "packages/account/src/custom-registry.ts",
+        "packages/account/test/custom-registry.test.ts",
+        "packages/account/test/refreshProviderModels.test.ts"
+      ],
+      "verification": [
+        "vitest run --root packages/account (24 test files passed, 461 passed / 1 skipped)",
+        "@moonshot-ai/kimi-code-account typecheck passed",
+        "oxlint passed (0 warnings, 0 errors)"
+      ]
+    },
+    {
+      "id": "PR-05",
+      "upstream_repo": "MoonshotAI/MoonEP",
+      "issue_number": 19,
+      "issue_url": "https://github.com/MoonshotAI/MoonEP/issues/19",
+      "issue_title": "Docs vs code: README weight contract omits the H/H' multiple-of-128 rule; test generator docstring contradicts its own seeding",
+      "fork_repo": "jackgogo360/MoonEP",
+      "fork_url": "https://github.com/jackgogo360/MoonEP",
+      "branch": "fix/readme-weight-contract-and-routing-seed",
+      "branch_url": "https://github.com/jackgogo360/MoonEP/tree/fix/readme-weight-contract-and-routing-seed",
+      "compare_url": "https://github.com/MoonshotAI/MoonEP/compare/master...jackgogo360:MoonEP:fix/readme-weight-contract-and-routing-seed?expand=1",
+      "pr_number": 45,
+      "pr_url": "https://github.com/MoonshotAI/MoonEP/pull/45",
+      "status": "open",
+      "commit_sha": "d3f1fa6c35993a387bc9046a197c90a6b42da292",
+      "pr_title": "docs,tests: document hidden-dim multiple-of-128 contract and fix shared routing seed",
+      "modified_files": [
+        "README.md",
+        "tests/generate_topk_routing.py",
+        "tests/test_generate_topk_routing.py"
+      ],
+      "verification": [
+        "pytest tests/test_generate_topk_routing.py -q (1 passed)"
+      ]
+    },
+    {
+      "id": "PR-06",
+      "upstream_repo": "modelscope/evalscope",
+      "issue_number": 2514,
+      "issue_url": "https://github.com/modelscope/evalscope/issues/2514",
+      "issue_title": "[Bug] perf: TTFT is too high on Python 3.11 at high concurrency",
+      "fork_repo": "jackgogo360/evalscope",
+      "fork_url": "https://github.com/jackgogo360/evalscope",
+      "branch": "fix/perf-python311-warning-and-docs",
+      "branch_url": "https://github.com/jackgogo360/evalscope/tree/fix/perf-python311-warning-and-docs",
+      "compare_url": "https://github.com/modelscope/evalscope/compare/main...jackgogo360:evalscope:fix/perf-python311-warning-and-docs?expand=1",
+      "pr_number": 2525,
+      "pr_url": "https://github.com/modelscope/evalscope/pull/2525",
+      "status": "open",
+      "commit_sha": "a4de7c7e14f39b512306f603cbba6d3418eba619",
+      "pr_title": "fix(perf): warn on Python < 3.12 with high concurrency and recommend 3.12+ in docs",
+      "modified_files": [
+        "evalscope/perf/main.py",
+        "docs/en/get_started/installation.md",
+        "docs/zh/get_started/installation.md",
+        "docs/en/user_guides/stress_test/quick_start.md",
+        "docs/zh/user_guides/stress_test/quick_start.md",
+        "tests/perf/test_python_version_warning.py"
+      ],
+      "verification": [
+        "pytest tests/perf/test_python_version_warning.py ... -q (58 passed)",
+        "ruff check passed"
+      ]
+    },
+    {
+      "id": "PR-07",
+      "upstream_repo": "Tencent-Hunyuan/UniRL",
+      "issue_number": 709,
+      "issue_url": "https://github.com/Tencent-Hunyuan/UniRL/issues/709",
+      "issue_title": "[Security] reward_service: no authentication on any endpoint — open GPU compute, remote shutdown, path disclosure",
+      "fork_repo": "jackgogo360/UniRL",
+      "fork_url": "https://github.com/jackgogo360/UniRL",
+      "branch": "fix/reward-service-security-hardening",
+      "branch_url": "https://github.com/jackgogo360/UniRL/tree/fix/reward-service-security-hardening",
+      "compare_url": "https://github.com/Tencent-Hunyuan/UniRL/compare/main...jackgogo360:UniRL:fix/reward-service-security-hardening?expand=1",
+      "pr_number": 723,
+      "pr_url": "https://github.com/Tencent-Hunyuan/UniRL/pull/723",
+      "status": "open",
+      "commit_sha": "a87508ee3b8e8c847970754b70d4c6286a9389b9",
+      "pr_title": "security(reward-service): add bearer auth, default loopback bind, sanitize errors, and restrict video_path",
+      "modified_files": [
+        "unirl-reward-service/reward_service/__main__.py",
+        "unirl-reward-service/reward_service/client.py",
+        "unirl-reward-service/reward_service/config.py",
+        "unirl-reward-service/reward_service/direct_server.py",
+        "unirl-reward-service/reward_service/security.py",
+        "unirl-reward-service/reward_service/server.py",
+        "unirl-reward-service/reward_service/wire.py",
+        "unirl-reward-service/tests/test_security_hardening.py",
+        "unirl/reward/managed_process.py",
+        "unirl/reward/remote.py"
+      ],
+      "verification": [
+        "pytest unirl-reward-service/tests/test_security_hardening.py -q (6 passed)",
+        "ruff check passed (all 10 files)"
       ]
     }
   ]
