@@ -1,0 +1,130 @@
+﻿rank,repo,category,org_group,stars,forks,language,license,pushed_at,has_issues_enabled,open_issues,open_prs,good_first_issues,help_wanted_issues,has_contributing_md,pr_tier,url,note
+1,vllm-project/vllm,推理引擎与分布式服务,vLLM,99048,26391,Python,Apache-2.0,2026-12-18,True,3389,9523,14,22,False,S (极易切入/标签丰富),https://github.com/vllm-project/vllm,★旗舰推理引擎｜新模型适配、量化、硬件后端与 Bug 修复 PR 极多
+2,vllm-project/aibrix,推理引擎与分布式服务,vLLM / 字节参与,5262,825,Go,Apache-2.0,2026-12-18,True,386,71,6,17,True,S (极易切入/标签丰富),https://github.com/vllm-project/aibrix,★用户点名｜K8s GenAI 推理控制面（路由/扩缩容/KV 管理），Go 为主，GFI/HW 多
+3,vllm-project/vllm-omni,推理引擎与分布式服务,vLLM,8364,2401,Python,Apache-2.0,2026-12-18,True,907,1435,67,138,True,S (极易切入/标签丰富),https://github.com/vllm-project/vllm-omni,vLLM 全模态推理框架，GFI(67)/HW(138) 极其丰富，新手友好度极高
+4,vllm-project/vllm-ascend,推理引擎与分布式服务,vLLM / 华为昇腾,3452,3068,Python,Apache-2.0,2026-12-18,True,2268,3437,0,73,True,S (极易切入/标签丰富),https://github.com/vllm-project/vllm-ascend,vLLM 华为昇腾 NPU 插件，HW(73) 丰富，硬件适配与算子集成 PR 多
+5,vllm-project/semantic-router,推理引擎与分布式服务,vLLM,6751,1248,Go,Apache-2.0,2026-12-17,True,480,315,0,0,True,A (活跃/流程规范),https://github.com/vllm-project/semantic-router,面向大模型与算力的可编程语义路由层（Go）
+6,vllm-project/llm-compressor,推理引擎与分布式服务,vLLM,4034,777,Python,Apache-2.0,2026-12-18,True,71,147,5,0,True,A (活跃/流程规范),https://github.com/vllm-project/llm-compressor,vLLM 生产级模型压缩与量化工具链
+7,vllm-project/guidellm,推理引擎与分布式服务,vLLM,1859,320,Python,Apache-2.0,2026-12-17,True,59,52,0,0,True,A (活跃/流程规范),https://github.com/vllm-project/guidellm,LLM 推理压测与性能评估工具，适合提指标/CLI/导出类 PR
+8,sgl-project/sglang,推理引擎与分布式服务,SGLang,39956,11698,Python,Apache-2.0,2026-12-18,True,1199,7888,46,14,False,S (极易切入/标签丰富),https://github.com/sgl-project/sglang,★含 HiCache｜高性能推理引擎（内置分层 KV Cache 系统 HiCache），GFI(46)/HW(14)
+9,sgl-project/sglang-omni,推理引擎与分布式服务,SGLang,2239,883,Python,Apache-2.0,2026-12-18,True,465,981,5,0,True,A (活跃/流程规范),https://github.com/sgl-project/sglang-omni,SGLang 全模态交互推理运行时
+10,sgl-project/SpecForge,推理引擎与分布式服务,SGLang,1332,428,Python,MIT,2026-12-17,True,82,177,0,3,False,B (中等/需挑Issue),https://github.com/sgl-project/SpecForge,投机解码模型训练与 SGLang 无缝集成框架
+11,llm-d/llm-d,推理引擎与分布式服务,llm-d (Red Hat/Google/IBM等),5493,999,Python,Apache-2.0,2026-12-18,True,122,118,0,11,True,S (极易切入/标签丰富),https://github.com/llm-d/llm-d,★用户点名｜K8s 分布式现代加速器推理编排框架，HW(11)，云原生方向热门
+12,kvcache-ai/Mooncake,推理引擎与分布式服务,Moonshot / Kimi,7303,1678,C++,Apache-2.0,2026-12-17,True,505,880,1,2,True,A (活跃/流程规范),https://github.com/kvcache-ai/Mooncake,★用户点名｜Kimi 底层 PD 分离与以 KV Cache 为中心的推理平台（Transfer Engine / Store）
+13,kvcache-ai/ktransformers,推理引擎与分布式服务,清华 / KVCache.ai,19803,1625,Python,Apache-2.0,2026-12-17,True,480,93,1,1,False,B (中等/需挑Issue),https://github.com/kvcache-ai/ktransformers,异构 CPU/GPU 大模型推理与微调优化框架，模型兼容与文档 PR 多
+14,LMCache/LMCache,推理引擎与分布式服务,LMCache,12656,2310,Python,Apache-2.0,2026-12-18,True,328,814,5,16,True,S (极易切入/标签丰富),https://github.com/LMCache/LMCache,★KV Cache 核心层｜跨请求 KV 缓存共享与多级卸载，与 vLLM/SGLang 集成 PR 多
+15,ai-dynamo/dynamo,推理引擎与分布式服务,NVIDIA,8730,2034,Rust,NOASSERTION,2026-12-18,True,1047,1126,8,1,True,A (活跃/流程规范),https://github.com/ai-dynamo/dynamo,数据中心级分布式推理服务框架（Rust/Python），GFI(8)
+16,ai-dynamo/nixl,推理引擎与分布式服务,NVIDIA,1419,569,C++,NOASSERTION,2026-12-17,True,86,200,0,0,True,A (活跃/流程规范),https://github.com/ai-dynamo/nixl,NVIDIA 推理高速传输库（NIXL），支撑 PD 分离 KV 传输
+17,deepseek-ai/DeepInfer,推理引擎与分布式服务,DeepSeek,28127,3522,Python,Apache-2.0,2026-12-16,False,0,306,0,0,True,C (Issues关闭/源码PR),https://github.com/deepseek-ai/DeepInfer,★用户点名｜DeepSeek 大规模高性能推理框架（注：官方已关闭 Issues，适合提 PR/研究源码）
+18,InternLM/lmdeploy,推理引擎与分布式服务,上海AI实验室 / 书生,8177,824,Python,Apache-2.0,2026-12-17,True,586,195,0,0,False,B (中等/需挑Issue),https://github.com/InternLM/lmdeploy,LLM/VLM 量化与推理部署工具链（TurboMind/PyTorch 引擎）
+19,MiniMax-AI/MFlashKV,推理引擎与分布式服务,MiniMax,3317,359,C++,MIT,2026-12-15,True,11,11,0,0,False,C (较安静/门槛较高),https://github.com/MiniMax-AI/MFlashKV,MiniMax 开源高效 KV Cache 推理优化项目（C++）
+20,MoonshotAI/checkpoint-engine,推理引擎与分布式服务,Moonshot / Kimi,1030,120,Python,MIT,2026-10-22,True,9,14,0,0,False,C (较安静/门槛较高),https://github.com/MoonshotAI/checkpoint-engine,RL/推理引擎权重热更新中间件
+21,ggml-org/llama.cpp,推理引擎与分布式服务,llama.cpp,139615,27349,C++,MIT,2026-12-18,True,848,2349,14,25,True,S (极易切入/标签丰富),https://github.com/ggml-org/llama.cpp,端侧与 C/C++ LLM 推理基石，GFI(14)/HW(25)，新模型/量化/Server PR 极活跃
+22,ollama/ollama,推理引擎与分布式服务,Ollama,190533,19680,Go,MIT,2026-12-18,True,2803,2426,3,0,True,A (活跃/流程规范),https://github.com/ollama/ollama,Go 主导本地大模型运行平台，OpenAI 兼容层/CLI/模型支持 Issue 多
+23,NVIDIA/TensorRT-LLM,推理引擎与分布式服务,NVIDIA,15291,3041,Python,NOASSERTION,2026-12-18,True,823,1408,0,0,True,A (活跃/流程规范),https://github.com/NVIDIA/TensorRT-LLM,NVIDIA 官方高性能推理引擎，企业级 Bug 修复与插件适配需求大
+24,mlc-ai/mlc-llm,推理引擎与分布式服务,MLC AI,23496,2195,Python,Apache-2.0,2026-12-12,True,315,78,0,2,False,B (中等/需挑Issue),https://github.com/mlc-ai/mlc-llm,基于 TVM 的跨平台 LLM 编译与部署引擎
+25,xorbitsai/inference,推理引擎与分布式服务,Xorbits,9728,934,Python,Apache-2.0,2026-12-17,True,16,39,0,0,False,C (较安静/门槛较高),https://github.com/xorbitsai/inference,Xinference 分布式多模型推理服务，新模型接入/API 修复 PR 友好
+26,mudler/LocalAI,推理引擎与分布式服务,LocalAI,50933,4707,Go,MIT,2026-12-18,True,106,117,0,0,True,A (活跃/流程规范),https://github.com/mudler/LocalAI,开源本地全能 AI 推理替代方案（Go/C++）
+27,alibaba/MNN,推理引擎与分布式服务,阿里巴巴,16803,2576,C++,Apache-2.0,2026-12-17,True,55,120,0,0,True,A (活跃/流程规范),https://github.com/alibaba/MNN,阿里端侧高性能推理引擎（含 MNN-LLM 端侧大模型推理）
+28,deepseek-ai/FlashMLA,GPU 算子与底层系统,DeepSeek,13369,1316,C++,MIT,2026-12-02,True,76,69,0,0,False,B (中等/需挑Issue),https://github.com/deepseek-ai/FlashMLA,DeepSeek 高效 MLA 注意力 CUDA 算子库
+29,deepseek-ai/DeepEP,GPU 算子与底层系统,DeepSeek,10522,1583,Cuda,MIT,2026-12-14,True,189,152,0,0,False,B (中等/需挑Issue),https://github.com/deepseek-ai/DeepEP,DeepSeek 高效 MoE 专家并行（EP）通信库
+30,deepseek-ai/DeepGEMM,GPU 算子与底层系统,DeepSeek,9285,1609,Cuda,MIT,2026-11-26,True,96,127,0,0,False,B (中等/需挑Issue),https://github.com/deepseek-ai/DeepGEMM,DeepSeek 高效 FP8/BF16 GEMM 矩阵乘核函数库
+31,deepseek-ai/3FS,GPU 算子与底层系统,DeepSeek,10564,1187,C++,MIT,2026-11-28,True,131,71,0,0,False,B (中等/需挑Issue),https://github.com/deepseek-ai/3FS,DeepSeek 面向 AI 训练推理的高性能分布式文件系统
+32,MoonshotAI/FlashKDA,GPU 算子与底层系统,Moonshot / Kimi,1305,139,Cuda,MIT,2026-11-16,True,17,14,0,0,False,C (较安静/门槛较高),https://github.com/MoonshotAI/FlashKDA,Kimi Delta Attention 高性能 CUDA 算子库
+33,MoonshotAI/MoonEP,GPU 算子与底层系统,Moonshot / Kimi,1229,154,Python,MIT,2026-10-12,True,13,5,0,0,False,C (较安静/门槛较高),https://github.com/MoonshotAI/MoonEP,动态冗余专家负载均衡的专家并行通信库
+34,ByteDance-Seed/Triton-distributed,GPU 算子与底层系统,字节跳动 Seed,1607,182,Python,MIT,2026-11-23,True,15,11,0,0,True,C (较安静/门槛较高),https://github.com/ByteDance-Seed/Triton-distributed,字节跳动分布式 Triton 编译器与计算-通信融合算子
+35,Dao-AILab/flash-attention,GPU 算子与底层系统,Dao-AILab,25443,3317,Python,BSD-3-Clause,2026-12-18,True,1074,433,0,0,False,B (中等/需挑Issue),https://github.com/Dao-AILab/flash-attention,FlashAttention 系列 CUDA/Triton 高效注意力内核
+36,flashinfer-ai/flashinfer,GPU 算子与底层系统,FlashInfer,7126,1971,Cuda,Apache-2.0,2026-12-18,True,617,1296,6,0,True,A (活跃/流程规范),https://github.com/flashinfer-ai/flashinfer,vLLM/SGLang 上游核心推理算子库，GFI(6)
+37,triton-lang/triton,GPU 算子与底层系统,OpenAI / Triton,20772,3521,MLIR,MIT,2026-12-17,True,1019,510,0,16,True,S (极易切入/标签丰富),https://github.com/triton-lang/triton,GPU Kernel 编译器与语言基础设施，HW(16)
+38,tile-ai/tilelang,GPU 算子与底层系统,TileLang,9137,1066,Python,NOASSERTION,2026-12-15,True,1370,376,2,1,True,A (活跃/流程规范),https://github.com/tile-ai/tilelang,面向高性能 AI 算子开发的领域专用语言（DSL）
+39,flagos-ai/FlagGems,GPU 算子与底层系统,智源研究院 / FlagOS,1200,698,Python,Apache-2.0,2026-12-18,True,722,1267,0,0,True,A (活跃/流程规范),https://github.com/flagos-ai/FlagGems,基于 Triton 的通用大模型算子库（适配多芯片后端）
+40,verl-project/verl,训练/RL后训练与评测,字节跳动 / verl,24619,5092,Python,Apache-2.0,2026-12-17,True,720,1040,2,4,True,A (活跃/流程规范),https://github.com/verl-project/verl,字节跳动发起的 HybridFlow LLM RL 后训练核心框架（GRPO/PPO）
+41,verl-project/verl-omni,训练/RL后训练与评测,字节跳动 / verl,1804,409,Python,Apache-2.0,2026-12-18,True,111,81,5,21,True,S (极易切入/标签丰富),https://github.com/verl-project/verl-omni,多模态/Diffusion RL 训练框架，GFI(5)/HW(21) 贡献机会多
+42,ByteDance-Seed/VeOmni,训练/RL后训练与评测,字节跳动 Seed,2349,354,Python,Apache-2.0,2026-12-17,True,110,187,0,1,True,A (活跃/流程规范),https://github.com/ByteDance-Seed/VeOmni,以模型为中心的任意模态分布式训练框架
+43,modelscope/ms-swift,训练/RL后训练与评测,阿里巴巴 ModelScope,16334,1890,Python,Apache-2.0,2026-12-17,True,439,205,5,0,True,A (活跃/流程规范),https://github.com/modelscope/ms-swift,魔搭全链路大模型/多模态微调与 GRPO/DPO 对齐框架，PR 很活跃
+44,modelscope/evalscope,训练/RL后训练与评测,阿里巴巴 ModelScope,3824,672,Python,Apache-2.0,2026-12-17,True,23,49,0,0,True,B (中等/需挑Issue),https://github.com/modelscope/evalscope,大模型/VLM/推理性能一体化评测框架，新增 Benchmark/脚本 PR 友好
+45,areal-project/AReaL,训练/RL后训练与评测,蚂蚁集团 InclusionAI,5975,701,Python,Apache-2.0,2026-12-18,True,44,208,0,1,True,B (中等/需挑Issue),https://github.com/areal-project/AReaL,异步强化学习（Async RL）大规模推理训练系统
+46,THUDM/slime,训练/RL后训练与评测,智谱 / 清华 THUDM,8947,1409,Python,Apache-2.0,2026-12-04,True,262,401,0,0,True,A (活跃/流程规范),https://github.com/THUDM/slime,面向大规模 RL Scaling 的 LLM 训练框架（深度对接 SGLang）
+47,InternLM/xtuner,训练/RL后训练与评测,上海AI实验室 / 书生,5224,470,Python,Apache-2.0,2026-12-17,True,249,220,4,0,False,B (中等/需挑Issue),https://github.com/InternLM/xtuner,面向超大 MoE 模型的高效分布式微调与训练引擎
+48,Tencent-Hunyuan/UniRL,训练/RL后训练与评测,腾讯混元,1070,118,Python,NOASSERTION,2026-12-17,True,53,58,0,2,False,B (中等/需挑Issue),https://github.com/Tencent-Hunyuan/UniRL,统一多模态模型强化学习（RL）训练框架
+49,hiyouga/LlamaFactory,训练/RL后训练与评测,LLaMA-Factory,76602,9464,Python,Apache-2.0,2026-12-17,True,1041,303,3,0,False,B (中等/需挑Issue),https://github.com/hiyouga/LlamaFactory,最热门开源统一微调框架（100+ 模型），新模型/WebUI/文档 PR 丰富
+50,unslothai/unsloth,训练/RL后训练与评测,Unsloth,84502,7911,Python,Apache-2.0,2026-12-18,True,438,473,0,1,False,B (中等/需挑Issue),https://github.com/unslothai/unsloth,极速低显存微调与 RL 框架，新模型适配与环境兼容 Issue 多
+51,axolotl-ai-cloud/axolotl,训练/RL后训练与评测,Axolotl,12800,1504,Python,Apache-2.0,2026-12-17,True,108,148,2,1,False,B (中等/需挑Issue),https://github.com/axolotl-ai-cloud/axolotl,配置驱动的大模型微调与后训练工具，适合提 Trainer/Config 类 PR
+52,huggingface/transformers,训练/RL后训练与评测,Hugging Face,169981,35525,Python,Apache-2.0,2026-12-18,True,344,865,0,0,True,A (活跃/流程规范),https://github.com/huggingface/transformers,大模型基础库，文档/Bug/新模型 PR 极规范
+53,huggingface/trl,训练/RL后训练与评测,Hugging Face,20037,3216,Python,Apache-2.0,2026-12-17,True,155,143,0,0,True,A (活跃/流程规范),https://github.com/huggingface/trl,Transformer Reinforcement Learning（SFT/DPO/GRPO/PPO）
+54,OpenRLHF/OpenRLHF,训练/RL后训练与评测,OpenRLHF,10227,1088,Python,Apache-2.0,2026-12-17,True,329,174,0,0,True,A (活跃/流程规范),https://github.com/OpenRLHF/OpenRLHF,基于 Ray + vLLM 的高性能大规模 RLHF 训练框架
+55,NVIDIA/Megatron-LM,训练/RL后训练与评测,NVIDIA,18803,4888,Python,NOASSERTION,2026-12-18,True,595,1935,3,0,True,A (活跃/流程规范),https://github.com/NVIDIA/Megatron-LM,大规模分布式 Transformer 训练核心框架
+56,deepspeedai/DeepSpeed,训练/RL后训练与评测,DeepSpeed,43450,5130,Python,Apache-2.0,2026-12-17,True,1251,386,0,0,True,A (活跃/流程规范),https://github.com/deepspeedai/DeepSpeed,ZeRO 分布式训练与优化系统库
+57,EleutherAI/lm-evaluation-harness,训练/RL后训练与评测,EleutherAI,14693,3950,Python,MIT,2026-12-16,True,705,833,15,14,False,S (极易切入/标签丰富),https://github.com/EleutherAI/lm-evaluation-harness,大模型评测标准库，GFI(15)/HW(14)，新增评测任务与 Backend 易合入
+58,open-compass/opencompass,训练/RL后训练与评测,上海AI实验室,7699,956,Python,Apache-2.0,2026-12-16,True,250,150,1,0,False,B (中等/需挑Issue),https://github.com/open-compass/opencompass,大模型综合评测平台，新增评测集/模型适配 PR 友好
+59,QwenLM/qwen-code,AI 编程 Agent 与 CLI,阿里巴巴 Qwen,31446,3652,TypeScript,Apache-2.0,2026-12-18,True,1977,721,0,0,True,A (活跃/流程规范),https://github.com/QwenLM/qwen-code,阿里通义千问开源终端 AI 编程 Agent（TypeScript），Issue/PR 活跃
+60,MoonshotAI/kimi-code,AI 编程 Agent 与 CLI,Moonshot / Kimi,8457,1460,TypeScript,MIT,2026-12-17,True,1429,634,0,0,True,A (活跃/流程规范),https://github.com/MoonshotAI/kimi-code,Kimi 官方开源编程 Agent CLI（TypeScript），社区活跃
+61,MiniMax-AI/minimax-code,AI 编程 Agent 与 CLI,MiniMax,3766,442,TypeScript,MIT,2026-12-12,True,237,14,0,0,True,A (活跃/流程规范),https://github.com/MiniMax-AI/minimax-code,MiniMax 开源 AI 编程 Agent（TypeScript）
+62,XiaomiMiMo/MiMo-Code,AI 编程 Agent 与 CLI,小米 MiMo,13813,1483,TypeScript,MIT,2026-12-16,True,875,340,0,0,True,A (活跃/流程规范),https://github.com/XiaomiMiMo/MiMo-Code,小米 MiMo 开源模型与 Agent 协同编程工具
+63,stepfun-ai/Step-Code,AI 编程 Agent 与 CLI,阶跃星辰 StepFun,1051,73,TypeScript,MIT,2026-12-07,True,58,10,0,0,True,A (活跃/流程规范),https://github.com/stepfun-ai/Step-Code,阶跃星辰开源 AI 编程助手（TypeScript）
+64,Tencent/LoopForge,AI 编程 Agent 与 CLI,腾讯,6867,977,Go,NOASSERTION,2026-12-17,True,276,399,0,0,True,A (活跃/流程规范),https://github.com/Tencent/LoopForge,自托管多编程 Agent 交付编排平台（Go，编排 Codex/Claude Code 等）
+65,alibaba/open-code-review,AI 编程 Agent 与 CLI,阿里巴巴,59586,4720,Go,Apache-2.0,2026-12-17,True,91,213,4,5,True,A (活跃/流程规范),https://github.com/alibaba/open-code-review,阿里混合架构 AI 代码审查系统（Go），GFI(4)/HW(5)
+66,OpenHands/OpenHands,AI 编程 Agent 与 CLI,OpenHands,95784,12878,TypeScript,MIT,2026-12-18,True,741,712,20,0,False,S (极易切入/标签丰富),https://github.com/OpenHands/OpenHands,头部开源软件工程自治 Agent，GFI(20)，贡献指引完善
+67,cline/cline,AI 编程 Agent 与 CLI,Cline,72246,8149,TypeScript,Apache-2.0,2026-12-16,True,943,969,1,3,True,A (活跃/流程规范),https://github.com/cline/cline,VS Code 最热门开源自主编程 Agent 插件（TypeScript）
+68,aaif-goose/goose,AI 编程 Agent 与 CLI,AAIF / Block,57827,6793,Rust,Apache-2.0,2026-12-17,True,441,164,0,0,True,A (活跃/流程规范),https://github.com/aaif-goose/goose,可扩展开源本地 AI 编程与自动化 Agent（Rust）
+69,openai/codex,AI 编程 Agent 与 CLI,OpenAI,138954,21981,Rust,Apache-2.0,2026-12-18,True,31307,157,0,0,False,B (中等/需挑Issue),https://github.com/openai/codex,OpenAI 官方开源终端编程 Agent（Rust）
+70,google-gemini/gemini-cli,AI 编程 Agent 与 CLI,Google,110043,15175,TypeScript,Apache-2.0,2026-12-18,True,529,342,1,9,True,S (极易切入/标签丰富),https://github.com/google-gemini/gemini-cli,Google 官方开源终端 AI Agent（TypeScript），HW(9)，极为活跃
+71,anomalyco/opencode,AI 编程 Agent 与 CLI,OpenCode,233926,32144,Rust,MIT,2026-12-18,True,3215,1467,0,0,True,A (活跃/流程规范),https://github.com/anomalyco/opencode,极受欢迎的开源终端编程 Agent（TypeScript）
+72,anthropics/claude-code,AI 编程 Agent 与 CLI,Anthropic,159533,24775,TypeScript,-,2026-12-17,True,11908,619,0,0,False,B (中等/需挑Issue),https://github.com/anthropics/claude-code,Anthropic 官方代理式编程终端工具与插件生态
+73,bytedance/deer-flow,Agent 框架与平台,字节跳动,86585,12287,Python,MIT,2026-12-18,True,628,440,0,9,True,A (活跃/流程规范),https://github.com/bytedance/deer-flow,字节开源长程 SuperAgent Harness（研究/编码/创作），HW(9)，热度极高
+74,bytedance/flowgram.ai,Agent 框架与平台,字节跳动,8653,803,TypeScript,MIT,2026-12-15,True,74,75,0,5,True,A (活跃/流程规范),https://github.com/bytedance/flowgram.ai,字节可扩展 AI 工作流画布与节点框架（TypeScript）
+75,coze-dev/coze-loop,Agent 框架与平台,字节跳动 Coze,5826,809,Go,Apache-2.0,2026-11-17,True,46,59,0,0,True,B (中等/需挑Issue),https://github.com/coze-dev/coze-loop,Coze 开源 Agent 全生命周期调试、评测与观测平台（Go）
+76,coze-dev/coze-studio,Agent 框架与平台,字节跳动 Coze,21857,3147,TypeScript,Apache-2.0,2026-07-29,True,502,82,0,1,True,C (较安静/门槛较高),https://github.com/coze-dev/coze-studio,Coze 开源一站式可视化 AI Agent 开发与部署平台
+77,QwenLM/Qwen-Agent,Agent 框架与平台,阿里巴巴 Qwen,17342,1806,Python,Apache-2.0,2026-03-04,True,487,250,0,0,False,C (较安静/门槛较高),https://github.com/QwenLM/Qwen-Agent,通义千问官方 Agent 框架（Function Calling / MCP / Code Interpreter）
+78,agentscope-ai/agentscope,Agent 框架与平台,阿里巴巴,37693,4074,Python,Apache-2.0,2026-12-17,True,438,477,0,16,True,S (极易切入/标签丰富),https://github.com/agentscope-ai/agentscope,阿里通义实验室多智能体开发框架，HW(16)，PR 机会较多
+79,alibaba/page-agent,Agent 框架与平台,阿里巴巴,29801,2639,TypeScript,MIT,2026-12-14,True,52,60,0,0,True,A (活跃/流程规范),https://github.com/alibaba/page-agent,页面内自然语言 JavaScript GUI Agent（TypeScript）
+80,alibaba/spring-ai-alibaba,Agent 框架与平台,阿里巴巴,11266,2504,Java,Apache-2.0,2026-12-17,True,68,131,1,0,True,A (活跃/流程规范),https://github.com/alibaba/spring-ai-alibaba,面向 Java 开发者的 Spring AI Alibaba Agent 框架
+81,alibaba/skill-up,Agent 框架与平台,阿里巴巴,1575,136,Go,Apache-2.0,2026-12-18,True,26,22,0,0,True,B (中等/需挑Issue),https://github.com/alibaba/skill-up,Agent Skills 评测与证据驱动自动演进框架（Go）
+82,modelscope/ms-agent,Agent 框架与平台,阿里巴巴 ModelScope,4446,552,Python,Apache-2.0,2026-12-17,True,23,81,0,0,True,B (中等/需挑Issue),https://github.com/modelscope/ms-agent,魔搭轻量级复杂任务 Agent 执行框架
+83,Tencent/BrowserSkill,Agent 框架与平台,腾讯,11141,835,TypeScript,MIT,2026-12-17,True,59,65,0,0,False,B (中等/需挑Issue),https://github.com/Tencent/BrowserSkill,让 AI Agent 直接操作已登录浏览器的 CLI 与扩展（TypeScript）
+84,Tencent/teamai-cli,Agent 框架与平台,腾讯,6080,561,TypeScript,NOASSERTION,2026-12-17,True,97,164,0,6,False,B (中等/需挑Issue),https://github.com/Tencent/teamai-cli,腾讯开源团队 AI 原生协作 CLI 工具
+85,kvcache-ai/AgentENV,Agent 框架与平台,KVCache.ai / Moonshot,3845,395,Rust,MIT,2026-12-17,True,63,70,0,0,True,A (活跃/流程规范),https://github.com/kvcache-ai/AgentENV,大规模运行 Agent 沙箱环境的分布式平台（Rust）
+86,zai-org/Open-AutoGLM,Agent 框架与平台,智谱 Z.ai,26804,4075,Python,Apache-2.0,2026-03-06,True,200,83,1,0,False,C (较安静/门槛较高),https://github.com/zai-org/Open-AutoGLM,开源手机 GUI Agent 模型与执行框架
+87,OpenBMB/ChatDev,Agent 框架与平台,面壁智能 OpenBMB,34986,4370,Python,Apache-2.0,2026-11-06,True,64,70,1,0,False,B (中等/需挑Issue),https://github.com/OpenBMB/ChatDev,经典多智能体协作软件开发框架（ChatDev 2.0）
+88,OpenBMB/PilotDeck,Agent 框架与平台,面壁智能 OpenBMB,5027,580,TypeScript,AGPL-3.0,2026-12-17,True,61,128,0,0,True,A (活跃/流程规范),https://github.com/OpenBMB/PilotDeck,任务导向 AI Agent 生产力平台（TypeScript）
+89,inclusionAI/AWorld,Agent 框架与平台,蚂蚁集团 InclusionAI,1251,134,Python,MIT,2026-12-09,True,49,46,0,0,False,B (中等/需挑Issue),https://github.com/inclusionAI/AWorld,科研与通用 Agent 环境与自我演化框架
+90,FoundationAgents/OpenManus,Agent 框架与平台,FoundationAgents,59110,10240,Python,MIT,2026-11-02,True,209,238,0,0,False,B (中等/需挑Issue),https://github.com/FoundationAgents/OpenManus,开源通用型自主执行 Agent（Manus 开源复现）
+91,openclaw/openclaw,Agent 框架与平台,OpenClaw,396376,83241,TypeScript,MIT,2026-12-18,True,6196,4305,1,0,True,A (活跃/流程规范),https://github.com/openclaw/openclaw,现象级开源个人 AI Agent 助手平台（39万+ Star），生态/插件/Bug 修复 PR 极多
+92,NousResearch/hermes-agent,Agent 框架与平台,Nous Research,273949,62558,Python,NOASSERTION,2026-12-18,True,21784,35583,0,0,True,A (活跃/流程规范),https://github.com/NousResearch/hermes-agent,自主成长型开源 AI Agent 系统（27万+ Star）
+93,langchain-ai/langchain,Agent 框架与平台,LangChain,150921,25321,Python,MIT,2026-12-17,True,700,147,0,10,False,S (极易切入/标签丰富),https://github.com/langchain-ai/langchain,庞大 LLM/Agent 编排生态，HW(10)，集成与 Bug 修复 PR 多
+94,langchain-ai/langgraph,Agent 框架与平台,LangChain,46465,8084,Python,MIT,2026-12-17,True,411,134,0,8,False,B (中等/需挑Issue),https://github.com/langchain-ai/langgraph,有状态、可控多智能体图编排核心框架，HW(8)
+95,run-llama/llama_index,Agent 框架与平台,LlamaIndex,53285,8844,Python,MIT,2026-12-17,True,519,1254,16,0,True,S (极易切入/标签丰富),https://github.com/run-llama/llama_index,数据与 Agent Workflow 核心框架，GFI(16)，连接器 PR 友好
+96,openai/openai-agents-python,Agent 框架与平台,OpenAI,31333,5259,Python,MIT,2026-12-17,True,11,16,0,0,True,C (较安静/门槛较高),https://github.com/openai/openai-agents-python,OpenAI 官方轻量级多智能体工作流 SDK
+97,google/adk-python,Agent 框架与平台,Google,22700,4576,Python,Apache-2.0,2026-12-18,True,347,345,0,0,True,A (活跃/流程规范),https://github.com/google/adk-python,Google 官方开源 Agent Development Kit（Python）
+98,crewAIInc/crewAI,Agent 框架与平台,CrewAI,62000,9562,Python,MIT,2026-12-17,True,434,907,3,6,False,B (中等/需挑Issue),https://github.com/crewAIInc/crewAI,热门角色扮演式多智能体协作框架，GFI(3)/HW(6)
+99,pydantic/pydantic-ai,Agent 框架与平台,Pydantic,21755,3487,Python,MIT,2026-12-18,True,2309,583,0,0,True,A (活跃/流程规范),https://github.com/pydantic/pydantic-ai,类型安全、生产级 Python Agent 框架，代码规范、PR 体验极好
+100,agno-agi/agno,Agent 框架与平台,Agno,43540,6465,Python,Apache-2.0,2026-12-18,True,1143,986,4,0,True,A (活跃/流程规范),https://github.com/agno-agi/agno,高性能多智能体系统与工具调用框架（原 Phidata）
+101,mastra-ai/mastra,Agent 框架与平台,Mastra,30256,3230,TypeScript,NOASSERTION,2026-12-18,True,560,407,0,0,True,A (活跃/流程规范),https://github.com/mastra-ai/mastra,TypeScript 全栈 AI Agent 与工作流框架
+102,huggingface/smolagents,Agent 框架与平台,Hugging Face,30873,3358,Python,Apache-2.0,2026-12-17,True,524,190,0,1,True,A (活跃/流程规范),https://github.com/huggingface/smolagents,极简 Code-first 轻量 Python Agent 库
+103,browser-use/browser-use,Agent 框架与平台,Browser Use,123782,13883,Python,MIT,2026-12-16,True,170,420,0,0,False,B (中等/需挑Issue),https://github.com/browser-use/browser-use,热门 AI 浏览器自动化与网页交互框架
+104,langgenius/dify,Agent 框架与平台,Dify,163249,25873,Python,NOASSERTION,2026-12-18,True,715,919,11,0,True,S (极易切入/标签丰富),https://github.com/langgenius/dify,领先开源 LLMOps / 可视化 Agent 与 Workflow 平台，GFI(11)
+105,langbot-app/LangBot,Agent 框架与平台,LangBot,25598,2374,Python,Apache-2.0,2026-12-17,True,62,35,1,0,True,A (活跃/流程规范),https://github.com/langbot-app/LangBot,开源即时通讯机器人与 Agent 集成平台，国内开发者友好
+106,volcengine/OpenViking,RAG/记忆/MCP与网关,字节跳动火山引擎,43804,3711,Python,AGPL-3.0,2026-12-17,True,596,1358,0,0,True,A (活跃/流程规范),https://github.com/volcengine/OpenViking,AI Agent 自进化上下文数据库（统一 Memory、RAG 与 Skills）
+107,Tencent/WeKnora,RAG/记忆/MCP与网关,腾讯,39641,5680,Go,NOASSERTION,2026-12-17,True,670,974,0,1,True,A (活跃/流程规范),https://github.com/Tencent/WeKnora,腾讯开源大模型知识库与智能文档 RAG/Agent 平台（Go）
+108,OpenBMB/UltraRAG,RAG/记忆/MCP与网关,面壁智能 OpenBMB,5775,468,Python,Apache-2.0,2026-12-16,True,11,25,0,0,False,C (较安静/门槛较高),https://github.com/OpenBMB/UltraRAG,基于 MCP 的低代码复杂 RAG 流水线框架
+109,FlagOpen/FlagEmbedding,RAG/记忆/MCP与网关,智源研究院 BAAI,12424,971,Python,MIT,2026-10-27,True,895,77,0,0,False,B (中等/需挑Issue),https://github.com/FlagOpen/FlagEmbedding,BGE 开源检索嵌入与重排（Reranker）核心库
+110,alibaba/zvec,RAG/记忆/MCP与网关,阿里巴巴,16357,1026,C++,Apache-2.0,2026-12-17,True,41,69,0,3,True,B (中等/需挑Issue),https://github.com/alibaba/zvec,阿里开源轻量级高性能进程内向量数据库（C++）
+111,opendatalab/MinerU,RAG/记忆/MCP与网关,上海AI实验室 OpenDataLab,85349,7014,Python,NOASSERTION,2026-12-18,True,15,0,0,0,False,C (较安静/门槛较高),https://github.com/opendatalab/MinerU,高精度 PDF/文档转 Markdown/JSON 解析工具
+112,PaddlePaddle/PaddleOCR,RAG/记忆/MCP与网关,百度飞桨,94622,11831,Python,Apache-2.0,2026-12-03,True,196,136,0,0,False,B (中等/需挑Issue),https://github.com/PaddlePaddle/PaddleOCR,业界著名开源 OCR 与文档结构化解析工具
+113,infiniflow/ragflow,RAG/记忆/MCP与网关,InfiniFlow,95647,11637,Go,Apache-2.0,2026-12-17,True,867,432,0,0,False,B (中等/需挑Issue),https://github.com/infiniflow/ragflow,基于深度文档理解的开源企业级 RAG 引擎
+114,labring/FastGPT,RAG/记忆/MCP与网关,FastGPT,30218,7391,TypeScript,NOASSERTION,2026-12-17,True,75,29,0,0,False,B (中等/需挑Issue),https://github.com/labring/FastGPT,开源知识库问答与可视化 Agent Workflow 平台
+115,HKUDS/LightRAG,RAG/记忆/MCP与网关,港大 HKUDS,41219,5921,Python,MIT,2026-12-17,True,201,50,0,0,False,B (中等/需挑Issue),https://github.com/HKUDS/LightRAG,轻量级图谱增强 RAG 框架（Graph + Vector）
+116,mem0ai/mem0,RAG/记忆/MCP与网关,Mem0,70646,8462,Python,Apache-2.0,2026-12-16,True,658,557,0,0,True,A (活跃/流程规范),https://github.com/mem0ai/mem0,面向 AI Agent 的通用长期记忆层（Memory Layer）
+117,modelcontextprotocol/python-sdk,RAG/记忆/MCP与网关,MCP,25189,4270,Python,MIT,2026-12-18,True,136,62,3,0,True,A (活跃/流程规范),https://github.com/modelcontextprotocol/python-sdk,Model Context Protocol 官方 Python SDK
+118,modelcontextprotocol/typescript-sdk,RAG/记忆/MCP与网关,MCP,13935,2525,TypeScript,NOASSERTION,2026-12-17,True,336,449,4,7,True,S (极易切入/标签丰富),https://github.com/modelcontextprotocol/typescript-sdk,Model Context Protocol 官方 TypeScript SDK，GFI(4)/HW(7)
+119,higress-group/higress,RAG/记忆/MCP与网关,阿里巴巴 Higress,9989,1436,Go,Apache-2.0,2026-12-10,True,1172,374,31,91,False,S (极易切入/标签丰富),https://github.com/higress-group/higress,★PR宝库｜阿里开源云原生 AI 网关与 MCP 代理（Go），GFI(31)/HW(91)
+120,BerriAI/litellm,RAG/记忆/MCP与网关,LiteLLM,65238,14181,Python,NOASSERTION,2026-12-18,True,1213,5152,0,0,False,B (中等/需挑Issue),https://github.com/BerriAI/litellm,统一调用 100+ LLM 的代理网关与 SDK，新模型/Provider 适配 PR 极多
+121,QuantumNous/new-api,RAG/记忆/MCP与网关,New API,53686,13178,Go,AGPL-3.0,2026-12-17,True,661,601,0,1,False,B (中等/需挑Issue),https://github.com/QuantumNous/new-api,国内最流行开源大模型 API 聚合分发与计费网关（Go）
+122,maximhq/bifrost,RAG/记忆/MCP与网关,Maxim,10510,1788,Go,Apache-2.0,2026-12-18,True,735,1092,14,0,False,S (极易切入/标签丰富),https://github.com/maximhq/bifrost,超低延迟 Go 语言开源 AI 网关，GFI(14)
+123,Portkey-AI/gateway,RAG/记忆/MCP与网关,Portkey,13522,1445,TypeScript,MIT,2026-11-20,True,148,246,7,0,False,B (中等/需挑Issue),https://github.com/Portkey-AI/gateway,TypeScript 高性能多模型 AI 网关，GFI(7)
+124,langfuse/langfuse,RAG/记忆/MCP与网关,Langfuse,38766,4489,TypeScript,NOASSERTION,2026-12-17,True,394,988,0,0,True,A (活跃/流程规范),https://github.com/langfuse/langfuse,头部开源 LLM 可观测性、Tracing、Prompt 管理与评测平台
+125,Arize-ai/phoenix,RAG/记忆/MCP与网关,Arize AI,12707,1408,Python,NOASSERTION,2026-12-17,True,1128,175,0,1,True,A (活跃/流程规范),https://github.com/Arize-ai/phoenix,AI 应用 Tracing、观测与评估开源工具
+126,vercel/ai,RAG/记忆/MCP与网关,Vercel,28621,5961,TypeScript,NOASSERTION,2026-12-18,True,620,1352,0,0,True,A (活跃/流程规范),https://github.com/vercel/ai,Vercel AI SDK（TypeScript 生成式 UI 与多模型抽象层）
+127,open-webui/open-webui,RAG/记忆/MCP与网关,Open WebUI,161376,23390,Svelte,NOASSERTION,2026-12-18,True,168,3,0,1,False,B (中等/需挑Issue),https://github.com/open-webui/open-webui,最受欢迎的自托管 AI 对话与知识库前端平台
+128,lobehub/lobehub,RAG/记忆/MCP与网关,LobeHub,86738,16434,TypeScript,NOASSERTION,2026-12-18,True,479,950,0,0,True,A (活跃/流程规范),https://github.com/lobehub/lobehub,开源现代 AI Agent 工作区与多模型对话前端
+129,CherryHQ/cherry-studio,RAG/记忆/MCP与网关,Cherry Studio,54517,5406,TypeScript,AGPL-3.0,2026-12-18,True,2392,1629,0,44,True,S (极易切入/标签丰富),https://github.com/CherryHQ/cherry-studio,国内极高人气跨平台桌面端 AI 客户端，HW(44)
