@@ -22,6 +22,11 @@
 | PR-14 | [stepfun-ai/Step-Code](https://github.com/stepfun-ai/Step-Code) | [#401](https://github.com/stepfun-ai/Step-Code/issues/401) | [jackgogo360/Step-Code (`fix/parallel-tool-preflight-abort`)](https://github.com/jackgogo360/Step-Code/tree/fix/parallel-tool-preflight-abort) | [Compare](https://github.com/stepfun-ai/Step-Code/compare/main...jackgogo360:Step-Code:fix/parallel-tool-preflight-abort?expand=1) | —（仅限协作者提交 PR） | `Pushed to Fork` | `1a4170d` |
 | PR-15 | [coze-dev/coze-studio](https://github.com/coze-dev/coze-studio) | [#2795](https://github.com/coze-dev/coze-studio/issues/2795) | [jackgogo360/coze-studio (`fix/envkey-get-i64d-bit-size`)](https://github.com/jackgogo360/coze-studio/tree/fix/envkey-get-i64d-bit-size) | [Compare](https://github.com/coze-dev/coze-studio/compare/main...jackgogo360:coze-studio:fix/envkey-get-i64d-bit-size?expand=1) | [#2797](https://github.com/coze-dev/coze-studio/pull/2797) | `Open` | `0487c75` |
 | PR-16 | [coze-dev/coze-studio](https://github.com/coze-dev/coze-studio) | [#2793](https://github.com/coze-dev/coze-studio/issues/2793) | [jackgogo360/coze-studio (`fix/chunk-custom-overlap-tail`)](https://github.com/jackgogo360/coze-studio/tree/fix/chunk-custom-overlap-tail) | [Compare](https://github.com/coze-dev/coze-studio/compare/main...jackgogo360:coze-studio:fix/chunk-custom-overlap-tail?expand=1) | [#2798](https://github.com/coze-dev/coze-studio/pull/2798) | `Open` | `4f0a82f` |
+| PR-17 | [langfuse/langfuse](https://github.com/langfuse/langfuse) | [#21607](https://github.com/langfuse/langfuse/issues/21607) | [jackgogo360/langfuse (`fix/scim-users-pagination`)](https://github.com/jackgogo360/langfuse/tree/fix/scim-users-pagination) | [Compare](https://github.com/langfuse/langfuse/compare/main...jackgogo360:langfuse:fix/scim-users-pagination?expand=1) | [#22495](https://github.com/langfuse/langfuse/pull/22495) | `Open` | `566048b` |
+| PR-18 | [BerriAI/litellm](https://github.com/BerriAI/litellm) | [#59561](https://github.com/BerriAI/litellm/issues/59561) | [jackgogo360/litellm (`fix/mcp-jwt-signer-default-on-list-tools`)](https://github.com/jackgogo360/litellm/tree/fix/mcp-jwt-signer-default-on-list-tools) | [Compare](https://github.com/BerriAI/litellm/compare/main...jackgogo360:litellm:fix/mcp-jwt-signer-default-on-list-tools?expand=1) | [#59656](https://github.com/BerriAI/litellm/pull/59656) | `Open` | `ab4a989` |
+| PR-19 | [mastra-ai/mastra](https://github.com/mastra-ai/mastra) | [#33839](https://github.com/mastra-ai/mastra/issues/33839) | [jackgogo360/mastra (`fix/filter-plain-date-primitive`)](https://github.com/jackgogo360/mastra/tree/fix/filter-plain-date-primitive) | [Compare](https://github.com/mastra-ai/mastra/compare/main...jackgogo360:mastra:fix/filter-plain-date-primitive?expand=1) | —（上游禁用外部 PR） | `Pushed to Fork` | `4e39f35` |
+| PR-20 | [openai/openai-agents-python](https://github.com/openai/openai-agents-python) | [#6803](https://github.com/openai/openai-agents-python/issues/6803) | [jackgogo360/openai-agents-python (`fix/run-streamed-teardown-cancellation`)](https://github.com/jackgogo360/openai-agents-python/tree/fix/run-streamed-teardown-cancellation) | [Compare](https://github.com/openai/openai-agents-python/compare/main...jackgogo360:openai-agents-python:fix/run-streamed-teardown-cancellation?expand=1) | —（仅限协作者提交 PR） | `Pushed to Fork` | `04c31c5` |
+| PR-21 | [Tencent/WeKnora](https://github.com/Tencent/WeKnora) | [#7098](https://github.com/Tencent/WeKnora/issues/7098) | [jackgogo360/WeKnora (`fix/delegated-session-owner-auth-source`)](https://github.com/jackgogo360/WeKnora/tree/fix/delegated-session-owner-auth-source) | [Compare](https://github.com/Tencent/WeKnora/compare/main...jackgogo360:WeKnora:fix/delegated-session-owner-auth-source?expand=1) | [#7102](https://github.com/Tencent/WeKnora/pull/7102) | `Open` | `a5faaef` |
 
 ---
 
@@ -438,4 +443,120 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/coze-dev/coze-studio/pull/2798
 - [ ] 关注 CI 与 Reviewer 反馈
+
+---
+
+### PR-17：`langfuse/langfuse` — 修复 SCIM `/Users` 列表 `startIndex < 1` 与 `count <= 0` 分页异常处理
+- **当前状态**：`Open`
+- **关联 Issue**：[#21607 - bug: SCIM /Users list mishandles startIndex below 1 and count of 0 or less](https://github.com/langfuse/langfuse/issues/21607)
+- **Fork 仓库**：https://github.com/jackgogo360/langfuse
+- **分支链接**：https://github.com/jackgogo360/langfuse/tree/fix/scim-users-pagination
+- **上游 PR 链接**：https://github.com/langfuse/langfuse/pull/22495
+- **Commit SHA**：`566048b9318945513435df14851d6852714913d6`
+
+#### 问题背景与改动
+- 按照 RFC 7644 第 3.4.2.4 节要求，在 `web/src/ee/features/scim/server/scimUsersCollection.ts` 中新增并调用 `parseScimUsersPagination`，将小于 `1` 的 `startIndex` 规范为 `1`，将 `count` 钳位至 `[0, 100]`，并在 `count === 0` 时跳过 `findMany` 查询直接返回空 `Resources` 与总条数 `totalResults`。
+- 在 `web/src/__tests__/server/unit/scim-users-collection.servertest.ts` 补充单元测试。
+
+#### 验证结果
+- `vitest` 单元测试：**3 passed**
+- `oxfmt`：**clean**
+
+#### 后续跟踪事项
+- [x] 已提交上游 PR：https://github.com/langfuse/langfuse/pull/22495
+- [ ] 关注 CI 与 Reviewer 反馈
+
+---
+
+### PR-18：`BerriAI/litellm` — 修复 `MCPJWTSigner` 在 `default_on: false` 时仍对 `tools/list` 签名问题
+- **当前状态**：`Open`
+- **关联 Issue**：[#59561 - [Bug]: MCPJWTSigner signs tools/list for MCP servers even with default_on: false and no key/team attachment](https://github.com/BerriAI/litellm/issues/59561)
+- **Fork 仓库**：https://github.com/jackgogo360/litellm
+- **分支链接**：https://github.com/jackgogo360/litellm/tree/fix/mcp-jwt-signer-default-on-list-tools
+- **上游 PR 链接**：https://github.com/BerriAI/litellm/pull/59656
+- **Commit SHA**：`ab4a98947361b76b70157f9ef6a2123288a16ca6`
+
+#### 问题背景与改动
+- 在 `litellm/proxy/guardrails/guardrail_hooks/mcp_jwt_signer/mcp_jwt_signer.py` 的 `inject_mcp_jwt_headers_for_upstream` 中补充 guardrail 元数据构造，并通过 `signer.should_run_guardrail`（事件钩子 `GuardrailEventHooks.pre_mcp_call`）校验是否应对当前请求启用签名，避免 `default_on: false` 且未关联 key/team/server 的 MCP server 被误签名。
+- 在 `litellm/proxy/mcp_server/mcp_server_manager.py` 调用处传入 `server_guardrails=server.guardrails`，并在 `tests/unit/proxy/guardrails/test_mcp_jwt_signer.py` 补充 3 条回归测试。
+
+#### 验证结果
+- `pytest tests/unit/proxy/guardrails/test_mcp_jwt_signer.py`：**74 passed**
+- `pytest test_mcp_server_manager.py -k "jwt"`：**53 passed**
+- `pytest test_upstream.py -k "jwt"`：**8 passed**
+- `ruff format`：**clean**
+
+#### 后续跟踪事项
+- [x] 已提交上游 PR：https://github.com/BerriAI/litellm/pull/59656
+- [ ] 关注 CI 与 Reviewer 反馈
+
+---
+
+### PR-19：`mastra-ai/mastra` — 修复 `BaseFilterTranslator` 将 `Date` 过滤值误丢弃的问题
+- **当前状态**：`Pushed to Fork`（上游已在仓库层面禁用外部贡献者 PR：`CONTRIBUTING.md` 明确说明 `disabled pull requests for outside contributors`，调用 `POST /pulls` 返回 HTTP 404）
+- **关联 Issue**：[#33839 - [BUG] @mastra/pg: a Date given as a plain filter value is silently dropped from the filter](https://github.com/mastra-ai/mastra/issues/33839)
+- **Fork 仓库**：https://github.com/jackgogo360/mastra
+- **分支链接**：https://github.com/jackgogo360/mastra/tree/fix/filter-plain-date-primitive
+- **Compare 链接**：https://github.com/mastra-ai/mastra/compare/main...jackgogo360:mastra:fix/filter-plain-date-primitive?expand=1
+- **Commit SHA**：`4e39f35e51086db6b212c4f3a05c4b74007ba2d1`
+
+#### 问题背景与改动
+- 在 `packages/core/src/vector/filter/base.ts` 的 `BaseFilterTranslator.isPrimitive` 中将 `value instanceof Date` 识别为原始过滤值，避免普通 `{ createdAt: new Date(...) }` 等价过滤条件被静默丢弃。
+- 在 `stores/pg/src/vector/filter.test.ts` 新增 `Date` 过滤测试覆盖普通等值与比较操作符场景。
+
+#### 验证结果
+- `stores/pg/src/vector/filter.test.ts`：**77 passed**
+- `packages/core` `validation.test.ts`：**41 passed**
+- `stores/libsql` `filter.test.ts`：**57 passed**
+- `oxlint`：**0 warnings / 0 errors**
+
+#### 后续跟踪事项
+- [x] 代码已修复验证并推送至 Fork 分支
+- [ ] 待决定是否在 Issue #33839 下留言附上复现与 Fork 修复分支
+
+---
+
+### PR-20：`openai/openai-agents-python` — 修复 `run_streamed` 清理阶段取消导致的沙盒泄漏与 span 缺失
+- **当前状态**：`Pushed to Fork`（上游 `CONTRIBUTING.md` 明确限定仅仓库协作者可提交 PR：非协作者调用 `POST /pulls` 返回 HTTP 404）
+- **关联 Issue**：[#6803 - run_streamed: a cancel() during teardown leaks the sandbox session or skips dispose and the run spans, which #6771 and #6775 fixed for Runner.run](https://github.com/openai/openai-agents-python/issues/6803)
+- **Fork 仓库**：https://github.com/jackgogo360/openai-agents-python
+- **分支链接**：https://github.com/jackgogo360/openai-agents-python/tree/fix/run-streamed-teardown-cancellation
+- **Compare 链接**：https://github.com/openai/openai-agents-python/compare/main...jackgogo360:openai-agents-python:fix/run-streamed-teardown-cancellation?expand=1
+- **Commit SHA**：`04c31c5b6a6ac9aa1fdceef5962f59b9b4ed646c`
+
+#### 问题背景与改动
+- 在 `src/agents/run_internal/run_loop.py` 的 `_run_streamed_impl` 使用嵌套 `try...finally` 保证清理执行；在 `src/agents/sandbox/runtime.py` 中对 `enqueue_memory_result` 包裹 `finally: self.cleanup()`；在 `src/agents/result.py` 的 `_run_sandbox_cleanup` 与 `stream_events` 中启用 `ignore_task_cancellation=True` 确保沙盒释放和运行 span 完整落地。
+- 在 `tests/sandbox/test_runtime.py` 新增 `test_runner_streamed_releases_resources_when_cancelled_during_teardown` 回归测试。
+
+#### 验证结果
+- `uv run pytest tests/test_cancel_streaming.py tests/sandbox/test_runtime.py -q`：**264 passed, 2 skipped**
+- `ruff check` & `ruff format --check`：**clean**
+- `mypy`：**0 issues**
+
+#### 后续跟踪事项
+- [x] 代码已修复验证并推送至 Fork 分支
+- [ ] 待决定是否在 Issue #6803 下留言附上根因说明与 Fork 修复分支
+
+---
+
+### PR-21：`Tencent/WeKnora` — 修复子 Agent 委派会话缺失 `OwnerAuthSource` 导致无法复用共享沙盒问题
+- **当前状态**：`Open`
+- **关联 Issue**：[#7098 - [Bug]: Sub-agents cannot reuse user-level shared sandboxes due to missing OwnerAuthSource in delegated sessions](https://github.com/Tencent/WeKnora/issues/7098)
+- **Fork 仓库**：https://github.com/jackgogo360/WeKnora
+- **分支链接**：https://github.com/jackgogo360/WeKnora/tree/fix/delegated-session-owner-auth-source
+- **上游 PR 链接**：https://github.com/Tencent/WeKnora/pull/7102
+- **Commit SHA**：`a5faaefa804e5962458cc152baf46e52974667d3`
+
+#### 问题背景与改动
+- 在 `internal/application/service/agent_collaboration.go` 的 `AgentCollaboration.run` 中，当委派子会话与父会话的 `TenantID` 和 `UserID` 一致时继承 `parentSession.OwnerAuthSource`，避免因沙盒所有权标识缺失导致无法复用用户级共享沙盒。
+- 在 `internal/application/service/agent_collaboration_test.go` 新增 `TestDelegatedSessionInheritsParentOwnerAuthSource` 单元测试。
+
+#### 验证结果
+- `go test`：**passed**
+- `go vet` 与 `gofmt`：**clean**
+
+#### 后续跟踪事项
+- [x] 已提交上游 PR：https://github.com/Tencent/WeKnora/pull/7102
+- [ ] 关注 CI 与 Reviewer 反馈
+
 

@@ -422,6 +422,141 @@
         "go test -v ./infra/document/parser/impl/builtin/... (passed)",
         "go vet ./infra/document/parser/impl/builtin/... & gofmt (clean)"
       ]
+    },
+    {
+      "id": "PR-17",
+      "upstream_repo": "langfuse/langfuse",
+      "issue_number": 21607,
+      "issue_url": "https://github.com/langfuse/langfuse/issues/21607",
+      "issue_title": "bug: SCIM /Users list mishandles startIndex below 1 and count of 0 or less",
+      "fork_repo": "jackgogo360/langfuse",
+      "fork_url": "https://github.com/jackgogo360/langfuse",
+      "branch": "fix/scim-users-pagination",
+      "branch_url": "https://github.com/jackgogo360/langfuse/tree/fix/scim-users-pagination",
+      "compare_url": "https://github.com/langfuse/langfuse/compare/main...jackgogo360:langfuse:fix/scim-users-pagination?expand=1",
+      "pr_number": 22495,
+      "pr_url": "https://github.com/langfuse/langfuse/pull/22495",
+      "status": "open",
+      "commit_sha": "566048b9318945513435df14851d6852714913d6",
+      "pr_title": "fix(scim): clamp /Users startIndex and count per RFC 7644",
+      "modified_files": [
+        "web/src/ee/features/scim/server/scimUsersCollection.ts",
+        "web/src/__tests__/server/unit/scim-users-collection.servertest.ts"
+      ],
+      "verification": [
+        "vitest unit tests (3 passed)",
+        "oxfmt (clean)"
+      ]
+    },
+    {
+      "id": "PR-18",
+      "upstream_repo": "BerriAI/litellm",
+      "issue_number": 59561,
+      "issue_url": "https://github.com/BerriAI/litellm/issues/59561",
+      "issue_title": "[Bug]: MCPJWTSigner signs tools/list for MCP servers even with default_on: false and no key/team attachment",
+      "fork_repo": "jackgogo360/litellm",
+      "fork_url": "https://github.com/jackgogo360/litellm",
+      "branch": "fix/mcp-jwt-signer-default-on-list-tools",
+      "branch_url": "https://github.com/jackgogo360/litellm/tree/fix/mcp-jwt-signer-default-on-list-tools",
+      "compare_url": "https://github.com/BerriAI/litellm/compare/main...jackgogo360:litellm:fix/mcp-jwt-signer-default-on-list-tools?expand=1",
+      "pr_number": 59656,
+      "pr_url": "https://github.com/BerriAI/litellm/pull/59656",
+      "status": "open",
+      "commit_sha": "ab4a98947361b76b70157f9ef6a2123288a16ca6",
+      "pr_title": "fix(mcp): enforce guardrail enablement in inject_mcp_jwt_headers_for_upstream",
+      "modified_files": [
+        "litellm/proxy/guardrails/guardrail_hooks/mcp_jwt_signer/mcp_jwt_signer.py",
+        "litellm/proxy/mcp_server/mcp_server_manager.py",
+        "tests/unit/proxy/guardrails/test_mcp_jwt_signer.py"
+      ],
+      "verification": [
+        "pytest tests/unit/proxy/guardrails/test_mcp_jwt_signer.py (74 passed)",
+        "pytest test_mcp_server_manager.py -k jwt (53 passed)",
+        "pytest test_upstream.py -k jwt (8 passed)",
+        "ruff format (clean)"
+      ]
+    },
+    {
+      "id": "PR-19",
+      "upstream_repo": "mastra-ai/mastra",
+      "issue_number": 33839,
+      "issue_url": "https://github.com/mastra-ai/mastra/issues/33839",
+      "issue_title": "[BUG] @mastra/pg: a Date given as a plain filter value is silently dropped from the filter",
+      "fork_repo": "jackgogo360/mastra",
+      "fork_url": "https://github.com/jackgogo360/mastra",
+      "branch": "fix/filter-plain-date-primitive",
+      "branch_url": "https://github.com/jackgogo360/mastra/tree/fix/filter-plain-date-primitive",
+      "compare_url": "https://github.com/mastra-ai/mastra/compare/main...jackgogo360:mastra:fix/filter-plain-date-primitive?expand=1",
+      "pr_number": null,
+      "pr_url": null,
+      "status": "pushed_fork_only",
+      "commit_sha": "4e39f35e51086db6b212c4f3a05c4b74007ba2d1",
+      "pr_title": "fix(core): treat Date instances as primitives in BaseFilterTranslator",
+      "modified_files": [
+        "packages/core/src/vector/filter/base.ts",
+        "stores/pg/src/vector/filter.test.ts"
+      ],
+      "verification": [
+        "stores/pg filter.test.ts (77 passed)",
+        "packages/core validation.test.ts (41 passed)",
+        "stores/libsql filter.test.ts (57 passed)",
+        "oxlint (0 warnings / 0 errors)"
+      ],
+      "notes": "上游仓库对外部贡献者禁用了 Pull Request（CONTRIBUTING.md 明确说明 disabled pull requests for outside contributors，POST /pulls 返回 HTTP 404）；修复已推送至 Fork 分支。"
+    },
+    {
+      "id": "PR-20",
+      "upstream_repo": "openai/openai-agents-python",
+      "issue_number": 6803,
+      "issue_url": "https://github.com/openai/openai-agents-python/issues/6803",
+      "issue_title": "run_streamed: a cancel() during teardown leaks the sandbox session or skips dispose and the run spans, which #6771 and #6775 fixed for Runner.run",
+      "fork_repo": "jackgogo360/openai-agents-python",
+      "fork_url": "https://github.com/jackgogo360/openai-agents-python",
+      "branch": "fix/run-streamed-teardown-cancellation",
+      "branch_url": "https://github.com/jackgogo360/openai-agents-python/tree/fix/run-streamed-teardown-cancellation",
+      "compare_url": "https://github.com/openai/openai-agents-python/compare/main...jackgogo360:openai-agents-python:fix/run-streamed-teardown-cancellation?expand=1",
+      "pr_number": null,
+      "pr_url": null,
+      "status": "pushed_fork_only",
+      "commit_sha": "04c31c5b6a6ac9aa1fdceef5962f59b9b4ed646c",
+      "pr_title": "fix(runner): complete streamed teardown cleanup across cancellation",
+      "modified_files": [
+        "src/agents/run_internal/run_loop.py",
+        "src/agents/sandbox/runtime.py",
+        "src/agents/result.py",
+        "tests/sandbox/test_runtime.py"
+      ],
+      "verification": [
+        "uv run pytest tests/test_cancel_streaming.py tests/sandbox/test_runtime.py -q (264 passed, 2 skipped)",
+        "ruff check & ruff format --check (clean)",
+        "mypy (0 issues)"
+      ],
+      "notes": "上游 CONTRIBUTING.md 明确规定 Pull requests are limited to repository collaborators（非协作者发起 POST /pulls 返回 HTTP 404）；修复已推送至 Fork 分支。"
+    },
+    {
+      "id": "PR-21",
+      "upstream_repo": "Tencent/WeKnora",
+      "issue_number": 7098,
+      "issue_url": "https://github.com/Tencent/WeKnora/issues/7098",
+      "issue_title": "[Bug]: Sub-agents cannot reuse user-level shared sandboxes due to missing OwnerAuthSource in delegated sessions",
+      "fork_repo": "jackgogo360/WeKnora",
+      "fork_url": "https://github.com/jackgogo360/WeKnora",
+      "branch": "fix/delegated-session-owner-auth-source",
+      "branch_url": "https://github.com/jackgogo360/WeKnora/tree/fix/delegated-session-owner-auth-source",
+      "compare_url": "https://github.com/Tencent/WeKnora/compare/main...jackgogo360:WeKnora:fix/delegated-session-owner-auth-source?expand=1",
+      "pr_number": 7102,
+      "pr_url": "https://github.com/Tencent/WeKnora/pull/7102",
+      "status": "open",
+      "commit_sha": "a5faaefa804e5962458cc152baf46e52974667d3",
+      "pr_title": "fix(agent): inherit parent OwnerAuthSource on delegated sessions",
+      "modified_files": [
+        "internal/application/service/agent_collaboration.go",
+        "internal/application/service/agent_collaboration_test.go"
+      ],
+      "verification": [
+        "go test (passed)",
+        "go vet & gofmt (clean)"
+      ]
     }
   ]
 }
