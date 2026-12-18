@@ -512,7 +512,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 代码已修复验证并推送至 Fork 分支
-- [ ] 待决定是否在 Issue #33839 下留言附上复现与 Fork 修复分支
+- [x] 已在 Issue #33839 下留言附上修复说明与 Fork 分支：https://github.com/mastra-ai/mastra/issues/33839#issuecomment-7836633401
 
 ---
 
@@ -525,7 +525,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - **Commit SHA**：`04c31c5b6a6ac9aa1fdceef5962f59b9b4ed646c`
 
 #### 问题背景与改动
-- 在 `src/agents/run_internal/run_loop.py` 的 `_run_streamed_impl` 使用嵌套 `try...finally` 保证清理执行；在 `src/agents/sandbox/runtime.py` 中对 `enqueue_memory_result` 包裹 `finally: self.cleanup()`；在 `src/agents/result.py` 的 `_run_sandbox_cleanup` 与 `stream_events` 中启用 `ignore_task_cancellation=True` 确保沙盒释放和运行 span 完整落地。
+- 在 `src/agents/run_internal/run_loop.py` 的 `start_streaming` 使用嵌套 `try...finally` 保证清理执行；在 `src/agents/sandbox/runtime.py` 中对 `enqueue_memory_result` 包裹 `finally: self.cleanup()`；在 `src/agents/result.py` 的 `_run_sandbox_cleanup` 与 `stream_events` 中启用 `ignore_task_cancellation=True` 确保沙盒释放和运行 span 完整落地。
 - 在 `tests/sandbox/test_runtime.py` 新增 `test_runner_streamed_releases_resources_when_cancelled_during_teardown` 回归测试。
 
 #### 验证结果
@@ -535,7 +535,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 代码已修复验证并推送至 Fork 分支
-- [ ] 待决定是否在 Issue #6803 下留言附上根因说明与 Fork 修复分支
+- [x] 已在 Issue #6803 下留言附上修复说明与 Fork 分支：https://github.com/openai/openai-agents-python/issues/6803#issuecomment-7836633654
 
 ---
 

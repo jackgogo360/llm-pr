@@ -502,7 +502,8 @@
         "stores/libsql filter.test.ts (57 passed)",
         "oxlint (0 warnings / 0 errors)"
       ],
-      "notes": "上游仓库对外部贡献者禁用了 Pull Request（CONTRIBUTING.md 明确说明 disabled pull requests for outside contributors，POST /pulls 返回 HTTP 404）；修复已推送至 Fork 分支。"
+      "notes": "上游仓库对外部贡献者禁用了 Pull Request（CONTRIBUTING.md 明确说明 disabled pull requests for outside contributors，POST /pulls 返回 HTTP 404）；修复已推送至 Fork 分支。",
+      "issue_comment_url": "https://github.com/mastra-ai/mastra/issues/33839#issuecomment-7836633401"
     },
     {
       "id": "PR-20",
@@ -531,7 +532,8 @@
         "ruff check & ruff format --check (clean)",
         "mypy (0 issues)"
       ],
-      "notes": "上游 CONTRIBUTING.md 明确规定 Pull requests are limited to repository collaborators（非协作者发起 POST /pulls 返回 HTTP 404）；修复已推送至 Fork 分支。"
+      "notes": "上游 CONTRIBUTING.md 明确规定 Pull requests are limited to repository collaborators（非协作者发起 POST /pulls 返回 HTTP 404）；修复已推送至 Fork 分支。",
+      "issue_comment_url": "https://github.com/openai/openai-agents-python/issues/6803#issuecomment-7836633654"
     },
     {
       "id": "PR-21",
