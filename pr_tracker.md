@@ -13,6 +13,15 @@
 | PR-05 | [MoonshotAI/MoonEP](https://github.com/MoonshotAI/MoonEP) | [#19](https://github.com/MoonshotAI/MoonEP/issues/19) | [jackgogo360/MoonEP (`fix/readme-weight-contract-and-routing-seed`)](https://github.com/jackgogo360/MoonEP/tree/fix/readme-weight-contract-and-routing-seed) | [Compare](https://github.com/MoonshotAI/MoonEP/compare/master...jackgogo360:MoonEP:fix/readme-weight-contract-and-routing-seed?expand=1) | [#45](https://github.com/MoonshotAI/MoonEP/pull/45) | `Open` | `d3f1fa6` |
 | PR-06 | [modelscope/evalscope](https://github.com/modelscope/evalscope) | [#2514](https://github.com/modelscope/evalscope/issues/2514) | [jackgogo360/evalscope (`fix/perf-python311-warning-and-docs`)](https://github.com/jackgogo360/evalscope/tree/fix/perf-python311-warning-and-docs) | [Compare](https://github.com/modelscope/evalscope/compare/main...jackgogo360:evalscope:fix/perf-python311-warning-and-docs?expand=1) | [#2525](https://github.com/modelscope/evalscope/pull/2525) | `Open` | `a4de7c7` |
 | PR-07 | [Tencent-Hunyuan/UniRL](https://github.com/Tencent-Hunyuan/UniRL) | [#709](https://github.com/Tencent-Hunyuan/UniRL/issues/709) | [jackgogo360/UniRL (`fix/reward-service-security-hardening`)](https://github.com/jackgogo360/UniRL/tree/fix/reward-service-security-hardening) | [Compare](https://github.com/Tencent-Hunyuan/UniRL/compare/main...jackgogo360:UniRL:fix/reward-service-security-hardening?expand=1) | [#723](https://github.com/Tencent-Hunyuan/UniRL/pull/723) | `Open` | `a87508e` |
+| PR-08 | [OpenBMB/PilotDeck](https://github.com/OpenBMB/PilotDeck) | [#791](https://github.com/OpenBMB/PilotDeck/issues/791) | [jackgogo360/PilotDeck (`fix/clone-progress-url-and-path-validation`)](https://github.com/jackgogo360/PilotDeck/tree/fix/clone-progress-url-and-path-validation) | [Compare](https://github.com/OpenBMB/PilotDeck/compare/main...jackgogo360:PilotDeck:fix/clone-progress-url-and-path-validation?expand=1) | [#792](https://github.com/OpenBMB/PilotDeck/pull/792) | `Open` | `b3b3035` |
+| PR-09 | [Tencent/LoopForge](https://github.com/Tencent/LoopForge) | [#2185](https://github.com/Tencent/LoopForge/issues/2185) | [jackgogo360/LoopForge (`fix/notification-redaction-credentials`)](https://github.com/jackgogo360/LoopForge/tree/fix/notification-redaction-credentials) | [Compare](https://github.com/Tencent/LoopForge/compare/main...jackgogo360:LoopForge:fix/notification-redaction-credentials?expand=1) | [#2195](https://github.com/Tencent/LoopForge/pull/2195) | `Open` | `60b05d9` |
+| PR-10 | [XiaomiMiMo/MiMo-Code](https://github.com/XiaomiMiMo/MiMo-Code) | [#2852](https://github.com/XiaomiMiMo/MiMo-Code/issues/2852) | [jackgogo360/MiMo-Code (`fix/otlp-headers-parsing`)](https://github.com/jackgogo360/MiMo-Code/tree/fix/otlp-headers-parsing) | [Compare](https://github.com/XiaomiMiMo/MiMo-Code/compare/main...jackgogo360:MiMo-Code:fix/otlp-headers-parsing?expand=1) | [#2921](https://github.com/XiaomiMiMo/MiMo-Code/pull/2921) | `Open` | `a542385` |
+| PR-11 | [MiniMax-AI/minimax-code](https://github.com/MiniMax-AI/minimax-code) | [#718](https://github.com/MiniMax-AI/minimax-code/issues/718) | [jackgogo360/minimax-code (`fix/thinking-effort-case-dedup`)](https://github.com/jackgogo360/minimax-code/tree/fix/thinking-effort-case-dedup) | [Compare](https://github.com/MiniMax-AI/minimax-code/compare/main...jackgogo360:minimax-code:fix/thinking-effort-case-dedup?expand=1) | —（仅限协作者提交 PR） | `Pushed to Fork` | `80401da` |
+| PR-12 | [MiniMax-AI/minimax-code](https://github.com/MiniMax-AI/minimax-code) | [#716](https://github.com/MiniMax-AI/minimax-code/issues/716) | [jackgogo360/minimax-code (`fix/watch-interval-mixed-periods`)](https://github.com/jackgogo360/minimax-code/tree/fix/watch-interval-mixed-periods) | [Compare](https://github.com/MiniMax-AI/minimax-code/compare/main...jackgogo360:minimax-code:fix/watch-interval-mixed-periods?expand=1) | —（仅限协作者提交 PR） | `Pushed to Fork` | `2d4b455` |
+| PR-13 | [stepfun-ai/Step-Code](https://github.com/stepfun-ai/Step-Code) | [#402](https://github.com/stepfun-ai/Step-Code/issues/402) | [jackgogo360/Step-Code (`fix/exec-command-timeout-exit-code`)](https://github.com/jackgogo360/Step-Code/tree/fix/exec-command-timeout-exit-code) | [Compare](https://github.com/stepfun-ai/Step-Code/compare/main...jackgogo360:Step-Code:fix/exec-command-timeout-exit-code?expand=1) | —（仅限协作者提交 PR） | `Pushed to Fork` | `d5b6e73` |
+| PR-14 | [stepfun-ai/Step-Code](https://github.com/stepfun-ai/Step-Code) | [#401](https://github.com/stepfun-ai/Step-Code/issues/401) | [jackgogo360/Step-Code (`fix/parallel-tool-preflight-abort`)](https://github.com/jackgogo360/Step-Code/tree/fix/parallel-tool-preflight-abort) | [Compare](https://github.com/stepfun-ai/Step-Code/compare/main...jackgogo360:Step-Code:fix/parallel-tool-preflight-abort?expand=1) | —（仅限协作者提交 PR） | `Pushed to Fork` | `1a4170d` |
+| PR-15 | [coze-dev/coze-studio](https://github.com/coze-dev/coze-studio) | [#2795](https://github.com/coze-dev/coze-studio/issues/2795) | [jackgogo360/coze-studio (`fix/envkey-get-i64d-bit-size`)](https://github.com/jackgogo360/coze-studio/tree/fix/envkey-get-i64d-bit-size) | [Compare](https://github.com/coze-dev/coze-studio/compare/main...jackgogo360:coze-studio:fix/envkey-get-i64d-bit-size?expand=1) | [#2797](https://github.com/coze-dev/coze-studio/pull/2797) | `Open` | `0487c75` |
+| PR-16 | [coze-dev/coze-studio](https://github.com/coze-dev/coze-studio) | [#2793](https://github.com/coze-dev/coze-studio/issues/2793) | [jackgogo360/coze-studio (`fix/chunk-custom-overlap-tail`)](https://github.com/jackgogo360/coze-studio/tree/fix/chunk-custom-overlap-tail) | [Compare](https://github.com/coze-dev/coze-studio/compare/main...jackgogo360:coze-studio:fix/chunk-custom-overlap-tail?expand=1) | [#2798](https://github.com/coze-dev/coze-studio/pull/2798) | `Open` | `4f0a82f` |
 
 ---
 
@@ -235,3 +244,198 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/Tencent-Hunyuan/UniRL/pull/723
 - [ ] 关注 CI 与 Reviewer 反馈
+
+---
+
+### PR-08：`OpenBMB/PilotDeck` — `clone-progress` URL 校验与路径限制安全加固
+
+- **上游仓库**：https://github.com/OpenBMB/PilotDeck
+- **关联 Issue**：[#791 - Security: Missing URL validation and '--' option separator in GET /api/projects/clone-progress allows Git argument injection and path traversal (CWE-88 / CWE-22)](https://github.com/OpenBMB/PilotDeck/issues/791)
+- **Fork 仓库**：https://github.com/jackgogo360/PilotDeck
+- **分支链接**：https://github.com/jackgogo360/PilotDeck/tree/fix/clone-progress-url-and-path-validation
+- **上游 PR 链接**：https://github.com/OpenBMB/PilotDeck/pull/792
+- **Commit SHA**：`b3b30350c3ea77c3843258863099a917dd3f5000`
+
+#### 问题背景与改动
+- 在 `ui/server/routes/projects.js` 对 `GET /api/projects/clone-progress` 的 `githubUrl` 进行前置校验（拒绝以 `-` 开头的参数、仅允许 `http:` / `https:` / `ssh:` 与标准 SCP 样式 SSH 地址），验证 `repoName` 为合法单级目录名并约束 `clonePath` 位于校验后的工作区目录下，调用 `git clone` 时传入 `-c protocol.ext.allow=never` 与 `--`；在 `ui/server/routes/agent.js` 中 `validateBranchName` 同样拒绝 `-` 开头分支名；新增 `ui/server/routes/projects.clone.test.js`。
+
+#### 验证结果
+- `pnpm --filter pilotdeck-ui exec vitest run server/routes/projects.clone.test.js server/projects.test.js server/routes/projects.workspace-cleanup.test.js`：**26 passed**
+- `pnpm --filter pilotdeck-ui exec vitest run server/routes/agent.authentication.test.js`：**12 passed**
+
+#### 后续跟踪事项
+- [x] 已提交上游 PR：https://github.com/OpenBMB/PilotDeck/pull/792
+- [ ] 关注 CI 与 Reviewer 反馈
+
+---
+
+### PR-09：`Tencent/LoopForge` — `NotificationText` 扩展密码、复合凭据与 Bearer 脱敏
+
+- **上游仓库**：https://github.com/Tencent/LoopForge
+- **关联 Issue**：[#2185 - [Bug]: NotificationText redaction misses password and compound credential names](https://github.com/Tencent/LoopForge/issues/2185)
+- **Fork 仓库**：https://github.com/jackgogo360/LoopForge
+- **分支链接**：https://github.com/jackgogo360/LoopForge/tree/fix/notification-redaction-credentials
+- **上游 PR 链接**：https://github.com/Tencent/LoopForge/pull/2195
+- **Commit SHA**：`60b05d9d1312b712f31448453021284c994b3da8`
+
+#### 问题背景与改动
+- 在 `internal/domain/notification_template.go` 扩展 `notificationSecretPattern` 以覆盖 `password` / `passwd` 与复合凭据字段（如 `client_secret`、`access_token`、`refresh_token` 等键值与 JSON 形式），同时避免误伤 `token_count` 等非敏感字段；新增 `notificationBearerPattern` 脱敏独立 `Bearer <token>` 凭据；在 `internal/domain/notification_template_test.go` 新增 `TestNotificationTextRedactionCoverage`。
+
+#### 验证结果
+- `go test ./internal/domain/...`：**passed**
+- `go vet ./internal/domain/...` 与 `gofmt`：**clean**
+
+#### 后续跟踪事项
+- [x] 已提交上游 PR：https://github.com/Tencent/LoopForge/pull/2195
+- [ ] 关注 CI 与 Reviewer 反馈
+
+---
+
+### PR-10：`XiaomiMiMo/MiMo-Code` — `OTEL_EXPORTER_OTLP_HEADERS` 解析去空白与畸形项过滤
+
+- **上游仓库**：https://github.com/XiaomiMiMo/MiMo-Code
+- **关联 Issue**：[#2852 - OTEL_EXPORTER_OTLP_HEADERS parsing keeps malformed entries and untrimmed whitespace, producing invalid OTLP headers](https://github.com/XiaomiMiMo/MiMo-Code/issues/2852)
+- **Fork 仓库**：https://github.com/jackgogo360/MiMo-Code
+- **分支链接**：https://github.com/jackgogo360/MiMo-Code/tree/fix/otlp-headers-parsing
+- **上游 PR 链接**：https://github.com/XiaomiMiMo/MiMo-Code/pull/2921
+- **Commit SHA**：`a5423851aaa4118ae238aa802043cefe3570f75e`
+
+#### 问题背景与改动
+- 抽取 `parseOtlpHeaders` 至 `packages/cli/src/effect/otlp-headers.ts`，对逗号分隔条目及键值两端空白进行裁剪、保留 header 值中的 `=`，过滤缺少 `=` 或 key 为空/含空白字符的畸形条目；在 `packages/cli/src/effect/observability.ts` 接入该解析函数（无有效 header 时返回 `undefined`）；新增 `packages/cli/test/effect/observability-headers.test.ts`。
+
+#### 验证结果
+- `node --experimental-strip-types --test test/effect/observability-headers.test.ts`：**5 passed**
+- `bun test --config=/dev/null ./test/effect/observability-headers.test.ts`：**5 passed**
+
+#### 后续跟踪事项
+- [x] 已提交上游 PR：https://github.com/XiaomiMiMo/MiMo-Code/pull/2921
+- [ ] 关注 CI 与 Reviewer 反馈
+
+---
+
+### PR-11：`MiniMax-AI/minimax-code` — `normalizeThinkingEffortList` 忽略大小写去重
+
+- **上游仓库**：https://github.com/MiniMax-AI/minimax-code
+- **关联 Issue**：[#718 - [Bug]: Thinking effort normalization keeps case variants of the same level as duplicates](https://github.com/MiniMax-AI/minimax-code/issues/718)
+- **Fork 仓库**：https://github.com/jackgogo360/minimax-code
+- **分支链接**：https://github.com/jackgogo360/minimax-code/tree/fix/thinking-effort-case-dedup
+- **上游 PR 链接**：暂不可直接创建（上游 `CONTRIBUTING.md` 明确当前仅接受协作者 PR，API 返回 `404`）
+- **Commit SHA**：`80401da68b403ec2881c95e7ae0eff1ac0f1c474`
+
+#### 问题背景与改动
+- 在 `packages/shared/src/thinking-effort.ts` 的 `normalizeThinkingEffortList` 中改用 `option.toLowerCase()` 作为去重 `Set` 键，同时保留首次出现的大小写格式；在 `packages/shared/test/unit/thinking-effort.test.ts` 补充大小写变体去重测试。
+
+#### 验证结果
+- `pnpm --filter @mavis/shared exec vitest run test/unit/thinking-effort.test.ts`：**5 passed**
+
+#### 后续跟踪事项
+- [x] 已推送至 Fork 分支：`fix/thinking-effort-case-dedup`
+- [ ] 上游开放外部 PR 或获得协作者权限后再发起 PR，或在 Issue [#718](https://github.com/MiniMax-AI/minimax-code/issues/718) 留言同步补丁分支
+
+---
+
+### PR-12：`MiniMax-AI/minimax-code` — `secondsToCronExpr` 拒绝无法准确表达的混合周期
+
+- **上游仓库**：https://github.com/MiniMax-AI/minimax-code
+- **关联 Issue**：[#716 - [Bug]: Watch interval 1h30m is silently converted to an hourly cron schedule](https://github.com/MiniMax-AI/minimax-code/issues/716)
+- **Fork 仓库**：https://github.com/jackgogo360/minimax-code
+- **分支链接**：https://github.com/jackgogo360/minimax-code/tree/fix/watch-interval-mixed-periods
+- **上游 PR 链接**：暂不可直接创建（上游 `CONTRIBUTING.md` 明确当前仅接受协作者 PR，API 返回 `404`）
+- **Commit SHA**：`2d4b4558293f3ca79a6757e92a36224cd359d322`
+
+#### 问题背景与改动
+- 在 `packages/shared/src/watch-interval.ts` 的 `secondsToCronExpr` 中对无法无损表示为单一 cron 周期的混合或超范围时长（如 `90s`、`1h30m`、`25h`、`60d`）直接抛出明确错误，避免静默向下取整为更短频率；在 `packages/shared/test/unit/watch-interval.test.ts` 补充回归测试。
+
+#### 验证结果
+- `pnpm --filter @mavis/shared exec vitest run test/unit/watch-interval.test.ts test/unit/thinking-effort.test.ts`：**12 passed**
+
+#### 后续跟踪事项
+- [x] 已推送至 Fork 分支：`fix/watch-interval-mixed-periods`
+- [ ] 上游开放外部 PR 或获得协作者权限后再发起 PR，或在 Issue [#716](https://github.com/MiniMax-AI/minimax-code/issues/716) 留言同步补丁分支
+
+---
+
+### PR-13：`stepfun-ai/Step-Code` — `execCommand` 超时/中止非零退出码与 `SIGKILL` 兜底
+
+- **上游仓库**：https://github.com/stepfun-ai/Step-Code
+- **关联 Issue**：[#402 - bug: execCommand reports exit code 0 for timed-out/aborted commands and never sends the SIGKILL fallback](https://github.com/stepfun-ai/Step-Code/issues/402)
+- **Fork 仓库**：https://github.com/jackgogo360/Step-Code
+- **分支链接**：https://github.com/jackgogo360/Step-Code/tree/fix/exec-command-timeout-exit-code
+- **上游 PR 链接**：暂不可直接创建（上游 `CONTRIBUTING.md` 设置 PR 仅限受邀协作者，API 返回 `404`）
+- **Commit SHA**：`d5b6e731c52181dcf968ddf266f31c779ccf575e`
+
+#### 问题背景与改动
+- 在 `packages/coding-agent/src/core/exec.ts` 的 `execCommand` 中通过 `proc.once("exit", ...)` 追踪子进程真实退出状态并在退出/结算时清理定时器，避免 `SIGTERM` 被忽略时因 `proc.killed` 为真而跳过 5s `SIGKILL` 升级；在超时、`AbortSignal` 中止或信号终止时返回非零退出码而非回落到 `0`；新增 `packages/coding-agent/test/exec-command-timeout.test.ts`。
+
+#### 验证结果
+- `pnpm --filter @step-harness/coding-agent exec vitest run test/exec-command-timeout.test.ts test/exec-command-env.test.ts`：**6 passed**
+
+#### 后续跟踪事项
+- [x] 已推送至 Fork 分支：`fix/exec-command-timeout-exit-code`
+- [ ] 需按上游 `CONTRIBUTING.md` 在 Issue [#402](https://github.com/stepfun-ai/Step-Code/issues/402) 沟通协作者权限或提交方式
+
+---
+
+### PR-14：`stepfun-ai/Step-Code` — 并行工具预检中止后跳过已准备但未执行的工具
+
+- **上游仓库**：https://github.com/stepfun-ai/Step-Code
+- **关联 Issue**：[#401 - bug: abort during parallel tool preflight still executes already-prepared tools](https://github.com/stepfun-ai/Step-Code/issues/401)
+- **Fork 仓库**：https://github.com/jackgogo360/Step-Code
+- **分支链接**：https://github.com/jackgogo360/Step-Code/tree/fix/parallel-tool-preflight-abort
+- **上游 PR 链接**：暂不可直接创建（上游 `CONTRIBUTING.md` 设置 PR 仅限受邀协作者，API 返回 `404`）
+- **Commit SHA**：`1a4170da58cdecf485f334e32e8dfb53e65e4002`
+
+#### 问题背景与改动
+- 在 `packages/agent-core/src/agent-loop.ts` 的 `executeToolCallsParallel` 中于已准备工具闭包执行前重新检查 `signal?.aborted`，若后续工具预检期间已触发中止，则发射 `aborted_before_start` 的 `tool_execution_end` 事件而非继续执行；在 `packages/agent-core/test/agent-loop.test.ts` 补充回归测试。
+
+#### 验证结果
+- `pnpm --filter @step-harness/agent-core exec vitest run test/agent-loop.test.ts`：**42 passed**
+
+#### 后续跟踪事项
+- [x] 已推送至 Fork 分支：`fix/parallel-tool-preflight-abort`
+- [ ] 需按上游 `CONTRIBUTING.md` 在 Issue [#401](https://github.com/stepfun-ai/Step-Code/issues/401) 沟通协作者权限或提交方式
+
+---
+
+### PR-15：`coze-dev/coze-studio` — 修复 `GetI64D` 使用 32 位宽度解析 `int64` 环境变量
+
+- **上游仓库**：https://github.com/coze-dev/coze-studio
+- **关联 Issue**：[#2795 - GetI64D parses int64 env values with 32-bit size and silently falls back](https://github.com/coze-dev/coze-studio/issues/2795)
+- **Fork 仓库**：https://github.com/jackgogo360/coze-studio
+- **分支链接**：https://github.com/jackgogo360/coze-studio/tree/fix/envkey-get-i64d-bit-size
+- **上游 PR 链接**：https://github.com/coze-dev/coze-studio/pull/2797
+- **Commit SHA**：`0487c7511b036f32e20bb3afd91a5d58893b8d37`
+
+#### 问题背景与改动
+- 将 `backend/pkg/envkey/env_key.go` 中 `GetI64D` 的 `strconv.ParseInt(v, 10, 32)` 修复为 `strconv.ParseInt(v, 10, 64)`，避免超出 32 位范围的合法 `int64` 环境变量静默回退到 `defaultValue`；新增 `backend/pkg/envkey/env_key_test.go`。
+
+#### 验证结果
+- `go test -v ./pkg/envkey/...`：**passed**
+- `go vet ./pkg/envkey/...` 与 `gofmt`：**clean**
+
+#### 后续跟踪事项
+- [x] 已提交上游 PR：https://github.com/coze-dev/coze-studio/pull/2797
+- [ ] 关注 CI 与 Reviewer 反馈
+
+---
+
+### PR-16：`coze-dev/coze-studio` — 修复 `ChunkCustom` 恰好填满分段时多出纯重叠尾块
+
+- **上游仓库**：https://github.com/coze-dev/coze-studio
+- **关联 Issue**：[#2793 - [Bug]: Custom chunking emits a duplicate overlap-only chunk when a segment exactly fills the chunk size](https://github.com/coze-dev/coze-studio/issues/2793)
+- **Fork 仓库**：https://github.com/jackgogo360/coze-studio
+- **分支链接**：https://github.com/jackgogo360/coze-studio/tree/fix/chunk-custom-overlap-tail
+- **上游 PR 链接**：https://github.com/coze-dev/coze-studio/pull/2798
+- **Commit SHA**：`4f0a82f85bc2f6d52f19984dfe31126a17e4736d`
+
+#### 问题背景与改动
+- 在 `backend/infra/document/parser/impl/builtin/chunk_custom.go` 的 `ChunkCustom` 中提前执行 `runes = runes[pos:]`，仅在仍有剩余文本（`len(runes) > 0 && cs.Overlap > 0`）时才用重叠尾部预填充 `buffer`，并在 `add()` 内重置 `currentLength = 0`；在 `backend/infra/document/parser/impl/builtin/chunk_custom_test.go` 补充边界回归测试。
+
+#### 验证结果
+- `go test -v ./infra/document/parser/impl/builtin/...`：**passed**
+- `go vet ./infra/document/parser/impl/builtin/...` 与 `gofmt`：**clean**
+
+#### 后续跟踪事项
+- [x] 已提交上游 PR：https://github.com/coze-dev/coze-studio/pull/2798
+- [ ] 关注 CI 与 Reviewer 反馈
+

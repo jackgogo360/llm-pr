@@ -195,6 +195,233 @@
         "pytest unirl-reward-service/tests/test_security_hardening.py -q (6 passed)",
         "ruff check passed (all 10 files)"
       ]
+    },
+    {
+      "id": "PR-08",
+      "upstream_repo": "OpenBMB/PilotDeck",
+      "issue_number": 791,
+      "issue_url": "https://github.com/OpenBMB/PilotDeck/issues/791",
+      "issue_title": "Security: Missing URL validation and '--' option separator in GET /api/projects/clone-progress allows Git argument injection and path traversal (CWE-88 / CWE-22)",
+      "fork_repo": "jackgogo360/PilotDeck",
+      "fork_url": "https://github.com/jackgogo360/PilotDeck",
+      "branch": "fix/clone-progress-url-and-path-validation",
+      "branch_url": "https://github.com/jackgogo360/PilotDeck/tree/fix/clone-progress-url-and-path-validation",
+      "compare_url": "https://github.com/OpenBMB/PilotDeck/compare/main...jackgogo360:PilotDeck:fix/clone-progress-url-and-path-validation?expand=1",
+      "pr_number": 792,
+      "pr_url": "https://github.com/OpenBMB/PilotDeck/pull/792",
+      "status": "open",
+      "commit_sha": "b3b30350c3ea77c3843258863099a917dd3f5000",
+      "pr_title": "security(projects): validate clone-progress git URL and repo path confinement",
+      "modified_files": [
+        "ui/server/routes/agent.js",
+        "ui/server/routes/projects.clone.test.js",
+        "ui/server/routes/projects.js"
+      ],
+      "verification": [
+        "pnpm --filter pilotdeck-ui exec vitest run server/routes/projects.clone.test.js server/projects.test.js server/routes/projects.workspace-cleanup.test.js (26 passed)",
+        "pnpm --filter pilotdeck-ui exec vitest run server/routes/agent.authentication.test.js (12 passed)"
+      ]
+    },
+    {
+      "id": "PR-09",
+      "upstream_repo": "Tencent/LoopForge",
+      "issue_number": 2185,
+      "issue_url": "https://github.com/Tencent/LoopForge/issues/2185",
+      "issue_title": "[Bug]: NotificationText redaction misses password and compound credential names",
+      "fork_repo": "jackgogo360/LoopForge",
+      "fork_url": "https://github.com/jackgogo360/LoopForge",
+      "branch": "fix/notification-redaction-credentials",
+      "branch_url": "https://github.com/jackgogo360/LoopForge/tree/fix/notification-redaction-credentials",
+      "compare_url": "https://github.com/Tencent/LoopForge/compare/main...jackgogo360:LoopForge:fix/notification-redaction-credentials?expand=1",
+      "pr_number": 2195,
+      "pr_url": "https://github.com/Tencent/LoopForge/pull/2195",
+      "status": "open",
+      "commit_sha": "60b05d9d1312b712f31448453021284c994b3da8",
+      "pr_title": "fix(notification): redact password, compound credentials, and standalone Bearer tokens",
+      "modified_files": [
+        "internal/domain/notification_template.go",
+        "internal/domain/notification_template_test.go"
+      ],
+      "verification": [
+        "go test ./internal/domain/... (passed)",
+        "go vet ./internal/domain/... & gofmt (clean)"
+      ]
+    },
+    {
+      "id": "PR-10",
+      "upstream_repo": "XiaomiMiMo/MiMo-Code",
+      "issue_number": 2852,
+      "issue_url": "https://github.com/XiaomiMiMo/MiMo-Code/issues/2852",
+      "issue_title": "OTEL_EXPORTER_OTLP_HEADERS parsing keeps malformed entries and untrimmed whitespace, producing invalid OTLP headers",
+      "fork_repo": "jackgogo360/MiMo-Code",
+      "fork_url": "https://github.com/jackgogo360/MiMo-Code",
+      "branch": "fix/otlp-headers-parsing",
+      "branch_url": "https://github.com/jackgogo360/MiMo-Code/tree/fix/otlp-headers-parsing",
+      "compare_url": "https://github.com/XiaomiMiMo/MiMo-Code/compare/main...jackgogo360:MiMo-Code:fix/otlp-headers-parsing?expand=1",
+      "pr_number": 2921,
+      "pr_url": "https://github.com/XiaomiMiMo/MiMo-Code/pull/2921",
+      "status": "open",
+      "commit_sha": "a5423851aaa4118ae238aa802043cefe3570f75e",
+      "pr_title": "fix(cli): trim and validate OTEL_EXPORTER_OTLP_HEADERS entries",
+      "modified_files": [
+        "packages/cli/src/effect/observability.ts",
+        "packages/cli/src/effect/otlp-headers.ts",
+        "packages/cli/test/effect/observability-headers.test.ts"
+      ],
+      "verification": [
+        "node --experimental-strip-types --test test/effect/observability-headers.test.ts (5 passed)",
+        "bun test --config=/dev/null ./test/effect/observability-headers.test.ts (5 passed)"
+      ]
+    },
+    {
+      "id": "PR-11",
+      "upstream_repo": "MiniMax-AI/minimax-code",
+      "issue_number": 718,
+      "issue_url": "https://github.com/MiniMax-AI/minimax-code/issues/718",
+      "issue_title": "[Bug]: Thinking effort normalization keeps case variants of the same level as duplicates",
+      "fork_repo": "jackgogo360/minimax-code",
+      "fork_url": "https://github.com/jackgogo360/minimax-code",
+      "branch": "fix/thinking-effort-case-dedup",
+      "branch_url": "https://github.com/jackgogo360/minimax-code/tree/fix/thinking-effort-case-dedup",
+      "compare_url": "https://github.com/MiniMax-AI/minimax-code/compare/main...jackgogo360:minimax-code:fix/thinking-effort-case-dedup?expand=1",
+      "pr_number": null,
+      "pr_url": null,
+      "status": "pushed_fork_only",
+      "note": "Upstream repo only accepts pull requests from repository collaborators (CONTRIBUTING.md).",
+      "commit_sha": "80401da68b403ec2881c95e7ae0eff1ac0f1c474",
+      "pr_title": "fix(shared): deduplicate thinking effort options case-insensitively",
+      "modified_files": [
+        "packages/shared/src/thinking-effort.ts",
+        "packages/shared/test/unit/thinking-effort.test.ts"
+      ],
+      "verification": [
+        "pnpm --filter @mavis/shared exec vitest run test/unit/thinking-effort.test.ts (5 passed)"
+      ]
+    },
+    {
+      "id": "PR-12",
+      "upstream_repo": "MiniMax-AI/minimax-code",
+      "issue_number": 716,
+      "issue_url": "https://github.com/MiniMax-AI/minimax-code/issues/716",
+      "issue_title": "[Bug]: Watch interval 1h30m is silently converted to an hourly cron schedule",
+      "fork_repo": "jackgogo360/minimax-code",
+      "fork_url": "https://github.com/jackgogo360/minimax-code",
+      "branch": "fix/watch-interval-mixed-periods",
+      "branch_url": "https://github.com/jackgogo360/minimax-code/tree/fix/watch-interval-mixed-periods",
+      "compare_url": "https://github.com/MiniMax-AI/minimax-code/compare/main...jackgogo360:minimax-code:fix/watch-interval-mixed-periods?expand=1",
+      "pr_number": null,
+      "pr_url": null,
+      "status": "pushed_fork_only",
+      "note": "Upstream repo only accepts pull requests from repository collaborators (CONTRIBUTING.md).",
+      "commit_sha": "2d4b4558293f3ca79a6757e92a36224cd359d322",
+      "pr_title": "fix(shared): reject unrepresentable watch intervals in secondsToCronExpr",
+      "modified_files": [
+        "packages/shared/src/watch-interval.ts",
+        "packages/shared/test/unit/watch-interval.test.ts"
+      ],
+      "verification": [
+        "pnpm --filter @mavis/shared exec vitest run test/unit/watch-interval.test.ts test/unit/thinking-effort.test.ts (12 passed)"
+      ]
+    },
+    {
+      "id": "PR-13",
+      "upstream_repo": "stepfun-ai/Step-Code",
+      "issue_number": 402,
+      "issue_url": "https://github.com/stepfun-ai/Step-Code/issues/402",
+      "issue_title": "bug: execCommand reports exit code 0 for timed-out/aborted commands and never sends the SIGKILL fallback",
+      "fork_repo": "jackgogo360/Step-Code",
+      "fork_url": "https://github.com/jackgogo360/Step-Code",
+      "branch": "fix/exec-command-timeout-exit-code",
+      "branch_url": "https://github.com/jackgogo360/Step-Code/tree/fix/exec-command-timeout-exit-code",
+      "compare_url": "https://github.com/stepfun-ai/Step-Code/compare/main...jackgogo360:Step-Code:fix/exec-command-timeout-exit-code?expand=1",
+      "pr_number": null,
+      "pr_url": null,
+      "status": "pushed_fork_only",
+      "note": "Upstream repo keeps pull request creation set to Collaborators only (CONTRIBUTING.md).",
+      "commit_sha": "d5b6e731c52181dcf968ddf266f31c779ccf575e",
+      "pr_title": "fix(coding-agent): return non-zero code on kill and track exit for SIGKILL escalation",
+      "modified_files": [
+        "packages/coding-agent/src/core/exec.ts",
+        "packages/coding-agent/test/exec-command-timeout.test.ts"
+      ],
+      "verification": [
+        "pnpm --filter @step-harness/coding-agent exec vitest run test/exec-command-timeout.test.ts test/exec-command-env.test.ts (6 passed)"
+      ]
+    },
+    {
+      "id": "PR-14",
+      "upstream_repo": "stepfun-ai/Step-Code",
+      "issue_number": 401,
+      "issue_url": "https://github.com/stepfun-ai/Step-Code/issues/401",
+      "issue_title": "bug: abort during parallel tool preflight still executes already-prepared tools",
+      "fork_repo": "jackgogo360/Step-Code",
+      "fork_url": "https://github.com/jackgogo360/Step-Code",
+      "branch": "fix/parallel-tool-preflight-abort",
+      "branch_url": "https://github.com/jackgogo360/Step-Code/tree/fix/parallel-tool-preflight-abort",
+      "compare_url": "https://github.com/stepfun-ai/Step-Code/compare/main...jackgogo360:Step-Code:fix/parallel-tool-preflight-abort?expand=1",
+      "pr_number": null,
+      "pr_url": null,
+      "status": "pushed_fork_only",
+      "note": "Upstream repo keeps pull request creation set to Collaborators only (CONTRIBUTING.md).",
+      "commit_sha": "1a4170da58cdecf485f334e32e8dfb53e65e4002",
+      "pr_title": "fix(agent-core): skip prepared parallel tools if aborted during preflight",
+      "modified_files": [
+        "packages/agent-core/src/agent-loop.ts",
+        "packages/agent-core/test/agent-loop.test.ts"
+      ],
+      "verification": [
+        "pnpm --filter @step-harness/agent-core exec vitest run test/agent-loop.test.ts (42 passed)"
+      ]
+    },
+    {
+      "id": "PR-15",
+      "upstream_repo": "coze-dev/coze-studio",
+      "issue_number": 2795,
+      "issue_url": "https://github.com/coze-dev/coze-studio/issues/2795",
+      "issue_title": "GetI64D parses int64 env values with 32-bit size and silently falls back",
+      "fork_repo": "jackgogo360/coze-studio",
+      "fork_url": "https://github.com/jackgogo360/coze-studio",
+      "branch": "fix/envkey-get-i64d-bit-size",
+      "branch_url": "https://github.com/jackgogo360/coze-studio/tree/fix/envkey-get-i64d-bit-size",
+      "compare_url": "https://github.com/coze-dev/coze-studio/compare/main...jackgogo360:coze-studio:fix/envkey-get-i64d-bit-size?expand=1",
+      "pr_number": 2797,
+      "pr_url": "https://github.com/coze-dev/coze-studio/pull/2797",
+      "status": "open",
+      "commit_sha": "0487c7511b036f32e20bb3afd91a5d58893b8d37",
+      "pr_title": "fix(envkey): parse int64 env values with 64-bit size in GetI64D",
+      "modified_files": [
+        "backend/pkg/envkey/env_key.go",
+        "backend/pkg/envkey/env_key_test.go"
+      ],
+      "verification": [
+        "go test -v ./pkg/envkey/... (passed)",
+        "go vet ./pkg/envkey/... & gofmt (clean)"
+      ]
+    },
+    {
+      "id": "PR-16",
+      "upstream_repo": "coze-dev/coze-studio",
+      "issue_number": 2793,
+      "issue_url": "https://github.com/coze-dev/coze-studio/issues/2793",
+      "issue_title": "[Bug]: Custom chunking emits a duplicate overlap-only chunk when a segment exactly fills the chunk size",
+      "fork_repo": "jackgogo360/coze-studio",
+      "fork_url": "https://github.com/jackgogo360/coze-studio",
+      "branch": "fix/chunk-custom-overlap-tail",
+      "branch_url": "https://github.com/jackgogo360/coze-studio/tree/fix/chunk-custom-overlap-tail",
+      "compare_url": "https://github.com/coze-dev/coze-studio/compare/main...jackgogo360:coze-studio:fix/chunk-custom-overlap-tail?expand=1",
+      "pr_number": 2798,
+      "pr_url": "https://github.com/coze-dev/coze-studio/pull/2798",
+      "status": "open",
+      "commit_sha": "4f0a82f85bc2f6d52f19984dfe31126a17e4736d",
+      "pr_title": "fix(parser): avoid emitting overlap-only chunk when segment fits ChunkSize",
+      "modified_files": [
+        "backend/infra/document/parser/impl/builtin/chunk_custom.go",
+        "backend/infra/document/parser/impl/builtin/chunk_custom_test.go"
+      ],
+      "verification": [
+        "go test -v ./infra/document/parser/impl/builtin/... (passed)",
+        "go vet ./infra/document/parser/impl/builtin/... & gofmt (clean)"
+      ]
     }
   ]
 }
