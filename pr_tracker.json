@@ -1,0 +1,58 @@
+{
+  "updated_at": "2026-12-18",
+  "prs": [
+    {
+      "id": "PR-01",
+      "upstream_repo": "xorbitsai/inference",
+      "issue_number": 6545,
+      "issue_url": "https://github.com/xorbitsai/inference/issues/6545",
+      "issue_title": "Rerank endpoint silently accepts negative top_n and returns wrong number of results",
+      "fork_repo": "jackgogo360/inference",
+      "fork_url": "https://github.com/jackgogo360/inference",
+      "branch": "fix/rerank-top-n-validation",
+      "branch_url": "https://github.com/jackgogo360/inference/tree/fix/rerank-top-n-validation",
+      "compare_url": "https://github.com/xorbitsai/inference/compare/main...jackgogo360:inference:fix/rerank-top-n-validation?expand=1",
+      "pr_number": null,
+      "pr_url": null,
+      "status": "pushed_ready_for_pr",
+      "commit_sha": "1a1003f0b61b68232e6d8c8fa8ec4ffbbfd0cdde",
+      "pr_title": "fix(rerank): reject negative top_n in RerankRequest schema",
+      "modified_files": [
+        "xinference/api/schemas/requests.py",
+        "xinference/api/tests/test_non_llm_request_validation.py"
+      ],
+      "verification": [
+        "pytest xinference/api/tests/test_non_llm_request_validation.py -k rerank -q (45 passed)",
+        "pytest xinference/core/tests/test_restful_api.py -k rerank -q (1 passed)",
+        "ruff check & mypy passed"
+      ]
+    },
+    {
+      "id": "PR-02",
+      "upstream_repo": "InternLM/lmdeploy",
+      "issue_number": 5349,
+      "issue_url": "https://github.com/InternLM/lmdeploy/issues/5349",
+      "issue_title": "Anthropic /v1/messages rejects tool_choice type none",
+      "fork_repo": "jackgogo360/lmdeploy",
+      "fork_url": "https://github.com/jackgogo360/lmdeploy",
+      "branch": "fix/anthropic-tool-choice-none",
+      "branch_url": "https://github.com/jackgogo360/lmdeploy/tree/fix/anthropic-tool-choice-none",
+      "compare_url": "https://github.com/InternLM/lmdeploy/compare/main...jackgogo360:lmdeploy:fix/anthropic-tool-choice-none?expand=1",
+      "pr_number": null,
+      "pr_url": null,
+      "status": "pushed_ready_for_pr",
+      "commit_sha": "623b484d19f3cd5758d0c97d8c0bd8adf3acadf7",
+      "pr_title": "fix(anthropic): support tool_choice='none' in /v1/messages",
+      "modified_files": [
+        "lmdeploy/serve/anthropic/protocol.py",
+        "lmdeploy/serve/anthropic/adapter.py",
+        "lmdeploy/serve/anthropic/endpoints/validation.py",
+        "tests/test_lmdeploy/serve/anthropic/test_endpoints.py"
+      ],
+      "verification": [
+        "pytest tests/test_lmdeploy/serve/anthropic/ -q (228 passed)",
+        "ruff check passed"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3002 @@
+{
+  "batch": 1,
+  "range": "1-30",
+  "generated_at": "2026-12-18",
+  "projects": [
+    {
+      "rank": 1,
+      "repo": "vllm-project/vllm",
+      "url": "https://github.com/vllm-project/vllm",
+      "stars": 99048,
+      "language": "Python",
+      "has_issues_enabled": true,
+      "candidates": [
+        {
+          "source_bucket": "good first issue",
+          "number": 23957,
+          "title": "[Feature]: Support `Phi4Flash` model in V1",
+          "url": "https://github.com/vllm-project/vllm/issues/23957",
+          "updated_at": "2026-12-15",
+          "comments": 13,
+          "labels": [
+            "help wanted",
+            "good first issue",
+            "feature request",
+            "unstale"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "good first issue",
+          "number": 25750,
+          "title": "[Feature]: Tracking Whisper feature requests",
+          "url": "https://github.com/vllm-project/vllm/issues/25750",
+          "updated_at": "2026-12-09",
+          "comments": 32,
+          "labels": [
+            "help wanted",
+            "good first issue",
+            "feature request",
+            "keep-open",
+            "multi-modality"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "good first issue",
+          "number": 28498,
+          "title": "[Bug][RL]: Port Conflict",
+          "url": "https://github.com/vllm-project/vllm/issues/28498",
+          "updated_at": "2026-12-08",
+          "comments": 25,
+          "labels": [
+            "bug",
+            "help wanted",
+            "good first issue",
+            "unstale"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "help wanted",
+          "number": 38175,
+          "title": "[RFC]: Support ViT Full CUDA Graph (Tracker)",
+          "url": "https://github.com/vllm-project/vllm/issues/38175",
+          "updated_at": "2026-12-17",
+          "comments": 72,
+          "labels": [
+            "help wanted",
+            "RFC",
+            "multi-modality",
+            "kimi"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "help wanted",
+          "number": 39428,
+          "title": "[torch.compile] E2E correctness testing for fusions",
+          "url": "https://github.com/vllm-project/vllm/issues/39428",
+          "updated_at": "2026-12-10",
+          "comments": 13,
+          "labels": [
+            "help wanted",
+            "torch.compile",
+            "stale"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "help wanted",
+          "number": 40544,
+          "title": "[Feature]: Integrate fused `kMoEFinalizeARResidualRMSNorm` from FlashInfer",
+          "url": "https://github.com/vllm-project/vllm/issues/40544",
+          "updated_at": "2026-12-09",
+          "comments": 8,
+          "labels": [
+            "help wanted",
+            "feature request",
+            "stale"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "help wanted",
+          "number": 40004,
+          "title": "[Feature]: Priority scheduling supports preemption of requests in the running queue by requests in the waiting queue",
+          "url": "https://github.com/vllm-project/vllm/issues/40004",
+          "updated_at": "2026-12-09",
+          "comments": 27,
+          "labels": [
+            "help wanted",
+            "feature request"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "help wanted",
+          "number": 39030,
+          "title": "[Bug]: Certain Ranks Take a Look Time to Load Weights",
+          "url": "https://github.com/vllm-project/vllm/issues/39030",
+          "updated_at": "2026-12-09",
+          "comments": 7,
+          "labels": [
+            "bug",
+            "help wanted",
+            "stale"
+          ],
+          "deep_note": ""
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "repo": "vllm-project/aibrix",
+      "url": "https://github.com/vllm-project/aibrix",
+      "stars": 5262,
+      "language": "Go",
+      "has_issues_enabled": true,
+      "candidates": [
+        {
+          "source_bucket": "good first issue",
+          "number": 3809,
+          "title": "[Bug] PodAutoscaler ignores the configured metrics path for Pod sources",
+          "url": "https://github.com/vllm-project/aibrix/issues/3809",
+          "updated_at": "2026-12-17",
+          "comments": 3,
+          "labels": [
+            "kind/bug",
+            "good first issue",
+            "help wanted",
+            "triage/accepted",
+            "area/orchestration",
+            "bug"
+          ],
+          "deep_note": "⚠️ 已有用户询问认领，且维护者要求 K8s E2E 集群测试报告"
+        },
+        {
+          "source_bucket": "good first issue",
+          "number": 3100,
+          "title": "[Call for Testing] Try ModelWarmup in AIBrix v0.8.0 or master branch",
+          "url": "https://github.com/vllm-project/aibrix/issues/3100",
+          "updated_at": "2026-11-21",
+          "comments": 5,
+          "labels": [
+            "good first issue",
+            "help wanted",
+            "kind/misc",
+            "area/website"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "help wanted",
+          "number": 3690,
+          "title": "[Feature]: Canary rollout support: route canary-marked requests only to canary model pods",
+          "url": "https://github.com/vllm-project/aibrix/issues/3690",
+          "updated_at": "2026-12-08",
+          "comments": 7,
+          "labels": [
+            "help wanted",
+            "area/gateway",
+            "priority/important-longterm",
+            "triage/accepted"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "help wanted",
+          "number": 3689,
+          "title": "[Feature]: Per-session request rate and inflight limits keyed on `x-aibrix-session-key`",
+          "url": "https://github.com/vllm-project/aibrix/issues/3689",
+          "updated_at": "2026-12-01",
+          "comments": 5,
+          "labels": [
+            "kind/bug",
+            "help wanted",
+            "area/gateway",
+            "priority/important-longterm",
+            "triage/accepted",
+            "area/distributed"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "help wanted",
+          "number": 3346,
+          "title": "Flaky TestModelReplicaRequestsInflightLimit/concurrent_requests_beyond_cap_are_rejected",
+          "url": "https://github.com/vllm-project/aibrix/issues/3346",
+          "updated_at": "2026-11-27",
+          "comments": 5,
+          "labels": [
+            "help wanted",
+            "area/gateway",
+            "area/testing",
+            "kind/misc"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "help wanted",
+          "number": 1047,
+          "title": "[CICD] Optimize kv cache image size",
+          "url": "https://github.com/vllm-project/aibrix/issues/1047",
+          "updated_at": "2026-11-22",
+          "comments": 5,
+          "labels": [
+            "help wanted",
+            "priority/important-longterm",
+            "area/cicd",
+            "area/installation",
+            "area/kv-cache"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 3917,
+          "title": "[Bug] TestScanSSEChunkOutput_ZeroAllocs is flaky in the race-detector unit test job",
+          "url": "https://github.com/vllm-project/aibrix/issues/3917",
+          "updated_at": "2026-12-18",
+          "comments": 4,
+          "labels": [
+            "area/gateway",
+            "kind/misc",
+            "area/runtime",
+            "area/cicd"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 3919,
+          "title": "[Bug] Scaling out a paused StormService mid-rollout creates more RoleSets than spec.replicas",
+          "url": "https://github.com/vllm-project/aibrix/issues/3919",
+          "updated_at": "2026-12-18",
+          "comments": 1,
+          "labels": [
+            "kind/bug",
+            "area/orchestration"
+          ],
+          "deep_note": ""
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "repo": "vllm-project/vllm-omni",
+      "url": "https://github.com/vllm-project/vllm-omni",
+      "stars": 8364,
+      "language": "Python",
+      "has_issues_enabled": true,
+      "candidates": [
+        {
+          "source_bucket": "good first issue",
+          "number": 11923,
+          "title": "[Feature]: Consolidate copied diffusers helpers and intra-family duplicates in diffusion pipelines",
+          "url": "https://github.com/vllm-project/vllm-omni/issues/11923",
+          "updated_at": "2026-12-14",
+          "comments": 10,
+          "labels": [
+            "help wanted",
+            "good first issue",
+            "diffusion",
+            "refactor"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "good first issue",
+          "number": 4193,
+          "title": "[RFC]: Add JoyAI-Echo (LTX-2.3-derived multi-shot T2V+Audio)",
+          "url": "https://github.com/vllm-project/vllm-omni/issues/4193",
+          "updated_at": "2026-12-03",
+          "comments": 3,
+          "labels": [
+            "help wanted",
+            "good first issue",
+            "new model"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "good first issue",
+          "number": 2462,
+          "title": "[New Model]: LongCat-AudioDiT (Meituan) — Waveform Latent Space Diffusion TTS",
+          "url": "https://github.com/vllm-project/vllm-omni/issues/2462",
+          "updated_at": "2026-12-03",
+          "comments": 7,
+          "labels": [
+            "help wanted",
+            "good first issue",
+            "new model",
+            "tts"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "help wanted",
+          "number": 11924,
+          "title": "[RFC]: Reduce test-suite duplication with shared fakes, parametrization and data-driven e2e cases",
+          "url": "https://github.com/vllm-project/vllm-omni/issues/11924",
+          "updated_at": "2026-12-16",
+          "comments": 15,
+          "labels": [
+            "help wanted",
+            "refactor",
+            "RFC"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "help wanted",
+          "number": 4985,
+          "title": "Align and expand LTX support",
+          "url": "https://github.com/vllm-project/vllm-omni/issues/4985",
+          "updated_at": "2026-12-15",
+          "comments": 10,
+          "labels": [
+            "help wanted"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "help wanted",
+          "number": 2335,
+          "title": "[RFC]: diffusion engine clean up",
+          "url": "https://github.com/vllm-project/vllm-omni/issues/2335",
+          "updated_at": "2026-12-13",
+          "comments": 6,
+          "labels": [
+            "help wanted",
+            "high priority"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 11123,
+          "title": "[Tracking] Upstream reusable verl-omni worker and rollout patches",
+          "url": "https://github.com/vllm-project/vllm-omni/issues/11123",
+          "updated_at": "2026-12-18",
+          "comments": 4,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 10660,
+          "title": "[Bug][B200]: Nightly CI failed - tests/e2e/online_serving/minimax_h3/test_minimax_h3_dlo_dp2_fl2va_ref2va.py::test_minimax_h3_ref2va_partition[minimax_h3_dlo_dp2_ref2va_partition] - Orchestrator startup timed out after 1800s",
+          "url": "https://github.com/vllm-project/vllm-omni/issues/10660",
+          "updated_at": "2026-12-18",
+          "comments": 7,
+          "labels": [
+            "bug",
+            "ci-failure",
+            "medium priority"
+          ],
+          "deep_note": ""
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "repo": "vllm-project/vllm-ascend",
+      "url": "https://github.com/vllm-project/vllm-ascend",
+      "stars": 3452,
+      "language": "Python",
+      "has_issues_enabled": true,
+      "candidates": [
+        {
+          "source_bucket": "help wanted",
+          "number": 14144,
+          "title": "[Contribution] 任务 #3：[Docs/Correctness] 固化 layerwise 支持矩阵、配置校验与默认值契约",
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/14144",
+          "updated_at": "2026-12-17",
+          "comments": 8,
+          "labels": [
+            "help wanted"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "help wanted",
+          "number": 10673,
+          "title": "[Contribution] 任务 #26：【社区模型】适配internlm2_20b_chat",
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/10673",
+          "updated_at": "2026-12-17",
+          "comments": 9,
+          "labels": [
+            "help wanted"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "help wanted",
+          "number": 10653,
+          "title": "[Contribution] 任务 #6：MooncakeConnector handshake 端口动态分配",
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/10653",
+          "updated_at": "2026-12-17",
+          "comments": 7,
+          "labels": [
+            "help wanted"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "help wanted",
+          "number": 10675,
+          "title": "[Contribution] 任务 #28：【社区模型】适配MiniCPM-2B",
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/10675",
+          "updated_at": "2026-12-17",
+          "comments": 6,
+          "labels": [
+            "help wanted"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "help wanted",
+          "number": 10657,
+          "title": "[Contribution] 任务 #10：A3 25.5 HDK + CANN 9.0 fabric_mem 池化能力验证",
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/10657",
+          "updated_at": "2026-12-16",
+          "comments": 6,
+          "labels": [
+            "help wanted"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "help wanted",
+          "number": 10656,
+          "title": "[Contribution] 任务 #9：Memcache 池化后端高可用模式验证",
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/10656",
+          "updated_at": "2026-12-16",
+          "comments": 7,
+          "labels": [
+            "help wanted"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "help wanted",
+          "number": 10665,
+          "title": "[Contribution] 任务 #18：triton算子使用策略重构",
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/10665",
+          "updated_at": "2026-12-13",
+          "comments": 3,
+          "labels": [
+            "help wanted"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "help wanted",
+          "number": 10658,
+          "title": "[Contribution] 任务 #11：Mooncake Store standalone 池化模式验证",
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/10658",
+          "updated_at": "2026-12-10",
+          "comments": 4,
+          "labels": [
+            "help wanted"
+          ],
+          "deep_note": ""
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "repo": "vllm-project/semantic-router",
+      "url": "https://github.com/vllm-project/semantic-router",
+      "stars": 6751,
+      "language": "Go",
+      "has_issues_enabled": true,
+      "candidates": [
+        {
+          "source_bucket": "recent",
+          "number": 9277,
+          "title": "[Feature] Support weighted entrypoint traffic splitting with session stickiness and recipe-level RSI canary",
+          "url": "https://github.com/vllm-project/semantic-router/issues/9277",
+          "updated_at": "2026-12-18",
+          "comments": 0,
+          "labels": [
+            "needs-acceptance",
+            "wg/mom-routing"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 9165,
+          "title": "[Research] Do decision-model questions predict where a larger model helps? Outcome evidence from two model pairs",
+          "url": "https://github.com/vllm-project/semantic-router/issues/9165",
+          "updated_at": "2026-12-18",
+          "comments": 1,
+          "labels": [
+            "needs-acceptance",
+            "wg/mom-routing"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 9276,
+          "title": "[Perf] Avoid quadratic copying when loading previous_response_id chains",
+          "url": "https://github.com/vllm-project/semantic-router/issues/9276",
+          "updated_at": "2026-12-18",
+          "comments": 0,
+          "labels": [
+            "needs-acceptance",
+            "wg/data-plane-networking"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 9259,
+          "title": "[Bug] A hosted tool executor replaces the previous model of a stateless Responses thread",
+          "url": "https://github.com/vllm-project/semantic-router/issues/9259",
+          "updated_at": "2026-12-17",
+          "comments": 4,
+          "labels": [
+            "accepted",
+            "wg/mom-routing"
+          ],
+          "deep_note": ""
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "repo": "vllm-project/llm-compressor",
+      "url": "https://github.com/vllm-project/llm-compressor",
+      "stars": 4034,
+      "language": "Python",
+      "has_issues_enabled": true,
+      "candidates": [
+        {
+          "source_bucket": "good first issue",
+          "number": 3698,
+          "title": "[Help Wanted] DDP calibration: balance token counts across rank shards",
+          "url": "https://github.com/vllm-project/llm-compressor/issues/3698",
+          "updated_at": "2026-12-18",
+          "comments": 1,
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "good follow-up issue",
+            "dist"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 3697,
+          "title": "Optionally record reproducible calibration dataset settings beside the compression recipe",
+          "url": "https://github.com/vllm-project/llm-compressor/issues/3697",
+          "updated_at": "2026-12-17",
+          "comments": 0,
+          "labels": [
+            "enhancement"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 3661,
+          "title": "[AWQ] Hybrid-attention mappings also match the MTP layer: \"Found a final incomplete set\"",
+          "url": "https://github.com/vllm-project/llm-compressor/issues/3661",
+          "updated_at": "2026-12-13",
+          "comments": 0,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 3660,
+          "title": "[Bug]: recipe.yaml silently drops a modifier when two modifiers of the same type share a group",
+          "url": "https://github.com/vllm-project/llm-compressor/issues/3660",
+          "updated_at": "2026-12-13",
+          "comments": 1,
+          "labels": [],
+          "deep_note": "⚠️ 已有评论者计划提交修复"
+        },
+        {
+          "source_bucket": "recent",
+          "number": 3652,
+          "title": "[RFC] Calibration data investigation",
+          "url": "https://github.com/vllm-project/llm-compressor/issues/3652",
+          "updated_at": "2026-12-10",
+          "comments": 1,
+          "labels": [
+            "RFC",
+            "keep-open"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 3484,
+          "title": "[RFC] A command-line interface for llm-compressor: `llmcompressor <verb>` over the existing Python entrypoints",
+          "url": "https://github.com/vllm-project/llm-compressor/issues/3484",
+          "updated_at": "2026-12-09",
+          "comments": 0,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 3641,
+          "title": "[RFC] llmcompressor validate / report / schemes — read-only CLI verbs (phase 1 of #3484)",
+          "url": "https://github.com/vllm-project/llm-compressor/issues/3641",
+          "updated_at": "2026-12-09",
+          "comments": 0,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 3631,
+          "title": "[Bug]: Static output activation quantization corrupts calibration: output hook quantizes with uncalibrated scale=1",
+          "url": "https://github.com/vllm-project/llm-compressor/issues/3631",
+          "updated_at": "2026-12-08",
+          "comments": 3,
+          "labels": [],
+          "deep_note": ""
+        }
+      ]
+    },
+    {
+      "rank": 7,
+      "repo": "vllm-project/guidellm",
+      "url": "https://github.com/vllm-project/guidellm",
+      "stars": 1859,
+      "language": "Python",
+      "has_issues_enabled": true,
+      "candidates": [
+        {
+          "source_bucket": "recent",
+          "number": 1687,
+          "title": "[Bug]: Data loader reports `only -1 available` after a dataset read fails",
+          "url": "https://github.com/vllm-project/guidellm/issues/1687",
+          "updated_at": "2026-12-17",
+          "comments": 0,
+          "labels": [],
+          "deep_note": "🔥 极佳｜0 评论无人认领，边界计数 Bug 清晰，纯 Python 单测可验证"
+        },
+        {
+          "source_bucket": "recent",
+          "number": 1592,
+          "title": "[Bug]: Request timings use time.time(), so a wall-clock step adds seconds to latency and ITL",
+          "url": "https://github.com/vllm-project/guidellm/issues/1592",
+          "updated_at": "2026-12-17",
+          "comments": 1,
+          "labels": [],
+          "deep_note": "🔥 极佳｜维护者 sjmonson 建议过 offset 方案，无人认领 PR，纯 Python 单测可验证"
+        },
+        {
+          "source_bucket": "recent",
+          "number": 1647,
+          "title": "Mock server: return vLLM's per-request `metrics`, including speculative decoding",
+          "url": "https://github.com/vllm-project/guidellm/issues/1647",
+          "updated_at": "2026-12-15",
+          "comments": 2,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 1678,
+          "title": "Implement debug log rate limiting",
+          "url": "https://github.com/vllm-project/guidellm/issues/1678",
+          "updated_at": "2026-12-14",
+          "comments": 1,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 1677,
+          "title": "Improve GuideLLM logging",
+          "url": "https://github.com/vllm-project/guidellm/issues/1677",
+          "updated_at": "2026-12-14",
+          "comments": 0,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 102,
+          "title": "Enable Batch Inferencing Benchmarking Support",
+          "url": "https://github.com/vllm-project/guidellm/issues/102",
+          "updated_at": "2026-12-14",
+          "comments": 0,
+          "labels": [
+            "priority-medium",
+            "internal"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 563,
+          "title": "Define standardized scenarios",
+          "url": "https://github.com/vllm-project/guidellm/issues/563",
+          "updated_at": "2026-12-14",
+          "comments": 0,
+          "labels": [
+            "priority-high",
+            "internal",
+            "needs definition"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 833,
+          "title": "Audio transcription metrics (RTF & RTFx)",
+          "url": "https://github.com/vllm-project/guidellm/issues/833",
+          "updated_at": "2026-12-14",
+          "comments": 0,
+          "labels": [
+            "needs definition"
+          ],
+          "deep_note": ""
+        }
+      ]
+    },
+    {
+      "rank": 8,
+      "repo": "sgl-project/sglang",
+      "url": "https://github.com/sgl-project/sglang",
+      "stars": 39956,
+      "language": "Python",
+      "has_issues_enabled": true,
+      "candidates": [
+        {
+          "source_bucket": "good first issue",
+          "number": 8540,
+          "title": "[Feature] Implement Image Number Limitation for Image Processors",
+          "url": "https://github.com/sgl-project/sglang/issues/8540",
+          "updated_at": "2026-12-15",
+          "comments": 5,
+          "labels": [
+            "good first issue",
+            "Multi-modal"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "good first issue",
+          "number": 2345,
+          "title": "[Feature] Serving VLM VILA",
+          "url": "https://github.com/sgl-project/sglang/issues/2345",
+          "updated_at": "2026-12-15",
+          "comments": 2,
+          "labels": [
+            "good first issue",
+            "help wanted"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "good first issue",
+          "number": 1715,
+          "title": "[Feature] Cascade attention kernels ",
+          "url": "https://github.com/sgl-project/sglang/issues/1715",
+          "updated_at": "2026-12-06",
+          "comments": 10,
+          "labels": [
+            "good first issue",
+            "high priority"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "good first issue",
+          "number": 18427,
+          "title": "[Feature] Carefully remove duplicated cotents in SGLang Docs and SGLang Cooklook",
+          "url": "https://github.com/sgl-project/sglang/issues/18427",
+          "updated_at": "2026-12-04",
+          "comments": 9,
+          "labels": [
+            "documentation",
+            "good first issue"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "good first issue",
+          "number": 10585,
+          "title": "[Feature] Integrate KVPress in order to try more KV cache optimization heuristics easily",
+          "url": "https://github.com/sgl-project/sglang/issues/10585",
+          "updated_at": "2026-11-29",
+          "comments": 11,
+          "labels": [
+            "good first issue"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "good first issue",
+          "number": 8496,
+          "title": "[Tracking] Improve Multimodal CI coverage",
+          "url": "https://github.com/sgl-project/sglang/issues/8496",
+          "updated_at": "2026-11-24",
+          "comments": 4,
+          "labels": [
+            "good first issue",
+            "performance",
+            "Multi-modal",
+            "ci"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "help wanted",
+          "number": 8072,
+          "title": "[Feature] Benchmark with audio input",
+          "url": "https://github.com/sgl-project/sglang/issues/8072",
+          "updated_at": "2026-11-07",
+          "comments": 6,
+          "labels": [
+            "good first issue",
+            "help wanted",
+            "Multi-modal"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "help wanted",
+          "number": 2729,
+          "title": "[Feature] Support bitsandbytes in QWen2 VL",
+          "url": "https://github.com/sgl-project/sglang/issues/2729",
+          "updated_at": "2026-11-06",
+          "comments": 5,
+          "labels": [
+            "good first issue",
+            "help wanted"
+          ],
+          "deep_note": ""
+        }
+      ]
+    },
+    {
+      "rank": 9,
+      "repo": "sgl-project/sglang-omni",
+      "url": "https://github.com/sgl-project/sglang-omni",
+      "stars": 2239,
+      "language": "Python",
+      "has_issues_enabled": true,
+      "candidates": [
+        {
+          "source_bucket": "good first issue",
+          "number": 2839,
+          "title": "[Roadmap] Cookbook Refactor Roadmap",
+          "url": "https://github.com/sgl-project/sglang-omni/issues/2839",
+          "updated_at": "2026-12-12",
+          "comments": 23,
+          "labels": [
+            "good first issue"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "good first issue",
+          "number": 3644,
+          "title": "[Voxt] Voxt Feedback",
+          "url": "https://github.com/sgl-project/sglang-omni/issues/3644",
+          "updated_at": "2026-11-13",
+          "comments": 14,
+          "labels": [
+            "enhancement",
+            "good first issue"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "good first issue",
+          "number": 1147,
+          "title": "[Qwen3-Omni Perf] Encoder batch-wait sweep: tune hard-coded max_batch_wait_ms",
+          "url": "https://github.com/sgl-project/sglang-omni/issues/1147",
+          "updated_at": "2026-10-13",
+          "comments": 4,
+          "labels": [
+            "good first issue"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "good first issue",
+          "number": 1148,
+          "title": "[Qwen3-Omni Perf] Code2Wav: wire configurable initial codec chunk size into the Qwen3-Omni vocoder scheduler",
+          "url": "https://github.com/sgl-project/sglang-omni/issues/1148",
+          "updated_at": "2026-08-24",
+          "comments": 3,
+          "labels": [
+            "good first issue"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "good first issue",
+          "number": 1146,
+          "title": "[Qwen3-Omni Perf] Code2Wav: CUDA-graph shape hit-rate telemetry",
+          "url": "https://github.com/sgl-project/sglang-omni/issues/1146",
+          "updated_at": "2026-08-01",
+          "comments": 1,
+          "labels": [
+            "good first issue"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 5370,
+          "title": "[RFC] SGLive Roadmap: Closing the Gap to a Skydive-Class Voice Computer-Use Agent",
+          "url": "https://github.com/sgl-project/sglang-omni/issues/5370",
+          "updated_at": "2026-12-18",
+          "comments": 3,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 2284,
+          "title": "[Tracking] MiniCPM-o4.5 end-to-end inference optimization",
+          "url": "https://github.com/sgl-project/sglang-omni/issues/2284",
+          "updated_at": "2026-12-18",
+          "comments": 19,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 4125,
+          "title": "[Roadmap] Product level streaming TTS probe.",
+          "url": "https://github.com/sgl-project/sglang-omni/issues/4125",
+          "updated_at": "2026-12-17",
+          "comments": 6,
+          "labels": [],
+          "deep_note": ""
+        }
+      ]
+    },
+    {
+      "rank": 10,
+      "repo": "sgl-project/SpecForge",
+      "url": "https://github.com/sgl-project/SpecForge",
+      "stars": 1332,
+      "language": "Python",
+      "has_issues_enabled": true,
+      "candidates": [
+        {
+          "source_bucket": "help wanted",
+          "number": 63,
+          "title": "Naive brainstorm: accept length simulator",
+          "url": "https://github.com/sgl-project/SpecForge/issues/63",
+          "updated_at": "2025-11-07",
+          "comments": 6,
+          "labels": [
+            "enhancement",
+            "help wanted"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 1385,
+          "title": "[Bug] strip_reasoning discards the answer when a template pre-opens <think> and the reply has no closing tag",
+          "url": "https://github.com/sgl-project/SpecForge/issues/1385",
+          "updated_at": "2026-12-17",
+          "comments": 0,
+          "labels": [],
+          "deep_note": "🔥 极佳｜0 评论无人认领，文件路径与 Bug 明确（answers.py），纯 Python 可修可测"
+        },
+        {
+          "source_bucket": "recent",
+          "number": 1376,
+          "title": "[Bug] Pruned draft vocabularies drop native special and chat-template control tokens",
+          "url": "https://github.com/sgl-project/SpecForge/issues/1376",
+          "updated_at": "2026-12-16",
+          "comments": 2,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 225,
+          "title": "[Bug] TP=16 or TP=32 Failed",
+          "url": "https://github.com/sgl-project/SpecForge/issues/225",
+          "updated_at": "2026-12-13",
+          "comments": 4,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 380,
+          "title": "[Bug] Question Regarding Memory Consumption",
+          "url": "https://github.com/sgl-project/SpecForge/issues/380",
+          "updated_at": "2026-12-13",
+          "comments": 4,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 1311,
+          "title": "Kimi-K3 hidden capture: first chunk matches exactly, continuation drifts badly (custom build)",
+          "url": "https://github.com/sgl-project/SpecForge/issues/1311",
+          "updated_at": "2026-12-11",
+          "comments": 5,
+          "labels": [
+            "bug"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 1335,
+          "title": "[RFC] Consolidate KDA/DSA draft attention support and define the GLM-5.3 route",
+          "url": "https://github.com/sgl-project/SpecForge/issues/1335",
+          "updated_at": "2026-12-11",
+          "comments": 2,
+          "labels": [
+            "RFC"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 1338,
+          "title": "Live multi-turn benchmarks flatten Qwen4 reasoning into assistant content",
+          "url": "https://github.com/sgl-project/SpecForge/issues/1338",
+          "updated_at": "2026-12-11",
+          "comments": 2,
+          "labels": [],
+          "deep_note": ""
+        }
+      ]
+    },
+    {
+      "rank": 11,
+      "repo": "llm-d/llm-d",
+      "url": "https://github.com/llm-d/llm-d",
+      "stars": 5493,
+      "language": "Python",
+      "has_issues_enabled": true,
+      "candidates": [
+        {
+          "source_bucket": "help wanted",
+          "number": 2951,
+          "title": "[SGLang] Tiered KV-cache offloading on TPU",
+          "url": "https://github.com/llm-d/llm-d/issues/2951",
+          "updated_at": "2026-12-11",
+          "comments": 3,
+          "labels": [
+            "help wanted"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "help wanted",
+          "number": 2775,
+          "title": "[Feature]: Support llm-d-inference-sim overlays in well-lit path guides (starting with optimized-baseline)",
+          "url": "https://github.com/llm-d/llm-d/issues/2775",
+          "updated_at": "2026-12-11",
+          "comments": 4,
+          "labels": [
+            "enhancement",
+            "help wanted"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "help wanted",
+          "number": 2923,
+          "title": "[SGLang] GLM-5.2 WideEP: host and shared-storage KV cache tiers on prefill, with benchmark results",
+          "url": "https://github.com/llm-d/llm-d/issues/2923",
+          "updated_at": "2026-12-10",
+          "comments": 3,
+          "labels": [
+            "help wanted"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "help wanted",
+          "number": 2620,
+          "title": "[wide-ep] add GKE overlay to all wide-ep guides",
+          "url": "https://github.com/llm-d/llm-d/issues/2620",
+          "updated_at": "2026-12-09",
+          "comments": 6,
+          "labels": [
+            "help wanted"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "help wanted",
+          "number": 1980,
+          "title": "[sglang]: Tiered prefix cache offloading to mooncake",
+          "url": "https://github.com/llm-d/llm-d/issues/1980",
+          "updated_at": "2026-12-06",
+          "comments": 4,
+          "labels": [
+            "help wanted"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "help wanted",
+          "number": 2565,
+          "title": "Consolidate keda-epp-saturation and keda-epp-queue guides into one",
+          "url": "https://github.com/llm-d/llm-d/issues/2565",
+          "updated_at": "2026-11-24",
+          "comments": 9,
+          "labels": [
+            "help wanted"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "help wanted",
+          "number": 1966,
+          "title": "Benchmark e-disaggregation guide with e/p/d and e/pd coordination approach",
+          "url": "https://github.com/llm-d/llm-d/issues/1966",
+          "updated_at": "2026-11-21",
+          "comments": 4,
+          "labels": [
+            "help wanted"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "help wanted",
+          "number": 2475,
+          "title": "llm-d-lens: An AI-Powered llm-d Extension for Easier Deployment with Optimal Configurations",
+          "url": "https://github.com/llm-d/llm-d/issues/2475",
+          "updated_at": "2026-11-14",
+          "comments": 5,
+          "labels": [
+            "help wanted"
+          ],
+          "deep_note": ""
+        }
+      ]
+    },
+    {
+      "rank": 12,
+      "repo": "kvcache-ai/Mooncake",
+      "url": "https://github.com/kvcache-ai/Mooncake",
+      "stars": 7303,
+      "language": "C++",
+      "has_issues_enabled": true,
+      "candidates": [
+        {
+          "source_bucket": "good first issue",
+          "number": 4399,
+          "title": "[Bug]: HA snapshot recovery does not update applied sequence metric",
+          "url": "https://github.com/kvcache-ai/Mooncake/issues/4399",
+          "updated_at": "2026-10-16",
+          "comments": 2,
+          "labels": [
+            "bug",
+            "good first issue"
+          ],
+          "deep_note": "⭐ 较好｜无人认领 PR，诊断已验证，需 C++ 环境编译与单测"
+        },
+        {
+          "source_bucket": "help wanted",
+          "number": 6219,
+          "title": "[Track][Store] Decompose MasterService into self-contained components with a strict unidirectional DAG",
+          "url": "https://github.com/kvcache-ai/Mooncake/issues/6219",
+          "updated_at": "2026-12-16",
+          "comments": 24,
+          "labels": [
+            "help wanted",
+            "Roadmap",
+            "Store"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 6022,
+          "title": "[RFC]: Optional Intel QAT compression for KV cache in Mooncake Store",
+          "url": "https://github.com/kvcache-ai/Mooncake/issues/6022",
+          "updated_at": "2026-12-17",
+          "comments": 5,
+          "labels": [
+            "RFC"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 6597,
+          "title": "Nightly build/test failure - 2026-12-17",
+          "url": "https://github.com/kvcache-ai/Mooncake/issues/6597",
+          "updated_at": "2026-12-17",
+          "comments": 0,
+          "labels": [
+            "nightly-failure"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 4591,
+          "title": "[RFC]: Shared NVMe KV Backend for Mooncake Store",
+          "url": "https://github.com/kvcache-ai/Mooncake/issues/4591",
+          "updated_at": "2026-12-17",
+          "comments": 2,
+          "labels": [
+            "RFC"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 6559,
+          "title": "[RFC]: [Store] Converge MasterService into a thin facade and 5-stage shutdown composition root",
+          "url": "https://github.com/kvcache-ai/Mooncake/issues/6559",
+          "updated_at": "2026-12-17",
+          "comments": 3,
+          "labels": [
+            "RFC"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 6255,
+          "title": "[RFC]: [Store] Extract Observability from MasterService",
+          "url": "https://github.com/kvcache-ai/Mooncake/issues/6255",
+          "updated_at": "2026-12-17",
+          "comments": 1,
+          "labels": [
+            "RFC"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 6259,
+          "title": "[RFC][Store] Extract MasterAdminServer & MetricsReporter from MasterService",
+          "url": "https://github.com/kvcache-ai/Mooncake/issues/6259",
+          "updated_at": "2026-12-17",
+          "comments": 1,
+          "labels": [
+            "RFC"
+          ],
+          "deep_note": ""
+        }
+      ]
+    },
+    {
+      "rank": 13,
+      "repo": "kvcache-ai/ktransformers",
+      "url": "https://github.com/kvcache-ai/ktransformers",
+      "stars": 19803,
+      "language": "Python",
+      "has_issues_enabled": true,
+      "candidates": [
+        {
+          "source_bucket": "good first issue",
+          "number": 1608,
+          "title": "🚨FAQs | 常见问题🚨",
+          "url": "https://github.com/kvcache-ai/ktransformers/issues/1608",
+          "updated_at": "2026-08-27",
+          "comments": 20,
+          "labels": [
+            "good first issue"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "help wanted",
+          "number": 1759,
+          "title": "请问我这个配置，能运行minimax-m2.1吗",
+          "url": "https://github.com/kvcache-ai/ktransformers/issues/1759",
+          "updated_at": "2026-10-02",
+          "comments": 2,
+          "labels": [
+            "help wanted"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 2348,
+          "title": "[Bug](kt-kernel): BaseMoEWrapper drops KExpertsCPUBuffer pinned staging tensors while async CPUInfer tasks still read/write their raw pointers",
+          "url": "https://github.com/kvcache-ai/ktransformers/issues/2348",
+          "updated_at": "2026-12-17",
+          "comments": 0,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 2115,
+          "title": "ROCm Support for Dual AMD Radeon Pro V620 (GLM-5.2)",
+          "url": "https://github.com/kvcache-ai/ktransformers/issues/2115",
+          "updated_at": "2026-12-17",
+          "comments": 0,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 2341,
+          "title": "KTMoEWrapper MXFP4 is unavailable on aarch64 although LLAMA_MOE provides the kernel",
+          "url": "https://github.com/kvcache-ai/ktransformers/issues/2341",
+          "updated_at": "2026-12-16",
+          "comments": 1,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 2318,
+          "title": "[Bug](cli): stale SGLang support verdict and unclearable MoE analysis cache",
+          "url": "https://github.com/kvcache-ai/ktransformers/issues/2318",
+          "updated_at": "2026-12-10",
+          "comments": 0,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 2314,
+          "title": "Feature request: AMD ROCm / Strix Halo (gfx1151) support in v0.7.0 (kt-kernel + sglang-kt)",
+          "url": "https://github.com/kvcache-ai/ktransformers/issues/2314",
+          "updated_at": "2026-12-08",
+          "comments": 0,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 2312,
+          "title": "convert_cpu_weights.py and the BF16 packed loader silently scramble fused MoE experts (Qwen3.5 / Qwen3-VL layouts swapped)",
+          "url": "https://github.com/kvcache-ai/ktransformers/issues/2312",
+          "updated_at": "2026-12-07",
+          "comments": 0,
+          "labels": [],
+          "deep_note": ""
+        }
+      ]
+    },
+    {
+      "rank": 14,
+      "repo": "LMCache/LMCache",
+      "url": "https://github.com/LMCache/LMCache",
+      "stars": 12656,
+      "language": "Python",
+      "has_issues_enabled": true,
+      "candidates": [
+        {
+          "source_bucket": "good first issue",
+          "number": 1175,
+          "title": "KV-Cache Persistence Issue with SSD Offloading",
+          "url": "https://github.com/LMCache/LMCache/issues/1175",
+          "updated_at": "2026-11-30",
+          "comments": 16,
+          "labels": [
+            "good first issue",
+            "help wanted"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "good first issue",
+          "number": 3372,
+          "title": "[Onboarding 2026] Good first issues — start contributing to LMCache in one PR",
+          "url": "https://github.com/LMCache/LMCache/issues/3372",
+          "updated_at": "2026-11-16",
+          "comments": 25,
+          "labels": [
+            "documentation",
+            "good first issue",
+            "help wanted",
+            "onboarding-2026"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "good first issue",
+          "number": 6218,
+          "title": "[CI] Nothing catches a slowdown in the request transports",
+          "url": "https://github.com/LMCache/LMCache/issues/6218",
+          "updated_at": "2026-11-03",
+          "comments": 3,
+          "labels": [
+            "good first issue",
+            "good second issue"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "good first issue",
+          "number": 5402,
+          "title": "[good-first-issue] tests: make flaky vllm_bench throughput comparisons reproducible",
+          "url": "https://github.com/LMCache/LMCache/issues/5402",
+          "updated_at": "2026-10-30",
+          "comments": 3,
+          "labels": [
+            "good first issue",
+            "help wanted",
+            "Testing",
+            "onboarding-2026"
+          ],
+          "deep_note": "⚠️ 已有多个 /claim 评论"
+        },
+        {
+          "source_bucket": "help wanted",
+          "number": 5751,
+          "title": "[Onboarding 2026] Good second issues — next step after your first PR",
+          "url": "https://github.com/LMCache/LMCache/issues/5751",
+          "updated_at": "2026-12-05",
+          "comments": 1,
+          "labels": [
+            "help wanted",
+            "onboarding-2026",
+            "good second issue"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 7593,
+          "title": "[RFC][Tools] Compare production MP eviction policies with prefix-aware trace replay",
+          "url": "https://github.com/LMCache/LMCache/issues/7593",
+          "updated_at": "2026-12-18",
+          "comments": 0,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 7587,
+          "title": "[Design][MP] Describe what a KV shard holds in its object key",
+          "url": "https://github.com/LMCache/LMCache/issues/7587",
+          "updated_at": "2026-12-18",
+          "comments": 0,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 7585,
+          "title": "[Bug] Multi-server TP: workers on different LMCache servers share object keys, so a shared L2 pool or P2P can load another server's KV shard",
+          "url": "https://github.com/LMCache/LMCache/issues/7585",
+          "updated_at": "2026-12-18",
+          "comments": 0,
+          "labels": [],
+          "deep_note": ""
+        }
+      ]
+    },
+    {
+      "rank": 15,
+      "repo": "ai-dynamo/dynamo",
+      "url": "https://github.com/ai-dynamo/dynamo",
+      "stars": 8730,
+      "language": "Rust",
+      "has_issues_enabled": true,
+      "candidates": [
+        {
+          "source_bucket": "good first issue",
+          "number": 13211,
+          "title": "docs: deduplicate compatibility feature support and interactions",
+          "url": "https://github.com/ai-dynamo/dynamo/issues/13211",
+          "updated_at": "2026-12-12",
+          "comments": 2,
+          "labels": [
+            "documentation",
+            "good first issue",
+            "docs"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "good first issue",
+          "number": 13317,
+          "title": "[BUG]: autoscaling deprecation warning points to docs/kubernetes/autoscaling.md, which does not exist",
+          "url": "https://github.com/ai-dynamo/dynamo/issues/13317",
+          "updated_at": "2026-11-26",
+          "comments": 2,
+          "labels": [
+            "documentation",
+            "good first issue",
+            "deployment::k8s",
+            "docs",
+            "operator"
+          ],
+          "deep_note": "⚠️ 已有用户回复打算处理"
+        },
+        {
+          "source_bucket": "good first issue",
+          "number": 13204,
+          "title": "[FEATURE]: Add versioned sections to the Kubernetes API reference",
+          "url": "https://github.com/ai-dynamo/dynamo/issues/13204",
+          "updated_at": "2026-11-09",
+          "comments": 0,
+          "labels": [
+            "documentation",
+            "enhancement",
+            "good first issue",
+            "docs",
+            "operator"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "good first issue",
+          "number": 13497,
+          "title": "docs: surface repository examples and templates in the Recipes tab",
+          "url": "https://github.com/ai-dynamo/dynamo/issues/13497",
+          "updated_at": "2026-10-02",
+          "comments": 2,
+          "labels": [
+            "documentation",
+            "good first issue",
+            "docs"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "help wanted",
+          "number": 13389,
+          "title": "docs: make Observability a top-level guide and consolidate its content",
+          "url": "https://github.com/ai-dynamo/dynamo/issues/13389",
+          "updated_at": "2026-11-07",
+          "comments": 2,
+          "labels": [
+            "documentation",
+            "docs",
+            "observability",
+            "help wanted"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 20388,
+          "title": "DEP: Decoupling model configuration, routing, and DGD lifecycles",
+          "url": "https://github.com/ai-dynamo/dynamo/issues/20388",
+          "updated_at": "2026-12-18",
+          "comments": 1,
+          "labels": [
+            "enhancement",
+            "deployment::k8s",
+            "frontend",
+            "router",
+            "dep:draft",
+            "runtime"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 21071,
+          "title": "DEP: Unify the KV and Hosted router path, where routing policies start only the services they need",
+          "url": "https://github.com/ai-dynamo/dynamo/issues/21071",
+          "updated_at": "2026-12-18",
+          "comments": 1,
+          "labels": [
+            "enhancement",
+            "language::rust",
+            "router",
+            "dep:draft",
+            "sig-router"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 21162,
+          "title": "refactor(sglang): retire the Ergo compatibility bridge after upstream API adoption",
+          "url": "https://github.com/ai-dynamo/dynamo/issues/21162",
+          "updated_at": "2026-12-17",
+          "comments": 0,
+          "labels": [
+            "enhancement",
+            "language::python",
+            "backend::sglang",
+            "frontend"
+          ],
+          "deep_note": ""
+        }
+      ]
+    },
+    {
+      "rank": 16,
+      "repo": "ai-dynamo/nixl",
+      "url": "https://github.com/ai-dynamo/nixl",
+      "stars": 1419,
+      "language": "C++",
+      "has_issues_enabled": true,
+      "candidates": [
+        {
+          "source_bucket": "recent",
+          "number": 2911,
+          "title": "[UCX] TCP WRITE throughput scales with multiple receiving agents but remains limited with a single agent",
+          "url": "https://github.com/ai-dynamo/nixl/issues/2911",
+          "updated_at": "2026-12-17",
+          "comments": 1,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 2955,
+          "title": "getNotifs() blocks all transfer threads under NIXL_THREAD_SYNC_RW",
+          "url": "https://github.com/ai-dynamo/nixl/issues/2955",
+          "updated_at": "2026-12-17",
+          "comments": 0,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 2232,
+          "title": "[RFC] GPUNetIO backend improvements and roadmap",
+          "url": "https://github.com/ai-dynamo/nixl/issues/2232",
+          "updated_at": "2026-12-17",
+          "comments": 8,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 2948,
+          "title": "[nixlbench] check peer aliveness in the ASIO runtime",
+          "url": "https://github.com/ai-dynamo/nixl/issues/2948",
+          "updated_at": "2026-12-17",
+          "comments": 0,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 1269,
+          "title": "while running nixelbench with Gusli and Posix and using thread number bigger than 1 performance drop",
+          "url": "https://github.com/ai-dynamo/nixl/issues/1269",
+          "updated_at": "2026-12-17",
+          "comments": 2,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 1999,
+          "title": "UCCL nixlbench test hangs",
+          "url": "https://github.com/ai-dynamo/nixl/issues/1999",
+          "updated_at": "2026-12-15",
+          "comments": 5,
+          "labels": [
+            "bug",
+            "Network",
+            "CI"
+          ],
+          "deep_note": ""
+        }
+      ]
+    },
+    {
+      "rank": 17,
+      "repo": "deepseek-ai/DeepInfer",
+      "url": "https://github.com/deepseek-ai/DeepInfer",
+      "stars": 28127,
+      "language": "Python",
+      "has_issues_enabled": false,
+      "candidates": [
+        {
+          "type": "recent_pr_ref",
+          "number": 410,
+          "url": "https://github.com/deepseek-ai/DeepInfer/pull/410",
+          "title": "Reject NaN and inf temperature in SamplingParams",
+          "state": "OPEN"
+        },
+        {
+          "type": "recent_pr_ref",
+          "number": 258,
+          "url": "https://github.com/deepseek-ai/DeepInfer/pull/258",
+          "title": "Cover repeated scalar paths and tensor aliases in metadata broadcasts",
+          "state": "OPEN"
+        },
+        {
+          "type": "recent_pr_ref",
+          "number": 259,
+          "url": "https://github.com/deepseek-ai/DeepInfer/pull/259",
+          "title": "Release BlockManager locks after rejected operations",
+          "state": "OPEN"
+        },
+        {
+          "type": "recent_pr_ref",
+          "number": 74,
+          "url": "https://github.com/deepseek-ai/DeepInfer/pull/74",
+          "title": "Reject non-finite sampling temperatures",
+          "state": "OPEN"
+        },
+        {
+          "type": "recent_pr_ref",
+          "number": 408,
+          "url": "https://github.com/deepseek-ai/DeepInfer/pull/408",
+          "title": "fix(worker): skip variable-length verification when drafts are disabled",
+          "state": "OPEN"
+        }
+      ]
+    },
+    {
+      "rank": 18,
+      "repo": "InternLM/lmdeploy",
+      "url": "https://github.com/InternLM/lmdeploy",
+      "stars": 8177,
+      "language": "Python",
+      "has_issues_enabled": true,
+      "candidates": [
+        {
+          "source_bucket": "recent",
+          "number": 5353,
+          "title": "[Bug]: [InferHunt] `RequestManager.prepare_send` leaks `_send_count` on task cancellation and raises `AttributeError` on loop shutdown",
+          "url": "https://github.com/InternLM/lmdeploy/issues/5353",
+          "updated_at": "2026-12-17",
+          "comments": 0,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 5352,
+          "title": "[Bug]: [InferHunt] `build_generation_config` raises `TypeError` when `extra_kwargs` overlaps with `default_gen_config`",
+          "url": "https://github.com/InternLM/lmdeploy/issues/5352",
+          "updated_at": "2026-12-17",
+          "comments": 0,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 5349,
+          "title": "Anthropic /v1/messages rejects tool_choice type none",
+          "url": "https://github.com/InternLM/lmdeploy/issues/5349",
+          "updated_at": "2026-12-17",
+          "comments": 0,
+          "labels": [],
+          "deep_note": "🔥 极佳｜0 评论无人认领，Anthropic /v1/messages 缺 tool_choice none，protocol.py 可修"
+        },
+        {
+          "source_bucket": "recent",
+          "number": 5326,
+          "title": "[Bug] Signed int32 pointer-offset overflow in DCP attention state merge and correction Triton kernels (dcp.py)",
+          "url": "https://github.com/InternLM/lmdeploy/issues/5326",
+          "updated_at": "2026-12-14",
+          "comments": 0,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 5325,
+          "title": "[Bug] Signed int32 pointer-offset overflow in DeepSeek-V4 / GLM-5.3 Triton HC pre/post kernels (dsv4/hc_prepost.py)",
+          "url": "https://github.com/InternLM/lmdeploy/issues/5325",
+          "updated_at": "2026-12-14",
+          "comments": 0,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 5324,
+          "title": "[Bug] blocked_gemm_fp8.py: zero scale produces NaN via 1/acc_scale, and inferred group_bn selects wrong B_scale for unaligned N",
+          "url": "https://github.com/InternLM/lmdeploy/issues/5324",
+          "updated_at": "2026-12-14",
+          "comments": 0,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 5323,
+          "title": "[Bug] Signed int32 pointer-offset overflow in _moe_reduce_kernel (moe/fused_moe.py)",
+          "url": "https://github.com/InternLM/lmdeploy/issues/5323",
+          "updated_at": "2026-12-14",
+          "comments": 0,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 5308,
+          "title": "[Bug] [InferHunt] Decision image loading saturates 16-bit grayscale PNGs during RGB conversion",
+          "url": "https://github.com/InternLM/lmdeploy/issues/5308",
+          "updated_at": "2026-12-14",
+          "comments": 1,
+          "labels": [],
+          "deep_note": ""
+        }
+      ]
+    },
+    {
+      "rank": 19,
+      "repo": "MiniMax-AI/MFlashKV",
+      "url": "https://github.com/MiniMax-AI/MFlashKV",
+      "stars": 3317,
+      "language": "C++",
+      "has_issues_enabled": true,
+      "candidates": [
+        {
+          "source_bucket": "recent",
+          "number": 35,
+          "title": "[Draft] Integrating MFlashKV with MoRI UMBP for Sparse KV Cache Offloading",
+          "url": "https://github.com/MiniMax-AI/MFlashKV/issues/35",
+          "updated_at": "2026-12-17",
+          "comments": 0,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 20,
+          "title": "[usage] Ascend 950DT：TRANSPORT=urma 首条 UDMA WRITE/READ 报 Local Operation Error（status=2/substatus=2），NOP 正常——CPU 侧目标内存应该怎么注册？",
+          "url": "https://github.com/MiniMax-AI/MFlashKV/issues/20",
+          "updated_at": "2026-12-17",
+          "comments": 8,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 3,
+          "title": "Add a DRAM-only backend for GPU-driven KV cache offloading without RDMA NICs",
+          "url": "https://github.com/MiniMax-AI/MFlashKV/issues/3",
+          "updated_at": "2026-12-14",
+          "comments": 8,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 13,
+          "title": "[usage/docs] 关于将 MFlashKV 接入推理引擎（如 vLLM / vLLM-Ascend）的指导",
+          "url": "https://github.com/MiniMax-AI/MFlashKV/issues/13",
+          "updated_at": "2026-12-13",
+          "comments": 2,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 15,
+          "title": "Two questions on the paper: drive endurance (DWPD) and the card count behind 53.8K tok/s",
+          "url": "https://github.com/MiniMax-AI/MFlashKV/issues/15",
+          "updated_at": "2026-12-10",
+          "comments": 4,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 17,
+          "title": "Same-host transport (no NIC) run on an RTX 4080 and Radeon R9700 with real SSDs: findings, and what to upstream",
+          "url": "https://github.com/MiniMax-AI/MFlashKV/issues/17",
+          "updated_at": "2026-12-10",
+          "comments": 4,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 18,
+          "title": "AWS NIVIDA GPU cluster support (aka EFA NIC",
+          "url": "https://github.com/MiniMax-AI/MFlashKV/issues/18",
+          "updated_at": "2026-12-09",
+          "comments": 1,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 6,
+          "title": "[Feature]: Add a ublk block driver to enable both CPU and accelerator access to doorbells, queues and namespaces.",
+          "url": "https://github.com/MiniMax-AI/MFlashKV/issues/6",
+          "updated_at": "2026-12-09",
+          "comments": 3,
+          "labels": [],
+          "deep_note": ""
+        }
+      ]
+    },
+    {
+      "rank": 20,
+      "repo": "MoonshotAI/checkpoint-engine",
+      "url": "https://github.com/MoonshotAI/checkpoint-engine",
+      "stars": 1030,
+      "language": "Python",
+      "has_issues_enabled": true,
+      "candidates": [
+        {
+          "source_bucket": "recent",
+          "number": 124,
+          "title": "In-place pinning deletes files outside /dev/shm when the path is not canonical",
+          "url": "https://github.com/MoonshotAI/checkpoint-engine/issues/124",
+          "updated_at": "2026-12-15",
+          "comments": 0,
+          "labels": [],
+          "deep_note": "🔥 极佳｜0 评论无人认领，/dev/shm 路径规范化安全漏洞，纯 Python 可修可测"
+        },
+        {
+          "source_bucket": "recent",
+          "number": 122,
+          "title": "ParameterServer.update() hangs forever when the worker post_hook raises",
+          "url": "https://github.com/MoonshotAI/checkpoint-engine/issues/122",
+          "updated_at": "2026-12-15",
+          "comments": 0,
+          "labels": [],
+          "deep_note": "🔥 极佳｜0 评论无人认领，异常导致 ParameterServer 死锁，纯 Python 可修可测"
+        },
+        {
+          "source_bucket": "recent",
+          "number": 119,
+          "title": "Weight update fails with misaligned tensor views when in-place pinned files share a bucket",
+          "url": "https://github.com/MoonshotAI/checkpoint-engine/issues/119",
+          "updated_at": "2026-12-07",
+          "comments": 0,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 117,
+          "title": "Independent findings: checker verdicts lack candidate identity, and sequential guards expose partial writes",
+          "url": "https://github.com/MoonshotAI/checkpoint-engine/issues/117",
+          "updated_at": "2026-11-30",
+          "comments": 0,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 118,
+          "title": "Independent finding: worker-side weight-load rejection can still return updater rc=0 (related #116)",
+          "url": "https://github.com/MoonshotAI/checkpoint-engine/issues/118",
+          "updated_at": "2026-11-30",
+          "comments": 0,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 110,
+          "title": "Malformed dtype/shape metadata returns HTTP 500 instead of validation errors",
+          "url": "https://github.com/MoonshotAI/checkpoint-engine/issues/110",
+          "updated_at": "2026-10-15",
+          "comments": 0,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 95,
+          "title": "Make GPU/NPU test collection safe on CPU-only hosts",
+          "url": "https://github.com/MoonshotAI/checkpoint-engine/issues/95",
+          "updated_at": "2026-09-21",
+          "comments": 1,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 106,
+          "title": "Repeated `ParameterServer.update()` calls reuse a stale store-based barrier key",
+          "url": "https://github.com/MoonshotAI/checkpoint-engine/issues/106",
+          "updated_at": "2026-09-04",
+          "comments": 0,
+          "labels": [],
+          "deep_note": ""
+        }
+      ]
+    },
+    {
+      "rank": 21,
+      "repo": "ggml-org/llama.cpp",
+      "url": "https://github.com/ggml-org/llama.cpp",
+      "stars": 139615,
+      "language": "C++",
+      "has_issues_enabled": true,
+      "candidates": [
+        {
+          "source_bucket": "good first issue",
+          "number": 13523,
+          "title": "tutorials : list for llama.cpp",
+          "url": "https://github.com/ggml-org/llama.cpp/issues/13523",
+          "updated_at": "2026-12-15",
+          "comments": 25,
+          "labels": [
+            "help wanted",
+            "good first issue",
+            "roadmap"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "good first issue",
+          "number": 14909,
+          "title": "Feature Request: Implement missing ops from backends",
+          "url": "https://github.com/ggml-org/llama.cpp/issues/14909",
+          "updated_at": "2026-12-14",
+          "comments": 68,
+          "labels": [
+            "enhancement",
+            "good first issue"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "good first issue",
+          "number": 17611,
+          "title": "Eval bug: wrong default threads in llama-bench",
+          "url": "https://github.com/ggml-org/llama.cpp/issues/17611",
+          "updated_at": "2026-12-06",
+          "comments": 14,
+          "labels": [
+            "good first issue",
+            "performance",
+            "low severity"
+          ],
+          "deep_note": "⚠️ 14 条评论多人争抢且对是否算 Bug 存在争议"
+        },
+        {
+          "source_bucket": "good first issue",
+          "number": 3957,
+          "title": "GGUF endianness cannot be determined from GGUF itself",
+          "url": "https://github.com/ggml-org/llama.cpp/issues/3957",
+          "updated_at": "2026-12-01",
+          "comments": 20,
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "breaking change"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "good first issue",
+          "number": 10685,
+          "title": "Feature Request: llama-server hot swapping cvectors via API like we can do with LoRA adapters now",
+          "url": "https://github.com/ggml-org/llama.cpp/issues/10685",
+          "updated_at": "2026-11-18",
+          "comments": 5,
+          "labels": [
+            "enhancement",
+            "good first issue"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "good first issue",
+          "number": 4574,
+          "title": "llama : integer type consistency in `llama.h`",
+          "url": "https://github.com/ggml-org/llama.cpp/issues/4574",
+          "updated_at": "2026-11-06",
+          "comments": 3,
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "refactoring",
+            "roadmap"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "good first issue",
+          "number": 17488,
+          "title": "GGUF convert support for Vibevoice",
+          "url": "https://github.com/ggml-org/llama.cpp/issues/17488",
+          "updated_at": "2026-10-23",
+          "comments": 7,
+          "labels": [
+            "enhancement",
+            "help wanted",
+            "good first issue",
+            "model",
+            "3rd party",
+            "tts"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "good first issue",
+          "number": 6268,
+          "title": "llama cpp server cant open to public",
+          "url": "https://github.com/ggml-org/llama.cpp/issues/6268",
+          "updated_at": "2026-09-06",
+          "comments": 8,
+          "labels": [
+            "enhancement",
+            "good first issue",
+            "server"
+          ],
+          "deep_note": ""
+        }
+      ]
+    },
+    {
+      "rank": 22,
+      "repo": "ollama/ollama",
+      "url": "https://github.com/ollama/ollama",
+      "stars": 190533,
+      "language": "Go",
+      "has_issues_enabled": true,
+      "candidates": [
+        {
+          "source_bucket": "good first issue",
+          "number": 10333,
+          "title": "CLI: image path not recognized correctly",
+          "url": "https://github.com/ollama/ollama/issues/10333",
+          "updated_at": "2026-12-08",
+          "comments": 26,
+          "labels": [
+            "good first issue"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "good first issue",
+          "number": 12954,
+          "title": "app: sidebar animates opening on load instead of appearing open",
+          "url": "https://github.com/ollama/ollama/issues/12954",
+          "updated_at": "2026-11-21",
+          "comments": 9,
+          "labels": [
+            "bug",
+            "good first issue",
+            "app"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 20628,
+          "title": "Intermittent CUDA failure running nemotron-3-nano:4b on DGX Spark",
+          "url": "https://github.com/ollama/ollama/issues/20628",
+          "updated_at": "2026-12-18",
+          "comments": 2,
+          "labels": [
+            "bug"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 20612,
+          "title": "[Bug]: OLLAMA_HOST with uppercase scheme gets the wrong default port",
+          "url": "https://github.com/ollama/ollama/issues/20612",
+          "updated_at": "2026-12-18",
+          "comments": 4,
+          "labels": [],
+          "deep_note": "⚠️ 已有 PR #17863 覆盖 scheme 部分"
+        },
+        {
+          "source_bucket": "recent",
+          "number": 20535,
+          "title": "Objective-C .m and .mm and C++ .cxx files rejected when uploading files",
+          "url": "https://github.com/ollama/ollama/issues/20535",
+          "updated_at": "2026-12-17",
+          "comments": 2,
+          "labels": [
+            "bug"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 19886,
+          "title": "MLX runner: saved history grows past physical RAM once macOS starts swapping (0.40.17, 64 GB Mac: 23 GB to 70 GB in 13 minutes)",
+          "url": "https://github.com/ollama/ollama/issues/19886",
+          "updated_at": "2026-12-17",
+          "comments": 1,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 20637,
+          "title": "NVFP4/FP8 GGUFs without per-tensor .scale tensors no longer load: \"requires a weight scale ... re-convert the model\"",
+          "url": "https://github.com/ollama/ollama/issues/20637",
+          "updated_at": "2026-12-17",
+          "comments": 0,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 20636,
+          "title": "fs/gguf: GGUFs with GGML_TYPE_F8_E4M3 (type 43) are rejected — \"unsupported tensor ... size overflows\"",
+          "url": "https://github.com/ollama/ollama/issues/20636",
+          "updated_at": "2026-12-17",
+          "comments": 0,
+          "labels": [],
+          "deep_note": ""
+        }
+      ]
+    },
+    {
+      "rank": 23,
+      "repo": "NVIDIA/TensorRT-LLM",
+      "url": "https://github.com/NVIDIA/TensorRT-LLM",
+      "stars": 15291,
+      "language": "Python",
+      "has_issues_enabled": true,
+      "candidates": [
+        {
+          "source_bucket": "recent",
+          "number": 22756,
+          "title": "[Bug]: Stored Responses history changes when a descendant response is created",
+          "url": "https://github.com/NVIDIA/TensorRT-LLM/issues/22756",
+          "updated_at": "2026-12-17",
+          "comments": 0,
+          "labels": [
+            "Inference runtime"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 24214,
+          "title": "[Bug] MiniMax/Poolside/MuseSpark tool parsers do not resolve $ref in parameter schemas, string arguments get re-typed",
+          "url": "https://github.com/NVIDIA/TensorRT-LLM/issues/24214",
+          "updated_at": "2026-12-17",
+          "comments": 1,
+          "labels": [
+            "Testing"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 24244,
+          "title": "[Bug]: [InferHunt] `AnthropicBatchStore._recount` prematurely sets `results_url` and logs batch ended while batch is still `in_progress`",
+          "url": "https://github.com/NVIDIA/TensorRT-LLM/issues/24244",
+          "updated_at": "2026-12-17",
+          "comments": 0,
+          "labels": [
+            "Inference runtime"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 24243,
+          "title": "[Bug]: [InferHunt] `ScheduledEncoderExecutor.enqueue_request` registers Ray `result_wait_queue` after enqueueing request, causing race that drops responses and leaks queue entries",
+          "url": "https://github.com/NVIDIA/TensorRT-LLM/issues/24243",
+          "updated_at": "2026-12-17",
+          "comments": 0,
+          "labels": [
+            "Inference runtime"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 24238,
+          "title": "[Bug]: GuidedDecoder overwrites persistent pinned bitmask_host/token_mask_host across PP microbatches without synchronizing bitmask_event",
+          "url": "https://github.com/NVIDIA/TensorRT-LLM/issues/24238",
+          "updated_at": "2026-12-17",
+          "comments": 0,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 24228,
+          "title": "[Bug] SADraftEnhancer.extend_and_prepare() missing record_stream() on gen_accepted causes cross-stream CUDACachingAllocator overwrite",
+          "url": "https://github.com/NVIDIA/TensorRT-LLM/issues/24228",
+          "updated_at": "2026-12-17",
+          "comments": 1,
+          "labels": [
+            "Speculative Decoding"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 24196,
+          "title": "[Bug]: KvCacheConnectorManager re-invokes stateful build_connector_meta() and corrupts peer requests in the bound batch",
+          "url": "https://github.com/NVIDIA/TensorRT-LLM/issues/24196",
+          "updated_at": "2026-12-17",
+          "comments": 1,
+          "labels": [
+            "bug",
+            "KV-Cache Management"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 24200,
+          "title": "[Bug]: KVCacheManager does not reset KvCacheConnectorManager request state on preemption/recompute, breaking replayed requests",
+          "url": "https://github.com/NVIDIA/TensorRT-LLM/issues/24200",
+          "updated_at": "2026-12-17",
+          "comments": 1,
+          "labels": [
+            "bug",
+            "KV-Cache Management"
+          ],
+          "deep_note": ""
+        }
+      ]
+    },
+    {
+      "rank": 24,
+      "repo": "mlc-ai/mlc-llm",
+      "url": "https://github.com/mlc-ai/mlc-llm",
+      "stars": 23496,
+      "language": "Python",
+      "has_issues_enabled": true,
+      "candidates": [
+        {
+          "source_bucket": "help wanted",
+          "number": 2273,
+          "title": "Phi-3 mini 4k instruct with MICROSOFT's quantization",
+          "url": "https://github.com/mlc-ai/mlc-llm/issues/2273",
+          "updated_at": "2024-08-02",
+          "comments": 3,
+          "labels": [
+            "new-models",
+            "help wanted"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "help wanted",
+          "number": 1042,
+          "title": "Model Request Tracking",
+          "url": "https://github.com/mlc-ai/mlc-llm/issues/1042",
+          "updated_at": "2024-02-03",
+          "comments": 4,
+          "labels": [
+            "new-models",
+            "help wanted"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 3645,
+          "title": "[Bug] Literal {function_string} in user messages is deleted or hijacks tool string placement",
+          "url": "https://github.com/mlc-ai/mlc-llm/issues/3645",
+          "updated_at": "2026-12-17",
+          "comments": 0,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 3639,
+          "title": "[Bug]",
+          "url": "https://github.com/mlc-ai/mlc-llm/issues/3639",
+          "updated_at": "2026-12-13",
+          "comments": 1,
+          "labels": [
+            "bug"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 3637,
+          "title": "[Bug] [InferHunt] Completion router silently drops JSON schema constraints during request serialization",
+          "url": "https://github.com/mlc-ai/mlc-llm/issues/3637",
+          "updated_at": "2026-12-13",
+          "comments": 0,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 3635,
+          "title": "[Bug] Concurrent requests with the same OpenAI `user` field share a request id, and the second one aborts the first",
+          "url": "https://github.com/mlc-ai/mlc-llm/issues/3635",
+          "updated_at": "2026-12-13",
+          "comments": 1,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 3632,
+          "title": "[Bug] Android app doesn’t work",
+          "url": "https://github.com/mlc-ai/mlc-llm/issues/3632",
+          "updated_at": "2026-12-10",
+          "comments": 0,
+          "labels": [
+            "bug"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 3620,
+          "title": "POC for Qwen4-35B-A3B support on AGX Orin (follow-up to #3492)",
+          "url": "https://github.com/mlc-ai/mlc-llm/issues/3620",
+          "updated_at": "2026-12-08",
+          "comments": 1,
+          "labels": [
+            "new-models"
+          ],
+          "deep_note": ""
+        }
+      ]
+    },
+    {
+      "rank": 25,
+      "repo": "xorbitsai/inference",
+      "url": "https://github.com/xorbitsai/inference",
+      "stars": 9728,
+      "language": "Python",
+      "has_issues_enabled": true,
+      "candidates": [
+        {
+          "source_bucket": "recent",
+          "number": 6555,
+          "title": "Optional[str] tool arguments such as \"404\" are decoded as JSON by the XML-style tool parsers",
+          "url": "https://github.com/xorbitsai/inference/issues/6555",
+          "updated_at": "2026-12-17",
+          "comments": 0,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 6297,
+          "title": "[Bug] GB10 / DGX Spark: 'Fail to get GPU info: Not Supported' every 15s — PR #4990's v2→v1 fallback cannot work when NVML exposes neither v1 nor v2",
+          "url": "https://github.com/xorbitsai/inference/issues/6297",
+          "updated_at": "2026-12-17",
+          "comments": 1,
+          "labels": [
+            "bug",
+            "gpu",
+            "stale"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 6545,
+          "title": "Rerank endpoint silently accepts negative top_n and returns wrong number of results",
+          "url": "https://github.com/xorbitsai/inference/issues/6545",
+          "updated_at": "2026-12-17",
+          "comments": 0,
+          "labels": [
+            "gpu"
+          ],
+          "deep_note": "🔥 极佳｜0 评论无人认领，/v1/rerank top_n 负值校验缺失，无需 GPU 即可单测"
+        },
+        {
+          "source_bucket": "recent",
+          "number": 6539,
+          "title": "Other users can't see my saved launch configs in Config Cache (SSO/OIDC) / 其他用户看不到我在「配置缓存」中保存的启动配置（SSO/OIDC）",
+          "url": "https://github.com/xorbitsai/inference/issues/6539",
+          "updated_at": "2026-12-17",
+          "comments": 0,
+          "labels": [
+            "feature",
+            "gpu"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 6249,
+          "title": "Removing one LTX-2.5 variant leaves its exclusive weights on disk when both are cached",
+          "url": "https://github.com/xorbitsai/inference/issues/6249",
+          "updated_at": "2026-12-16",
+          "comments": 1,
+          "labels": [
+            "stale"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 6230,
+          "title": "Cancelling an initial model launch can return HTTP 200 and leave a sub-pool child running",
+          "url": "https://github.com/xorbitsai/inference/issues/6230",
+          "updated_at": "2026-12-14",
+          "comments": 1,
+          "labels": [
+            "stale"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 6469,
+          "title": "EOL/unsupported dependency pins (found with eolaudit)",
+          "url": "https://github.com/xorbitsai/inference/issues/6469",
+          "updated_at": "2026-12-13",
+          "comments": 0,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 6450,
+          "title": "[Bug] [InferHunt] DeepSeek V3.1 streaming parser mistakes a literal call opener in a JSON string for a new invocation",
+          "url": "https://github.com/xorbitsai/inference/issues/6450",
+          "updated_at": "2026-12-13",
+          "comments": 0,
+          "labels": [
+            "bug"
+          ],
+          "deep_note": ""
+        }
+      ]
+    },
+    {
+      "rank": 26,
+      "repo": "mudler/LocalAI",
+      "url": "https://github.com/mudler/LocalAI",
+      "stars": 50933,
+      "language": "Go",
+      "has_issues_enabled": true,
+      "candidates": [
+        {
+          "source_bucket": "recent",
+          "number": 13536,
+          "title": "FastFlowLM",
+          "url": "https://github.com/mudler/LocalAI/issues/13536",
+          "updated_at": "2026-12-17",
+          "comments": 1,
+          "labels": [
+            "enhancement"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 13970,
+          "title": "Voice profiles: let the administrator set the limits for each user",
+          "url": "https://github.com/mudler/LocalAI/issues/13970",
+          "updated_at": "2026-12-17",
+          "comments": 0,
+          "labels": [
+            "enhancement"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 13967,
+          "title": "Non-streaming responses with n>1 return every choice with index 0",
+          "url": "https://github.com/mudler/LocalAI/issues/13967",
+          "updated_at": "2026-12-17",
+          "comments": 0,
+          "labels": [],
+          "deep_note": "🔥 极佳｜0 评论无人认领，Go 语言 n>1 返回 index 全为 0，逻辑明确易测"
+        },
+        {
+          "source_bucket": "recent",
+          "number": 13961,
+          "title": "Make the prompt text input resizable for chats and agents",
+          "url": "https://github.com/mudler/LocalAI/issues/13961",
+          "updated_at": "2026-12-17",
+          "comments": 0,
+          "labels": [
+            "enhancement"
+          ],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 13958,
+          "title": "Anthropic endpoint silently drops image blocks with url source",
+          "url": "https://github.com/mudler/LocalAI/issues/13958",
+          "updated_at": "2026-12-17",
+          "comments": 0,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 13956,
+          "title": "The apriel-1.5 and xiaomi-mimo tool-call presets truncate or drop calls",
+          "url": "https://github.com/mudler/LocalAI/issues/13956",
+          "updated_at": "2026-12-17",
+          "comments": 0,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 13695,
+          "title": "Model fit: budget the bundled per-layer engram table as host RAM, not VRAM",
+          "url": "https://github.com/mudler/LocalAI/issues/13695",
+          "updated_at": "2026-12-17",
+          "comments": 3,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 13715,
+          "title": "Opus audio (browser recordings) fails on llama.cpp audio models: \"Failed to load image or audio file\"",
+          "url": "https://github.com/mudler/LocalAI/issues/13715",
+          "updated_at": "2026-12-16",
+          "comments": 1,
+          "labels": [
+            "bug",
+            "unconfirmed"
+          ],
+          "deep_note": ""
+        }
+      ]
+    },
+    {
+      "rank": 27,
+      "repo": "alibaba/MNN",
+      "url": "https://github.com/alibaba/MNN",
+      "stars": 16803,
+      "language": "C++",
+      "has_issues_enabled": true,
+      "candidates": [
+        {
+          "source_bucket": "recent",
+          "number": 5338,
+          "title": "[CUDA] `ARGMAX_SECOND_STEP` indexes `baseInputIndex[j]` without `* inside` stride, returning wrong indices when `dim > 1024` and `inside > 1`",
+          "url": "https://github.com/alibaba/MNN/issues/5338",
+          "updated_at": "2026-12-17",
+          "comments": 0,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 5308,
+          "title": "Fuse sandwich post-norms (residual + Norm(branch)) into the binary LayerNorm",
+          "url": "https://github.com/alibaba/MNN/issues/5308",
+          "updated_at": "2026-12-12",
+          "comments": 0,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 5307,
+          "title": "LFM3 decode re-runs a full graph resize every token because the mix attention mask grows",
+          "url": "https://github.com/alibaba/MNN/issues/5307",
+          "updated_at": "2026-12-12",
+          "comments": 0,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 5281,
+          "title": "[bug][Converter:ONNX] Slice with negative steps corrupts the heap for 4-D inputs",
+          "url": "https://github.com/alibaba/MNN/issues/5281",
+          "updated_at": "2026-12-09",
+          "comments": 1,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 5285,
+          "title": "[bug][Converter:ONNX] RoiAlign before opset 16 uses half_pixel sampling instead of the legacy output_half_pixel coordinates",
+          "url": "https://github.com/alibaba/MNN/issues/5285",
+          "updated_at": "2026-12-07",
+          "comments": 0,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 5284,
+          "title": "[bug][Converter] mnnconvert segfaults when QuantizeLinear scale or zero-point is not constant",
+          "url": "https://github.com/alibaba/MNN/issues/5284",
+          "updated_at": "2026-12-07",
+          "comments": 0,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 5282,
+          "title": "[bug][Converter] mnnconvert segfaults converting the official SSD MobileNet V1 ONNX model",
+          "url": "https://github.com/alibaba/MNN/issues/5282",
+          "updated_at": "2026-12-07",
+          "comments": 0,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 5277,
+          "title": "Gribbish numbers",
+          "url": "https://github.com/alibaba/MNN/issues/5277",
+          "updated_at": "2026-12-06",
+          "comments": 0,
+          "labels": [],
+          "deep_note": ""
+        }
+      ]
+    },
+    {
+      "rank": 28,
+      "repo": "deepseek-ai/FlashMLA",
+      "url": "https://github.com/deepseek-ai/FlashMLA",
+      "stars": 13369,
+      "language": "C++",
+      "has_issues_enabled": true,
+      "candidates": [
+        {
+          "source_bucket": "recent",
+          "number": 264,
+          "title": "[Perf] Split-KV decode metadata generation serializes uniform requests",
+          "url": "https://github.com/deepseek-ai/FlashMLA/issues/264",
+          "updated_at": "2026-12-13",
+          "comments": 0,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 260,
+          "title": "build: asc_dcci_entire_ub() is only defined for __NPU_ARCH__ 2201, device link fails on 3510 with CANN 9.2.x/9.3.0w",
+          "url": "https://github.com/deepseek-ai/FlashMLA/issues/260",
+          "updated_at": "2026-12-05",
+          "comments": 0,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 257,
+          "title": "[Ascend 950] 请教问题：选择SIMT/SIMD来实现算子的原则是什么？二者在昇腾上的性能差异如何？",
+          "url": "https://github.com/deepseek-ai/FlashMLA/issues/257",
+          "updated_at": "2026-12-02",
+          "comments": 0,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 239,
+          "title": "Split-KV combine loses normalization at large LSE offsets",
+          "url": "https://github.com/deepseek-ai/FlashMLA/issues/239",
+          "updated_at": "2026-11-26",
+          "comments": 1,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 169,
+          "title": "dual gemm",
+          "url": "https://github.com/deepseek-ai/FlashMLA/issues/169",
+          "updated_at": "2026-11-04",
+          "comments": 3,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 124,
+          "title": "support for rtx 6000 sm120",
+          "url": "https://github.com/deepseek-ai/FlashMLA/issues/124",
+          "updated_at": "2026-10-01",
+          "comments": 1,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 220,
+          "title": "[Portability][MSVC] GNU always_inline attributes on SM90 device lambdas fail to compile",
+          "url": "https://github.com/deepseek-ai/FlashMLA/issues/220",
+          "updated_at": "2026-09-06",
+          "comments": 0,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 218,
+          "title": "[Portability][MSVC] Replace compound-literal-style dependent-type initialization in dense MLA decode",
+          "url": "https://github.com/deepseek-ai/FlashMLA/issues/218",
+          "updated_at": "2026-08-30",
+          "comments": 0,
+          "labels": [],
+          "deep_note": ""
+        }
+      ]
+    },
+    {
+      "rank": 29,
+      "repo": "deepseek-ai/DeepEP",
+      "url": "https://github.com/deepseek-ai/DeepEP",
+      "stars": 10522,
+      "language": "Cuda",
+      "has_issues_enabled": true,
+      "candidates": [
+        {
+          "source_bucket": "recent",
+          "number": 576,
+          "title": "[Performance] SM100 underperforms SM90 in DeepEP Low-Latency Mode",
+          "url": "https://github.com/deepseek-ai/DeepEP/issues/576",
+          "updated_at": "2026-12-17",
+          "comments": 6,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 608,
+          "title": "Hybrid_EP Abnormal performance on CX8(2-node dispatch ~40GB/s) reveals hardcoded DEF_IB_TC; request env-based configurability (align with NVSHMEM)",
+          "url": "https://github.com/deepseek-ai/DeepEP/issues/608",
+          "updated_at": "2026-12-17",
+          "comments": 1,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 830,
+          "title": "【bug】Engram wait can return before fetched data is visible (memory_order_relaxed in engram_fetch_wait.cuh)",
+          "url": "https://github.com/deepseek-ai/DeepEP/issues/830",
+          "updated_at": "2026-12-17",
+          "comments": 0,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 866,
+          "title": "The limit runs out quickly.",
+          "url": "https://github.com/deepseek-ai/DeepEP/issues/866",
+          "updated_at": "2026-12-15",
+          "comments": 0,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 861,
+          "title": "[Bug] 1-GPU-per-node (NVLink bandwidth == 0) crashes in get_theoretical_num_sms, BucketBuffer.__init__, and hybrid notify-warp assert",
+          "url": "https://github.com/deepseek-ai/DeepEP/issues/861",
+          "updated_at": "2026-12-14",
+          "comments": 0,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 859,
+          "title": "[EP] Register spills in the Hopper NVLink combine sender with expanded expert outputs",
+          "url": "https://github.com/deepseek-ai/DeepEP/issues/859",
+          "updated_at": "2026-12-13",
+          "comments": 0,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 857,
+          "title": "Cached EP dispatch can return compact token rows with an expanded handle",
+          "url": "https://github.com/deepseek-ai/DeepEP/issues/857",
+          "updated_at": "2026-12-13",
+          "comments": 0,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 772,
+          "title": "[Bug] Data-visibility race in V2 low-latency dispatch over NCCL GIN (GDAKI)",
+          "url": "https://github.com/deepseek-ai/DeepEP/issues/772",
+          "updated_at": "2026-12-10",
+          "comments": 1,
+          "labels": [],
+          "deep_note": ""
+        }
+      ]
+    },
+    {
+      "rank": 30,
+      "repo": "deepseek-ai/DeepGEMM",
+      "url": "https://github.com/deepseek-ai/DeepGEMM",
+      "stars": 9285,
+      "language": "Cuda",
+      "has_issues_enabled": true,
+      "candidates": [
+        {
+          "source_bucket": "recent",
+          "number": 570,
+          "title": "[Performance] Serial expert lookup dominates sparse SM90 masked grouped GEMMs",
+          "url": "https://github.com/deepseek-ai/DeepGEMM/issues/570",
+          "updated_at": "2026-12-13",
+          "comments": 0,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 566,
+          "title": "Feature request: opt-in preloading of cached JIT kernels for short distributed runs",
+          "url": "https://github.com/deepseek-ai/DeepGEMM/issues/566",
+          "updated_at": "2026-12-11",
+          "comments": 0,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 563,
+          "title": "[Bug] einsum(\"bmk,bnk->mn\") omits output d shape validation, silently writing OOB on undersized d",
+          "url": "https://github.com/deepseek-ai/DeepGEMM/issues/563",
+          "updated_at": "2026-12-10",
+          "comments": 0,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 562,
+          "title": "[Bug] FP8CastWithClamp leaves clamped_count stale on empty-problem early_return",
+          "url": "https://github.com/deepseek-ai/DeepGEMM/issues/562",
+          "updated_at": "2026-12-10",
+          "comments": 0,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 558,
+          "title": "Data race in `sm90_paged_mqa_logits.cu`",
+          "url": "https://github.com/deepseek-ai/DeepGEMM/issues/558",
+          "updated_at": "2026-12-09",
+          "comments": 0,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 555,
+          "title": "Reduce temporary allocations in packed FP4 transpose",
+          "url": "https://github.com/deepseek-ai/DeepGEMM/issues/555",
+          "updated_at": "2026-12-09",
+          "comments": 0,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 554,
+          "title": "[Bug] SM90 `einsum(\"bmk,bnk->mn\")` with fp32 `d` crashes with misaligned address when `d.data_ptr() % 8 == 4`",
+          "url": "https://github.com/deepseek-ai/DeepGEMM/issues/554",
+          "updated_at": "2026-12-08",
+          "comments": 0,
+          "labels": [],
+          "deep_note": ""
+        },
+        {
+          "source_bucket": "recent",
+          "number": 552,
+          "title": "[Bug] bf16_mega_moe_inference omits y dtype/shape validation, causing silent FP32-as-BF16 corruption and OOB writes",
+          "url": "https://github.com/deepseek-ai/DeepGEMM/issues/552",
+          "updated_at": "2026-12-07",
+          "comments": 0,
+          "labels": [],
+          "deep_note": ""
+        }
+      ]
+    }
+  ]
+}

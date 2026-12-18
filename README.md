@@ -7,6 +7,8 @@
 - [projects.md](projects.md)：**129 个高价值开源项目完整分析清单**（全部验证 **Star > 1,000** 且处于非归档状态），按 6 大技术领域分类，附带 Stars、语言、协议、Open Issues/PRs、`good first issue` / `help wanted` 统计及 PR 切入建议。
 - [projects.json](projects.json)：机器可读的结构化元数据文件，供后续自动化脚本扫描 Issue、筛选标签、跟踪项目活跃度使用。
 - [projects.csv](projects.csv)：表格导出文件，方便按语言、Star 数、活跃度或 PR 评级过滤筛选。
+- [pr_tracker.md](pr_tracker.md) / [pr_tracker.json](pr_tracker.json)：**PR 跟踪档案**，记录已修复分支、Compare/PR 链接、问题背景、根因分析、测试结果与后续状态。
+- [opportunities/batch_01_top30.md](opportunities/batch_01_top30.md)：Batch 01（前 30 个推理引擎与底层算子项目）的 Issue 扫描报告。
 
 ## 覆盖范围（129 个项目）
 
