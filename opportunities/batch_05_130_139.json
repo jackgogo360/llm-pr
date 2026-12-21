@@ -1,0 +1,1678 @@
+{
+  "batch": 5,
+  "range": "130-139",
+  "generated_at": "2026-12-20",
+  "projects": [
+    {
+      "rank": 130,
+      "repo": "exo-explore/exo",
+      "url": "https://github.com/exo-explore/exo",
+      "stars": 48893,
+      "language": "Python",
+      "org_group": "EXO Labs",
+      "category": "推理引擎与分布式服务",
+      "open_issues": 218,
+      "open_prs_sampled": 60,
+      "recent_merged_count": 19,
+      "latest_merged_at": "2026-11-06",
+      "recent_external_merged": 19,
+      "contrib_policy": "open",
+      "candidates": [
+        {
+          "source_bucket": "good_first_issue",
+          "number": 958,
+          "title": "Support all MLX backends",
+          "url": "https://github.com/exo-explore/exo/issues/958",
+          "updated_at": "2025-12-29",
+          "comments": 3,
+          "labels": [
+            "enhancement",
+            "good first issue"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "<!-- Please use a clear, descriptive title above -->\nMLX supports many computational backends - cpu, cuda, metal and gpu. It should be easy to specify this information as a parallel part of the InstanceMeta, and pass it into mx.set_default_device() or mx.set_default_stream() early in the runners lifecycle. This could unlock basic support for Nvidia GPUs and Linux CPUs without introducing a new runner."
+        },
+        {
+          "source_bucket": "good_first_issue",
+          "number": 930,
+          "title": "docs: Contribute more documentation",
+          "url": "https://github.com/exo-explore/exo/issues/930",
+          "updated_at": "2026-06-22",
+          "comments": 3,
+          "labels": [
+            "enhancement",
+            "good first issue"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "Would love to help with more documentation for the project. I see the `docs/` folder does not contain that much.\nAre you guys open for contributions there?\n\nWhat areas do you think should be covered first?\n\n"
+        },
+        {
+          "source_bucket": "help_wanted",
+          "number": 39,
+          "title": "Ring Attention for coupling the data transfer with computation of attention block matrices",
+          "url": "https://github.com/exo-explore/exo/issues/39",
+          "updated_at": "2026-07-10",
+          "comments": 1,
+          "labels": [
+            "enhancement",
+            "help wanted"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "A promising idea from the community:\n\n<img width=\"572\" alt=\"Screenshot 2024-07-19 at 02 23 49\" src=\"https://github.com/user-attachments/assets/a87855ab-f7f2-49f3-b569-a76effe2dd31\">\n"
+        },
+        {
+          "source_bucket": "bug",
+          "number": 2428,
+          "title": "[BUG] model load fail when it's downloading from Hugging face",
+          "url": "https://github.com/exo-explore/exo/issues/2428",
+          "updated_at": "2026-10-12",
+          "comments": 0,
+          "labels": [
+            "bug"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "## Describe the bug\ninstalled exo on Mac mini M4 and try to install a model via Hugging face, middle of the download the download screen disappear. and the model is not loaded at all. tried it multiple time. \nA clear and concise description of what the bug is.\n\n## To Reproduce\n\nSteps to reproduce the behavior:\n1. try to load model from hugging face\n2. wait until the download screen shows up\n3. click else where and now the download status disappeared and I got model recommendations on the screen.",
+          "deep_note": "⚠️ 疑似撞车：Open PR #2480（prevent download screen dismissal）"
+        },
+        {
+          "source_bucket": "bug",
+          "number": 2376,
+          "title": "[BUG] exo polls Hugging Face every ~60 s for mlx-community/GLM-4.7-8bit-gs32 (never requested) — auth error each time",
+          "url": "https://github.com/exo-explore/exo/issues/2376",
+          "updated_at": "2026-10-01",
+          "comments": 0,
+          "labels": [
+            "bug"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "## Describe the bug\n\n`exo.log` on two nodes shows exo trying to fetch the Hugging Face file list for `mlx-community/GLM-4.7-8bit-gs32` about every 60 seconds, all evening, failing with an authentication error each time. We never selected, launched or downloaded GLM-4.7 (it's far larger than our ~68 GB GPU-addressable pool).\n\n## To Reproduce\n\n1. Run exo 1.0.71 on the cluster as normal (no GLM-4.7 instance, no download started).\n2. `grep -c \"GLM-4.7-8bit-gs32\" ~/.exo/exo_log/exo.log`. Our count ke",
+          "deep_note": "⚠️ 疑似撞车：Open PR #2481（eliminate continuous HF polling）"
+        },
+        {
+          "source_bucket": "bug",
+          "number": 2259,
+          "title": "[BUG] MacOS 27.0 The Exo is not visible in local network permission list of privacy settings in macOS",
+          "url": "https://github.com/exo-explore/exo/issues/2259",
+          "updated_at": "2026-08-06",
+          "comments": 0,
+          "labels": [
+            "bug"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "## Describe the bug\nI have been working on MacOS 27.0 and wanted to connect my Macbook pro and Macmini in local network but after I installed the DMG version of Exo. The exo popup says to provide permission in settings which I can see in MacOS 26.2 but not in MacOS 27.0. Is this the OS problem or the app problem?\n\n\n## To Reproduce\n\n<img width=\"857\" height=\"682\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/40aafb8f-e495-4036-ad94-cce00fa13c0e\" />\n\nSteps to reproduce the behavior:\n1"
+        },
+        {
+          "source_bucket": "bug",
+          "number": 2257,
+          "title": "[BUG]  Zenoh peer discovery succeeds (Hello exchange visible via tcpdump) but nodes never establish a session over USB tethering link (multi-homed hosts)",
+          "url": "https://github.com/exo-explore/exo/issues/2257",
+          "updated_at": "2026-08-03",
+          "comments": 0,
+          "labels": [
+            "bug"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "### Summary\nWhen running `exo` over a USB tethering link between a Linux laptop (Fedora) and a rooted Android device (running Linux via `proot-distro`), bidirectional UDP scouting (`Hello` messages over port `52413`) succeeds at the packet level (verified via `tcpdump`). \n\nHowever, neither node ever initiates a TCP connection to establish a Zenoh session on port `52414`. Both nodes silently ignore each other and elect themselves as `Master`.\n\n### Environment\n- **Node A (Master):** Fedora Linux x"
+        },
+        {
+          "source_bucket": "bug",
+          "number": 2221,
+          "title": "[BUG] Untable to load models on macos when there is plent able to do so",
+          "url": "https://github.com/exo-explore/exo/issues/2221",
+          "updated_at": "2026-07-16",
+          "comments": 0,
+          "labels": [
+            "bug"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "## Describe the bug\n\nA clear and concise description of what the bug is.\n\n## To Reproduce\nSImply have for exmplae 8gb of memory usage out of 16gb and then try to load a model that is 7gb or would use up that many. THIS IS not a valid feature of this software. as macos has an extremely good ability to use swap and many applcaitoins just keep cache on macos. \n\nSteps to reproduce the behavior:\n1.\n2.\n3.\n\n## Expected behavior\nThe same way lm studio does it, it tries to load the model and if it succed"
+        },
+        {
+          "source_bucket": "bug",
+          "number": 2359,
+          "title": "[BUG] [Linux] mlx-cpu extra: ImportError undefined symbol (ThreadLocalStream) on import mlx.core – fork mlx wheel incompatible with PyPI mlx-cpu libmlx.so",
+          "url": "https://github.com/exo-explore/exo/issues/2359",
+          "updated_at": "2026-10-23",
+          "comments": 1,
+          "labels": [
+            "bug"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "## Describe the bug\n\nOn Linux (x86_64), following the README (`uv sync --extra mlx-cpu`) results in a broken MLX installation. `import mlx.core` fails with an `ImportError: undefined symbol` (involving `ThreadLocalStream`).\n\nIt looks like the `mlx` wheel from the fork configured in `[tool.uv.sources]` (`rltakashige/mlx-jaccl-fix-small-recv`, release `mlx_cuda`) is combined with the PyPI `mlx-cpu` package, which provides `libmlx.so`, and the two do not match.\n\n## To Reproduce\n\nSteps to reproduce ",
+          "deep_note": "⚠️ 疑似撞车：Open PR #2385（align Linux MLX CPU dependencies）"
+        },
+        {
+          "source_bucket": "bug",
+          "number": 2209,
+          "title": "[BUG] Xcode 26.6 and newer do not work with Xcode built in Claude code agent.",
+          "url": "https://github.com/exo-explore/exo/issues/2209",
+          "updated_at": "2026-09-21",
+          "comments": 1,
+          "labels": [
+            "bug"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "## Describe the bug\n\nWhen using Xcode 26.6 or newer the EXO server is not compatible anymore, queries from Xcode return:\n\nAPI Error: 422 {\"detail\":[{\"type\":\"literal_error\",\"loc\":[\"body\",\"messages\",1,\"role\"],\"msg\":\"Input should be 'user' or 'assistant'\",\"input\":\"system\",\"ctx\":{\"expected\":\"'user' or 'assistant'\"}}]}\n\n\n\n## To Reproduce\n\nXcode 26.5 works fine, so config is OK\nSame machine or other machine with,\nXcode 26.6 with same server fail.\n\nOther servers like oMLX work fine with Xcode 26.6\n\n- m"
+        },
+        {
+          "source_bucket": "bug",
+          "number": 2115,
+          "title": "[BUG] When attaching an image, we get no answer and EXO hang",
+          "url": "https://github.com/exo-explore/exo/issues/2115",
+          "updated_at": "2026-08-04",
+          "comments": 1,
+          "labels": [
+            "bug"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "<img width=\"1728\" height=\"1117\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/403abcfb-0590-43dc-9c6b-06424dfdb5fa\" />\n<img width=\"1728\" height=\"1117\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/9a0ecaf0-8245-4447-be6b-3568ceb71460\" />\n\n## Describe the bug\n\nattaching image hang the EXO\n\n## To Reproduce\n\nSteps to reproduce the behavior:\n1. Attach image\n2. Ask something about it\n3. EXO hang\n\n## Expected behavior\n\nexpect to recognize the image and respond\n\n## Actual be"
+        },
+        {
+          "source_bucket": "bug",
+          "number": 2267,
+          "title": "[BUG] Path traversal in `DELETE /download/{node_id}/{model_id}` allows recursive deletion outside the model directory",
+          "url": "https://github.com/exo-explore/exo/issues/2267",
+          "updated_at": "2026-08-23",
+          "comments": 2,
+          "labels": [
+            "bug"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "- **Affected:** commit [`b5375f8`](https://github.com/exo-explore/exo/commit/b5375f8cee4368d09e1ce96a56b9f81fb0bc81aa) (2026-06-22), version `0.3.70` (pyproject.toml)\n- **Severity:** High — `delete_model()` recursively deletes outside the intended model directory; the control-plane API additionally binds `0.0.0.0` with no authentication, making the primitive remotely exploitable by any network-reachable caller\n\n## 1. Summary\n\nThe exo model-deletion flow performs a **path traversal** that turns a",
+          "deep_note": "⚠️ 撞车排除：全仓搜得 Open PR #2273（path traversal）且评论区已有人认领"
+        }
+      ]
+    },
+    {
+      "rank": 131,
+      "repo": "ray-project/ray",
+      "url": "https://github.com/ray-project/ray",
+      "stars": 44571,
+      "language": "Python",
+      "org_group": "Anyscale / Ray",
+      "category": "推理引擎与分布式服务",
+      "open_issues": 2921,
+      "open_prs_sampled": 60,
+      "recent_merged_count": 13,
+      "latest_merged_at": "2026-12-20",
+      "recent_external_merged": 10,
+      "contrib_policy": "open",
+      "candidates": [
+        {
+          "source_bucket": "serve_bug",
+          "number": 68814,
+          "title": "[Serve] FIFO router can select the same one-slot replica twice before the first send",
+          "url": "https://github.com/ray-project/ray/issues/68814",
+          "updated_at": "2026-12-04",
+          "comments": 1,
+          "labels": [
+            "bug",
+            "triage",
+            "serve",
+            "stability",
+            "community-backlog"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "### What happened + What you expected to happen\n\n**Observed behavior**\n\nWith two idle replicas, `max_ongoing_requests=1`, and a warm queue-length cache, the FIFO router can assign both pending requests to the same replica before the first request is sent. A cache hit lets the routing task continue after the first assignment. The next selection can still see a queue length of zero for that replica because the sending coroutine has yet to call `on_send_request()`.\n\n**HTTP proxy confirmation**\n\nIn ",
+          "deep_note": "⚠️ 撞车排除：Open PR #68816 且评论区 @Wali05 认领"
+        },
+        {
+          "source_bucket": "serve_bug",
+          "number": 52491,
+          "title": "[serve] error: \"NoReturn\" is not awaitable",
+          "url": "https://github.com/ray-project/ray/issues/52491",
+          "updated_at": "2026-08-30",
+          "comments": 1,
+          "labels": [
+            "bug",
+            "P2",
+            "serve",
+            "usability",
+            "python",
+            "community-backlog"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "### What happened + What you expected to happen\n\ntype error in vscode/pyright\n```\nhello.py:25:22 - error: \"NoReturn\" is not awaitable (reportGeneralTypeIssues)\n```\n\n![Image](https://github.com/user-attachments/assets/a2a1a5b0-8221-4522-a69a-0f8eda5798f6)\n\n### Versions / Dependencies\n\nray 2.44.1\n\n### Reproduction script\n\n```python\n# File name: hello.py\nfrom ray import serve\nfrom ray.serve.handle import DeploymentHandle\n\n\n@serve.deployment\nclass LanguageClassifer:\n    def __init__(\n        self, s"
+        },
+        {
+          "source_bucket": "serve_bug",
+          "number": 41380,
+          "title": "[Serve] batch decorator on abstract method",
+          "url": "https://github.com/ray-project/ray/issues/41380",
+          "updated_at": "2026-10-21",
+          "comments": 3,
+          "labels": [
+            "bug",
+            "P1",
+            "serve"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "### What happened + What you expected to happen\n\nNoticed `@serve.batch` might behave differently around abstract methods when migrating from ray 2.0 to 2.8.\n\nIn the context of having multiple models on a single deployment, it seems that having a decorator at the abstract method level now only creates one batch queue vs one for each instance of the ABC class before.\nThe simple workaround in 2.8 is to wrap individually each of the batch method of the instances that have been created. \n\nMaybe not a"
+        },
+        {
+          "source_bucket": "serve_bug",
+          "number": 66382,
+          "title": "[Serve] Avoid extra controller RPC on replica startup for tracing config",
+          "url": "https://github.com/ray-project/ray/issues/66382",
+          "updated_at": "2026-11-19",
+          "comments": 4,
+          "labels": [
+            "bug",
+            "serve",
+            "performance",
+            "community-backlog"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "### What happened + What you expected to happen\n\n### Description\n\nEvery replica start currently makes a blocking `ray.get(controller.get_tracing_config.remote())` call to fetch the `TracingConfig (replica.py:1192)`. This adds one extra controller task per replica start, putting avoidable load on the controller during large-scale deployments and scale-ups.\n\n### Proposed change\nPass the `TracingConfig` to the replica as a constructor argument instead of having each replica pull it from the control"
+        },
+        {
+          "source_bucket": "serve_bug",
+          "number": 63261,
+          "title": "[serve] Router skips cache invalidation on gRPC request failure",
+          "url": "https://github.com/ray-project/ray/issues/63261",
+          "updated_at": "2026-11-16",
+          "comments": 4,
+          "labels": [
+            "bug",
+            "good-first-issue",
+            "serve"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "### What happened + What you expected to happen\n\nWhen a `DeploymentHandle` uses `_by_reference=False` (gRPC transport), the `AsyncioRouter`'s request-completion callback never invalidates the queue-length cache entry for a failed replica. After a gRPC failure, the next request may still be routed to that replica by power-of-2-choices until either (a) the rejection path on the *next* request to that replica invalidates the cache, or (b) the controller's long-poll pushes a new replica set.\n\nThe ac",
+          "deep_note": "⚠️ 撞车排除：存在关联 PR #64102 / #64398"
+        },
+        {
+          "source_bucket": "serve_bug",
+          "number": 62480,
+          "title": "[Serve][LLM] SGLangServer multi-replica support",
+          "url": "https://github.com/ray-project/ray/issues/62480",
+          "updated_at": "2026-10-22",
+          "comments": 7,
+          "labels": [
+            "bug",
+            "good-first-issue",
+            "triage",
+            "serve",
+            "llm",
+            "stability",
+            "help-wanted"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "### What happened + What you expected to happen\n\nThree blockers\n\n- [x] Multi replica actor name collision: https://github.com/sgl-project/sglang/blob/60acdc31f2073c1be4997c6a1e3b6fa90cd41b81/python/sglang/srt/ray/engine.py#L152\n```\nray.exceptions.ActorAlreadyExistsError: The name sglang_scheduler_rank0node=10.0.197.129_pp0_tp0 (namespace=None) is already taken.\n```\n\n- [ ] Not switching EngineClass when Ray is enabled: https://github.com/ray-project/ray/blob/f4502b93dfacf047491079eddddf34ad43bace"
+        },
+        {
+          "source_bucket": "serve_bug",
+          "number": 45351,
+          "title": "[Ray[serve] gRPC] Unable to pickle protobuf objects",
+          "url": "https://github.com/ray-project/ray/issues/45351",
+          "updated_at": "2026-10-13",
+          "comments": 15,
+          "labels": [
+            "bug",
+            "P2",
+            "serve"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "### What happened + What you expected to happen\n\nI went through the [documentation](https://docs.ray.io/en/latest/serve/advanced-guides/grpc-guide.html) with 1 to 1 proto file but I keep getting the following errors when running the app. \n\n```\n    Serializing 'Multiplexing' <function GrpcDeployment.Multiplexing at 0x111c63240>...\n    !!! FAIL serialization: cannot pickle 'google._upb._message.Descriptor' object\n    Detected 2 global variables. Checking serializability...\n        Serializing 'ser"
+        },
+        {
+          "source_bucket": "bug",
+          "number": 68998,
+          "title": "[Serve] Sync methods run on a new thread per request, leaking memory over time from per-thread state (e.g. PyTorch cuDNN)",
+          "url": "https://github.com/ray-project/ray/issues/68998",
+          "updated_at": "2026-12-11",
+          "comments": 1,
+          "labels": [
+            "bug",
+            "triage",
+            "community-backlog"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "### What happened + What you expected to happen\n\nWith `RAY_SERVE_RUN_SYNC_IN_THREADPOOL=1`, every call to a sync deployment method runs on a brand-new OS thread. Threads from one request are never reused for the next, even when requests are sequential.\n\nExpected: sync methods run on a reusable thread pool, sized by `max_ongoing_requests`.\n\n**Why it matters:** any library that keeps per-thread state (caches, handles, pools) rebuilds it on every request. If that state isn't freed when the thread e",
+          "deep_note": "✅ 零撞车｜0 XRef / 0 相关 Open PR，仅 1 条临时绕过评论；Serve 同步方法线程池复用明确可测"
+        },
+        {
+          "source_bucket": "bug",
+          "number": 56894,
+          "title": "`build_llm_processor(HttpRequestProcessorConfig)`: payload with nested list becomes non-JSONable (`ndarray`) before aiohttp serialization",
+          "url": "https://github.com/ray-project/ray/issues/56894",
+          "updated_at": "2026-12-11",
+          "comments": 1,
+          "labels": [
+            "bug",
+            "triage",
+            "llm",
+            "stability",
+            "community-backlog"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "### What happened + What you expected to happen\n\nWhen using `ray.data.llm.build_llm_processor` with `HttpRequestProcessorConfig`, if the request `payload` contains a JSON Schema dict that includes a **list** (e.g., `{\"required\": [\"y\"]}`), the pipeline fails during HTTP serialization with:\n\n```\nTypeError: Object of type ndarray is not JSON serializable\n```\n\nIf the same schema is provided **without** a list, or if the schema is **stringified** (e.g., `json.dumps(schema)`), the pipeline succeeds. T",
+          "deep_note": "⚠️ 已过期：评论区确认 master 已修复"
+        },
+        {
+          "source_bucket": "bug",
+          "number": 48726,
+          "title": "[Tune] Race condition in ray.train._checkpoint.py Checkpoint.to_directory ",
+          "url": "https://github.com/ray-project/ray/issues/48726",
+          "updated_at": "2026-12-17",
+          "comments": 1,
+          "labels": [
+            "bug",
+            "tune",
+            "triage",
+            "community-backlog"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "### What happened + What you expected to happen\n\nhttps://github.com/ray-project/ray/blob/master/python/ray/train/_checkpoint.py#L212\n\ni believe there is a race condition when using Checkpoint.to_directory() that we are seeing when using PBT in synchronous mode.\n\nThe current implementation uses TempFileLock to ensure that only one user of Checkpoint is downloading checkpoint data. Other users of the Checkpoint will wait with timeout=-1 until the download is complete.\n\nThis does not defend against"
+        },
+        {
+          "source_bucket": "bug",
+          "number": 44799,
+          "title": "[Metrics] Incorrect provisioning path when using a custom temp dir",
+          "url": "https://github.com/ray-project/ray/issues/44799",
+          "updated_at": "2026-12-18",
+          "comments": 1,
+          "labels": [
+            "bug",
+            "P2",
+            "core"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "### What happened + What you expected to happen\n\nI expect the provisioning path can use my custom temp dir. But, the grafana.ini is hard coded to `/tmp/ray/session_latest/metrics/grafana/provisioning`\n\nhttps://github.com/ray-project/ray/blob/master/dashboard/modules/metrics/export/grafana/grafana.ini\n\n### Versions / Dependencies\n\n2.10.0\n\n### Reproduction script\n\n1. remove your /tmp/ray directory\n2. start a ray cluster by --temp-dir=xxx\n3. The grafana.ini has an incorrect provisioning path.\n\n### ",
+          "deep_note": "⚠️ 已过期：评论区确认 #48054 已修复"
+        },
+        {
+          "source_bucket": "bug",
+          "number": 67060,
+          "title": "[Core] Leader-election watchdog can step down using a stale renewal snapshot",
+          "url": "https://github.com/ray-project/ray/issues/67060",
+          "updated_at": "2026-12-16",
+          "comments": 2,
+          "labels": [
+            "bug",
+            "core",
+            "stability",
+            "community-backlog"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "### What happened + What you expected to happen\n\n### Description\n\nThe GCS leader-election watchdog can step down a healthy leader using a stale successful-renewal timestamp.\n\nThe watchdog snapshots `last_successful_renew_steady_ns_` under `mutex_`, then releases the mutex before checking whether the renewal deadline has expired.\n\nA successful same-holder renewal can publish a newer timestamp in between. When the watchdog later commits the step-down, it currently rechecks `is_leading_`, but does ",
+          "deep_note": "⚠️ 撞车排除：评论区已有 @huadeng408 接手"
+        }
+      ]
+    },
+    {
+      "rank": 132,
+      "repo": "microsoft/BitNet",
+      "url": "https://github.com/microsoft/BitNet",
+      "stars": 42913,
+      "language": "C++",
+      "org_group": "Microsoft",
+      "category": "推理引擎与分布式服务",
+      "open_issues": 222,
+      "open_prs_sampled": 60,
+      "recent_merged_count": 5,
+      "latest_merged_at": "2026-07-27",
+      "recent_external_merged": 5,
+      "contrib_policy": "open",
+      "candidates": [
+        {
+          "source_bucket": "recent",
+          "number": 688,
+          "title": "Official GGUF chat template differs from the model's trained format, so the model continues a new document instead of answering",
+          "url": "https://github.com/microsoft/BitNet/issues/688",
+          "updated_at": "2026-11-20",
+          "comments": 0,
+          "labels": [],
+          "pr_collision_hints": [],
+          "body_snippet": "## Summary\n\nThe chat template embedded in the official GGUF (`microsoft/BitNet-b1.58-2B-4T-gguf`, `ggml-model-i2_s.gguf`) does not match the chat format the model was trained with (the one in the HF repo's `tokenizer_config.json`). When the GGUF is used with `llama-cli -cnv` (which applies the embedded template), the model does not answer the user's question; it generates an unrelated new document/dialogue instead. Supplying the official format manually makes the same build answer correctly, so "
+        },
+        {
+          "source_bucket": "recent",
+          "number": 685,
+          "title": "Question on evaluation settings for Table 2 of the BitNet b1.58 2B4T report (IFEval metric, GSM8K)",
+          "url": "https://github.com/microsoft/BitNet/issues/685",
+          "updated_at": "2026-11-15",
+          "comments": 0,
+          "labels": [],
+          "pr_collision_hints": [],
+          "body_snippet": "Hi BitNet team,\n\nThank you for releasing BitNet b1.58 2B4T and the technical report. I recently ran an independent reproduction of Table 2 (BitNet b1.58 2B vs Qwen2.5-1.5B-Instruct in bf16, GPTQ-Int4 and AWQ) using lm-evaluation-harness. Most numbers reproduced closely: all nine Qwen numbers and BitNet's MMLU (53.01 vs 53.17) are within 1 point.\n\nTwo BitNet results differ, and I would be grateful for any clarification on the settings used:\n\n1. IFEval metric\n   With lm-eval, BitNet scores 64.51 ("
+        },
+        {
+          "source_bucket": "recent",
+          "number": 622,
+          "title": "Regression: Falcon-E models cannot be loaded — \"unknown pre-tokenizer type: 'falcon_e'\" (support added in #268 was lost in the llama.cpp submodule update)",
+          "url": "https://github.com/microsoft/BitNet/issues/622",
+          "updated_at": "2026-10-13",
+          "comments": 1,
+          "labels": [],
+          "pr_collision_hints": [],
+          "body_snippet": "### Summary\n\nThe Falcon-E family is listed as supported in the README and in `setup_env.py` (`tiiuae/Falcon-E-1B/3B-Instruct`, `-Base`), but no Falcon-E GGUF can be loaded with the current tree: the vocabulary loader rejects the `falcon_e` pre-tokenizer. This affects both the official GGUF published by TII and any GGUF freshly converted with this repo's converter, which still emits `tokenizer.ggml.pre = \"falcon_e\"`.\n\n### Environment\n\n- `microsoft/BitNet` at `0b341e5` (current `main`), submodule ",
+          "deep_note": "⚠️ 撞车排除：评论区已有 PR #642 修复"
+        },
+        {
+          "source_bucket": "recent",
+          "number": 578,
+          "title": "deosnt compile and run out of the box",
+          "url": "https://github.com/microsoft/BitNet/issues/578",
+          "updated_at": "2026-10-13",
+          "comments": 1,
+          "labels": [],
+          "pr_collision_hints": [],
+          "body_snippet": "in BitNet\\src\\ggml-bitnet-mad.cpp in line 811 add const before it so it becomes: const int8_t * y_col = y + col * by;\nalso in the BitNet\\3rdparty\\llama.cpp\\common\\log.h file add #include <chrono> at the very top\n\ndoing this , the code will compile when following the offical instructions."
+        },
+        {
+          "source_bucket": "recent",
+          "number": 700,
+          "title": "[x86 macOS] i2_s embedding GGUFs: constant, prompt-independent hidden states beyond ~32 tokens (both 0.6B and 270M; AVX2 and no-AVX2 builds) — last-token pooling collapses",
+          "url": "https://github.com/microsoft/BitNet/issues/700",
+          "updated_at": "2026-12-20",
+          "comments": 0,
+          "labels": [],
+          "pr_collision_hints": [
+            "PR#695(embedding,last)",
+            "PR#693(i2_s,macos)",
+            "PR#662(token,tokens)",
+            "PR#659(last,pooling,token)",
+            "PR#635(i2_s,macos)"
+          ],
+          "body_snippet": "## Summary\n\nOn **x86-64 macOS (Intel)**, inference with the two official BitNet embedding GGUFs (`bitnet-embedding-0.6b` and `bitnet-embedding-270m`) is degenerate for prompts longer than ~32 tokens:\n\n- With last-token pooling (`qwen3.pooling_type=3` / `--pooling last`), **every document longer than ~35 tokens produces the same constant embedding vector, regardless of content**.\n- With `--pooling none` (per-token embeddings), hidden states repeat exactly whenever the **token ID repeats** (e.g. f"
+        },
+        {
+          "source_bucket": "recent",
+          "number": 690,
+          "title": "Independent reconstruction and validation of the BitNet b1.58 2B4T I2_S GGUF",
+          "url": "https://github.com/microsoft/BitNet/issues/690",
+          "updated_at": "2026-11-22",
+          "comments": 0,
+          "labels": [],
+          "pr_collision_hints": [
+            "PR#695(bitnet,gguf)",
+            "PR#683(bitnet,i2_s)",
+            "PR#620(gguf,i2_s)"
+          ],
+          "body_snippet": "# Independent reconstruction and validation of the BitNet b1.58 2B4T I2_S GGUF\n\n## Purpose\n\nThis report documents an independent investigation of the Microsoft BitNet b1.58 2B4T model, concentrating on the relationship between the Hugging Face checkpoint, its packed ternary weights, the I2_S representation in GGUF, and the behavior of the resulting model during CPU inference.\n\nThe investigation involved inspecting the checkpoint and GGUF data, examining the conversion implementation, reconstruct"
+        },
+        {
+          "source_bucket": "recent",
+          "number": 684,
+          "title": "Official BitNet-b1.58-2B-4T GGUF has no `tokenizer.ggml.pre`: llama.cpp falls back to the `default` pre-tokenizer and tokenizes differently from the official tokenizer",
+          "url": "https://github.com/microsoft/BitNet/issues/684",
+          "updated_at": "2026-11-04",
+          "comments": 0,
+          "labels": [],
+          "pr_collision_hints": [
+            "PR#695(bitnet,default,gguf)",
+            "PR#659(bitnet,default)"
+          ],
+          "body_snippet": "**Summary**\n\nThe official GGUF `microsoft/bitnet-b1.58-2B-4T-gguf` (`ggml-model-i2_s.gguf`, HF revision `a1f2f1c`, still the current one) has no `tokenizer.ggml.pre` key. When it loads, llama.cpp falls back to the `default` pre-tokenizer and logs:\n\n```\nmissing pre-tokenizer type, using: 'default'\nGENERATION QUALITY WILL BE DEGRADED!\n```\n\nThe model uses the LLaMA 3 tokenizer, which needs the `llama-bpe` pre-tokenizer. With `default`, numbers, `$` and contractions are split differently from the of"
+        },
+        {
+          "source_bucket": "recent",
+          "number": 682,
+          "title": "arm64 build broken on main: i2_s sources never wired into CMake; after source fixes llama-cli hangs/SIGSEGV with official i2_s gguf",
+          "url": "https://github.com/microsoft/BitNet/issues/682",
+          "updated_at": "2026-11-01",
+          "comments": 2,
+          "labels": [],
+          "pr_collision_hints": [
+            "PR#693(ref)",
+            "PR#693(ref)",
+            "PR#692(ref)",
+            "PR#693(arm64,i2_s)",
+            "PR#692(i2_s,llama)"
+          ],
+          "body_snippet": "### Environment\n- macOS 15 (arm64, Apple M-series), Apple clang 21.0.0, CMake 4.4.5, Python 3.12.15\n- Repo state: current `main` (cloned 2026-10-31, `--recursive`)\n- Command: `.venv/bin/python setup_env.py -md models/BitNet-b1.58-2B-4T -q i2_s`\n\n### Repro\n\n**Step 1 — build fails at link (arm64):**\n\n`src/CMakeLists.txt` is currently a 10-line stub that sets variables and calls\n`include_directories` but defines **no CMake target**, so `src/ggml-bitnet-mad.cpp`\n(which defines `quantize_i2_s`) and `"
+        },
+        {
+          "source_bucket": "recent",
+          "number": 602,
+          "title": "bitnet-b1.58-2B-4T runs FFN with SiLU instead of relu2 - wrong logits on every backend",
+          "url": "https://github.com/microsoft/BitNet/issues/602",
+          "updated_at": "2026-11-19",
+          "comments": 4,
+          "labels": [],
+          "pr_collision_hints": [
+            "PR#642(ref)",
+            "PR#642(ref)",
+            "PR#633(ref)",
+            "PR#633(ref)",
+            "PR#633(ref)"
+          ],
+          "body_snippet": "# bitnet-b1.58-2B-4T runs the FFN with SiLU instead of relu² — wrong logits on every backend\n\n## Summary\n\nThe official `microsoft/bitnet-b1.58-2B-4T` model declares `\"hidden_act\": \"relu2\"` in its `config.json`, but the BitNet.cpp runtime never reads it: the FFN graph is built with a hardcoded `LLM_FFN_SILU`. The model therefore runs with the wrong activation function on **every** backend (CPU and GPU), producing wrong-but-finite output — the same failure class as #586.\n\n## Root cause\n\n- `src/mod"
+        },
+        {
+          "source_bucket": "recent",
+          "number": 601,
+          "title": "i2_s SIGSEGVs at n_ubatch >= 32: BLAS backend dequantises by a row stride 4x the real packed row",
+          "url": "https://github.com/microsoft/BitNet/issues/601",
+          "updated_at": "2026-11-25",
+          "comments": 4,
+          "labels": [],
+          "pr_collision_hints": [
+            "PR#635(backend,i2_s)",
+            "PR#623(i2_s,real)"
+          ],
+          "body_snippet": "## Summary\n\nAny i2_s model SIGSEGVs during prompt processing as soon as `n_ubatch >= 32`, on any build that links a BLAS backend — which is the default on macOS via Accelerate. Single-token generation is unaffected, which is why this doesn't show up in `tg` benchmarks.\n\n## Repro\n\nBitNet-b1.58-2B, i2_s:\n\n```\nllama-bench -m ggml-model-i2_s.gguf -ngl 0 -p 64 -ub 32   # SIGSEGV\nllama-bench -m ggml-model-i2_s.gguf -ngl 0 -p 64 -ub 16   # fine\n```\n\nThe threshold is exactly `min_batch = 32` in `ggml_ba"
+        },
+        {
+          "source_bucket": "recent",
+          "number": 598,
+          "title": "I2_S produces incorrect output on aarch64",
+          "url": "https://github.com/microsoft/BitNet/issues/598",
+          "updated_at": "2026-11-29",
+          "comments": 6,
+          "labels": [],
+          "pr_collision_hints": [
+            "PR#620(i2_s,output)"
+          ],
+          "body_snippet": "I2_S inference is broken on aarch64. The model loads and runs, but output is nonsense — it does not crash, so it looks like a bad model rather than a broken kernel.\n\nOn an Orange Pi 5 Plus (RK3588, Debian 12, GCC 12.2) with `microsoft/BitNet-b1.58-2B-4T`'s official `ggml-model-i2_s.gguf`:\n\n```\n$ llama-cli -m ggml-model-i2_s.gguf -p \"The capital of France is\" -n 12 --temp 0\n> The capital of France is  ????????????????\n[ Prompt: 0.7 t/s | Generation: 0.7 t/s ]\n```\n\nThe same file on x86-64 gives `T"
+        },
+        {
+          "source_bucket": "recent",
+          "number": 680,
+          "title": "ggml-model-i2_s.gguf 格式判断",
+          "url": "https://github.com/microsoft/BitNet/issues/680",
+          "updated_at": "2026-11-03",
+          "comments": 8,
+          "labels": [],
+          "pr_collision_hints": [
+            "PR#620(gguf,i2_s)"
+          ],
+          "body_snippet": "怎样才能准确判断其他模型文件与ggml-model-i2_s.gguf的格式一致？"
+        }
+      ]
+    },
+    {
+      "rank": 133,
+      "repo": "modular/modular",
+      "url": "https://github.com/modular/modular",
+      "stars": 30308,
+      "language": "Mojo",
+      "org_group": "Modular",
+      "category": "推理引擎与分布式服务",
+      "open_issues": 1054,
+      "open_prs_sampled": 60,
+      "recent_merged_count": 12,
+      "latest_merged_at": "2026-12-18",
+      "recent_external_merged": 12,
+      "contrib_policy": "open",
+      "candidates": [
+        {
+          "source_bucket": "good_first_issue",
+          "number": 7735,
+          "title": "[BUG]: GPU matmul returns zero rows for large M because the masked tile copy bound is int32",
+          "url": "https://github.com/modular/modular/issues/7735",
+          "updated_at": "2026-12-15",
+          "comments": 0,
+          "labels": [
+            "good first issue",
+            "bug_feature_triaged"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "## Problem\n\nThe masked tile copies in `max/kernels/src/layout/tile_io.mojo` compute their bound as `valid_rows * row_stride - fragment_offset` in the fragment's linear index type. That type is `int32` when the fragment layout is static and small. The caller passes the valid-row count of the whole matrix, not of one tile, so for a large matrix the product wraps to a negative number. The copy then zero-fills the whole tile and reports no error.\n\nIn the GPU matmul this shows up as zero rows at the ",
+          "deep_note": "✅ 零撞车｜good first issue，0 评论 / 0 相关 Open PR；`max/kernels/src/layout/tile_io.mojo` int32 溢出边界清晰"
+        },
+        {
+          "source_bucket": "good_first_issue",
+          "number": 7629,
+          "title": "[BUG] round() with a negative ndigits floors integers",
+          "url": "https://github.com/modular/modular/issues/7629",
+          "updated_at": "2026-11-17",
+          "comments": 0,
+          "labels": [
+            "good first issue",
+            "Team: Mojo Libraries",
+            "bug_feature_triaged"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "### Bug description\n\n#### Actual behavior\n\n`round(x, ndigits)` with a negative `ndigits` on an integer floors instead of rounding to the nearest multiple of `10**-ndigits`:\n\n```mojo\nprint(round(1251, -2), round(-1234, -2), round(1350, -2))\n# 1200 -1300 1300\n```\n\n#### Expected behavior\n\n`1300 -1200 1400`, as the docstring says (nearest, ties to even) and as Python gives.\n\n### Steps to reproduce\n\nRun the snippet above with `mojo run`. Every integer dtype is affected, including `Int`. The integer b",
+          "deep_note": "⚠️ 撞车排除：Open PR #7259（round integers to nearest for negative ndigits）"
+        },
+        {
+          "source_bucket": "good_first_issue",
+          "number": 7036,
+          "title": "[BUG] removed legacy __moveinit__/__copyinit__ spellings still accepted in imported modules, rejected (with confusing errors) as entry file",
+          "url": "https://github.com/modular/modular/issues/7036",
+          "updated_at": "2026-11-17",
+          "comments": 1,
+          "labels": [
+            "bug",
+            "good first issue",
+            "help wanted",
+            "Team: Mojo Compiler",
+            "accepted",
+            "compiler: frontend",
+            "symptom: bad-diagnostic",
+            "repro: confirmed"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "> Edited after re-verification: the inconsistency I reported is real and reproduces on 1.0.0 stable, but I had misdiagnosed what it is about. It is not the `owned` keyword; it is the removal of the legacy `__moveinit__`/`__copyinit__` spellings being enforced only for the entry file. Corrected below; original text is in the edit history.\n\n### Actual behavior\n`__moveinit__` (and `__copyinit__`) were deprecated in 0.26.2 in favor of unified `__init__`, and 1.0.0b1's release notes say the legacy na"
+        },
+        {
+          "source_bucket": "good_first_issue",
+          "number": 7682,
+          "title": "[BUG]: Error message about `fn` not contextual",
+          "url": "https://github.com/modular/modular/issues/7682",
+          "updated_at": "2026-11-26",
+          "comments": 2,
+          "labels": [
+            "bug",
+            "good first issue",
+            "help wanted",
+            "mojo",
+            "Team: Mojo Compiler",
+            "accepted",
+            "compiler: frontend",
+            "symptom: bad-diagnostic",
+            "repro: confirmed"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "### Bug description\nPreviously I know Mojo used `fn` to define functions and it has been depreciated replaced with `def`. There is an issue when using the word `fn` as a variable\n\n### Actual behavior\n<!-- Add a clear and concise description of what actually happened. -->\nError is being reported in the wrong context\n\n```\nvar fn = some_function_returning_a_function()\n```\nError: `'fn' has been removed; use 'def' instead`\n\n\n### Expected behavior\n<!-- Add a clear and concise description of what you e"
+        },
+        {
+          "source_bucket": "good_first_issue",
+          "number": 6941,
+          "title": "[BUG] mojo run aborts with opaque tcmalloc error when virtual memory is limited — request graceful degradation instead of crash",
+          "url": "https://github.com/modular/modular/issues/6941",
+          "updated_at": "2026-11-20",
+          "comments": 2,
+          "labels": [
+            "bug",
+            "good first issue",
+            "help wanted",
+            "Team: Mojo Compiler",
+            "symptom: bad-diagnostic",
+            "repro: confirmed",
+            "symptom: crash",
+            "autofix",
+            "autofix-skipped",
+            "autofix-needs-design"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "### Bug description\n\n#### Summary\n\nWhen the process virtual-memory limit (`ulimit -v`) is set below Mojo's address-space\nneeds, `mojo run` **aborts** with an opaque, non-actionable tcmalloc error instead of a\nclear compiler/runtime message. The documented minimum for Mojo development is 8 GiB RAM\n(mojolang.org/docs/requirements/), so the crash itself is a below-minimum condition — but\nthe failure mode (hard abort, confusing output, no guidance) is a separate problem from the\naddress-space reserv"
+        },
+        {
+          "source_bucket": "good_first_issue",
+          "number": 6923,
+          "title": "GPU kernel: heap allocation inside a kernel silently loses the kernel's writes (no error, no warning)",
+          "url": "https://github.com/modular/modular/issues/6923",
+          "updated_at": "2026-11-24",
+          "comments": 3,
+          "labels": [
+            "bug",
+            "good first issue",
+            "help wanted",
+            "mojo",
+            "Team: Mojo Compiler",
+            "metal"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "## Summary\n\nAllocating a heap container (e.g. `List[Int32]`) inside a Metal GPU kernel compiles cleanly, launches, and silently produces wrong results — the kernel's writes never land. No compile error, no runtime error, no warning.\n\nFound while porting the Q3_K dequant path: bit-exact CPU reference, GPU kernel returned wrong values for every row, and the only difference was a 16-element `List` used to hold reassembled scales.\n\n## Minimal reproducer (Mojo 1.0.0, MAX 26.5.0, Apple M4 Pro, macOS 2"
+        },
+        {
+          "source_bucket": "good_first_issue",
+          "number": 7057,
+          "title": "[BUG] mojo build executables ignore SIGINT/SIGQUIT (no Python involved; mojo run is unaffected)",
+          "url": "https://github.com/modular/modular/issues/7057",
+          "updated_at": "2026-12-19",
+          "comments": 4,
+          "labels": [
+            "bug",
+            "good first issue",
+            "help wanted",
+            "Team: Mojo Compiler",
+            "symptom: bad-diagnostic",
+            "repro: confirmed"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "### Actual behavior\nAn executable produced by `mojo build` does not terminate on SIGINT (Ctrl+C). It also doesn't respond correctly to SIGQUIT (crashes into `libKGENCompilerRTShared`'s own crash-report/stack-dump handler and then keeps running instead of terminating). SIGTERM does work correctly.\n\nThis happens with a completely plain program that imports nothing at all — Python interop is **not** involved (I initially suspected embedding CPython was the cause since that's how I first hit this, b"
+        },
+        {
+          "source_bucket": "help_wanted",
+          "number": 7058,
+          "title": "[BUG] LLDB expression evaluation does nothing",
+          "url": "https://github.com/modular/modular/issues/7058",
+          "updated_at": "2026-11-20",
+          "comments": 1,
+          "labels": [
+            "bug",
+            "help wanted",
+            "mojo",
+            "Team: Mojo Compiler",
+            "bug_feature_triaged",
+            "autofix",
+            "autofix-skipped",
+            "autofix-needs-design"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "### Bug description\n\nGiven simple program:\n```\ndef add(lhs: Int, rhs: Int) -> Int:\n    var result = lhs + rhs\n    return result\n\n\ndef main():\n    var lhs = 20\n    var rhs = 22\n    var answer = add(lhs, rhs)\n    print(\"answer:\", answer)  # Set a breakpoint on this line.\n```\n\n### Actual behavior\n\nIt may be reproduced differently. This is source code version:\n```\n$ pixi run mojo debug \\\n>     -O0 \\\n>     --debug-level=full \\\n>     -X -o \\\n>     -X 'log enable lldb expr -v -f mojo-lldb.log' \\\n>     "
+        },
+        {
+          "source_bucket": "help_wanted",
+          "number": 5204,
+          "title": "[BUG] Incorrect outputs for RDNA arch names",
+          "url": "https://github.com/modular/modular/issues/5204",
+          "updated_at": "2026-12-01",
+          "comments": 1,
+          "labels": [
+            "bug",
+            "help wanted",
+            "mojo",
+            "modular-repo",
+            "autofix",
+            "autofix-skipped",
+            "autofix-not-reproducible"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "### Bug description\n\n### Actual behavior\nOn the following platforms, `host.DeviceContext.arch_name()` returns a malformed string:\n\n`@��ny` for gfx1151 (Strix Halo) with ROCm 7.0.0.70000-17~24.04 on Ubuntu 24.04 with kernel 6.14.0-27-generic\n`@�Dx` for gfx1036 (Raphael) with ROCm 6.3.1 on Fedora 42 with Kernel 6.15.9-201.fc42.x86_64 on Mojo 25.6.0.dev2025082105\n\nBoth with Mojo 25.6.0.dev2025082105 (cc3b818d)\n\n### Expected behavior\nI expect gfx1151 and gfx1036 respectively \n\n### Steps to reproduce"
+        },
+        {
+          "source_bucket": "help_wanted",
+          "number": 6542,
+          "title": "[BUG] Functions cannot resolve parameter to default when using parameter on an `Optional` type",
+          "url": "https://github.com/modular/modular/issues/6542",
+          "updated_at": "2026-11-24",
+          "comments": 2,
+          "labels": [
+            "bug",
+            "help wanted",
+            "mojo",
+            "Team: Mojo Compiler",
+            "bug_feature_triaged",
+            "auto_priority_triaged",
+            "mojo: origins"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "### Bug description\n\n### Actual behavior\nI get the error \"invalid call to 'print_cstr': value passed to 'cstr' cannot be converted from 'None' to 'Optional[CStringSlice[cstr_origin]]', it depends on an unresolved parameter 'cstr_origin._mlir_origin'\" when trying the failing examples listed below.\n\n### Expected behavior\nI'd expect the inclusion of a default parameter value (`cstr_origin: ImmutOrigin=ImmutExternalOrigin`) to make the first example work. There should be enough information present f"
+        },
+        {
+          "source_bucket": "help_wanted",
+          "number": 7667,
+          "title": "[BUG] Chained comparison `a <= b < c` requires the middle operand to be `ImplicitlyCopyable`; equivalent split form does not",
+          "url": "https://github.com/modular/modular/issues/7667",
+          "updated_at": "2026-11-27",
+          "comments": 3,
+          "labels": [
+            "bug",
+            "help wanted",
+            "Team: Mojo Compiler",
+            "accepted",
+            "compiler: frontend",
+            "symptom: rejects-valid",
+            "repro: confirmed"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "### Actual behavior\n\nIn generic code, a chained comparison whose middle operand has a generic type that is `Comparable & Copyable & Deinitable` (but not `ImplicitlyCopyable`) fails to compile:\n\n```mojo\ndef gcontains[T: Comparable & Copyable & Deinitable](low: T, item: T, high: T) -> Bool:\n    return low <= item < high   # <-- error here\n```\n\n```\nerror: value of type 'T' cannot be implicitly copied, it does not conform to 'ImplicitlyCopyable'\n    return low <= item < high\n                  ^~~~\nn"
+        },
+        {
+          "source_bucket": "help_wanted",
+          "number": 2961,
+          "title": "[Feature Request] Implement `os.path.abspath`",
+          "url": "https://github.com/modular/modular/issues/2961",
+          "updated_at": "2026-11-19",
+          "comments": 3,
+          "labels": [
+            "enhancement",
+            "help wanted",
+            "mojo",
+            "mojo-repo"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "### Review Mojo's priorities\n\n- [X] I have read the [roadmap and priorities](https://docs.modular.com/mojo/roadmap.html#overall-priorities) and I believe this request falls within the priorities.\n\n### What is your request?\n\nImplement `abspath` in the `os.path` module\n\n### What is your motivation for this change?\n\nThis is a really useful function that is still missing in the standard library\n\n### Any other details?\n\n_No response_"
+        }
+      ]
+    },
+    {
+      "rank": 134,
+      "repo": "ml-explore/mlx",
+      "url": "https://github.com/ml-explore/mlx",
+      "stars": 29565,
+      "language": "C++",
+      "org_group": "Apple / MLX",
+      "category": "GPU 算子与底层系统",
+      "open_issues": 74,
+      "open_prs_sampled": 34,
+      "recent_merged_count": 17,
+      "latest_merged_at": "2026-12-20",
+      "recent_external_merged": 15,
+      "contrib_policy": "open",
+      "candidates": [
+        {
+          "source_bucket": "bug",
+          "number": 2735,
+          "title": "[BUG] CUDA conv test hangs on B200",
+          "url": "https://github.com/ml-explore/mlx/issues/2735",
+          "updated_at": "2025-11-13",
+          "comments": 0,
+          "labels": [
+            "bug",
+            "cuda"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "```\npython python/tests/test_conv.py TestConv.test_torch_conv_2D\n```\n\nIt hangs in one of the grouped conv tests.\n\n"
+        },
+        {
+          "source_bucket": "bug",
+          "number": 3583,
+          "title": "[BUG] crash on qr followed by diag",
+          "url": "https://github.com/ml-explore/mlx/issues/3583",
+          "updated_at": "2026-05-24",
+          "comments": 1,
+          "labels": [
+            "bug"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "**Describe the bug**\n\nmlx crashes on my M2 Macbook Air with the following code:\n\n```python\nimport mlx.core as mx\n\nx = mx.random.normal((10000, 10000))\nq, r = mx.linalg.qr(x, stream=mx.cpu)\nmx.eval(mx.diag(r))\n```\n\ngiving\n\n```\nlibc++abi: terminating due to uncaught exception of type std::runtime_error: [METAL] Command buffer execution failed: Caused GPU Timeout Error (00000002:kIOGPUCommandBufferCallbackErrorTimeout)\n```\n\nThe following variant does not crash:\n\n```python\nimport mlx.core as mx\n\nx ="
+        },
+        {
+          "source_bucket": "bug",
+          "number": 3876,
+          "title": "[CUDA] distributed all_sum barrier hangs in cu::AtomicEvent::wait on Blackwell (sm_121/sm_110) during warmup — ring sockets healthy",
+          "url": "https://github.com/ml-explore/mlx/issues/3876",
+          "updated_at": "2026-08-03",
+          "comments": 3,
+          "labels": [
+            "bug",
+            "cuda",
+            "distributed"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "## Summary\n\nOn a 5-node pipeline-parallel ring that mixes Apple Metal nodes with **Blackwell CUDA** nodes (NVIDIA GB10 `sm_121` and Jetson Thor Tegra `sm_110`), the `mx.distributed.all_sum`-based barrier hangs **deterministically** during warmup. All ranks freeze; the CUDA ranks busy-poll forever in `mlx::core::cu::AtomicEvent::wait` on a CUDA event that is never signaled.\n\nThis is **distinct from #3862**: there the theory was a dead ring `SocketThread` after a transient TCP reset. Here the **ri"
+        },
+        {
+          "source_bucket": "bug",
+          "number": 3297,
+          "title": "Metal shader pipeline states not released when compiled functions are erased",
+          "url": "https://github.com/ml-explore/mlx/issues/3297",
+          "updated_at": "2026-12-07",
+          "comments": 3,
+          "labels": [
+            "bug"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "When a compiled function is removed from `CompilerCache` (via `compile_erase` or `compile_clear_cache`), the associated Metal shader libraries and pipeline states in `Device::library_kernels_` are not released. They persist until process exit.\n\n`Device::clear_library()` exists but is never called from the compile cache cleanup path.\n\nFound while investigating Metal resource accumulation in a long-running process that creates and discards compiled functions over time."
+        },
+        {
+          "source_bucket": "bug",
+          "number": 4700,
+          "title": "[BUG] [CUDA] Illegal `__global__` write in `copy_s` under CUDA graphs on consumer Blackwell (sm_120) → corrupted output",
+          "url": "https://github.com/ml-explore/mlx/issues/4700",
+          "updated_at": "2026-11-19",
+          "comments": 4,
+          "labels": [
+            "bug",
+            "cuda"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "## Summary\nOn an RTX 5070 Ti Laptop (Blackwell, `sm_120`, cc 12.0), MLX's CUDA backend\nintermittently produces corrupted LLM output (fluent but off-task, runaway to\nmax tokens). `compute-sanitizer memcheck` pinpoints an out-of-bounds /\nwrite-before-allocation in the scalar-broadcast copy kernel `copy_s`, launched\nfrom a CUDA graph. The identical build is correct on RTX 3090 Ti (Ampere,\n`sm_86`).\n\n## Environment\n- GPU: NVIDIA GeForce RTX 5070 Ti Laptop (sm_120, cc 12.0); driver 595.79; CUDA 13.x\n"
+        },
+        {
+          "source_bucket": "bug",
+          "number": 4379,
+          "title": "[BUG] mx.var / mx.std wrong for offset data",
+          "url": "https://github.com/ml-explore/mlx/issues/4379",
+          "updated_at": "2026-10-10",
+          "comments": 5,
+          "labels": [
+            "bug",
+            "low priority"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "☑️ I understand it is strictly prohibited to use AI to write issues.\n\n**Describe the bug**\nFor data with a large mean relative to its spread, MLX variance is wrong by hundreds of percent while NumPy is exact:\n\n```\nx = 1e6 + 10 * noise      (10,000 float32 samples, true var = 100)\nmx.var(x)   = 589.69      (+489%)\nnp.var(x)   = 97.53\nmx.std(x)   = 24.28       (want ~10)\nmx.mean(x)  off by ~22    (mean = 1e6, rel err 2e-5)\n```\n\n**To Reproduce**\n\nInclude code snippet\n```python\nimport mlx.core as mx"
+        },
+        {
+          "source_bucket": "bug",
+          "number": 3149,
+          "title": "[BUG] JACCL RDMA consecutive send/recv point-to-point with different shape produces wrong data or hangs.",
+          "url": "https://github.com/ml-explore/mlx/issues/3149",
+          "updated_at": "2026-09-05",
+          "comments": 5,
+          "labels": [
+            "bug",
+            "distributed"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "**Describe the bug**\nConsecutive `send`/`recv` point-to-point calls between two nodes with different shapes fail on the JACCL backend. Either I get wrong data sent/received or hang my system. It seems that adding an `all_sum` barrier before the send/recv fixes it. Ring backend always works fine with the same complex sequences of communications.\n\n**To Reproduce**\nI put in a  repo the detailed  setup instructions on my system, using conda and the mlx config setup. I added all the hostfiles generat"
+        },
+        {
+          "source_bucket": "bug",
+          "number": 3047,
+          "title": "[BUG] [CPU] Some ops fallback to fp32 implementation even fro fp64",
+          "url": "https://github.com/ml-explore/mlx/issues/3047",
+          "updated_at": "2026-08-16",
+          "comments": 5,
+          "labels": [
+            "bug",
+            "low priority"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "Some ops (exp, sin, cos, erf, erfinv) use the fp32 approximation for double and are hence not so accurate for double precision. Would be good to have specializations of these for double as well.",
+          "deep_note": "⚠️ 暂缓：维护者明确正在迁移到 highway，暂不收非关键 simd 改动"
+        },
+        {
+          "source_bucket": "bug",
+          "number": 2118,
+          "title": "[BUG] crash while using new_stream",
+          "url": "https://github.com/ml-explore/mlx/issues/2118",
+          "updated_at": "2026-07-25",
+          "comments": 5,
+          "labels": [
+            "bug"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "**Describe the bug**\n\ncrash while using new_stream -- I was trying to replicate something from the swift side and I can see the same error there.\n\n**To Reproduce**\n\nInclude code snippet\n```python\nimport mlx.core as mx\n\ni = 0\nwhile True:\n\tprint(i)\n\n\ts = mx.new_stream(mx.gpu)\n\tx = mx.random.uniform(shape=[10, 10]).sum(stream=s)\n\t_ = x.item()\n\n\ti += 1\n```\n\n```\n...\n607\n608\n609\nlibc++abi: terminating due to uncaught exception of type std::runtime_error: [METAL] Command buffer execution failed: Intern"
+        },
+        {
+          "source_bucket": "bug",
+          "number": 1963,
+          "title": "[BUG] Neural network got ~65% slower since MLX v0.23.1",
+          "url": "https://github.com/ml-explore/mlx/issues/1963",
+          "updated_at": "2026-03-18",
+          "comments": 6,
+          "labels": [
+            "bug",
+            "performance"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "**Describe the bug**\nWe have a neural network that we want to release for inference. The latest version of mlx is slower than the previous ones by around 15% on our whole model. https://github.com/ml-explore/mlx/pull/1950 was a first fix, but we have still a slowdown. I attempted again to reduce the network to track down the root cause. I arrived to a minimal reproducible example which shows the slowdown starting in 0.23.1.\n\n**To Reproduce**\n\nInclude code snippet\n```python\n# /// script\n# require"
+        },
+        {
+          "source_bucket": "bug",
+          "number": 3267,
+          "title": "[BUG] Metal GPU watchdog kills LoRA training when display is active",
+          "url": "https://github.com/ml-explore/mlx/issues/3267",
+          "updated_at": "2026-06-27",
+          "comments": 9,
+          "labels": [
+            "bug",
+            "wontfix"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "**Describe the bug**\n\nLoRA fine-tuning crashes with `kIOGPUCommandBufferCallbackErrorImpactingInteractivity` when the laptop display is active. The macOS Metal GPU watchdog kills the training process because GPU command buffers from MLX block WindowServer display compositing. The crash is 100% reproducible with the display on (4/4 runs across macOS 26.2 and 26.3.1) and 100% avoidable with the display off (closing the lid with `caffeinate -s` to prevent sleep, this eliminates WindowServer GPU com"
+        },
+        {
+          "source_bucket": "bug",
+          "number": 3186,
+          "title": "Kernel panic (IOGPUMemory.cpp:550) on M4 Max with large context prefill (~173K tokens)",
+          "url": "https://github.com/ml-explore/mlx/issues/3186",
+          "updated_at": "2026-08-28",
+          "comments": 9,
+          "labels": [
+            "bug"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "**Apple Feedback ID**: FB22091885\n\nThis issue has been filed with Apple and is cross-referenced here for the MLX community. A fix may come from either side.\n\nKernel panic in IOGPUMemory.cpp:550 triggered by large Metal GPU memory allocation during MLX inference on M4 Max.\n\n**PANIC STRING:**\n\"completeMemory() prepare count underflow\" @IOGPUMemory.cpp:550\n\n**SYSTEM:**\n- Hardware: Apple M4 Max (36GB unified memory)\n- macOS: 26.3 (25D125)\n- Kernel: Darwin 25.3.0 xnu-12377.81.4~5/RELEASE_ARM64_T6041\n"
+        }
+      ]
+    },
+    {
+      "rank": 135,
+      "repo": "jundot/omlx",
+      "url": "https://github.com/jundot/omlx",
+      "stars": 26047,
+      "language": "Python",
+      "org_group": "oMLX",
+      "category": "推理引擎与分布式服务",
+      "open_issues": 351,
+      "open_prs_sampled": 60,
+      "recent_merged_count": 12,
+      "latest_merged_at": "2026-12-21",
+      "recent_external_merged": 11,
+      "contrib_policy": "open",
+      "candidates": [
+        {
+          "source_bucket": "recent",
+          "number": 6760,
+          "title": "CUDA helper pairing stores EasyTier source IP instead of the helper's reachable address",
+          "url": "https://github.com/jundot/omlx/issues/6760",
+          "updated_at": "2026-12-21",
+          "comments": 0,
+          "labels": [],
+          "pr_collision_hints": [],
+          "body_snippet": "### oMLX version\n0.8.7\n\n### Install method\nmacOS app (DMG)\n\n### macOS version\n27.2.1\n\n### Mac chip and RAM\nApple M5 Max, 128 GB\n\n### Model\nDeepSeek-V4.1-Flash-1214-Uncensored (oQ2.7h-ngram-mtp quantization; about 499 GB source checkpoint)\n\n### What happened?\nI paired a Windows PC with an RTX 5060 Ti as a Prefill Accelerator, which can also serve as a CUDA helper for oQh search. The helper is on a different LAN subnet: its real reachable address is `192.168.0.111`, and the Mac can access it direc"
+        },
+        {
+          "source_bucket": "recent",
+          "number": 6750,
+          "title": "Mac app: show model alias in Ask AI model picker and panel",
+          "url": "https://github.com/jundot/omlx/issues/6750",
+          "updated_at": "2026-12-20",
+          "comments": 0,
+          "labels": [],
+          "pr_collision_hints": [],
+          "body_snippet": "## Summary\n\nFollow-up to discussion #6673. Model aliases work in the built-in web Chat (alias replaces the directory name), but the Mac app's **Ask AI** surfaces ignore them:\n\n1. The model dropdown in Ask AI settings shows the raw model id, not the alias.\n2. The model name shown at the bottom of the Ask AI hotkey panel is the raw id, not the alias.\n\n## Why it matters\n\nWhen two downloads of the same model family are distinguished only by alias (e.g. `mlx-qwen4` vs `unsloth-qwen4`), the Ask AI pic",
+          "deep_note": "✅ 零撞车｜0 评论 / 0 相关 Open PR（偏 macOS App UI）"
+        },
+        {
+          "source_bucket": "recent",
+          "number": 6747,
+          "title": "`Serving ID is not a stable identifier for a model — org prefix is dropped inconsistently, casing varies, and repo ID is not exposed as a field`",
+          "url": "https://github.com/jundot/omlx/issues/6747",
+          "updated_at": "2026-12-20",
+          "comments": 0,
+          "labels": [],
+          "pr_collision_hints": [],
+          "body_snippet": "\n## Summary\n\noMLX identifies served models by a \"serving ID\" that is derived from the HuggingFace repo ID, but the derivation is **inconsistent**: sometimes the `org/` prefix is kept (as a `--`-joined string), sometimes it is dropped entirely, and casing varies within the same model family. Meanwhile the actual repo ID is only available in a separate display field, not as a canonical identifier. This makes oMLX serving IDs unreliable for any external tooling that needs to map a served model back",
+          "deep_note": "✅ 零撞车｜0 评论 / 0 相关 Open PR；模型 serving ID 规范化与暴露 repo_id 字段，纯 Python 服务层可测"
+        },
+        {
+          "source_bucket": "recent",
+          "number": 4172,
+          "title": "Non-streaming /v1/chat/completions intermittently returns usage object with null/missing fields (0.7.0, qwen4_exp, long context)",
+          "url": "https://github.com/jundot/omlx/issues/4172",
+          "updated_at": "2026-12-20",
+          "comments": 2,
+          "labels": [
+            "stale"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "## Environment\n\n- **oMLX**: 0.7.0 (macOS app; `/openapi.json` reports `0.7.0`)\n- **Engines**: mlx-lm `0.31.4.dev132+g94cdcae13` (`94cdcae13b2`), mlx-vlm `0.7.1` (`ea79808ce1e9`), mlx-embeddings `0.1.0`, mlx-audio `0.4.8`\n- **Model**: `Jundot/Qwen3.8-Flash-Next-oQ4e-mtp` (`config_model_type: qwen4_exp`), settings from the omlx.ai benchmark recipe (`mtp_enabled: false`), `qwen4_gdn_decode_wide_proj: true`\n- **Hardware**: Mac Studio, 96 GB unified memory; `iogpu.wired_limit_mb` raised to ~85000 (83"
+        },
+        {
+          "source_bucket": "recent",
+          "number": 6759,
+          "title": "Qwen4-Exp: after late-join batch shrinks back to singleton (filter-to-singleton), batch=1 BatchQSAKVCache falls back to dense attention (4x slower) and churns +12.5GB Metal pool every ~30s",
+          "url": "https://github.com/jundot/omlx/issues/6759",
+          "updated_at": "2026-12-21",
+          "comments": 0,
+          "labels": [],
+          "pr_collision_hints": [
+            "PR#6709(batch,join,singleton)"
+          ],
+          "body_snippet": "### Environment\n\n- **oMLX version**: `0.8.7` (build `4352`, macOS `.app`)\n- **macOS**: `27.2.1` (`26B131`)\n- **Hardware**: Apple M1 Ultra, 64 GB Unified Memory\n- **Packages**: `mlx 0.32.5`, `mlx-lm 0.32.3.dev8+g0d4d3d04f`, `mlx-vlm 0.8.1`\n- **Model**: `Qwen4-35B-A3B-oQ6e-mtp` (`qwen4_exp`, `mtp_enabled=true`, `qwen4_ple_ssd_offload=true`, `activation_fp16_enabled=true`, `turboquant_kv_enabled=false`)\n- **Scheduler/Memory settings**: `max_concurrent_requests=2`, `memory_guard_custom_ceiling_gb=56"
+        },
+        {
+          "source_bucket": "recent",
+          "number": 6739,
+          "title": "Muse Glimmer / Muse Spark (`muse_glimmer`, `muse_spark`): `response_format` masks channel headers, disables reasoning, stalls streaming, and collapses `json_object` into `[0.0, ...]`",
+          "url": "https://github.com/jundot/omlx/issues/6739",
+          "updated_at": "2026-12-20",
+          "comments": 0,
+          "labels": [
+            "has-pr"
+          ],
+          "pr_collision_hints": [
+            "PR#6742(ref)",
+            "PR#6742(channel,muse_glimmer)"
+          ],
+          "body_snippet": "### oMLX version\n\n0.8.7\n\n### Install method\n\npip / from source\n\n### macOS version\n\n26.5.1\n\n### Mac chip and RAM\n\nApple M4 Max, 128 GB\n\n### Model\n\nReproduced live on two independent quantizations (`model_type: \"muse_glimmer\"`, `text_config.model_type: \"muse_glimmer_text\"`):\n\n- `avi0n/Muse-Glimmer-1.5-30B-oQ4e` (reproduction log below)\n- `netprojects/Muse-Glimmer-1.5-30B-MLX-4bit` (`QAD-INT4`)\n\nVerified identical `model_type: \"muse_glimmer\"` and byte-identical `chat_template.jinja` (`SHA-256: ea99"
+        },
+        {
+          "source_bucket": "recent",
+          "number": 6730,
+          "title": "Combined top-p/top-k filtering and Metal sampling drop tokens tied at the nucleus cutoff",
+          "url": "https://github.com/jundot/omlx/issues/6730",
+          "updated_at": "2026-12-20",
+          "comments": 0,
+          "labels": [
+            "has-pr"
+          ],
+          "pr_collision_hints": [
+            "PR#6731(ref)",
+            "PR#6731(combined,cutoff,metal)"
+          ],
+          "body_snippet": "### oMLX version\n\n0.8.7, also reproduced on main at ac72c2f80a8d4d4888c8d7765382e117b39c8361 (same sampling code)\n\n### Install method\n\npip / from source\n\n### macOS version\n\n27.3, MLX 0.32.5\n\n### Mac chip and RAM\n\nM4 Pro, 24 GiB\n\n### Model\n\nN/A. Synthetic log-probabilities reproduce this without a checkpoint.\n\n### What happened?\n\nWhile comparing BF16 candidate selection for Glimmer DFlash2 with oMLX, I saw equal candidate scores but different token IDs. That prompted a separate check of how oMLX "
+        },
+        {
+          "source_bucket": "recent",
+          "number": 6722,
+          "title": "/v1/responses ignores presence_penalty, frequency_penalty, min_p and xtc_* from the request",
+          "url": "https://github.com/jundot/omlx/issues/6722",
+          "updated_at": "2026-12-20",
+          "comments": 0,
+          "labels": [
+            "has-pr"
+          ],
+          "pr_collision_hints": [
+            "PR#6732(ref)",
+            "PR#6732(min_p,request,responses)"
+          ],
+          "body_snippet": "### oMLX version\n\n0.8.6rc2 (Homebrew). Also checked against the v0.8.7 tag and current `main`: the code path is unchanged there.\n\n### Install method\n\nHomebrew\n\n### macOS version\n\n27.3\n\n### Mac chip and RAM\n\nM5 Max, 36GB\n\n### Model\n\nQwen4-35B-A3B-4bit-text (not model-specific)\n\n### What happened?\n\n`POST /v1/responses` silently ignores `presence_penalty`, `frequency_penalty`, `min_p`, `xtc_probability` and `xtc_threshold` sent in the request body. The request is accepted (`ResponsesRequest` has `e"
+        },
+        {
+          "source_bucket": "recent",
+          "number": 4742,
+          "title": "Cluster wizard can't place an enrolled CUDA worker: planNodes()/deploymentHosts() only include Macs",
+          "url": "https://github.com/jundot/omlx/issues/4742",
+          "updated_at": "2026-12-20",
+          "comments": 1,
+          "labels": [
+            "stale"
+          ],
+          "pr_collision_hints": [
+            "PR#6703(cluster,only)"
+          ],
+          "body_snippet": "**Environment:** oMLX 0.7.1 app on a Mac mini M4 Pro (64 GB, macOS 27.0.1) as coordinator/rank 0, plus one DGX Spark (GB10, 128 GB unified memory, Ubuntu 24.04, kernel 7.0.0-1019-nvidia) enrolled through **Add a CUDA worker**. Worker venv: mlx 0.32.4 (mlx-cuda-13), mlx-lm 0.31.4.dev132+g94cdcae13, Python 3.12. Pipeline over the TCP Ring.\n\nThe 0.7.1 Cluster wizard can't place an enrolled CUDA worker. `cluster_v2.js` builds the plan request from `planNodes()` and `deploymentHosts()`, and both incl"
+        },
+        {
+          "source_bucket": "recent",
+          "number": 4740,
+          "title": "CUDA admission on DGX Spark/GB10 refuses launch while memory is page cache (\"can admit 2.4 GiB\")",
+          "url": "https://github.com/jundot/omlx/issues/4740",
+          "updated_at": "2026-12-20",
+          "comments": 1,
+          "labels": [
+            "stale"
+          ],
+          "pr_collision_hints": [
+            "PR#6708(cache,memory)"
+          ],
+          "body_snippet": "**Environment:** oMLX 0.7.1 app on a Mac mini M4 Pro (64 GB, macOS 27.0.1) as coordinator/rank 0, plus one DGX Spark (GB10, 128 GB unified memory, Ubuntu 24.04, kernel 7.0.0-1019-nvidia) enrolled through **Add a CUDA worker**. Worker venv: mlx 0.32.4 (mlx-cuda-13), mlx-lm 0.31.4.dev132+g94cdcae13, Python 3.12. Pipeline over the TCP Ring.\n\nRight after staging 29.5 GB of weights, activation was refused before any rank started:\n\n```text\nrank 1 (...) needs 28.2 GiB but can admit 2.4 GiB right now\n``"
+        },
+        {
+          "source_bucket": "recent",
+          "number": 5763,
+          "title": "Cache corruption under 4 concurrent ~140k-token sessions: batch offset off-by-one after boundary-snapshot restore re-prefills every request",
+          "url": "https://github.com/jundot/omlx/issues/5763",
+          "updated_at": "2026-12-21",
+          "comments": 4,
+          "labels": [],
+          "pr_collision_hints": [
+            "PR#6754(ref)",
+            "PR#6712(batch,cache)",
+            "PR#6709(batch,cache)",
+            "PR#6708(batch,cache)",
+            "PR#6684(cache,snapshot)"
+          ],
+          "body_snippet": "## Summary\n\nWith four concurrent chat-completion requests whose prompts are ~125k–142k tokens, one request fails with a cache-corruption error and the scheduler then **resets the batch and re-prefills every running request from scratch**. In our logs each re-prefill reserved +7.6 to +8.6 GB and took several minutes, three times over, for prompts that had been 96–99% prefix-cache-hits on the previous turn.\n\n```\n15:39 RuntimeError: Cache corruption not recoverable after retries:\n[broadcast_shapes]"
+        },
+        {
+          "source_bucket": "recent",
+          "number": 4599,
+          "title": "0.7.1rc1: Muse Glimmer + DFlash fails on the first request — \"backbone returned 4 captures for 5 requested layers\"",
+          "url": "https://github.com/jundot/omlx/issues/4599",
+          "updated_at": "2026-12-20",
+          "comments": 7,
+          "labels": [
+            "stale"
+          ],
+          "pr_collision_hints": [
+            "PR#6707(dflash,glimmer)"
+          ],
+          "body_snippet": "### oMLX version\n\nv0.7.1rc1 (app bundle). Same code on main at 328edc75. Worked on 0.7.0 (dflash-mlx path).\n\n### Install method\n\nApp bundle\n\n### macOS version\n\n27.0.1\n\n### Mac chip and RAM\n\nM4 Pro, 64GB\n\n### Model\n\nMuse-Glimmer-30B (oQ4e of `OS-Software/Muse-Glimmer-30B-Uncensored-Heretic`, `model_type: muse_glimmer`, 52 text layers) with the DFlash2 drafter `incoai/Muse-Glimmer-30B-DFlash2` (`target_layer_ids: [1, 13, 25, 37, 49]`).\n\n### What happened?\n\nWith DFlash enabled, the drafter loads, b"
+        }
+      ]
+    },
+    {
+      "rank": 136,
+      "repo": "antirez/ds4",
+      "url": "https://github.com/antirez/ds4",
+      "stars": 25091,
+      "language": "C",
+      "org_group": "antirez",
+      "category": "推理引擎与分布式服务",
+      "open_issues": 346,
+      "open_prs_sampled": 60,
+      "recent_merged_count": 6,
+      "latest_merged_at": "2026-12-08",
+      "recent_external_merged": 6,
+      "contrib_policy": "open",
+      "candidates": [
+        {
+          "source_bucket": "help_wanted",
+          "number": 80,
+          "title": "Feature request: Natural Language Level Speculative Decoding with heterogeneous Draft Models (e.g. Qwen 2B)",
+          "url": "https://github.com/antirez/ds4/issues/80",
+          "updated_at": "2026-05-11",
+          "comments": 2,
+          "labels": [
+            "help wanted",
+            "would-skip-this",
+            "speed"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "Currently, speculative decoding in many implementations relies on using a lower-quantized version of the same model (e.g., a Q2 draft for a Q4 target). However, in practice, the decoding speed of a Q2 model is often too close to the Q4 version because the process is heavily bound by memory bandwidth. This results in marginal performance gains that don't justify the overhead.\n\nTo achieve a significant speedup, we need a wider gap between the Draft and Target models' inference speeds. Using a high"
+        },
+        {
+          "source_bucket": "recent",
+          "number": 783,
+          "title": "Non-thinking streaming output broken after commit fe2d3b0",
+          "url": "https://github.com/antirez/ds4/issues/783",
+          "updated_at": "2026-12-19",
+          "comments": 4,
+          "labels": [],
+          "pr_collision_hints": [],
+          "body_snippet": "Commit fe2d3b0 prevents streaming responses from working correctly for non-thinking content in frontends (e.g. Open WebUI) where native tool calling is the default. Found the commit using git bisect.\n\nThe end result is that instead of being able to see and start reading the response right away, nothing at all appears after reasoning is done until the final token completes. For longer responses this can introduce extremely long gaps where the output is blank and feels highly delayed.\n\nFor common ",
+          "deep_note": "⚠️ 撞车排除：评论区与 #787 / #1084 / #1099 关联补丁"
+        },
+        {
+          "source_bucket": "recent",
+          "number": 1474,
+          "title": "Mistral 5: #1435 quad prefill kernel reads F16 K/V cache as float when combined with #1443 (NaN logits after long MTP decodes)",
+          "url": "https://github.com/antirez/ds4/issues/1474",
+          "updated_at": "2026-12-20",
+          "comments": 1,
+          "labels": [],
+          "pr_collision_hints": [
+            "PR#1475(ref)",
+            "PR#1475(ref)",
+            "PR#1475(ref)",
+            "PR#1443(ref)",
+            "PR#1475(1435,1443,cache)"
+          ],
+          "body_snippet": "Both PRs are individually fine; combining them breaks Metal Mistral 5 inference.\n\n- #1435 adds `kernel_m5_attn_quad`, a float-only kernel (`device const float *kv_k, *kv_v`) used for Metal prefill chunks with `n_tokens >= 32`.\n- #1443 stores the Mistral 5 Metal attention K/V caches (and DSA indexer keys) in F16 by default and templates `kernel_m5_attn_pair` (`_f16`), but the quad kernel from #1435 was not made F16-aware.\n- In `ds4_gpu_m5_attn_nope_mqa_tensor`, the quad dispatch comes before the "
+        }
+      ]
+    },
+    {
+      "rank": 137,
+      "repo": "magnitudedev/magnitude",
+      "url": "https://github.com/magnitudedev/magnitude",
+      "stars": 23452,
+      "language": "Rust",
+      "org_group": "Magnitude",
+      "category": "推理引擎与分布式服务",
+      "open_issues": 107,
+      "open_prs_sampled": 36,
+      "recent_merged_count": 12,
+      "latest_merged_at": "2026-12-21",
+      "recent_external_merged": 12,
+      "contrib_policy": "open",
+      "candidates": [
+        {
+          "source_bucket": "recent",
+          "number": 717,
+          "title": "[Vulkan][Linux] Qwen3.5 4B fails with nonfinite sampling distribution on AMD Barcelo (RADV RENOIR), CPU works in 0.3.41",
+          "url": "https://github.com/magnitudedev/magnitude/issues/717",
+          "updated_at": "2026-12-20",
+          "comments": 1,
+          "labels": [
+            "backend: vulkan",
+            "os: linux",
+            "type: bug"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "Magnitude Desktop loads the model on Vulkan, but even a short prompt fails during generation. The same GGUF works on the host CPU.\n\n### Environment\n- Ubuntu amd64, Magnitude Desktop 0.3.41-112 (deb)\n- AMD Barcelo [1002:15e7], AMD Radeon Graphics (RADV RENOIR)\n- amdgpu, mesa-vulkan-drivers 26.2.4-1ubuntu1\n- `unsloth/Qwen3.5-4B-MTP-GGUF` / `Qwen3.5-4B-UD-Q4_K_XL.gguf`\n\n### Steps\n1. Launch Desktop with automatic device selection.\n2. Select the model and set Drafter to None.\n3. Start a new chat in D"
+        },
+        {
+          "source_bucket": "recent",
+          "number": 698,
+          "title": "MacBook Air M3 16GB (unified memory): 35B MoE loads but gets stopped by system memory pressure — unpredictable wait times",
+          "url": "https://github.com/magnitudedev/magnitude/issues/698",
+          "updated_at": "2026-12-20",
+          "comments": 1,
+          "labels": [
+            "os: macos"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "## Feedback from real-world testing on a 16GB unified-memory Mac\n\nThank you for Magnitude — the streaming concept works and is genuinely impressive. I want to share our experience running it on a base MacBook Air M3 (16 GB unified memory, 12 GB GPU tier), because this hardware class is exactly the \"everyday Mac\" Magnitude targets, and our results were disappointing not because of speed, but because of **memory-pressure-driven unpredictability**.\n\n### Machine & versions\n- MacBook Air, Apple M3, 1"
+        },
+        {
+          "source_bucket": "recent",
+          "number": 674,
+          "title": "Recommended model download is dropped after restart instead of resuming (0.3.37, Windows)",
+          "url": "https://github.com/magnitudedev/magnitude/issues/674",
+          "updated_at": "2026-12-20",
+          "comments": 1,
+          "labels": [
+            "os: windows",
+            "type: bug"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "### What happened\n\nI installed Magnitude 0.3.37 on Windows 11 and started downloading the recommended Qwen4 35B A3B (IQ2_S) model from the onboarding screen. It ran for about an hour and reached 60%. Then the power went out and the PC restarted.\n\nWhen I opened Magnitude again, the model showed as \"Not installed\" and there was no trace of the download in the UI. I checked the disk and the partial files were still there. Running `magnitude models pull` for the same model picked up from the exact b"
+        },
+        {
+          "source_bucket": "recent",
+          "number": 750,
+          "title": "making it easier to use bits and pieces of Magnitude elsewhere (optional Cargo features / decoupling crates)?",
+          "url": "https://github.com/magnitudedev/magnitude/issues/750",
+          "updated_at": "2026-12-21",
+          "comments": 2,
+          "labels": [],
+          "pr_collision_hints": [],
+          "body_snippet": "I’ve been playing with Magnitude and using on some other targets, i.e. compiling to iOS, WebGPU, etc. There’s a bunch of stuff I think doesn’t necessarily belong upstream in Magnitude, BUT I keep having the issue of having to pull in more crates than I need (I.e. CUDA on iOS) because of some coupling in magnitude \n\nWould you guys be open to some PRs that decouple some of the main crates so it’s easier to embed parts / pick and choose parts of magnitude? All of the current defaults would stay the"
+        },
+        {
+          "source_bucket": "recent",
+          "number": 749,
+          "title": "[Bug][Vulkan/Linux][0.3.44] RX 550 (RADV POLARIS12): models load and decode ~16 tok/s but output is gibberish token soup (Gemma 4 E2B Q3_K_L and LFM2.5 1.2B Q4_0)",
+          "url": "https://github.com/magnitudedev/magnitude/issues/749",
+          "updated_at": "2026-12-21",
+          "comments": 2,
+          "labels": [
+            "backend: vulkan",
+            "os: linux",
+            "type: bug"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "## Summary\nOn Linux, Magnitude CLI 0.3.44 detects an AMD Radeon RX 550 / 550 Series (RADV POLARIS12, 3.8 GB VRAM) as Vulkan Active. Two different small models load, fit in GPU, and decode at about 16 tok/s, but output is incoherent multilingual token soup that does not stop. Speed/plumbing work; output math appears broken on this Polaris Vulkan path.\n\n## Environment\n- Magnitude CLI 0.3.44, CLI-only install, magnitude serve, bind 127.0.0.1:10100\n- Machine: Dell OptiPlex 3040, Intel Core i7-6700 @"
+        },
+        {
+          "source_bucket": "recent",
+          "number": 676,
+          "title": "Windows + Intel Arc 140V (Vulkan): streamed MoE load aborts with 0xc0000409 on a ~300-token prompt; scratch prefill request is never answered (0.3.19 through 0.3.38)",
+          "url": "https://github.com/magnitudedev/magnitude/issues/676",
+          "updated_at": "2026-12-21",
+          "comments": 2,
+          "labels": [
+            "backend: vulkan",
+            "os: windows",
+            "type: bug"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "## Summary\n\nOn a Lunar Lake laptop, Qwen3.6-35B-A3B UD-Q2_K_XL loads with streamed experts (`form=None`). Any ~300-token prompt then kills the inference worker (`0xc0000409`) during prefill. The exchange watchdog reports a `Scratch` request that the host never answers, while the host has no reads in flight. Short prompts on the same load work.\n\nThis happens on 0.3.19,and still on 0.3.38, the latest release as of 2026-12-18. The fixes in between did not change it. These include the streamed-MoE d"
+        },
+        {
+          "source_bucket": "recent",
+          "number": 747,
+          "title": "[Bug][Vulkan/Windows] logical_subgroup_ops probe failed on Intel Arc B580 (driver 32.0.101.9261)",
+          "url": "https://github.com/magnitudedev/magnitude/issues/747",
+          "updated_at": "2026-12-21",
+          "comments": 3,
+          "labels": [
+            "backend: vulkan",
+            "os: windows",
+            "type: bug"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "### Description\nWhen trying to load `unsloth/gemma-4-12B-it-qat-GGUF` (4-bit, UD-Q4_K_XL) on Windows with an Intel Arc B580 GPU, the measurement job fails immediately and marks the device as unavailable due to the `logical_subgroup_ops` probe check.\n\n### Exact Error\n```text\nthe measurement job could not open the device in 2 jobs in a row: the machine: device unavailable: the Vulkan device does not meet the floor: logical_subgroup_ops probe failed on Intel(R) Arc(TM) B580 Graphics (101.9261, 32 l"
+        },
+        {
+          "source_bucket": "recent",
+          "number": 716,
+          "title": "[Bug][Vulkan/RDNA1][0.3.41] Qwen4 35B-A3B MTP and DFlash2 fail with nonfinite sampling distribution on RX 5700 XT",
+          "url": "https://github.com/magnitudedev/magnitude/issues/716",
+          "updated_at": "2026-12-21",
+          "comments": 3,
+          "labels": [
+            "backend: vulkan",
+            "os: windows",
+            "type: bug"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "## Bug description\n\nI am currently evaluating Magnitude as a local inference backend for a distributed AI compute and orchestration system.\n\nDuring extensive benchmarking, I encountered reproducible numerical failures when using speculative decoding with Qwen4 35B-A3B on an AMD Radeon RX 5700 XT (RDNA1).\n\nBoth MTP and DFlash2 are affected. Disabling the drafter generally allows inference to complete successfully, including long reasoning and software engineering tasks.\n\nThe issue persists after "
+        },
+        {
+          "source_bucket": "recent",
+          "number": 688,
+          "title": "[Bug][Vulkan/Windows ARM64] Adreno X2-90: vkCreateComputePipelines fails when loading Qwen3.8 27B and Gemma 4 12B",
+          "url": "https://github.com/magnitudedev/magnitude/issues/688",
+          "updated_at": "2026-12-20",
+          "comments": 3,
+          "labels": [
+            "backend: vulkan",
+            "os: windows",
+            "type: bug"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "Update: additional Vulkan pipeline compilation failures\non Magnitude 0.3.39.\n\nThe protected-memory initialization issue appears resolved.\n\nHowever, two different models fail during compute pipeline\ncreation:\n\nQwen3.8 27B:\nKernel: gated_delta_step\nError: vkCreateComputePipelines failed\n\nGemma 4 12B:\nKernel: dense_expand_gemv4\nError: vkCreateComputePipelines failed\n\nVulkan BF16 capabilities:\n\nshaderBFloat16Type = true\nshaderBFloat16DotProduct = true\nshaderBFloat16CooperativeMatrix = false\nshaderFl"
+        },
+        {
+          "source_bucket": "recent",
+          "number": 685,
+          "title": "Model loads and then ejects automatically within few seconds with other errors",
+          "url": "https://github.com/magnitudedev/magnitude/issues/685",
+          "updated_at": "2026-12-20",
+          "comments": 3,
+          "labels": [
+            "os: macos",
+            "type: bug"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "# Qwen4-35B-A3B repeatedly unloaded due to memory pressure — Magnitude v0.3.39 (110)\n\n### Description\n\nI'm experiencing persistent model unloading when running Qwen4-35B-A3B through Magnitude on an Apple Silicon Mac.\n\nThe inference API returns the following error:\n\n```text\nError: 503:\n{\n  \"message\": \"Service unavailable: the server is overloaded; please retry your request. model unloaded: memory pressure\",\n  \"type\": \"server_error\",\n  \"param\": \"messages\",\n  \"code\": \"model_unloaded\"\n}\n```\n\n```\n Er"
+        },
+        {
+          "source_bucket": "recent",
+          "number": 532,
+          "title": "M1 Max: Qwen4 UD-Q6_K_XL decodes ~12 tok/s vs ~67 estimated; GPU 4-12 W in decode vs 36 W in prefill (0.3.28)",
+          "url": "https://github.com/magnitudedev/magnitude/issues/532",
+          "updated_at": "2026-12-20",
+          "comments": 8,
+          "labels": [
+            "backend: metal",
+            "os: macos"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "## Summary\n\nMagnitude CLI 0.3.28 on an M1 Max (32-core GPU, 64 GB, macOS 27.2.1) decodes Qwen4-35B-A3B UD-Q6_K_XL at ~12 tok/s steady-state against a ~65-67 tok/s estimate from `models show`. During decode the GPU draws only 4-12 W (706-1194 MHz, `macmon`), while prefill of a 6.5K-token prompt with the same kernels draws 36 W at 1296 MHz and runs at 462-514 tok/s. Related to #383 (still open) and #373.\n\n## Environment\n\n- Magnitude CLI 0.3.28 (`magnitude serve`, headless), up to date on stable; a"
+        },
+        {
+          "source_bucket": "recent",
+          "number": 606,
+          "title": "[Metal] Ergo MXFP4 on M5 Ultra returns “sampling distribution is nonfinite” with reasoning and tool calls, with or without DSpark",
+          "url": "https://github.com/magnitudedev/magnitude/issues/606",
+          "updated_at": "2026-12-20",
+          "comments": 11,
+          "labels": [
+            "backend: metal",
+            "os: macos",
+            "type: bug"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "## Summary\n\nErgo MXFP4 on Apple Metal returns `internal engine failure: generation round: sampling distribution is nonfinite` even on a short arithmetic prompt with thinking enabled. The same prompt returned 323 with thinking disabled. Tool requests also failed with thinking disabled.\n\nRelated to #587 by error message. That report concerns AMD Vulkan on Linux. Is there a corresponding Metal issue or a diagnostic that could identify where values first become nonfinite? The root cause here is unkn"
+        }
+      ]
+    },
+    {
+      "rank": 138,
+      "repo": "huggingface/candle",
+      "url": "https://github.com/huggingface/candle",
+      "stars": 21580,
+      "language": "Rust",
+      "org_group": "Hugging Face",
+      "category": "推理引擎与分布式服务",
+      "open_issues": 561,
+      "open_prs_sampled": 60,
+      "recent_merged_count": 4,
+      "latest_merged_at": "2026-12-03",
+      "recent_external_merged": 4,
+      "contrib_policy": "open",
+      "candidates": [
+        {
+          "source_bucket": "help_wanted",
+          "number": 1153,
+          "title": "Feature Request: Implement a Keras-Like API",
+          "url": "https://github.com/huggingface/candle/issues/1153",
+          "updated_at": "2024-11-12",
+          "comments": 6,
+          "labels": [
+            "help wanted"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "## Feature Request: Implement a Keras-Like API\n\n**Description:**\n\nI would like to propose the addition of a high-level Keras-like API to our Rust crate. This API would provide a more intuitive and user-friendly way to define, compile, and train neural network models. \n\n**Motivation:**\n\nCurrently `candle` provides a low-level API for building neural network models. This Keras-like API would greatly enhance the usability of the library, making it more accessible to a wider audience of users.\n\n**Pr"
+        },
+        {
+          "source_bucket": "help_wanted",
+          "number": 975,
+          "title": "AudioGen/MusicGen",
+          "url": "https://github.com/huggingface/candle/issues/975",
+          "updated_at": "2024-04-30",
+          "comments": 7,
+          "labels": [
+            "help wanted"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "Are there any plans to implement the AudioGen/MusicGen models from Facebook?"
+        },
+        {
+          "source_bucket": "help_wanted",
+          "number": 1070,
+          "title": "Support Meta Nougat model",
+          "url": "https://github.com/huggingface/candle/issues/1070",
+          "updated_at": "2023-10-26",
+          "comments": 15,
+          "labels": [
+            "help wanted"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "Hi, it would be really fantastic if there was example code to host Nougat inference on candle! Is there any chance of this being supported? The documentation doesn't seem too far off what is provided for say running a BERT model inference session https://huggingface.co/docs/transformers/main/model_doc/nougat."
+        },
+        {
+          "source_bucket": "help_wanted",
+          "number": 1139,
+          "title": "Performance issues compared to Pytorch",
+          "url": "https://github.com/huggingface/candle/issues/1139",
+          "updated_at": "2025-10-01",
+          "comments": 22,
+          "labels": [
+            "help wanted"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "Hello. I mentioned this in the discord and worked with a member to make sure I wasn't doing anything dumb. I tested the release version of my candle code with cudnn enabled vs equivalent pytorch code, and comparatively candle is about 4x slower.\n\nI have attached the code I was using to compare. It contains both the original python/pytorch implementation of the RealESRGAN RRDBNet arch, as well as my Candle implementation. \n\nI'm limited on time or I would have set up a proper repo for this with a "
+        },
+        {
+          "source_bucket": "help_wanted",
+          "number": 1177,
+          "title": "Model Wishlist",
+          "url": "https://github.com/huggingface/candle/issues/1177",
+          "updated_at": "2026-11-20",
+          "comments": 109,
+          "labels": [
+            "help wanted"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "This issue aims at keeping track of the models that would be interesting to get added to candle. Feel free to make a comment to mention a new model, or vote for a model already in the list.\n- [musicgen](https://huggingface.co/facebook/musicgen-small).\n- [nougat](https://huggingface.co/facebook/nougat-base), [donut](https://huggingface.co/docs/transformers/model_doc/donut), see #1070.\n- [LCM Dreamshaper v7](https://huggingface.co/SimianLuo/LCM_Dreamshaper_v7), fast diffusion model.\n\nAdded recentl"
+        },
+        {
+          "source_bucket": "recent",
+          "number": 4303,
+          "title": "[CUDA] fast_sum_f16 accumulates directly in __shared__ __half, causing +inf + (-inf) = NaN and 50% stagnation on finite FP16 tensors",
+          "url": "https://github.com/huggingface/candle/issues/4303",
+          "updated_at": "2026-12-20",
+          "comments": 0,
+          "labels": [],
+          "pr_collision_hints": [],
+          "body_snippet": "### Summary\n\nIn [`candle-kernels/src/reduce.cu#L68-L104`](https://github.com/huggingface/candle/blob/e3e84bdddd7166561f862054a54a82fa49bde1b8/candle-kernels/src/reduce.cu#L68-L104) (instantiated at [`candle-kernels/src/reduce.cu#L910`](https://github.com/huggingface/candle/blob/e3e84bdddd7166561f862054a54a82fa49bde1b8/candle-kernels/src/reduce.cu#L910)), `fast_sum_f16` is the only remaining low-precision sum kernel in `reduce.cu` that still accumulates directly in `__shared__ __half` instead of ",
+          "deep_note": "✅ 零撞车｜0 评论 / 0 相关 Open PR；`candle-kernels/src/reduce.cu#L68-L104` FP16 归约改 float 累加，同文件 `fast_sum_small_f16` 已有现成参考实现"
+        },
+        {
+          "source_bucket": "recent",
+          "number": 4293,
+          "title": "Metal: index_select rejects non-contiguous ids that CPU and CUDA accept (index_select_strided_ids_grad_metal fails on main)",
+          "url": "https://github.com/huggingface/candle/issues/4293",
+          "updated_at": "2026-12-19",
+          "comments": 0,
+          "labels": [],
+          "pr_collision_hints": [],
+          "body_snippet": "`index_select` with non-contiguous ids works on CPU and CUDA but errors on Metal, and the test added for it in #3997 has been failing on Metal since then without CI seeing it.\n\n**Reproduction.** On `main` (e3e84bdd), Apple M5 Pro, macOS 27.3, rustc 1.100.1:\n\n```\ncargo test -p candle-core --features metal --test grad_tests\n```\n\nExcerpt:\n\n```\ntest index_select_strided_ids_grad_cpu ... ok\ntest index_select_strided_ids_grad_metal ... FAILED\n\n---- index_select_strided_ids_grad_metal stdout ----\nError",
+          "deep_note": "✅ 零撞车（Metal 环境受限：macOS Metal 测试本地 Linux 无法运行）"
+        },
+        {
+          "source_bucket": "recent",
+          "number": 4301,
+          "title": "Soundness: Data race in `candle_core::utils::BarrierPool::new` and missing slice length checks in `candle_nn::causal_decode_f32_interleaved`",
+          "url": "https://github.com/huggingface/candle/issues/4301",
+          "updated_at": "2026-12-20",
+          "comments": 0,
+          "labels": [],
+          "pr_collision_hints": [
+            "PR#4302(ref)",
+            "PR#4302(ref)",
+            "PR#4302(ref)",
+            "PR#4302(barrierpool,causal_decode_f32_interleaved,soundness)"
+          ],
+          "body_snippet": "### Summary\n\nRunning a minimal safe call to `candle_nn::attention::cpu_flash::causal::causal_decode_f32_interleaved` under Miri uncovers two soundness issues:\n1. **`candle_core::utils::BarrierPool::new` (`candle-core/src/utils.rs:221`)**: Spawns worker threads (`candle-bp-*`) holding references to `inner`, then moves `inner` into the returned `BarrierPool` struct concurrently while workers are already reading `inner`, triggering a `Data race detected` error under Miri.\n2. **`causal_decode_f32_in"
+        },
+        {
+          "source_bucket": "recent",
+          "number": 1810,
+          "title": "Vulkan support",
+          "url": "https://github.com/huggingface/candle/issues/1810",
+          "updated_at": "2026-12-19",
+          "comments": 15,
+          "labels": [],
+          "pr_collision_hints": [
+            "PR#4299(ref)",
+            "PR#4297(ref)",
+            "PR#4296(ref)",
+            "PR#4295(ref)",
+            "PR#4294(ref)"
+          ],
+          "body_snippet": "The m2 metal support is great for people running macs, however it doesn't cover the majority of devices out there. Supporting the Vulkan graphics library can greatly increase the reach of GPUs that could be used for inference.\n\nOn a related note, [llama.cpp recently landed support for it](https://github.com/ggerganov/llama.cpp/commit/2307523d322af762ae06648b29ec5a9eb1c73032) and tools like Ollama are working on integrating this support.\n\n"
+        }
+      ]
+    },
+    {
+      "rank": 139,
+      "repo": "mlc-ai/web-llm",
+      "url": "https://github.com/mlc-ai/web-llm",
+      "stars": 19499,
+      "language": "TypeScript",
+      "org_group": "MLC AI",
+      "category": "推理引擎与分布式服务",
+      "open_issues": 142,
+      "open_prs_sampled": 34,
+      "recent_merged_count": 16,
+      "latest_merged_at": "2026-12-12",
+      "recent_external_merged": 10,
+      "contrib_policy": "open",
+      "candidates": [
+        {
+          "source_bucket": "bug",
+          "number": 394,
+          "title": "Engine not instantiating for WebWorker",
+          "url": "https://github.com/mlc-ai/web-llm/issues/394",
+          "updated_at": "2024-11-06",
+          "comments": 1,
+          "labels": [
+            "bug"
+          ],
+          "pr_collision_hints": [],
+          "body_snippet": "I got web-llm successfully installed in Rails no problem, and porting the \"get-started\" example into my Rails app works perfectly. However, when I try to emulate the \"get-started-web-worker\" example, the engine fails to instantiate. (both I just removed types to make it javascript)\n\nThe thing is the \"get-started-web-worker\" example works correctly out of the box using the official example, so it's strange that the exact same code in Rails only works for the non-web-worker.\n\nAs you can see in the"
+        },
+        {
+          "source_bucket": "recent",
+          "number": 921,
+          "title": "Navigation to Demo Site Fails After Clicking “Get Started”",
+          "url": "https://github.com/mlc-ai/web-llm/issues/921",
+          "updated_at": "2026-12-12",
+          "comments": 0,
+          "labels": [],
+          "pr_collision_hints": [],
+          "body_snippet": "\n\n## Expected / Actual\n- Expected: The flow completes without errors.\n- Actual: url at replay: https://webllm.mlc.ai/\n\n## Steps to Reproduce\n1. Click \"Models\"\n2. Click \"Home\"\n3. Click \"Get Started\"\n4. Click \"demo site\"\n\n## Verification\nResult: not verified\nFailure: `https://webllm.mlc.ai/`\n\n\n```ts\nfailure=aHR0cHM6Ly93ZWJsbG0ubWxjLmFpLw\nimport { expect, test } from '@playwright/test';\n\ntest(\"ReproFlow: recorded bug on https://webllm.mlc.ai/\", async ({ page }) => {\n  const reproflowConsoleErrors: ",
+          "deep_note": "✅ 零撞车｜0 评论 / 0 相关 Open PR；官网 Demo 页按钮跳转问题"
+        },
+        {
+          "source_bucket": "recent",
+          "number": 923,
+          "title": "Some prebuilt models run in a model library compiled for a different RoPE base",
+          "url": "https://github.com/mlc-ai/web-llm/issues/923",
+          "updated_at": "2026-12-19",
+          "comments": 1,
+          "labels": [],
+          "pr_collision_hints": [],
+          "body_snippet": "In WebLLM 0.2.89's `prebuiltAppConfig`, several models share one model library (`web-llm-models/v0_2_87`). A library has its RoPE base compiled in, and for 12 models that base is not the `position_embedding_base` of the model's own `mlc-chat-config.json`. Those models run with rotary angles their weights were not trained with.\n\n| Model library | Base in the library | Models whose config says otherwise |\n| --- | --- | --- |\n| `Mistral-7B-Instruct-v0.3-q4f16_1_cs1k-webgpu.wasm` | 10000 | `Mistral-",
+          "deep_note": "✅ 零撞车｜0 相关 Open PR，1 条分析评论无认领；`prebuiltAppConfig` 12 个模型映射的 RoPE base 与模型库不匹配，TypeScript 纯配置+测试可验证"
+        },
+        {
+          "source_bucket": "recent",
+          "number": 908,
+          "title": "Is it possible to have support for on-board GPU / APU",
+          "url": "https://github.com/mlc-ai/web-llm/issues/908",
+          "updated_at": "2026-12-02",
+          "comments": 1,
+          "labels": [],
+          "pr_collision_hints": [],
+          "body_snippet": "I wonder if it is technically possible to support machine with on-board GPU / APU that have relatively sufficient system / integrated / GTT memory.\n\nFor instance, I have a laptop with AMD Radeon 780M. And the laptop has 16GB memory."
+        },
+        {
+          "source_bucket": "recent",
+          "number": 927,
+          "title": "[Bug] areChatOptionsEqual and areModelRecordsEqual ignore several config fields, causing service worker reload() to skip updates",
+          "url": "https://github.com/mlc-ai/web-llm/issues/927",
+          "updated_at": "2026-12-14",
+          "comments": 0,
+          "labels": [],
+          "pr_collision_hints": [
+            "PR#907(service,worker)",
+            "PR#894(fields,reload,service)"
+          ],
+          "body_snippet": "### Describe the bug\nIn `src/utils.ts`, the config equality helpers omit several fields and compare `conv_template` by reference:\n\n1. **`areChatOptionsEqual`** only checks a subset of `ChatOptions` (`Partial<ChatConfig>`). It omits `tokenizer_info`, `token_table_postproc_method`, `vocab_size`, `context_window_size`, `sliding_window_size`, `attention_sink_size`, `max_history_size`, `warmup_on_load`, `model_type`, and `model_config`, and compares `conv_template` using `!==` (reference equality) in"
+        },
+        {
+          "source_bucket": "recent",
+          "number": 920,
+          "title": "[Bug] Clean up ServiceWorkerMLCEngineHandler.clientRegistry on heartbeat responses",
+          "url": "https://github.com/mlc-ai/web-llm/issues/920",
+          "updated_at": "2026-12-12",
+          "comments": 0,
+          "labels": [],
+          "pr_collision_hints": [
+            "PR#922(ref)",
+            "PR#922(clean,clientregistry,heartbeat)"
+          ],
+          "body_snippet": "# [Bug] Clean up ServiceWorkerMLCEngineHandler.clientRegistry on heartbeat responses\n\n## Affected Files\n- `src/service_worker.ts`\n- `tests/service_worker.test.ts`\n\n## Description\nEvery incoming message event stores `(message.data.uuid, message.source)` in `clientRegistry`. In `postMessage()`, entries are only deleted when `message.kind === \"return\" || message.kind === \"throw\"` (there is an existing `TODO` right below it). \n\nWhen `onmessage` handles `\"keepAlive\"`, it replies with `kind: \"heartbea"
+        }
+      ]
+    }
+  ]
+}
