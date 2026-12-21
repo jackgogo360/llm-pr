@@ -1,4 +1,4 @@
-﻿rank,repo,category,org_group,stars,forks,language,license,pushed_at,has_issues_enabled,open_issues,open_prs,good_first_issues,help_wanted_issues,has_contributing_md,pr_tier,url,note
+rank,repo,category,org_group,stars,forks,language,license,pushed_at,has_issues_enabled,open_issues,open_prs,good_first_issues,help_wanted_issues,has_contributing_md,pr_tier,url,note
 1,vllm-project/vllm,推理引擎与分布式服务,vLLM,99048,26391,Python,Apache-2.0,2026-12-18,True,3389,9523,14,22,False,S (极易切入/标签丰富),https://github.com/vllm-project/vllm,★旗舰推理引擎｜新模型适配、量化、硬件后端与 Bug 修复 PR 极多
 2,vllm-project/aibrix,推理引擎与分布式服务,vLLM / 字节参与,5262,825,Go,Apache-2.0,2026-12-18,True,386,71,6,17,True,S (极易切入/标签丰富),https://github.com/vllm-project/aibrix,★用户点名｜K8s GenAI 推理控制面（路由/扩缩容/KV 管理），Go 为主，GFI/HW 多
 3,vllm-project/vllm-omni,推理引擎与分布式服务,vLLM,8364,2401,Python,Apache-2.0,2026-12-18,True,907,1435,67,138,True,S (极易切入/标签丰富),https://github.com/vllm-project/vllm-omni,vLLM 全模态推理框架，GFI(67)/HW(138) 极其丰富，新手友好度极高
@@ -128,3 +128,51 @@
 127,open-webui/open-webui,RAG/记忆/MCP与网关,Open WebUI,161376,23390,Svelte,NOASSERTION,2026-12-18,True,168,3,0,1,False,B (中等/需挑Issue),https://github.com/open-webui/open-webui,最受欢迎的自托管 AI 对话与知识库前端平台
 128,lobehub/lobehub,RAG/记忆/MCP与网关,LobeHub,86738,16434,TypeScript,NOASSERTION,2026-12-18,True,479,950,0,0,True,A (活跃/流程规范),https://github.com/lobehub/lobehub,开源现代 AI Agent 工作区与多模型对话前端
 129,CherryHQ/cherry-studio,RAG/记忆/MCP与网关,Cherry Studio,54517,5406,TypeScript,AGPL-3.0,2026-12-18,True,2392,1629,0,44,True,S (极易切入/标签丰富),https://github.com/CherryHQ/cherry-studio,国内极高人气跨平台桌面端 AI 客户端，HW(44)
+130,exo-explore/exo,推理引擎与分布式服务,EXO Labs,48893,3661,Python,Apache-2.0,2026-11-06,True,218,278,3,1,True,S (极易切入/标签丰富),https://github.com/exo-explore/exo,多设备分布式本地大模型推理引擎，近期外部PR极活跃
+131,ray-project/ray,推理引擎与分布式服务,Anyscale / Ray,44571,8419,Python,Apache-2.0,2026-12-21,True,2921,996,0,0,True,A (活跃/流程规范),https://github.com/ray-project/ray,分布式计算与 Ray Serve / RayLLM 大规模推理服务底座
+132,microsoft/BitNet,推理引擎与分布式服务,Microsoft,42913,4070,C++,MIT,2026-07-27,True,222,163,0,0,False,A (活跃/流程规范),https://github.com/microsoft/BitNet,微软官方 1-bit 大模型高效推理框架（C++/Python）
+133,modular/modular,推理引擎与分布式服务,Modular,30308,3299,Mojo,NOASSERTION,2026-12-18,True,1054,213,28,35,True,S (极易切入/标签丰富),https://github.com/modular/modular,Modular MAX / Mojo 高性能 AI 推理引擎与底层内核
+134,ml-explore/mlx,GPU 算子与底层系统,Apple / MLX,29565,2565,C++,MIT,2026-12-20,True,74,34,0,0,True,A (活跃/流程规范),https://github.com/ml-explore/mlx,Apple Silicon 高效张量与本地推理底层框架（C++/Metal）
+135,jundot/omlx,推理引擎与分布式服务,oMLX,26047,2503,Python,Apache-2.0,2026-12-21,True,351,348,0,0,False,A (活跃/流程规范),https://github.com/jundot/omlx,Apple Silicon 连续批处理与 SSD KV 缓存推理服务器
+136,antirez/ds4,推理引擎与分布式服务,antirez,25091,2461,C,MIT,2026-12-19,True,346,616,0,1,True,A (活跃/流程规范),https://github.com/antirez/ds4,DeepSeek 4 Flash/PRO 本地推理引擎（C语言，支持 Metal/CUDA/ROCm）
+137,magnitudedev/magnitude,推理引擎与分布式服务,Magnitude,23452,1974,Rust,Apache-2.0,2026-12-21,True,107,36,0,0,True,A (活跃/流程规范),https://github.com/magnitudedev/magnitude,GPU/RAM/SSD 分层混合本地大模型推理引擎（Rust）
+138,huggingface/candle,推理引擎与分布式服务,Hugging Face,21580,1939,Rust,Apache-2.0,2026-12-17,True,561,569,0,5,False,S (极易切入/标签丰富),https://github.com/huggingface/candle,Hugging Face 极简 Rust 机器学习与 LLM 推理框架
+139,mlc-ai/web-llm,推理引擎与分布式服务,MLC AI,19499,1436,TypeScript,Apache-2.0,2026-12-12,True,142,34,0,0,True,A (活跃/流程规范),https://github.com/mlc-ai/web-llm,浏览器内 WebGPU 高性能 LLM 推理引擎（TypeScript）
+140,bentoml/OpenLLM,推理引擎与分布式服务,BentoML,12635,853,Python,Apache-2.0,2026-12-14,True,8,19,0,0,False,C (较安静/门槛较高),https://github.com/bentoml/OpenLLM,开源大模型 OpenAI 兼容推理服务与一键部署平台
+141,triton-inference-server/server,推理引擎与分布式服务,NVIDIA,11220,1888,Python,BSD-3-Clause,2026-12-19,True,762,120,1,3,True,A (活跃/流程规范),https://github.com/triton-inference-server/server,NVIDIA Triton Inference Server 生产级多框架推理服务
+142,NVIDIA/cutlass,GPU 算子与底层系统,NVIDIA,10851,2231,C++,NOASSERTION,2026-12-18,True,524,447,2,4,False,A (活跃/流程规范),https://github.com/NVIDIA/cutlass,NVIDIA 高性能 CUDA / CuTe 矩阵与 Attention 算子模板库
+143,huggingface/accelerate,推理引擎与分布式服务,Hugging Face,9989,1649,Python,Apache-2.0,2026-12-17,True,17,46,0,0,True,B (中等/需挑Issue),https://github.com/huggingface/accelerate,PyTorch 多卡模型分片加载与分布式推理基础库
+144,bitsandbytes-foundation/bitsandbytes,推理引擎与分布式服务,BitsAndBytes,8578,979,Python,MIT,2026-12-14,True,59,89,0,0,True,A (活跃/流程规范),https://github.com/bitsandbytes-foundation/bitsandbytes,PyTorch 8-bit / 4-bit 量化与低显存推理核心库
+145,ml-explore/mlx-lm,推理引擎与分布式服务,Apple / MLX,8032,1320,Python,MIT,2026-12-17,True,201,174,0,0,True,A (活跃/流程规范),https://github.com/ml-explore/mlx-lm,MLX 官方大语言模型推理、量化与服务工具库
+146,deepseek-ai/DeepSpec,推理引擎与分布式服务,DeepSeek,7377,711,Python,MIT,2026-07-09,True,37,33,0,0,False,B (中等/需挑Issue),https://github.com/deepseek-ai/DeepSpec,DeepSeek 开源投机解码（Speculative Decoding）训练与推理评测全栈
+147,tbphp/gpt-load,RAG/记忆/MCP与网关,tbphp,7273,806,Go,MIT,2026-12-21,True,8,5,0,1,True,C (较安静/门槛较高),https://github.com/tbphp/gpt-load,Go 高并发多渠道 AI 推理代理网关
+148,katanemo/plano,RAG/记忆/MCP与网关,Katanemo,7151,510,Rust,Apache-2.0,2026-12-13,True,113,51,3,9,True,S (极易切入/标签丰富),https://github.com/katanemo/plano,AI 原生智能路由与代理数据面（Rust）
+149,microsoft/LLMLingua,推理引擎与分布式服务,Microsoft,7113,482,Python,MIT,2026-11-30,True,107,26,0,0,False,A (活跃/流程规范),https://github.com/microsoft/LLMLingua,微软 Prompt 压缩加速大模型推理库
+150,google/gemma.cpp,推理引擎与分布式服务,Google,7110,683,C++,Apache-2.0,2026-12-18,True,33,31,1,0,False,B (中等/需挑Issue),https://github.com/google/gemma.cpp,Google 轻量级独立 C++ Gemma 推理引擎
+151,linkedin/Liger-Kernel,GPU 算子与底层系统,LinkedIn,6740,726,Python,BSD-2-Clause,2026-12-16,True,195,240,1,2,False,A (活跃/流程规范),https://github.com/linkedin/Liger-Kernel,高性能 Triton 大模型内核算子库
+152,lemonade-sdk/lemonade,推理引擎与分布式服务,Lemonade / AMD,6496,610,C++,Apache-2.0,2026-12-21,True,521,190,0,0,True,A (活跃/流程规范),https://github.com/lemonade-sdk/lemonade,本地 NPU/GPU LLM 优化推理运行时与服务（C++/Python）
+153,kserve/kserve,推理引擎与分布式服务,CNCF / KServe,6340,1866,Go,Apache-2.0,2026-12-18,True,141,261,7,5,True,S (极易切入/标签丰富),https://github.com/kserve/kserve,Kubernetes 标准化分布式 AI 推理服务平台（Go/Python）
+154,gpustack/gpustack,推理引擎与分布式服务,GPUStack,6261,810,Python,Apache-2.0,2026-12-20,True,793,58,0,0,False,A (活跃/流程规范),https://github.com/gpustack/gpustack,基于 vLLM / SGLang 的开源 GPU 推理集群管理平台
+155,volcano-sh/volcano,推理引擎与分布式服务,CNCF / Volcano,6174,1708,Go,Apache-2.0,2026-12-21,True,604,492,15,28,True,S (极易切入/标签丰富),https://github.com/volcano-sh/volcano,CNCF 云原生高性能 AI 批处理与推理队列调度系统（Go）
+156,NVIDIA/Model-Optimizer,推理引擎与分布式服务,NVIDIA,5845,889,Python,Apache-2.0,2026-12-21,True,153,525,0,0,True,A (活跃/流程规范),https://github.com/NVIDIA/Model-Optimizer,NVIDIA TensorRT/vLLM 量化（FP8/INT4）、剪枝与投机采样优化库
+157,sgl-project/mini-sglang,推理引擎与分布式服务,SGLang,5801,1042,Python,MIT,2026-05-17,True,25,80,0,0,False,B (中等/需挑Issue),https://github.com/sgl-project/mini-sglang,SGLang 精简清晰版推理引擎实现（适合读源码/改调度）
+158,looplj/axonhub,RAG/记忆/MCP与网关,AxonHub,5561,790,Go,Apache-2.0,2026-12-20,True,58,58,0,0,False,B (中等/需挑Issue),https://github.com/looplj/axonhub,Go 开源多模型统一推理网关、故障转移与负载均衡
+159,Project-HAMi/HAMi,推理引擎与分布式服务,CNCF / HAMi,5512,941,Go,Apache-2.0,2026-12-20,True,30,10,0,0,True,A (活跃/流程规范),https://github.com/Project-HAMi/HAMi,K8s 异构 GPU 虚拟化与显存算力切分中间件（推理复用核心）
+160,huggingface/text-embeddings-inference,推理引擎与分布式服务,Hugging Face,5177,490,Rust,Apache-2.0,2026-12-08,True,160,69,0,0,True,A (活跃/流程规范),https://github.com/huggingface/text-embeddings-inference,TEI 高并发 Rust Embedding/Reranker 推理服务引擎
+161,OpenNMT/CTranslate2,推理引擎与分布式服务,OpenNMT,4799,571,C++,MIT,2026-12-20,True,232,52,0,3,True,A (活跃/流程规范),https://github.com/OpenNMT/CTranslate2,C++ Transformer 快速量化与推理引擎
+162,ModelTC/LightLLM,推理引擎与分布式服务,商汤 / ModelTC,4387,409,Python,Apache-2.0,2026-12-21,True,118,129,0,0,True,A (活跃/流程规范),https://github.com/ModelTC/LightLLM,轻量级 Python 高性能 LLM 推理与服务框架
+163,safetensors/safetensors,GPU 算子与底层系统,Hugging Face,4089,444,Rust,Apache-2.0,2026-12-19,True,63,102,0,0,True,A (活跃/流程规范),https://github.com/safetensors/safetensors,安全零拷贝高速模型权重存储与加载格式（Rust/Python）
+164,thu-ml/SageAttention,GPU 算子与底层系统,清华 THU-ML,4048,584,Cuda,Apache-2.0,2026-12-04,True,183,38,0,0,False,A (活跃/流程规范),https://github.com/thu-ml/SageAttention,清华量化 Attention 高速推理算子库（CUDA）
+165,NVIDIA/TransformerEngine,GPU 算子与底层系统,NVIDIA,3641,936,Python,Apache-2.0,2026-12-19,True,107,261,0,0,False,A (活跃/流程规范),https://github.com/NVIDIA/TransformerEngine,NVIDIA FP8 / FP4 Transformer 加速算子库
+166,ikawrakow/ik_llama.cpp,推理引擎与分布式服务,ikawrakow,3624,579,C++,MIT,2026-12-20,True,74,80,0,0,True,A (活跃/流程规范),https://github.com/ikawrakow/ik_llama.cpp,专注 SOTA 量化与 CPU/GPU 性能榨取的 llama.cpp 分支
+167,huggingface/optimum,推理引擎与分布式服务,Hugging Face,3549,728,Python,Apache-2.0,2026-12-14,True,259,54,1,2,True,A (活跃/流程规范),https://github.com/huggingface/optimum,Transformers ONNX Runtime 等跨硬件推理加速工具
+168,containers/ramalama,推理引擎与分布式服务,Containers / Red Hat,3143,393,Python,MIT,2026-12-21,True,78,47,7,0,True,S (极易切入/标签丰富),https://github.com/containers/ramalama,容器化本地 AI 模型推理与服务工具
+169,thu-pacman/chitu,推理引擎与分布式服务,清华 PACMAN,3029,254,Python,Apache-2.0,2026-12-17,True,63,6,0,0,False,B (中等/需挑Issue),https://github.com/thu-pacman/chitu,清华大学 PACMAN 实验室“赤兔”高性能分布式大模型推理引擎
+170,rednote-machine-learning/RedKnot,推理引擎与分布式服务,小红书,2868,1731,Python,Apache-2.0,2026-12-11,True,7,1,0,0,True,C (较安静/门槛较高),https://github.com/rednote-machine-learning/RedKnot,小红书开源长上下文 Head-Aware KV 复用与 SegPagedAttention 推理引擎
+171,vllm-project/production-stack,推理引擎与分布式服务,vLLM,2765,593,Python,Apache-2.0,2026-11-07,True,133,210,3,3,True,S (极易切入/标签丰富),https://github.com/vllm-project/production-stack,vLLM 官方 K8s 原生集群部署与路由参考架构
+172,SafeAILab/EAGLE,推理引擎与分布式服务,SafeAILab,2599,299,Python,NOASSERTION,2026-02-20,True,89,15,0,0,False,A (活跃/流程规范),https://github.com/SafeAILab/EAGLE,EAGLE 系列投机解码（Speculative Decoding）推理加速框架
+173,theagentrouter/agent-router,RAG/记忆/MCP与网关,Envoy / Agent Router,2543,535,Go,Apache-2.0,2026-12-20,True,235,346,0,0,True,A (活跃/流程规范),https://github.com/theagentrouter/agent-router,Envoy AI 推理网关（原 envoyproxy/ai-gateway）
+174,vllm-project/vllm-metal,推理引擎与分布式服务,vLLM,2104,406,Python,Apache-2.0,2026-12-20,True,34,54,0,0,True,A (活跃/流程规范),https://github.com/vllm-project/vllm-metal,vLLM Apple Silicon Metal 推理加速后端
+175,mlc-ai/xgrammar,推理引擎与分布式服务,MLC AI,2063,327,Python,Apache-2.0,2026-12-17,True,96,189,0,0,True,A (活跃/流程规范),https://github.com/mlc-ai/xgrammar,vLLM / SGLang 集成的高速结构化输出解码引擎（C++/Python）
+176,ModelCloud/GPTQModel,推理引擎与分布式服务,ModelCloud,1318,228,Python,NOASSERTION,2026-12-21,True,51,7,0,0,False,B (中等/需挑Issue),https://github.com/ModelCloud/GPTQModel,大模型 GPTQ 量化压缩与多后端推理库
+177,kubeai-project/kubeai,推理引擎与分布式服务,KubeAI,1298,155,Go,Apache-2.0,2026-12-15,True,83,37,2,0,False,A (活跃/流程规范),https://github.com/kubeai-project/kubeai,Kubernetes 原生自动扩缩容 LLM 推理编排系统（Go）
