@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18",
+  "updated_at": "2026-12-20",
   "prs": [
     {
       "id": "PR-01",
@@ -15,16 +15,15 @@
       "pr_number": 6563,
       "pr_url": "https://github.com/xorbitsai/inference/pull/6563",
       "status": "open",
-      "commit_sha": "1a1003f0b61b68232e6d8c8fa8ec4ffbbfd0cdde",
+      "commit_sha": "dd4c47f3d0fe4643ab816c451b145be9a52d4a37",
       "pr_title": "fix(rerank): reject negative top_n in RerankRequest schema",
       "modified_files": [
         "xinference/api/schemas/requests.py",
         "xinference/api/tests/test_non_llm_request_validation.py"
       ],
       "verification": [
-        "pytest xinference/api/tests/test_non_llm_request_validation.py -k rerank -q (45 passed)",
-        "pytest xinference/core/tests/test_restful_api.py -k rerank -q (1 passed)",
-        "ruff check & mypy passed"
+        "pytest xinference/api/tests/test_non_llm_request_validation.py -k top_n (11 passed)",
+        "python -m py_compile (passed)"
       ]
     },
     {
@@ -96,17 +95,22 @@
       "pr_number": 6585,
       "pr_url": "https://github.com/MoonshotAI/kimi-code/pull/6585",
       "status": "open",
-      "commit_sha": "2593269fffbec101cfede6de9399e8dd42bd44b8",
+      "commit_sha": "e416ebfc1896704de116adc7202a6b529a0deab8",
       "pr_title": "fix(account): preserve custom registry entry name as provider displayName",
       "modified_files": [
         "packages/account/src/custom-registry.ts",
+        "packages/account/src/refreshProviderModels.ts",
         "packages/account/test/custom-registry.test.ts",
-        "packages/account/test/refreshProviderModels.test.ts"
+        "packages/account/test/refreshProviderModels.test.ts",
+        "packages/agent-core-v2/src/features/providerCatalog/config/discoveryService.ts",
+        "packages/agent-core-v2/test/features/providerCatalog/config/discovery.test.ts",
+        "packages/kap-server/src/routes/modelCatalog.ts",
+        "packages/kap-server/test/modelCatalogCatalog.test.ts"
       ],
       "verification": [
-        "vitest run --root packages/account (24 test files passed, 461 passed / 1 skipped)",
-        "@moonshot-ai/kimi-code-account typecheck passed",
-        "oxlint passed (0 warnings, 0 errors)"
+        "vitest run --root packages/account (24 files / 463 passed, 1 skipped)",
+        "tsc -p packages/account/tsconfig.json --noEmit (clean)",
+        "oxlint (0 warnings, 0 errors)"
       ]
     },
     {
@@ -461,7 +465,7 @@
       "compare_url": "https://github.com/BerriAI/litellm/compare/main...jackgogo360:litellm:fix/mcp-jwt-signer-default-on-list-tools?expand=1",
       "pr_number": 59656,
       "pr_url": "https://github.com/BerriAI/litellm/pull/59656",
-      "status": "open",
+      "status": "closed_superseded",
       "commit_sha": "ab4a98947361b76b70157f9ef6a2123288a16ca6",
       "pr_title": "fix(mcp): enforce guardrail enablement in inject_mcp_jwt_headers_for_upstream",
       "modified_files": [
@@ -474,7 +478,8 @@
         "pytest test_mcp_server_manager.py -k jwt (53 passed)",
         "pytest test_upstream.py -k jwt (8 passed)",
         "ruff format (clean)"
-      ]
+      ],
+      "notes": "2026-12-18 被上游自动关闭（#59561 已被 main 上的 #59718 修复并取代）。"
     },
     {
       "id": "PR-19",

@@ -1,15 +1,15 @@
 # PR 跟踪档案（PR Tracker）
 
-> 最后更新时间：`2026-12-18`｜维护脚本/数据：[pr_tracker.json](pr_tracker.json)
+> 最后更新时间：`2026-12-20`｜维护脚本/数据：[pr_tracker.json](pr_tracker.json)
 
 ## 一、总览表
 
 | ID | 上游仓库 | 关联 Issue | Fork 分支 | 一键发起 PR / Compare 链接 | 上游 PR 链接 | 当前状态 | Commit |
 |---|---|---|---|---|---|---|---|
-| PR-01 | [xorbitsai/inference](https://github.com/xorbitsai/inference) | [#6545](https://github.com/xorbitsai/inference/issues/6545) | [jackgogo360/inference (`fix/rerank-top-n-validation`)](https://github.com/jackgogo360/inference/tree/fix/rerank-top-n-validation) | [Compare](https://github.com/xorbitsai/inference/compare/main...jackgogo360:inference:fix/rerank-top-n-validation?expand=1) | [#6563](https://github.com/xorbitsai/inference/pull/6563) | `Open` | `1a1003f` |
+| PR-01 | [xorbitsai/inference](https://github.com/xorbitsai/inference) | [#6545](https://github.com/xorbitsai/inference/issues/6545) | [jackgogo360/inference (`fix/rerank-top-n-validation`)](https://github.com/jackgogo360/inference/tree/fix/rerank-top-n-validation) | [Compare](https://github.com/xorbitsai/inference/compare/main...jackgogo360:inference:fix/rerank-top-n-validation?expand=1) | [#6563](https://github.com/xorbitsai/inference/pull/6563) | `Open` | `dd4c47f` |
 | PR-02 | [InternLM/lmdeploy](https://github.com/InternLM/lmdeploy) | [#5349](https://github.com/InternLM/lmdeploy/issues/5349) | [jackgogo360/lmdeploy (`fix/anthropic-tool-choice-none`)](https://github.com/jackgogo360/lmdeploy/tree/fix/anthropic-tool-choice-none) | [Compare](https://github.com/InternLM/lmdeploy/compare/main...jackgogo360:lmdeploy:fix/anthropic-tool-choice-none?expand=1) | [#5375](https://github.com/InternLM/lmdeploy/pull/5375) | `Open` | `623b484` |
 | PR-03 | [EleutherAI/lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness) | [#4894](https://github.com/EleutherAI/lm-evaluation-harness/issues/4894) | [jackgogo360/lm-evaluation-harness (`fix/afrimgsm-group-metric`)](https://github.com/jackgogo360/lm-evaluation-harness/tree/fix/afrimgsm-group-metric) | [Compare](https://github.com/EleutherAI/lm-evaluation-harness/compare/main...jackgogo360:lm-evaluation-harness:fix/afrimgsm-group-metric?expand=1) | [#4895](https://github.com/EleutherAI/lm-evaluation-harness/pull/4895) | `Open` | `3f52a39` |
-| PR-04 | [MoonshotAI/kimi-code](https://github.com/MoonshotAI/kimi-code) | [#6570](https://github.com/MoonshotAI/kimi-code/issues/6570) | [jackgogo360/kimi-code (`fix/custom-registry-provider-display-name`)](https://github.com/jackgogo360/kimi-code/tree/fix/custom-registry-provider-display-name) | [Compare](https://github.com/MoonshotAI/kimi-code/compare/main...jackgogo360:kimi-code:fix/custom-registry-provider-display-name?expand=1) | [#6585](https://github.com/MoonshotAI/kimi-code/pull/6585) | `Open` | `2593269` |
+| PR-04 | [MoonshotAI/kimi-code](https://github.com/MoonshotAI/kimi-code) | [#6570](https://github.com/MoonshotAI/kimi-code/issues/6570) | [jackgogo360/kimi-code (`fix/custom-registry-provider-display-name`)](https://github.com/jackgogo360/kimi-code/tree/fix/custom-registry-provider-display-name) | [Compare](https://github.com/MoonshotAI/kimi-code/compare/main...jackgogo360:kimi-code:fix/custom-registry-provider-display-name?expand=1) | [#6585](https://github.com/MoonshotAI/kimi-code/pull/6585) | `Open` | `e416ebf` |
 | PR-05 | [MoonshotAI/MoonEP](https://github.com/MoonshotAI/MoonEP) | [#19](https://github.com/MoonshotAI/MoonEP/issues/19) | [jackgogo360/MoonEP (`fix/readme-weight-contract-and-routing-seed`)](https://github.com/jackgogo360/MoonEP/tree/fix/readme-weight-contract-and-routing-seed) | [Compare](https://github.com/MoonshotAI/MoonEP/compare/master...jackgogo360:MoonEP:fix/readme-weight-contract-and-routing-seed?expand=1) | [#45](https://github.com/MoonshotAI/MoonEP/pull/45) | `Open` | `d3f1fa6` |
 | PR-06 | [modelscope/evalscope](https://github.com/modelscope/evalscope) | [#2514](https://github.com/modelscope/evalscope/issues/2514) | [jackgogo360/evalscope (`fix/perf-python311-warning-and-docs`)](https://github.com/jackgogo360/evalscope/tree/fix/perf-python311-warning-and-docs) | [Compare](https://github.com/modelscope/evalscope/compare/main...jackgogo360:evalscope:fix/perf-python311-warning-and-docs?expand=1) | [#2525](https://github.com/modelscope/evalscope/pull/2525) | `Open` | `a4de7c7` |
 | PR-07 | [Tencent-Hunyuan/UniRL](https://github.com/Tencent-Hunyuan/UniRL) | [#709](https://github.com/Tencent-Hunyuan/UniRL/issues/709) | [jackgogo360/UniRL (`fix/reward-service-security-hardening`)](https://github.com/jackgogo360/UniRL/tree/fix/reward-service-security-hardening) | [Compare](https://github.com/Tencent-Hunyuan/UniRL/compare/main...jackgogo360:UniRL:fix/reward-service-security-hardening?expand=1) | [#723](https://github.com/Tencent-Hunyuan/UniRL/pull/723) | `Open` | `a87508e` |
@@ -23,7 +23,7 @@
 | PR-15 | [coze-dev/coze-studio](https://github.com/coze-dev/coze-studio) | [#2795](https://github.com/coze-dev/coze-studio/issues/2795) | [jackgogo360/coze-studio (`fix/envkey-get-i64d-bit-size`)](https://github.com/jackgogo360/coze-studio/tree/fix/envkey-get-i64d-bit-size) | [Compare](https://github.com/coze-dev/coze-studio/compare/main...jackgogo360:coze-studio:fix/envkey-get-i64d-bit-size?expand=1) | [#2797](https://github.com/coze-dev/coze-studio/pull/2797) | `Open` | `0487c75` |
 | PR-16 | [coze-dev/coze-studio](https://github.com/coze-dev/coze-studio) | [#2793](https://github.com/coze-dev/coze-studio/issues/2793) | [jackgogo360/coze-studio (`fix/chunk-custom-overlap-tail`)](https://github.com/jackgogo360/coze-studio/tree/fix/chunk-custom-overlap-tail) | [Compare](https://github.com/coze-dev/coze-studio/compare/main...jackgogo360:coze-studio:fix/chunk-custom-overlap-tail?expand=1) | [#2798](https://github.com/coze-dev/coze-studio/pull/2798) | `Open` | `4f0a82f` |
 | PR-17 | [langfuse/langfuse](https://github.com/langfuse/langfuse) | [#21607](https://github.com/langfuse/langfuse/issues/21607) | [jackgogo360/langfuse (`fix/scim-users-pagination`)](https://github.com/jackgogo360/langfuse/tree/fix/scim-users-pagination) | [Compare](https://github.com/langfuse/langfuse/compare/main...jackgogo360:langfuse:fix/scim-users-pagination?expand=1) | [#22495](https://github.com/langfuse/langfuse/pull/22495) | `Open` | `566048b` |
-| PR-18 | [BerriAI/litellm](https://github.com/BerriAI/litellm) | [#59561](https://github.com/BerriAI/litellm/issues/59561) | [jackgogo360/litellm (`fix/mcp-jwt-signer-default-on-list-tools`)](https://github.com/jackgogo360/litellm/tree/fix/mcp-jwt-signer-default-on-list-tools) | [Compare](https://github.com/BerriAI/litellm/compare/main...jackgogo360:litellm:fix/mcp-jwt-signer-default-on-list-tools?expand=1) | [#59656](https://github.com/BerriAI/litellm/pull/59656) | `Open` | `ab4a989` |
+| PR-18 | [BerriAI/litellm](https://github.com/BerriAI/litellm) | [#59561](https://github.com/BerriAI/litellm/issues/59561) | [jackgogo360/litellm (`fix/mcp-jwt-signer-default-on-list-tools`)](https://github.com/jackgogo360/litellm/tree/fix/mcp-jwt-signer-default-on-list-tools) | [Compare](https://github.com/BerriAI/litellm/compare/main...jackgogo360:litellm:fix/mcp-jwt-signer-default-on-list-tools?expand=1) | [#59656](https://github.com/BerriAI/litellm/pull/59656) | `Closed (Superseded by #59718)` | `ab4a989` |
 | PR-19 | [mastra-ai/mastra](https://github.com/mastra-ai/mastra) | [#33839](https://github.com/mastra-ai/mastra/issues/33839) | [jackgogo360/mastra (`fix/filter-plain-date-primitive`)](https://github.com/jackgogo360/mastra/tree/fix/filter-plain-date-primitive) | [Compare](https://github.com/mastra-ai/mastra/compare/main...jackgogo360:mastra:fix/filter-plain-date-primitive?expand=1) | —（上游禁用外部 PR） | `Pushed to Fork` | `4e39f35` |
 | PR-20 | [openai/openai-agents-python](https://github.com/openai/openai-agents-python) | [#6803](https://github.com/openai/openai-agents-python/issues/6803) | [jackgogo360/openai-agents-python (`fix/run-streamed-teardown-cancellation`)](https://github.com/jackgogo360/openai-agents-python/tree/fix/run-streamed-teardown-cancellation) | [Compare](https://github.com/openai/openai-agents-python/compare/main...jackgogo360:openai-agents-python:fix/run-streamed-teardown-cancellation?expand=1) | —（仅限协作者提交 PR） | `Pushed to Fork` | `04c31c5` |
 | PR-21 | [Tencent/WeKnora](https://github.com/Tencent/WeKnora) | [#7098](https://github.com/Tencent/WeKnora/issues/7098) | [jackgogo360/WeKnora (`fix/delegated-session-owner-auth-source`)](https://github.com/jackgogo360/WeKnora/tree/fix/delegated-session-owner-auth-source) | [Compare](https://github.com/Tencent/WeKnora/compare/main...jackgogo360:WeKnora:fix/delegated-session-owner-auth-source?expand=1) | [#7102](https://github.com/Tencent/WeKnora/pull/7102) | `Open` | `a5faaef` |
@@ -40,20 +40,19 @@
 - **分支链接**：https://github.com/jackgogo360/inference/tree/fix/rerank-top-n-validation
 - **上游 PR 链接**：https://github.com/xorbitsai/inference/pull/6563
 - **提交 PR 链接**：https://github.com/xorbitsai/inference/compare/main...jackgogo360:inference:fix/rerank-top-n-validation?expand=1
-- **Commit SHA**：`1a1003f0b61b68232e6d8c8fa8ec4ffbbfd0cdde`
+- **Commit SHA**：`dd4c47f3d0fe4643ab816c451b145be9a52d4a37`
 
 #### 问题背景与根因
 - `POST /v1/rerank` 在收到 `top_n = -1` 或 `-2` 等负数时，没有在请求校验阶段拦截，而是返回 `HTTP 200` 并直接把 `top_n` 传入 Python 列表切片 `[:top_n]`（在 `xinference/model/rerank/sentence_transformers/core.py`、`vllm/core.py`、`llama_cpp/core.py` 中均是直接切片），导致从末尾截取而静默丢弃最低分文档。
-- 根因：`xinference/api/schemas/requests.py` 第 58 行的 `RerankRequest.top_n` 定义为 `Optional[int] = None`，缺少非负约束。`xinference/api/restful_api.py` 第 5268 行调用 `RerankRequest.parse_obj(payload)`，加上 `ge=0` 后 Pydantic 校验会抛出 `ValueError` 并由接口统一返回 `HTTP 400`。
+- 根因：`xinference/api/schemas/requests.py` 第 58 行的 `RerankRequest.top_n` 定义为 `Optional[int] = None`，缺少非负与严格整型约束。此外根据 Reviewer `qinxuye` 反馈，使用 `Optional[int] = Field(ge=0)` 时 Pydantic 会先对 `-0.5`/`1.5`/`True` 进行整数强转，导致绕过 `ge=0` 校验并返回 HTTP 200。
 
 #### 修改内容
-- `xinference/api/schemas/requests.py`：将 `RerankRequest.top_n` 修改为 `Optional[int] = Field(default=None, ge=0)`。
-- `xinference/api/tests/test_non_llm_request_validation.py`：新增 `test_rerank_rejects_negative_top_n_before_model_dispatch`（验证 `-1, -2, -100` 返回 `400` 且不触发 `require_model`）与 `test_rerank_accepts_non_negative_top_n`（验证 `None, 0, 1` 正常透传）。
+- `xinference/api/schemas/requests.py`：将 `RerankRequest.top_n` 修改为 `Optional[StrictInt] = None` 并增加 `@validator("top_n")` 拒绝负整数，同时保留缺省、`None` 与 `0` 合法。
+- `xinference/api/tests/test_non_llm_request_validation.py`：更新 `test_rerank_rejects_negative_top_n_before_model_dispatch`（增加 `-0.5`、`1.5`、`True`、`"2"` 校验）并新增 `test_rerank_accepts_omitted_top_n` 与 `test_rerank_accepts_non_negative_top_n`（`None, 0, 1`）。
 
 #### 验证结果
-- `pytest xinference/api/tests/test_non_llm_request_validation.py -k "rerank" -q`：**45 passed**
-- `pytest xinference/core/tests/test_restful_api.py -k "rerank" -q`：**1 passed**
-- `ruff check` & `mypy`：**通过**
+- `pytest xinference/api/tests/test_non_llm_request_validation.py -k "top_n" -v`：**11 passed**
+- `python -m py_compile`：**通过**
 
 #### 建议 PR 标题与正文
 - **Title**: `fix(rerank): reject negative top_n in RerankRequest schema`
@@ -79,8 +78,8 @@ Fixes #6545.
 
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/xorbitsai/inference/pull/6563
-- [ ] 关注 GitHub Actions CI（`pre-commit` 与 Linux 非 GPU 测试）是否全绿
-- [ ] 响应 Reviewer 意见；合入后视情况清理 `jackgogo360/inference` Fork
+- [x] 已按 Maintainer `qinxuye` Review 意见改为 `Optional[StrictInt]` + `@validator` 并推送回复：https://github.com/xorbitsai/inference/pull/6563#discussion_r4996199510
+- [ ] 关注 GitHub Actions CI（`pre-commit` 与 Linux 非 GPU 测试）及 Maintainer 二次审核
 
 ---
 
@@ -170,20 +169,22 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - **Fork 仓库**：https://github.com/jackgogo360/kimi-code
 - **分支链接**：https://github.com/jackgogo360/kimi-code/tree/fix/custom-registry-provider-display-name
 - **上游 PR 链接**：https://github.com/MoonshotAI/kimi-code/pull/6585
-- **Commit SHA**：`2593269fffbec101cfede6de9399e8dd42bd44b8`
+- **Commit SHA**：`e416ebfc1896704de116adc7202a6b529a0deab8`
 
 #### 问题背景与改动
 - `applyCustomRegistryProvider` 在写入 `config.toml` 的 `providers.<id>` 时未保存已校验的 `entry.name`。
-- 在 `packages/account/src/custom-registry.ts` 中保留非空已有 `displayName`，否则将 `entry.name` 写入 `providerRecord['displayName']`，并同步更新 `custom-registry.test.ts` 与 `refreshProviderModels.test.ts`。
+- 在 `packages/account/src/custom-registry.ts` 中保留任意已有字符串 `displayName`（含显式清空的 `""`），仅在缺失时将 `entry.name` 写入 `providerRecord['displayName']`；同时在 `packages/kap-server/src/routes/modelCatalog.ts` 的 `replaceRegistryProvider` 中保留 `display_name: ""` 哨兵以便刷新时不恢复 `entry.name`（接口响应仍由 `toProtocolProvider` 转回省略 `display_name`）。
+- 在 `packages/account/src/refreshProviderModels.ts` 增加 `configChanged` 标记并在 `packages/agent-core-v2/src/features/providerCatalog/config/discoveryService.ts` 发布 `ModelCatalogChanged`，确保仅迁移 `displayName` 时前端缓存也能及时失效刷新；同步补充并更新各测试文件。
 
 #### 验证结果
-- `vitest run --root packages/account`：**24 test files passed (461 passed / 1 skipped)**
+- `vitest run --root packages/account`：**24 test files passed (463 passed / 1 skipped)**
 - `@moonshot-ai/kimi-code-account` `typecheck`：**通过**
 - `oxlint`：**0 warnings, 0 errors**
 
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/MoonshotAI/kimi-code/pull/6585
-- [ ] 关注 CI 与 Reviewer 反馈
+- [x] 已按 Review 建议修复显式清空保留与 `ModelCatalogChanged` 触发逻辑并推送更新
+- [ ] 关注 CI 与 Maintainer 审核
 
 ---
 
@@ -469,7 +470,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 ---
 
 ### PR-18：`BerriAI/litellm` — 修复 `MCPJWTSigner` 在 `default_on: false` 时仍对 `tools/list` 签名问题
-- **当前状态**：`Open`
+- **当前状态**：`Closed (Superseded by #59718)`（2026-12-18 被 `github-actions[bot]` 关闭：`#59561` 已被 `main` 上的 `#59718` 修复并取代）
 - **关联 Issue**：[#59561 - [Bug]: MCPJWTSigner signs tools/list for MCP servers even with default_on: false and no key/team attachment](https://github.com/BerriAI/litellm/issues/59561)
 - **Fork 仓库**：https://github.com/jackgogo360/litellm
 - **分支链接**：https://github.com/jackgogo360/litellm/tree/fix/mcp-jwt-signer-default-on-list-tools
@@ -488,7 +489,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/BerriAI/litellm/pull/59656
-- [ ] 关注 CI 与 Reviewer 反馈
+- [x] 已被上游 `#59718` 修复取代，PR 已关闭（`2026-12-18`）
 
 ---
 
