@@ -44,6 +44,11 @@
 | PR-36 | [Project-HAMi/HAMi](https://github.com/Project-HAMi/HAMi) | [#3872](https://github.com/Project-HAMi/HAMi/issues/3872) | [jackgogo360/HAMi (`fix/superpod-skip-released-reservation`)](https://github.com/jackgogo360/HAMi/tree/fix/superpod-skip-released-reservation) | [Compare](https://github.com/Project-HAMi/HAMi/compare/master...jackgogo360:HAMi:fix/superpod-skip-released-reservation?expand=1) | [#3874](https://github.com/Project-HAMi/HAMi/pull/3874) | `Open` | `207d53d` |
 | PR-37 | [looplj/axonhub](https://github.com/looplj/axonhub) | [#3244](https://github.com/looplj/axonhub/issues/3244) | [jackgogo360/axonhub (`fix/responses-ws-interrupt`)](https://github.com/jackgogo360/axonhub/tree/fix/responses-ws-interrupt) | [Compare](https://github.com/looplj/axonhub/compare/unstable...jackgogo360:axonhub:fix/responses-ws-interrupt?expand=1) | [#3266](https://github.com/looplj/axonhub/pull/3266) | `Open` | `808f96f` |
 | PR-38 | [looplj/axonhub](https://github.com/looplj/axonhub) | [#3241](https://github.com/looplj/axonhub/issues/3241) | [jackgogo360/axonhub (`fix/round-robin-cursor`)](https://github.com/jackgogo360/axonhub/tree/fix/round-robin-cursor) | [Compare](https://github.com/looplj/axonhub/compare/unstable...jackgogo360:axonhub:fix/round-robin-cursor?expand=1) | [#3267](https://github.com/looplj/axonhub/pull/3267) | `Open` | `4490c67` |
+| PR-39 | [thu-pacman/chitu](https://github.com/thu-pacman/chitu) | [#168](https://github.com/thu-pacman/chitu/issues/168) | [jackgogo360/chitu (`fix/responses-reasoning-tool-order`)](https://github.com/jackgogo360/chitu/tree/fix/responses-reasoning-tool-order) | [Compare](https://github.com/thu-pacman/chitu/compare/public-main...jackgogo360:chitu:fix/responses-reasoning-tool-order?expand=1) | [#174](https://github.com/thu-pacman/chitu/pull/174) | `Open` | `fb143e4` |
+| PR-40 | [SafeAILab/EAGLE](https://github.com/SafeAILab/EAGLE) | [#306](https://github.com/SafeAILab/EAGLE/issues/306) | [jackgogo360/EAGLE (`fix/qwen3-kv-loss-kwargs`)](https://github.com/jackgogo360/EAGLE/tree/fix/qwen3-kv-loss-kwargs) | [Compare](https://github.com/SafeAILab/EAGLE/compare/main...jackgogo360:EAGLE:fix/qwen3-kv-loss-kwargs?expand=1) | [#347](https://github.com/SafeAILab/EAGLE/pull/347) | `Open` | `f231d5c` |
+| PR-41 | [kubeai-project/kubeai](https://github.com/kubeai-project/kubeai) | [#814](https://github.com/kubeai-project/kubeai/issues/814) | [jackgogo360/kubeai (`fix/openai-realtime-websocket`)](https://github.com/jackgogo360/kubeai/tree/fix/openai-realtime-websocket) | [Compare](https://github.com/kubeai-project/kubeai/compare/main...jackgogo360:kubeai:fix/openai-realtime-websocket?expand=1) | [#817](https://github.com/kubeai-project/kubeai/pull/817) | `Open` | `dc2ca9e` |
+| PR-42 | [mlc-ai/xgrammar](https://github.com/mlc-ai/xgrammar) | [#1187](https://github.com/mlc-ai/xgrammar/issues/1187) | [jackgogo360/xgrammar (`fix/float-range-scientific-notation`)](https://github.com/jackgogo360/xgrammar/tree/fix/float-range-scientific-notation) | [Compare](https://github.com/mlc-ai/xgrammar/compare/main...jackgogo360:xgrammar:fix/float-range-scientific-notation?expand=1) | [#1213](https://github.com/mlc-ai/xgrammar/pull/1213) | `Open` | `90e7911` |
+| PR-43 | [mlc-ai/xgrammar](https://github.com/mlc-ai/xgrammar) | [#1205](https://github.com/mlc-ai/xgrammar/issues/1205) | [jackgogo360/xgrammar (`fix/schema-constraints-beside-enum-const-ref`)](https://github.com/jackgogo360/xgrammar/tree/fix/schema-constraints-beside-enum-const-ref) | [Compare](https://github.com/mlc-ai/xgrammar/compare/main...jackgogo360:xgrammar:fix/schema-constraints-beside-enum-const-ref?expand=1) | [#1214](https://github.com/mlc-ai/xgrammar/pull/1214) | `Open` | `12ba159` |
 
 ---
 
@@ -950,4 +955,110 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/looplj/axonhub/pull/3267
+- [ ] 关注 CI 与 Reviewer 反馈
+
+---
+
+### PR-39：`thu-pacman/chitu` — `fix(serve): ignore reasoning items before flushing pending tool calls in responses API`
+- **当前状态**：`Open`
+- **关联 Issue**：[#168 - [Bug]: [InferHunt] /v1/responses flushes pending tool calls before ignoring reasoning items, splitting a single assistant turn into two](https://github.com/thu-pacman/chitu/issues/168)
+- **Fork 仓库**：https://github.com/jackgogo360/chitu
+- **分支链接**：https://github.com/jackgogo360/chitu/tree/fix/responses-reasoning-tool-order
+- **上游 PR 链接**：https://github.com/thu-pacman/chitu/pull/174
+- **Commit SHA**：`fb143e4d4df2ac9188a119482e035377a7e1f5f9`
+
+#### 问题背景与改动
+- 在 `chitu/serve/responses_api.py` 的 `responses_input_to_internal` 中将 `item_type == "reasoning"` 的跳过分支移至 `flush_tool_calls()` 之前，避免把包含 `reasoning` 项的连续 `function_call` 拆分成两条 `assistant` 消息。
+- 在 `test/pytest/test_responses_api_params.py` 新增回归测试 `test_responses_input_to_internal_reasoning_between_tool_calls`。
+
+#### 验证结果
+- `pytest test/pytest/test_responses_api_params.py test/pytest/test_api_server_responses.py test/pytest/test_responses_namespace.py -v` (102 passed in 6.16s)
+
+#### 后续跟踪事项
+- [x] 已提交上游 PR：https://github.com/thu-pacman/chitu/pull/174
+- [ ] 关注 CI 与 Reviewer 反馈
+
+---
+
+### PR-40：`SafeAILab/EAGLE` — `fix(model): fall back when transformers.utils.LossKwargs is absent`
+- **当前状态**：`Open`
+- **关联 Issue**：[#306 - ImportError: transformers.utils.LossKwargs removed in transformers>=4.54 breaks import in modeling_qwen3_kv.py](https://github.com/SafeAILab/EAGLE/issues/306)
+- **Fork 仓库**：https://github.com/jackgogo360/EAGLE
+- **分支链接**：https://github.com/jackgogo360/EAGLE/tree/fix/qwen3-kv-loss-kwargs
+- **上游 PR 链接**：https://github.com/SafeAILab/EAGLE/pull/347
+- **Commit SHA**：`f231d5c0722b39a140efc6185d6aca836fa332b0`
+
+#### 问题背景与改动
+- 在 `eagle/model/modeling_qwen3_kv.py` 中为 `LossKwargs` 添加三层兼容回退（`LossKwargs` → `TransformersKwargs` → 空 `TypedDict`），修复 `transformers >= 4.54` 环境下的模块导入报错。
+
+#### 验证结果
+- 在 `transformers==5.27.1` 下验证 `eagle.model.modeling_qwen3_kv` 与 `eagle.model.ea_model` 导入成功、旧版 `LossKwargs` 重载路径及 `py_compile` 均通过。
+
+#### 后续跟踪事项
+- [x] 已提交上游 PR：https://github.com/SafeAILab/EAGLE/pull/347
+- [ ] 关注 Reviewer 反馈
+
+---
+
+### PR-41：`kubeai-project/kubeai` — `feat(openaiserver): proxy /openai/v1/realtime WebSocket endpoint`
+- **当前状态**：`Open`
+- **关联 Issue**：[#814 - Proxy the OpenAI Realtime API (/openai/v1/realtime WebSocket) to model servers](https://github.com/kubeai-project/kubeai/issues/814)
+- **Fork 仓库**：https://github.com/jackgogo360/kubeai
+- **分支链接**：https://github.com/jackgogo360/kubeai/tree/fix/openai-realtime-websocket
+- **上游 PR 链接**：https://github.com/kubeai-project/kubeai/pull/817
+- **Commit SHA**：`dc2ca9e54e5421503c65bc0fd2c55fe80daa350c`
+
+#### 问题背景与改动
+- 在 `internal/openaiserver/handler.go` 注册 `/openai/v1/realtime`，在 `internal/apiutils/request.go` 新增 `RealtimePath` 与 `ParseRequestWithQuery` 解析 query 参数 `model`（支持 `model_adapter` 拆分）。
+- 在 `internal/modelproxy/{handler,request}.go` 限定 `GET` 方法、传递 query 参数并在存在 adapter 时改写上游 `model` 参数，补充端到端 WebSocket `101 Switching Protocols` 握手及双向透传测试。
+
+#### 验证结果
+- `gofmt -l ./internal` (clean)
+- `go vet ./internal/apiutils/... ./internal/modelproxy/... ./internal/openaiserver/...` (passed)
+- `go test -v ./internal/apiutils/... ./internal/modelproxy/... ./internal/openaiserver/...` (passed)
+
+#### 后续跟踪事项
+- [x] 已提交上游 PR：https://github.com/kubeai-project/kubeai/pull/817
+- [ ] 关注 CI 与 Reviewer 反馈
+
+---
+
+### PR-42：`mlc-ai/xgrammar` — `fix(schema): support scientific notation in bounded float ranges`
+- **当前状态**：`Open`
+- **关联 Issue**：[#1187 - [Bug] exclusiveMinimum/exclusiveMaximum rejects valid RFC 8259 scientific notation (e.g., 1e-3), causing 1,000x numerical corruption in LLM decoding](https://github.com/mlc-ai/xgrammar/issues/1187)
+- **Fork 仓库**：https://github.com/jackgogo360/xgrammar
+- **分支链接**：https://github.com/jackgogo360/xgrammar/tree/fix/float-range-scientific-notation
+- **上游 PR 链接**：https://github.com/mlc-ai/xgrammar/pull/1213
+- **Commit SHA**：`90e7911be2066a676272e90a70c7f4783ddbbd1b`
+
+#### 问题背景与改动
+- 在 `cpp/json_schema_converter.cc` 将 `NumberGenerator::FloatRangeRegex` 拆分为 `PlainFloatRangeParts` 与 `ScientificFloatRangeParts`，结合十进制精确移位 `ScaleBoundByPow10` 与开区间渐近指数尾分支，支持有界浮点 Schema 的 RFC 8259 科学计数法字面量。
+- 在 `tests/cpp/test_json.cc` 与 `tests/python/test_json_schema_converter.py` 新增科学计数法边界回归测试。
+
+#### 验证结果
+- CMake `-Wall -Wextra -Werror` 编译通过，`./xgrammar_test` 99/99 passed (`JSONTest.NumberBoundsAcceptScientificNotation` `17 ms`)
+
+#### 后续跟踪事项
+- [x] 已提交上游 PR：https://github.com/mlc-ai/xgrammar/pull/1213
+- [ ] 关注 CI 与 Reviewer 反馈
+
+---
+
+### PR-43：`mlc-ai/xgrammar` — `fix(schema): enforce sibling constraints beside enum, const, and $ref`
+- **当前状态**：`Open`
+- **关联 Issue**：[#1205 - [Bug] JSON Schema: constraints beside `enum`, `const` or `$ref` are silently dropped](https://github.com/mlc-ai/xgrammar/issues/1205)
+- **Fork 仓库**：https://github.com/jackgogo360/xgrammar
+- **分支链接**：https://github.com/jackgogo360/xgrammar/tree/fix/schema-constraints-beside-enum-const-ref
+- **上游 PR 链接**：https://github.com/mlc-ai/xgrammar/pull/1214
+- **Commit SHA**：`12ba159b28c0ffac7a09f109fda46ce6cf6e1bbc`
+
+#### 问题背景与改动
+- 在 `cpp/json_schema_converter.cc` 新增 `HasSiblingConstraintKeywords`、`ValueSatisfiesSchema`（在 `ParseConst`/`ParseEnum` 校验同级约束且保持既有类型报错文案）以及 `ResolveRefValue` / `ResolveRefWithSiblings` / `MergeSchemaValues`（在 `SchemaParser::Parse` 中合并 `$ref` 目标与同级约束）。
+- 在 `tests/cpp/test_json.cc` 与 `tests/python/test_json_schema_converter.py` 新增回归测试。
+
+#### 验证结果
+- CMake `-Wall -Wextra -Werror` 编译通过，`./xgrammar_test --gtest_filter="JSONTest.*"` (3/3 passed in 4ms) 及全量 C++ 测试通过
+
+#### 后续跟踪事项
+- [x] 已提交上游 PR：https://github.com/mlc-ai/xgrammar/pull/1214
 - [ ] 关注 CI 与 Reviewer 反馈

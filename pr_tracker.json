@@ -1036,6 +1036,135 @@
         "go test -v -run 'TestStrictRoundRobin' ./internal/server/orchestrator (passed, 0.052s)",
         "go test ./internal/server/orchestrator/... (passed, 13.226s)"
       ]
+    },
+    {
+      "id": "PR-39",
+      "upstream_repo": "thu-pacman/chitu",
+      "issue_number": 168,
+      "issue_url": "https://github.com/thu-pacman/chitu/issues/168",
+      "issue_title": "[Bug]: [InferHunt] /v1/responses flushes pending tool calls before ignoring reasoning items, splitting a single assistant turn into two",
+      "fork_repo": "jackgogo360/chitu",
+      "fork_url": "https://github.com/jackgogo360/chitu",
+      "branch": "fix/responses-reasoning-tool-order",
+      "branch_url": "https://github.com/jackgogo360/chitu/tree/fix/responses-reasoning-tool-order",
+      "compare_url": "https://github.com/thu-pacman/chitu/compare/public-main...jackgogo360:chitu:fix/responses-reasoning-tool-order?expand=1",
+      "pr_number": 174,
+      "pr_url": "https://github.com/thu-pacman/chitu/pull/174",
+      "status": "open",
+      "commit_sha": "fb143e4d4df2ac9188a119482e035377a7e1f5f9",
+      "pr_title": "fix(serve): ignore reasoning items before flushing pending tool calls in responses API",
+      "modified_files": [
+        "chitu/serve/responses_api.py",
+        "test/pytest/test_responses_api_params.py"
+      ],
+      "verification": [
+        "pytest test/pytest/test_responses_api_params.py test/pytest/test_api_server_responses.py test/pytest/test_responses_namespace.py -v (102 passed in 6.16s)"
+      ]
+    },
+    {
+      "id": "PR-40",
+      "upstream_repo": "SafeAILab/EAGLE",
+      "issue_number": 306,
+      "issue_url": "https://github.com/SafeAILab/EAGLE/issues/306",
+      "issue_title": "ImportError: transformers.utils.LossKwargs removed in transformers>=4.54 breaks import in modeling_qwen3_kv.py",
+      "fork_repo": "jackgogo360/EAGLE",
+      "fork_url": "https://github.com/jackgogo360/EAGLE",
+      "branch": "fix/qwen3-kv-loss-kwargs",
+      "branch_url": "https://github.com/jackgogo360/EAGLE/tree/fix/qwen3-kv-loss-kwargs",
+      "compare_url": "https://github.com/SafeAILab/EAGLE/compare/main...jackgogo360:EAGLE:fix/qwen3-kv-loss-kwargs?expand=1",
+      "pr_number": 347,
+      "pr_url": "https://github.com/SafeAILab/EAGLE/pull/347",
+      "status": "open",
+      "commit_sha": "f231d5c0722b39a140efc6185d6aca836fa332b0",
+      "pr_title": "fix(model): fall back when transformers.utils.LossKwargs is absent",
+      "modified_files": [
+        "eagle/model/modeling_qwen3_kv.py"
+      ],
+      "verification": [
+        "Verified eagle.model.modeling_qwen3_kv & eagle.model.ea_model imports on transformers==5.27.1 + legacy LossKwargs reload + py_compile"
+      ]
+    },
+    {
+      "id": "PR-41",
+      "upstream_repo": "kubeai-project/kubeai",
+      "issue_number": 814,
+      "issue_url": "https://github.com/kubeai-project/kubeai/issues/814",
+      "issue_title": "Proxy the OpenAI Realtime API (/openai/v1/realtime WebSocket) to model servers",
+      "fork_repo": "jackgogo360/kubeai",
+      "fork_url": "https://github.com/jackgogo360/kubeai",
+      "branch": "fix/openai-realtime-websocket",
+      "branch_url": "https://github.com/jackgogo360/kubeai/tree/fix/openai-realtime-websocket",
+      "compare_url": "https://github.com/kubeai-project/kubeai/compare/main...jackgogo360:kubeai:fix/openai-realtime-websocket?expand=1",
+      "pr_number": 817,
+      "pr_url": "https://github.com/kubeai-project/kubeai/pull/817",
+      "status": "open",
+      "commit_sha": "dc2ca9e54e5421503c65bc0fd2c55fe80daa350c",
+      "pr_title": "feat(openaiserver): proxy /openai/v1/realtime WebSocket endpoint",
+      "modified_files": [
+        "internal/apiutils/request.go",
+        "internal/apiutils/request_test.go",
+        "internal/modelproxy/handler.go",
+        "internal/modelproxy/request.go",
+        "internal/openaiserver/api_routes_test.go",
+        "internal/openaiserver/handler.go"
+      ],
+      "verification": [
+        "gofmt -l ./internal (clean)",
+        "go vet ./internal/apiutils/... ./internal/modelproxy/... ./internal/openaiserver/... (passed)",
+        "go test -v ./internal/apiutils/... ./internal/modelproxy/... ./internal/openaiserver/... (passed)"
+      ]
+    },
+    {
+      "id": "PR-42",
+      "upstream_repo": "mlc-ai/xgrammar",
+      "issue_number": 1187,
+      "issue_url": "https://github.com/mlc-ai/xgrammar/issues/1187",
+      "issue_title": "[Bug] exclusiveMinimum/exclusiveMaximum rejects valid RFC 8259 scientific notation (e.g., 1e-3), causing 1,000x numerical corruption in LLM decoding",
+      "fork_repo": "jackgogo360/xgrammar",
+      "fork_url": "https://github.com/jackgogo360/xgrammar",
+      "branch": "fix/float-range-scientific-notation",
+      "branch_url": "https://github.com/jackgogo360/xgrammar/tree/fix/float-range-scientific-notation",
+      "compare_url": "https://github.com/mlc-ai/xgrammar/compare/main...jackgogo360:xgrammar:fix/float-range-scientific-notation?expand=1",
+      "pr_number": 1213,
+      "pr_url": "https://github.com/mlc-ai/xgrammar/pull/1213",
+      "status": "open",
+      "commit_sha": "90e7911be2066a676272e90a70c7f4783ddbbd1b",
+      "pr_title": "fix(schema): support scientific notation in bounded float ranges",
+      "modified_files": [
+        "cpp/json_schema_converter.cc",
+        "tests/cpp/test_json.cc",
+        "tests/python/test_json_schema_converter.py"
+      ],
+      "verification": [
+        "cmake --build (with -Wall -Wextra -Werror)",
+        "./xgrammar_test (99/99 passed, JSONTest.NumberBoundsAcceptScientificNotation passed in 17ms)"
+      ]
+    },
+    {
+      "id": "PR-43",
+      "upstream_repo": "mlc-ai/xgrammar",
+      "issue_number": 1205,
+      "issue_url": "https://github.com/mlc-ai/xgrammar/issues/1205",
+      "issue_title": "[Bug] JSON Schema: constraints beside `enum`, `const` or `$ref` are silently dropped",
+      "fork_repo": "jackgogo360/xgrammar",
+      "fork_url": "https://github.com/jackgogo360/xgrammar",
+      "branch": "fix/schema-constraints-beside-enum-const-ref",
+      "branch_url": "https://github.com/jackgogo360/xgrammar/tree/fix/schema-constraints-beside-enum-const-ref",
+      "compare_url": "https://github.com/mlc-ai/xgrammar/compare/main...jackgogo360:xgrammar:fix/schema-constraints-beside-enum-const-ref?expand=1",
+      "pr_number": 1214,
+      "pr_url": "https://github.com/mlc-ai/xgrammar/pull/1214",
+      "status": "open",
+      "commit_sha": "12ba159b28c0ffac7a09f109fda46ce6cf6e1bbc",
+      "pr_title": "fix(schema): enforce sibling constraints beside enum, const, and $ref",
+      "modified_files": [
+        "cpp/json_schema_converter.cc",
+        "tests/cpp/test_json.cc",
+        "tests/python/test_json_schema_converter.py"
+      ],
+      "verification": [
+        "cmake --build (with -Wall -Wextra -Werror)",
+        "./xgrammar_test --gtest_filter=\"JSONTest.*\" (3/3 passed in 4ms) & full 99-test baseline passed"
+      ]
     }
   ]
 }
