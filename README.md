@@ -8,7 +8,7 @@
 - [projects.json](projects.json)：机器可读的结构化元数据文件，供后续自动化脚本扫描 Issue、筛选标签、跟踪项目活跃度使用。
 - [projects.csv](projects.csv)：表格导出文件，方便按语言、Star 数、活跃度或 PR 评级过滤筛选。
 - [pr_tracker.md](pr_tracker.md) / [pr_tracker.json](pr_tracker.json)：**PR 跟踪档案**，记录已修复分支、Compare/PR 链接、问题背景、根因分析、测试结果与后续状态。
-- `opportunities/`：分批 Issue 筛选报告（[batch_01_top30.md](opportunities/batch_01_top30.md)、[batch_02_31_60.md](opportunities/batch_02_31_60.md)、[batch_03_61_90.md](opportunities/batch_03_61_90.md)、[batch_04_91_129.md](opportunities/batch_04_91_129.md)、[batch_05_130_139.md](opportunities/batch_05_130_139.md)）。
+- `opportunities/`：分批 Issue 筛选报告（[batch_01_top30.md](opportunities/batch_01_top30.md)、[batch_02_31_60.md](opportunities/batch_02_31_60.md)、[batch_03_61_90.md](opportunities/batch_03_61_90.md)、[batch_04_91_129.md](opportunities/batch_04_91_129.md)、[batch_05_130_139.md](opportunities/batch_05_130_139.md)、[batch_06_140_149.md](opportunities/batch_06_140_149.md)、[batch_07_150_159.md](opportunities/batch_07_150_159.md)、[batch_08_160_177.md](opportunities/batch_08_160_177.md)）。
 
 ## 覆盖范围（177 个项目）
 

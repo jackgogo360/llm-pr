@@ -1,0 +1,119 @@
+{
+  "generated_at": "2026-12-22",
+  "range": "140-149",
+  "projects_count": 10,
+  "top_candidates": [
+    {
+      "repo": "microsoft/LLMLingua",
+      "issue_number": 269,
+      "issue_url": "https://github.com/microsoft/LLMLingua/issues/269",
+      "title": "[Bug]: compress_prompt modifies the caller's force_context_ids list, and force_context_number is ignored",
+      "language": "Python",
+      "comments": 0,
+      "collision_prs": 0,
+      "local_testable": true,
+      "summary": "control_context_budget mutates caller-supplied force_context_ids list (`used = force_context_ids`) and never appends to `res`, making `force_context_number` a no-op."
+    },
+    {
+      "repo": "microsoft/LLMLingua",
+      "issue_number": 268,
+      "issue_url": "https://github.com/microsoft/LLMLingua/issues/268",
+      "title": "[Bug]: keep_first_sentence / keep_last_sentence drop the protected sentences with rank_method=\"longllmlingua\"",
+      "language": "Python",
+      "comments": 0,
+      "collision_prs": 0,
+      "local_testable": true,
+      "summary": "control_sentence_budget adds `+ high_priority_bonus` unconditionally even when `sort_direct = 1` (ascending PPL rank), inverting protection of first/last sentences."
+    },
+    {
+      "repo": "tbphp/gpt-load",
+      "issue_number": 1058,
+      "issue_url": "https://github.com/tbphp/gpt-load/issues/1058",
+      "title": "Google Vertex AI 渠道：上游模型为 gemini-helium 时，openai-completions 协议转换静默丢弃 reasoning_effort",
+      "language": "Go",
+      "comments": 0,
+      "collision_prs": 0,
+      "local_testable": true,
+      "summary": "google_vertex converted route drops `reasoning_effort` for `gemini-helium` and omits passthrough extra params."
+    },
+    {
+      "repo": "tbphp/gpt-load",
+      "issue_number": 1071,
+      "issue_url": "https://github.com/tbphp/gpt-load/issues/1071",
+      "title": "gpt-load 2 处理大分辨率图片生成的 JSON 响应时，CPU 随响应体增大而线性升高",
+      "language": "Go",
+      "comments": 0,
+      "collision_prs": 0,
+      "local_testable": true,
+      "summary": "Large `b64_json` payloads from `/v1/images/generations` and `/v1/images/edits` cause linear CPU spikes in response handling."
+    },
+    {
+      "repo": "tbphp/gpt-load",
+      "issue_number": 1060,
+      "issue_url": "https://github.com/tbphp/gpt-load/issues/1060",
+      "title": "建议：affinity 提示词前缀截断长度（当前硬编码 4KB）支持配置",
+      "language": "Go",
+      "comments": 0,
+      "collision_prs": 0,
+      "local_testable": true,
+      "summary": "internal/dialect/prompt_affinity.go hardcodes `maxPromptAffinityRoleBytes = 4 << 10`; making it configurable avoids key collisions with long system/user prefixes."
+    }
+  ],
+  "secondary_or_split_repo_candidates": [
+    {
+      "repo": "triton-inference-server/server",
+      "issue_number": 9108,
+      "code_repo": "triton-inference-server/core",
+      "language": "Python",
+      "comments": 0,
+      "collision_prs": 0,
+      "note": "Reported on server, fix belongs in triton-inference-server/core (`python/tritonserver/_api/_response.py`); requires NVIDIA CLA."
+    },
+    {
+      "repo": "triton-inference-server/server",
+      "issue_number": 9145,
+      "code_repo": "triton-inference-server/core",
+      "language": "C++",
+      "comments": 0,
+      "collision_prs": 0,
+      "note": "Reported on server, fix belongs in triton-inference-server/core (`src/scheduler_utils.cc` strncmp vs memcmp on INT32/INT64 shape tensors); requires NVIDIA CLA."
+    },
+    {
+      "repo": "triton-inference-server/server",
+      "issue_number": 8924,
+      "code_repo": "triton-inference-server/vllm_backend",
+      "language": "Python",
+      "comments": 0,
+      "collision_prs": 0,
+      "note": "Fix belongs in triton-inference-server/vllm_backend (Renderer.render_cmpl / render_chat)."
+    },
+    {
+      "repo": "katanemo/plano",
+      "issue_number": 991,
+      "language": "Rust",
+      "comments": 0,
+      "collision_prs": 0,
+      "note": "Routing enhancement: cross-model tokenizer variance in switch-cost estimation."
+    },
+    {
+      "repo": "microsoft/LLMLingua",
+      "issue_number": 232,
+      "language": "Python",
+      "comments": 1,
+      "collision_prs": 0,
+      "note": "Compatibility bug: XLMRobertaForTokenClassification.forward() unexpected keyword argument `past_key_values` under newer transformers."
+    }
+  ],
+  "repos": [
+    {"rank": 140, "repo": "bentoml/OpenLLM", "stars": 12637, "language": "Python", "external_merged": "10/10", "open_prs": 19, "unassigned_issues": 8, "note": "All active bug issues already have open PRs (#1254/#1252/#1244/#1245)."},
+    {"rank": 141, "repo": "triton-inference-server/server", "stars": 11221, "language": "C++/Python", "external_merged": "20/20", "open_prs": 60, "unassigned_issues": 20, "note": "Issues #9108/#9145/#9033/#8924 map to core or vllm_backend sub-repos; requires NVIDIA CLA."},
+    {"rank": 142, "repo": "NVIDIA/cutlass", "stars": 10855, "language": "C++/CUDA", "external_merged": "11/15", "open_prs": 60, "unassigned_issues": 25, "note": "CUDA/Hopper/Blackwell GPU hardware required for testing; nearly all sampled bugs have open PRs or active claim (#4105)."},
+    {"rank": 143, "repo": "huggingface/accelerate", "stars": 9992, "language": "Python", "external_merged": "5/9", "open_prs": 50, "unassigned_issues": 19, "note": "Most non-hardware bugs already have open/claimed PRs (#4673, #4670, #4665, #4661, #4650, #4649, #4644, #4619, #4606); PRs must include `## Use case`."},
+    {"rank": 144, "repo": "bitsandbytes-foundation/bitsandbytes", "stars": 8579, "language": "Python/CUDA", "external_merged": "16/19", "open_prs": 60, "unassigned_issues": 25, "note": "All sampled recent bug issues (#2216..#2118) already have corresponding open PRs."},
+    {"rank": 145, "repo": "ml-explore/mlx-lm", "stars": 8043, "language": "Python", "external_merged": "4/4", "open_prs": 60, "unassigned_issues": 25, "note": "Most recent bugs already have open PRs or active claims (#2192, #2159, #2153, #2150, #2201); runtime requires Apple Silicon Metal."},
+    {"rank": 146, "repo": "deepseek-ai/DeepSpec", "stars": 7376, "language": "Python", "external_merged": "7/7", "open_prs": 34, "unassigned_issues": 25, "note": "Issues are mostly Q&A, model requests, or declined by maintainers (#71) / covered by PRs."},
+    {"rank": 147, "repo": "tbphp/gpt-load", "stars": 7277, "language": "Go", "external_merged": "6/18", "open_prs": 5, "unassigned_issues": 9, "note": "Clean Go codebase with `make test`; #1058, #1071, #1060 have 0 comments and 0 PR collisions."},
+    {"rank": 148, "repo": "katanemo/plano", "stars": 7151, "language": "Rust", "external_merged": "5/20", "open_prs": 51, "unassigned_issues": 25, "note": "Many bugs already have open PRs (#1049, #1042, #1040); #991 is an open routing accuracy enhancement."},
+    {"rank": 149, "repo": "microsoft/LLMLingua", "stars": 7125, "language": "Python", "external_merged": "19/20", "open_prs": 26, "unassigned_issues": 15, "note": "#269, #268, #232 are clean pure-Python bugs with 0 PR collisions and local CPU testability."}
+  ]
+}

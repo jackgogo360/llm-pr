@@ -1,0 +1,229 @@
+{
+  "generated_at": "2026-12-22",
+  "range": "150-159",
+  "projects_count": 10,
+  "top_candidates": [
+    {
+      "repo": "gpustack/gpustack",
+      "issue_number": 7296,
+      "issue_url": "https://github.com/gpustack/gpustack/issues/7296",
+      "title": "Renaming a model route via a minimal API PUT returns 500",
+      "language": "Python",
+      "comments": 0,
+      "collision_prs": 0,
+      "local_testable": true,
+      "summary": "PUT /v2/model-routes/{id} invokes `batch_handle_targets(targets=input.targets)` whenever `input.name != existing.name`, crashing with `'NoneType' object is not iterable` when `targets` is omitted."
+    },
+    {
+      "repo": "gpustack/gpustack",
+      "issue_number": 7313,
+      "issue_url": "https://github.com/gpustack/gpustack/issues/7313",
+      "title": "OIDC login fails with --oidc-skip-userinfo when the JWKS contains a key without kid",
+      "language": "Python",
+      "comments": 0,
+      "collision_prs": 0,
+      "local_testable": true,
+      "summary": "JWKS lookup reads `key['kid']` unconditionally on every JWK entry even though `kid` is optional under RFC 7517."
+    },
+    {
+      "repo": "gpustack/gpustack",
+      "issue_number": 7307,
+      "issue_url": "https://github.com/gpustack/gpustack/issues/7307",
+      "title": "LoRA adapter routes of an organization's deployment are created in the default organization",
+      "language": "Python",
+      "comments": 0,
+      "collision_prs": 0,
+      "local_testable": true,
+      "summary": "Model routes auto-created for LoRA adapters (`<deployment>:<adapter>`) land in the `default` organization instead of the deployment's organization."
+    },
+    {
+      "repo": "Project-HAMi/HAMi",
+      "issue_number": 3872,
+      "issue_url": "https://github.com/Project-HAMi/HAMi/issues/3872",
+      "title": "Superpod filter counts a released allocation until the cleanup patch reaches the informer",
+      "language": "Go",
+      "comments": 1,
+      "human_comments": 0,
+      "collision_prs": 0,
+      "local_testable": true,
+      "requires_dco": true,
+      "summary": "`prepareSuperpodContext` and `collectAnchoredTaskReservations` in `superpod.go` fall back to `hami.io/vgpu-node` pod annotations without skipping allocations already marked released in PodManager (`git commit -s` DCO required)."
+    },
+    {
+      "repo": "looplj/axonhub",
+      "issue_number": 3244,
+      "issue_url": "https://github.com/looplj/axonhub/issues/3244",
+      "title": "[Bug/错误]: Responses WebSocket 不支持 response.interrupt，导致 400 错误",
+      "language": "Go",
+      "comments": 0,
+      "collision_prs": 0,
+      "local_testable": true,
+      "summary": "Responses WebSocket inbound handler only accepts `response.create` and rejects `response.interrupt` events with a 400 error during sub-agent interruptions."
+    },
+    {
+      "repo": "looplj/axonhub",
+      "issue_number": 3241,
+      "issue_url": "https://github.com/looplj/axonhub/issues/3241",
+      "title": "[Bug/错误]: 负载均衡「轮询」策略不是真轮询：低频请求永远命中第一条渠道，长期请求量无法平均",
+      "language": "Go",
+      "comments": 0,
+      "collision_prs": 0,
+      "local_testable": true,
+      "summary": "Round-robin load balancing relies on a 10-minute sliding window count without a persistent cursor, causing sparse requests to deterministically hit only the first channel."
+    },
+    {
+      "repo": "google/gemma.cpp",
+      "issue_number": 986,
+      "issue_url": "https://github.com/google/gemma.cpp/issues/986",
+      "title": "rope_theta is ignored on the dense attention path (hardcoded 10000 / 1000000)",
+      "language": "C++",
+      "comments": 1,
+      "collision_prs": 0,
+      "local_testable": true,
+      "requires_cla": "Google CLA",
+      "summary": "`Activations` hardcodes `10000.0`/`1000000.0` in `CreateInvTimescale` on the dense path instead of reading `ModelConfig::rope_theta`; maintainer `@jan-wassenberg` explicitly welcomed a PR."
+    },
+    {
+      "repo": "google/gemma.cpp",
+      "issue_number": 1031,
+      "issue_url": "https://github.com/google/gemma.cpp/issues/1031",
+      "title": "Page-size check prevents mmap for blob-aligned checkpoints",
+      "language": "C++",
+      "comments": 0,
+      "collision_prs": 0,
+      "local_testable": true,
+      "requires_cla": "Google CLA",
+      "summary": "`ChooseMode` disables mmap unless checkpoint file size is a multiple of system page size instead of allowing `kBlobAlign` (256-byte) aligned files."
+    }
+  ],
+  "secondary_candidates": [
+    {
+      "repo": "gpustack/gpustack",
+      "issue_number": 7379,
+      "issue_url": "https://github.com/gpustack/gpustack/issues/7379",
+      "language": "Python",
+      "comments": 0,
+      "collision_prs": 0,
+      "note": "First successful chat responses after model restart lack `X-GPUStack-Request-Id` and usage correlation fields."
+    },
+    {
+      "repo": "looplj/axonhub",
+      "issue_number": 2303,
+      "issue_url": "https://github.com/looplj/axonhub/issues/2303",
+      "language": "Go",
+      "comments": 0,
+      "collision_prs": 0,
+      "note": "GitHub Copilot Responses -> Chat Completions conversion drops tools and fails to apply `User-Agent` override during actual requests."
+    },
+    {
+      "repo": "lemonade-sdk/lemonade",
+      "issue_number": 4503,
+      "issue_url": "https://github.com/lemonade-sdk/lemonade/issues/4503",
+      "language": "TypeScript/C++",
+      "comments": 0,
+      "collision_prs": 0,
+      "note": "Web App model search filter omits Halogen (`.hgn`) and Gufo formats."
+    },
+    {
+      "repo": "lemonade-sdk/lemonade",
+      "issue_number": 4524,
+      "issue_url": "https://github.com/lemonade-sdk/lemonade/issues/4524",
+      "language": "C++",
+      "comments": 0,
+      "collision_prs": 0,
+      "note": "`store_builder.cpp:116` + `strata` v0.2.13 pin hides Strata models on 16 GB discrete GPUs."
+    }
+  ],
+  "repo_summary": [
+    {
+      "rank": 150,
+      "repo": "google/gemma.cpp",
+      "stars": 7114,
+      "language": "C++",
+      "recent_merged_external": "20/20",
+      "open_prs": 32,
+      "note": "#986 (maintainer welcomed) and #1031 are zero-collision CPU C++ candidates (Google CLA); #1048 was claimed in comments by Zhuoxi2000."
+    },
+    {
+      "rank": 151,
+      "repo": "linkedin/Liger-Kernel",
+      "stars": 6742,
+      "language": "Python",
+      "recent_merged_external": "12/20",
+      "open_prs": 100,
+      "note": "All sampled actionable issues (#1885->PR#1894, #1820->PR#1828/#1832) already have open PRs; kernel issues also require CUDA GPU."
+    },
+    {
+      "rank": 152,
+      "repo": "lemonade-sdk/lemonade",
+      "stars": 6505,
+      "language": "C++",
+      "recent_merged_external": "11/20",
+      "open_prs": 100,
+      "note": "Mostly ROCm/Vulkan/RyzenAI GPU hardware bugs; UI/C++ issues #4503 and #4524 have 0 collision PRs."
+    },
+    {
+      "rank": 153,
+      "repo": "kserve/kserve",
+      "stars": 6342,
+      "language": "Go",
+      "recent_merged_external": "16/20",
+      "open_prs": 100,
+      "note": "All checked actionable bugs (#6923->PR#6924+claim, #6886->PR#6889, #6884->PR#6898, #6869->PR#6871, #6868->PR#6870+claim, #6816->PR#6817, #6789->PR#6790) already have open PRs."
+    },
+    {
+      "rank": 154,
+      "repo": "gpustack/gpustack",
+      "stars": 6270,
+      "language": "Python",
+      "recent_merged_external": "18/20",
+      "open_prs": 57,
+      "note": "High external merge ratio; #7296, #7313, #7307, #7379 are clean zero-collision Python bugs (#7346 claimed in comments; #7362 has PR#7364)."
+    },
+    {
+      "rank": 155,
+      "repo": "volcano-sh/volcano",
+      "stars": 6178,
+      "language": "Go",
+      "recent_merged_external": "16/20",
+      "open_prs": 100,
+      "note": "Every sampled bug (#6526->PR#6527, #6524->PR#6525, #6513->PR#6514, #6505->PR#6506) already has a paired open PR."
+    },
+    {
+      "rank": 156,
+      "repo": "NVIDIA/Model-Optimizer",
+      "stars": 5852,
+      "language": "Python",
+      "recent_merged_external": "16/20",
+      "open_prs": 100,
+      "note": "Every sampled bug (#3936->PR#3937, #3831->PR#3834, #3756->PR#3757, #3616->PR#3619, #3493->PR#3496) already has an open PR."
+    },
+    {
+      "rank": 157,
+      "repo": "sgl-project/mini-sglang",
+      "stars": 5803,
+      "language": "Python",
+      "recent_merged_external": "15/20",
+      "open_prs": 80,
+      "note": "#185->PR#190+claim, #168->PR#142, #167->PR#166; remaining open issues are CUDA SM75/SM120/ROCm/MPS hardware requests."
+    },
+    {
+      "rank": 158,
+      "repo": "looplj/axonhub",
+      "stars": 5563,
+      "language": "Go",
+      "recent_merged_external": "19/20",
+      "open_prs": 60,
+      "note": "Very external-friendly Go repo; #3244, #3241, #2303 have 0 comments and 0 colliding PRs (#3176 has PR#3178)."
+    },
+    {
+      "rank": 159,
+      "repo": "Project-HAMi/HAMi",
+      "stars": 5523,
+      "language": "Go",
+      "recent_merged_external": "19/20",
+      "open_prs": 10,
+      "note": "#3872 is zero-collision (only bot comment, 0 open PRs; requires `git commit -s` DCO); #3828 claimed in comments."
+    }
+  ]
+}

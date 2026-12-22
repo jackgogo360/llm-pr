@@ -1,0 +1,122 @@
+{
+  "generated_at": "2026-12-22",
+  "range": "160-177",
+  "projects_count": 18,
+  "top_candidates": [
+    {
+      "repo": "thu-pacman/chitu",
+      "issue_number": 168,
+      "issue_url": "https://github.com/thu-pacman/chitu/issues/168",
+      "title": "[Bug]: [InferHunt] /v1/responses flushes pending tool calls before ignoring reasoning items, splitting a single assistant turn into two",
+      "language": "Python",
+      "comments": 0,
+      "collision_prs": 0,
+      "local_testable": true,
+      "summary": "chitu/serve/responses_api.py 中 responses_input_to_internal 先调用 flush_tool_calls() 再跳过 reasoning 输入项，导致同一 assistant 轮次被拆成两条消息；HEAD 已核实未修复，无 CLA 要求。"
+    },
+    {
+      "repo": "mlc-ai/xgrammar",
+      "issue_number": 1187,
+      "issue_url": "https://github.com/mlc-ai/xgrammar/issues/1187",
+      "title": "[Bug] exclusiveMinimum/exclusiveMaximum rejects valid RFC 8259 scientific notation (e.g., 1e-3), causing 1,000x numerical corruption in LLM decoding",
+      "language": "C++/Python",
+      "comments": 1,
+      "collision_prs": 0,
+      "local_testable": true,
+      "summary": "cpp/json_schema_converter.cc:2882 的 GenerateNumber 在有界场景直接调用 GenerateFloatRangeRegex(..., precision=6, ...)，未支持 RFC 8259 e/E 指数形式（如 1e-3）；HEAD 已核实未修复，无 CLA 要求，CPU 可测。"
+    },
+    {
+      "repo": "mlc-ai/xgrammar",
+      "issue_number": 1205,
+      "issue_url": "https://github.com/mlc-ai/xgrammar/issues/1205",
+      "title": "[Bug] JSON Schema: constraints beside `enum`, `const` or `$ref` are silently dropped",
+      "language": "C++/Python",
+      "comments": 0,
+      "collision_prs": 0,
+      "local_testable": true,
+      "summary": "JSON Schema 对象同时包含 enum/const/$ref 与其它约束关键词时，转换器仅处理前者并静默忽略其余约束；0 评论 0 撞车，CPU 可测。"
+    },
+    {
+      "repo": "mlc-ai/xgrammar",
+      "issue_number": 1206,
+      "issue_url": "https://github.com/mlc-ai/xgrammar/issues/1206",
+      "title": "[Feature] any_order: enforce required keys in objects with more than 8",
+      "language": "C++/Python",
+      "comments": 0,
+      "collision_prs": 0,
+      "local_testable": true,
+      "summary": "cpp/json_schema_converter.cc:3163 中 GetAnyOrderRuleForProperties 仅在必填键 <= 8 (kMaxTrackedRequiredKeys) 时追踪必填键，超过 8 个回退为仅计数规则；HEAD 已核实未修复。"
+    },
+    {
+      "repo": "SafeAILab/EAGLE",
+      "issue_number": 306,
+      "issue_url": "https://github.com/SafeAILab/EAGLE/issues/306",
+      "title": "ImportError: transformers.utils.LossKwargs removed in transformers>=4.54 breaks import in modeling_qwen3_kv.py",
+      "language": "Python",
+      "comments": 2,
+      "collision_prs": 0,
+      "local_testable": true,
+      "summary": "eagle/model/modeling_qwen3_kv.py:44 仍直接导入在 transformers>=4.54 移除的 LossKwargs；HEAD 已核实未修复，无认领无 PR。"
+    },
+    {
+      "repo": "kubeai-project/kubeai",
+      "issue_number": 814,
+      "issue_url": "https://github.com/kubeai-project/kubeai/issues/814",
+      "title": "Proxy the OpenAI Realtime API (/openai/v1/realtime WebSocket) to model servers",
+      "language": "Go",
+      "comments": 0,
+      "collision_prs": 0,
+      "local_testable": true,
+      "summary": "internal/openaiserver/handler.go 尚无 /openai/v1/realtime WebSocket 代理路由，需从 query 参数读取 model 并代理 WS 升级到目标 Pod；HEAD 已核实未实现。"
+    }
+  ],
+  "secondary_candidates": [
+    {
+      "repo": "ikawrakow/ik_llama.cpp",
+      "issue_number": 3207,
+      "issue_url": "https://github.com/ikawrakow/ik_llama.cpp/issues/3207",
+      "language": "C++",
+      "comments": 0,
+      "collision_prs": 0,
+      "note": "MTP speculative decoding + -nkvo 在混合 DeltaNet 模型上的每步循环快照写入问题；原复现使用 CUDA 27B 模型，适合补充 CPU 状态单测。"
+    },
+    {
+      "repo": "OpenNMT/CTranslate2",
+      "issue_number": 2206,
+      "issue_url": "https://github.com/OpenNMT/CTranslate2/issues/2206",
+      "language": "C++",
+      "comments": 0,
+      "collision_prs": 0,
+      "note": "部分批任务异常后已提交任务继续执行问题；Issue 作者已在询问是改行为还是补文档（且外部合入率 4/20）。"
+    },
+    {
+      "repo": "ModelTC/LightLLM",
+      "issue_number": 1968,
+      "issue_url": "https://github.com/ModelTC/LightLLM/issues/1968",
+      "language": "Python/Triton",
+      "comments": 0,
+      "collision_prs": 0,
+      "note": "10 个 Triton kernel 封装缺少 numel=0 空张量 early-return 保护；可与 #1967 协同评估，实际内核执行需 GPU。"
+    }
+  ],
+  "repo_summary": [
+    {"rank": 160, "repo": "huggingface/text-embeddings-inference", "stars": 5179, "language": "Rust", "recent_merged_external": "17/20", "open_prs": 73, "note": "#1034 已撞车 PR #1035 并被 @Zhuoxi2000 认领，其余为 CUDA/性能长周期任务。"},
+    {"rank": 161, "repo": "OpenNMT/CTranslate2", "stars": 4801, "language": "C++", "recent_merged_external": "4/20", "open_prs": 52, "note": "外部合入偏低（4/20）；#2206 需维护者确认改行为或文档，#2194 已出文档 PR #2220，#2222 为 ct2_v5 默认值变更。"},
+    {"rank": 162, "repo": "ModelTC/LightLLM", "stars": 4390, "language": "Python", "recent_merged_external": "6/20", "open_prs": 125, "note": "#1968（空张量保护）与 #1967（moe_align1 topk 越界写）无 Open PR，但内核运行依赖 CUDA GPU。"},
+    {"rank": 163, "repo": "safetensors/safetensors", "stars": 4091, "language": "Rust", "recent_merged_external": "7/20", "open_prs": 100, "note": "未分配 Issue 主要涉及 Python 3.15 abi3t、PrivateUse1 设备及构建 LTO 优化，暂缺纯逻辑 Bug。"},
+    {"rank": 164, "repo": "thu-ml/SageAttention", "stars": 4051, "language": "Cuda", "recent_merged_external": "17/20", "open_prs": 39, "note": "全部核心 Bug（#423/#420/#418/#410 等）均为 CUDA/Triton GPU Kernel 问题，无 GPU 环境不可验证。"},
+    {"rank": 165, "repo": "NVIDIA/TransformerEngine", "stars": 3641, "language": "Python", "recent_merged_external": "4/20", "open_prs": 100, "note": "外部合入低且需 DCO；近期 Issue（#4170/#4157）聚焦 CUDA wheel 与 MXFP8 kernel，受限于 CUDA 硬件。"},
+    {"rank": 166, "repo": "ikawrakow/ik_llama.cpp", "stars": 3631, "language": "C++", "recent_merged_external": "11/20", "open_prs": 80, "note": "#3207 无撞车（MTP + -nkvo 快照错乱），#3174 为阈值争议；CONTRIBUTING 提示非 CLA 要求。"},
+    {"rank": 167, "repo": "huggingface/optimum", "stars": 3551, "language": "Python", "recent_merged_external": "3/7", "open_prs": 55, "note": "#2544 已有 @shupandee 认领及同类 PR #2553/#2555，其余为特定模型导出适配。"},
+    {"rank": 168, "repo": "containers/ramalama", "stars": 3142, "language": "Python", "recent_merged_external": "6/20", "open_prs": 48, "note": "#2978 已在 #2956/v0.26.0 修复，#2642 评论确认 main 已修复。"},
+    {"rank": 169, "repo": "thu-pacman/chitu", "stars": 3029, "language": "Python", "recent_merged_external": "11/16", "open_prs": 6, "note": "Open PR 仅 6 个；#168 (/v1/responses reasoning 拆分 tool calls) 0 撞车且 HEAD 已核实未修复；#140 已被认领。"},
+    {"rank": 170, "repo": "rednote-machine-learning/RedKnot", "stars": 2868, "language": "Python", "recent_merged_external": "7/11", "open_prs": 1, "note": "7 个开放 Issue 均为架构 Proposal/RFC（Engram/DeepInfer/MoE），无可执行具体 Bug。"},
+    {"rank": 171, "repo": "vllm-project/production-stack", "stars": 2766, "language": "Python", "recent_merged_external": "18/20", "open_prs": 212, "note": "#1141（撞车 PR #1167/#1241/#1242 + 认领）、#1237 与 #1266 均已在评论区认领，需 DCO。"},
+    {"rank": 172, "repo": "SafeAILab/EAGLE", "stars": 2599, "language": "Python", "recent_merged_external": "18/20", "open_prs": 15, "note": "外部合入极高（18/20）；#306 (LossKwargs 导入崩溃) HEAD 未修复且 0 PR；#329 评论区已澄清无需修改；#340 与 PR #341 重叠。"},
+    {"rank": 173, "repo": "theagentrouter/agent-router", "stars": 2547, "language": "Go", "recent_merged_external": "19/20", "open_prs": 300, "note": "全部近期可动手 Issue（#3297 @SyedFahad7、#2889 @aminehd、#2892 @godspeed5）均在评论区被明确认领。"},
+    {"rank": 174, "repo": "vllm-project/vllm-metal", "stars": 2108, "language": "Python", "recent_merged_external": "15/20", "open_prs": 51, "note": "Apple Silicon / Metal / MLX 专属运行时仓库，Linux 环境无法本地运行测试。"},
+    {"rank": 175, "repo": "mlc-ai/xgrammar", "stars": 2064, "language": "C++/Python", "recent_merged_external": "15/20", "open_prs": 194, "note": "无 CLA；#1187、#1205、#1206 均 0 撞车 PR 且纯 CPU 可编译测试，HEAD 已核实未修复。"},
+    {"rank": 176, "repo": "ModelCloud/GPTQModel", "stars": 1319, "language": "Python", "recent_merged_external": "0/20", "open_prs": 10, "note": "近 20 条合入 PR 外部贡献者为 0/20，不推荐外部 PR 投入。"},
+    {"rank": 177, "repo": "kubeai-project/kubeai", "stars": 1298, "language": "Go", "recent_merged_external": "7/20", "open_prs": 37, "note": "#814 (OpenAI Realtime WebSocket 代理) 0 评论 0 PR 且 HEAD 确未实现；#529 为用户配置排查类问题。"}
+  ]
+}
