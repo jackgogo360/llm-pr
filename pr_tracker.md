@@ -49,6 +49,10 @@
 | PR-41 | [kubeai-project/kubeai](https://github.com/kubeai-project/kubeai) | [#814](https://github.com/kubeai-project/kubeai/issues/814) | [jackgogo360/kubeai (`fix/openai-realtime-websocket`)](https://github.com/jackgogo360/kubeai/tree/fix/openai-realtime-websocket) | [Compare](https://github.com/kubeai-project/kubeai/compare/main...jackgogo360:kubeai:fix/openai-realtime-websocket?expand=1) | [#817](https://github.com/kubeai-project/kubeai/pull/817) | `Open` | `00ab471` |
 | PR-42 | [mlc-ai/xgrammar](https://github.com/mlc-ai/xgrammar) | [#1187](https://github.com/mlc-ai/xgrammar/issues/1187) | [jackgogo360/xgrammar (`fix/float-range-scientific-notation`)](https://github.com/jackgogo360/xgrammar/tree/fix/float-range-scientific-notation) | [Compare](https://github.com/mlc-ai/xgrammar/compare/main...jackgogo360:xgrammar:fix/float-range-scientific-notation?expand=1) | [#1213](https://github.com/mlc-ai/xgrammar/pull/1213) | `Open` | `90e7911` |
 | PR-43 | [mlc-ai/xgrammar](https://github.com/mlc-ai/xgrammar) | [#1205](https://github.com/mlc-ai/xgrammar/issues/1205) | [jackgogo360/xgrammar (`fix/schema-constraints-beside-enum-const-ref`)](https://github.com/jackgogo360/xgrammar/tree/fix/schema-constraints-beside-enum-const-ref) | [Compare](https://github.com/mlc-ai/xgrammar/compare/main...jackgogo360:xgrammar:fix/schema-constraints-beside-enum-const-ref?expand=1) | [#1214](https://github.com/mlc-ai/xgrammar/pull/1214) | `Open` | `12ba159` |
+| PR-44 | [flagos-ai/FlagGems](https://github.com/flagos-ai/FlagGems) | [#12783](https://github.com/flagos-ai/FlagGems/issues/12783) | [jackgogo360/FlagGems (`fix/ascend-sdpa-attn-mask`)](https://github.com/jackgogo360/FlagGems/tree/fix/ascend-sdpa-attn-mask) | [Compare](https://github.com/flagos-ai/FlagGems/compare/master...jackgogo360:FlagGems:fix/ascend-sdpa-attn-mask?expand=1) | [#12805](https://github.com/flagos-ai/FlagGems/pull/12805) | `Open` | `c1bf4cb` |
+| PR-45 | [pytorch/pytorch](https://github.com/pytorch/pytorch) | [#210542](https://github.com/pytorch/pytorch/issues/210542) | [jackgogo360/pytorch (`fix/ddp-python-reducer-sync-buffers`)](https://github.com/jackgogo360/pytorch/tree/fix/ddp-python-reducer-sync-buffers) | [Compare](https://github.com/pytorch/pytorch/compare/main...jackgogo360:pytorch:fix/ddp-python-reducer-sync-buffers?expand=1) | [#210741](https://github.com/pytorch/pytorch/pull/210741) | `Open` | `f664248` |
+| PR-46 | [verl-project/verl](https://github.com/verl-project/verl) | [#9420](https://github.com/verl-project/verl/issues/9420) | [jackgogo360/verl (`fix/delta-sharded-retry-reseed`)](https://github.com/jackgogo360/verl/tree/fix/delta-sharded-retry-reseed) | [Compare](https://github.com/verl-project/verl/compare/main...jackgogo360:verl:fix/delta-sharded-retry-reseed?expand=1) | [#9430](https://github.com/verl-project/verl/pull/9430) | `Open` | `95c478a` |
+| PR-47 | [vllm-project/vllm-omni](https://github.com/vllm-project/vllm-omni) | [#12821](https://github.com/vllm-project/vllm-omni/issues/12821) | [jackgogo360/vllm-omni (`fix/realtime-tool-call-deleted-prev-item`)](https://github.com/jackgogo360/vllm-omni/tree/fix/realtime-tool-call-deleted-prev-item) | [Compare](https://github.com/vllm-project/vllm-omni/compare/main...jackgogo360:vllm-omni:fix/realtime-tool-call-deleted-prev-item?expand=1) | [#12824](https://github.com/vllm-project/vllm-omni/pull/12824) | `Open` | `30365ea` |
 
 ---
 
@@ -1069,3 +1073,89 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/mlc-ai/xgrammar/pull/1214
 - [ ] 关注 CI 与 Reviewer 反馈
+
+---
+
+### PR-44：`flagos-ai/FlagGems` — `[BugFix][Ascend] Scale non-causal attn_mask by LOG2E and fix bool mask polarity`
+- **当前状态**：`Open`
+- **关联 Issue**：[#12783 - [Bug][Ascend] `_ascend/ops/attention.py`: non-causal additive `attn_mask` omits `* LOG2E` (`2^mask` vs `e^mask`) and boolean `attn_mask` polarity is inverted](https://github.com/flagos-ai/FlagGems/issues/12783)
+- **Fork 仓库**：https://github.com/jackgogo360/FlagGems
+- **分支链接**：https://github.com/jackgogo360/FlagGems/tree/fix/ascend-sdpa-attn-mask
+- **上游 PR 链接**：https://github.com/flagos-ai/FlagGems/pull/12805
+- **Commit SHA**：`c1bf4cb798f044085faba4ab74d14fb7eeb0fe33`
+
+#### 问题背景与改动
+- 在 `src/flag_gems/runtime/backend/_ascend/ops/attention.py` 的 `_attn_fwd_inner` 与 `_attn_fwd_d256_inner` 非因果分支补充 `attn_mask * LOG2E`，并加入 `safe_m_ij = tl.where(m_ij != -float("inf"), m_ij, 0.0)` 防止全掩码行产生 `NaN`。
+- 将两处包装逻辑中反转的 `attn_mask.to(query.dtype) * -1.0e6` 修正为 `torch.zeros_like(attn_mask, dtype=torch.float32).masked_fill_(~attn_mask, float("-inf"))`。
+
+#### 验证结果
+- `py_compile` 与 `ast.parse` 通过；基于 PyTorch `scaled_dot_product_attention` 数学公式对比验证通过（`atol=1e-6`）。
+
+#### 后续跟踪事项
+- [x] 已提交上游 PR：https://github.com/flagos-ai/FlagGems/pull/12805
+- [ ] 需要签署 CLA（https://cla-assistant.io/flagos-ai/FlagGems?pullRequest=12805）
+
+---
+
+### PR-45：`pytorch/pytorch` — `[DDP] Sync module buffers in python_reducer forward hooks`
+- **当前状态**：`Open`
+- **关联 Issue**：[#210542 - [DDP] python_reducer skips the pre-forward buffer broadcast with forward_sync_buffers=True](https://github.com/pytorch/pytorch/issues/210542)
+- **Fork 仓库**：https://github.com/jackgogo360/pytorch
+- **分支链接**：https://github.com/jackgogo360/pytorch/tree/fix/ddp-python-reducer-sync-buffers
+- **上游 PR 链接**：https://github.com/pytorch/pytorch/pull/210741
+- **Commit SHA**：`f6642481a14240b460280eb51e0d39599a3fa027`
+
+#### 问题背景与改动
+- 在 `torch/nn/parallel/distributed.py` 的 `_pre_forward` 与 `_post_forward` 中，`self._use_python_reducer=True` 分支补全 `_check_sync_bufs_pre_fwd()` / `_check_sync_bufs_post_fwd()` 的 `_sync_buffers()` 调用与 `require_forward_param_sync` 状态更新。
+- 在 `test/inductor/test_compiled_autograd.py` 新增 `test_ddp_python_reducer_syncs_buffers`。
+
+#### 验证结果
+- 2 进程 CPU `gloo` 验证通过（覆盖 `compiled_autograd=False/True`、`torch.compile(ddp)` 以及 `forward_sync_buffers=False`）。
+
+#### 后续跟踪事项
+- [x] 已提交上游 PR：https://github.com/pytorch/pytorch/pull/210741
+- [ ] 需要完成 Linux Foundation EasyCLA 签署，并等待 Maintainer 审核及 `actionable` / `ciflow` 放行
+
+---
+
+### PR-46：`verl-project/verl` — `[ckpt] fix: invalidate delta baseline before retrying dirty weight update`
+- **当前状态**：`Open`
+- **关联 Issue**：[#9420 - [ckpt] delta_sharded can mark a retry as committed and resume generation with stale weights after a failed apply](https://github.com/verl-project/verl/issues/9420)
+- **Fork 仓库**：https://github.com/jackgogo360/verl
+- **分支链接**：https://github.com/jackgogo360/verl/tree/fix/delta-sharded-retry-reseed
+- **上游 PR 链接**：https://github.com/verl-project/verl/pull/9430
+- **Commit SHA**：`95c478abdaa338db2805206fa8665c3ef8264e5f`
+
+#### 问题背景与改动
+- 在 `verl/checkpoint_engine/base.py` 新增 `CheckpointEngine.invalidate_delta_baseline()` 钩子，并在 `CheckpointEngineManager.update_weights` / `_update_weights_vllm_native` 中当 `_weights_dirty=True` 重试时先向 `actor_wg` 派发基线失效通知。
+- 在 `verl/checkpoint_engine/delta_checkpoint_engine.py` 实现 `invalidate_delta_baseline()` 重置 `_shard_seeded = False` 与 `_steady_count = 0`。
+- 在 `tests/checkpoint_engine/test_d2h_checkpoint_engine.py` 新增 `test_delta_sharded_retry_after_failed_commit_reseeds_densely`。
+
+#### 验证结果
+- 隔离 CPU 回归测试 `test_delta_sharded_retry_after_failed_commit_reseeds_densely` 通过。
+
+#### 后续跟踪事项
+- [x] 已提交上游 PR：https://github.com/verl-project/verl/pull/9430
+- [ ] 关注 CI 与 Reviewer 反馈
+
+---
+
+### PR-47：`vllm-project/vllm-omni` — `[Bugfix][Realtime] Resolve live predecessor item when previous_item_id is deleted during tool calls`
+- **当前状态**：`Open`
+- **关联 Issue**：[#12821 - [Bug]: `/v1/realtime`: deleting the last conversation item while a tool call is being generated fails the response and loses the call](https://github.com/vllm-project/vllm-omni/issues/12821)
+- **Fork 仓库**：https://github.com/jackgogo360/vllm-omni
+- **分支链接**：https://github.com/jackgogo360/vllm-omni/tree/fix/realtime-tool-call-deleted-prev-item
+- **上游 PR 链接**：https://github.com/vllm-project/vllm-omni/pull/12824
+- **Commit SHA**：`30365eac840578288ba5203457c1bebd54866b0f`
+
+#### 问题背景与改动
+- 在 `vllm_omni/entrypoints/openai/realtime/connection.py` 中处理纯 tool-call 占位删除或 `history_item` 替换前先从实时 `s.items` 提取当前前驱 `chain_after`，并为 `s.insert_item(fc_item, ...)` 添加 `ValueError` 回退追加保护。
+- 在 `tests/entrypoints/openai_api/test_realtime_prompt_preflight.py` 新增 `test_run_response_tool_call_survives_deleted_previous_item`。
+
+#### 验证结果
+- `ast.parse` 与 `AudioFullDuplexSessionState` 实时删除及链式插入回归场景全部通过。
+
+#### 后续跟踪事项
+- [x] 已提交上游 PR：https://github.com/vllm-project/vllm-omni/pull/12824
+- [ ] 关注 CI 与 Reviewer 反馈
+

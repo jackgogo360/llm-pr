@@ -1181,6 +1181,104 @@
         "cmake --build (with -Wall -Wextra -Werror)",
         "./xgrammar_test --gtest_filter=\"JSONTest.*\" (3/3 passed in 4ms) & full 99-test baseline passed"
       ]
+    },
+    {
+      "id": "PR-44",
+      "upstream_repo": "flagos-ai/FlagGems",
+      "issue_number": 12783,
+      "issue_url": "https://github.com/flagos-ai/FlagGems/issues/12783",
+      "issue_title": "[Bug][Ascend] `_ascend/ops/attention.py`: non-causal additive `attn_mask` omits `* LOG2E` (`2^mask` vs `e^mask`) and boolean `attn_mask` polarity is inverted",
+      "fork_repo": "jackgogo360/FlagGems",
+      "fork_url": "https://github.com/jackgogo360/FlagGems",
+      "branch": "fix/ascend-sdpa-attn-mask",
+      "branch_url": "https://github.com/jackgogo360/FlagGems/tree/fix/ascend-sdpa-attn-mask",
+      "compare_url": "https://github.com/flagos-ai/FlagGems/compare/master...jackgogo360:FlagGems:fix/ascend-sdpa-attn-mask?expand=1",
+      "pr_number": 12805,
+      "pr_url": "https://github.com/flagos-ai/FlagGems/pull/12805",
+      "status": "open",
+      "commit_sha": "c1bf4cb798f044085faba4ab74d14fb7eeb0fe33",
+      "pr_title": "[BugFix][Ascend] Scale non-causal attn_mask by LOG2E and fix bool mask polarity",
+      "modified_files": [
+        "src/flag_gems/runtime/backend/_ascend/ops/attention.py"
+      ],
+      "verification": [
+        "python -m py_compile & ast.parse passed",
+        "PyTorch SDPA numerical parity check (atol=1e-6) passed"
+      ]
+    },
+    {
+      "id": "PR-45",
+      "upstream_repo": "pytorch/pytorch",
+      "issue_number": 210542,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/210542",
+      "issue_title": "[DDP] python_reducer skips the pre-forward buffer broadcast with forward_sync_buffers=True",
+      "fork_repo": "jackgogo360/pytorch",
+      "fork_url": "https://github.com/jackgogo360/pytorch",
+      "branch": "fix/ddp-python-reducer-sync-buffers",
+      "branch_url": "https://github.com/jackgogo360/pytorch/tree/fix/ddp-python-reducer-sync-buffers",
+      "compare_url": "https://github.com/pytorch/pytorch/compare/main...jackgogo360:pytorch:fix/ddp-python-reducer-sync-buffers?expand=1",
+      "pr_number": 210741,
+      "pr_url": "https://github.com/pytorch/pytorch/pull/210741",
+      "status": "open",
+      "commit_sha": "f6642481a14240b460280eb51e0d39599a3fa027",
+      "pr_title": "[DDP] Sync module buffers in python_reducer forward hooks",
+      "modified_files": [
+        "torch/nn/parallel/distributed.py",
+        "test/inductor/test_compiled_autograd.py"
+      ],
+      "verification": [
+        "2-rank CPU gloo repro passed across eager (compiled_autograd=False/True) and torch.compile(ddp) modes"
+      ]
+    },
+    {
+      "id": "PR-46",
+      "upstream_repo": "verl-project/verl",
+      "issue_number": 9420,
+      "issue_url": "https://github.com/verl-project/verl/issues/9420",
+      "issue_title": "[ckpt] delta_sharded can mark a retry as committed and resume generation with stale weights after a failed apply",
+      "fork_repo": "jackgogo360/verl",
+      "fork_url": "https://github.com/jackgogo360/verl",
+      "branch": "fix/delta-sharded-retry-reseed",
+      "branch_url": "https://github.com/jackgogo360/verl/tree/fix/delta-sharded-retry-reseed",
+      "compare_url": "https://github.com/verl-project/verl/compare/main...jackgogo360:verl:fix/delta-sharded-retry-reseed?expand=1",
+      "pr_number": 9430,
+      "pr_url": "https://github.com/verl-project/verl/pull/9430",
+      "status": "open",
+      "commit_sha": "95c478abdaa338db2805206fa8665c3ef8264e5f",
+      "pr_title": "[ckpt] fix: invalidate delta baseline before retrying dirty weight update",
+      "modified_files": [
+        "verl/checkpoint_engine/base.py",
+        "verl/checkpoint_engine/delta_checkpoint_engine.py",
+        "tests/checkpoint_engine/test_d2h_checkpoint_engine.py"
+      ],
+      "verification": [
+        "Isolated CPU regression test test_delta_sharded_retry_after_failed_commit_reseeds_densely passed"
+      ]
+    },
+    {
+      "id": "PR-47",
+      "upstream_repo": "vllm-project/vllm-omni",
+      "issue_number": 12821,
+      "issue_url": "https://github.com/vllm-project/vllm-omni/issues/12821",
+      "issue_title": "[Bug]: `/v1/realtime`: deleting the last conversation item while a tool call is being generated fails the response and loses the call",
+      "fork_repo": "jackgogo360/vllm-omni",
+      "fork_url": "https://github.com/jackgogo360/vllm-omni",
+      "branch": "fix/realtime-tool-call-deleted-prev-item",
+      "branch_url": "https://github.com/jackgogo360/vllm-omni/tree/fix/realtime-tool-call-deleted-prev-item",
+      "compare_url": "https://github.com/vllm-project/vllm-omni/compare/main...jackgogo360:vllm-omni:fix/realtime-tool-call-deleted-prev-item?expand=1",
+      "pr_number": 12824,
+      "pr_url": "https://github.com/vllm-project/vllm-omni/pull/12824",
+      "status": "open",
+      "commit_sha": "30365eac840578288ba5203457c1bebd54866b0f",
+      "pr_title": "[Bugfix][Realtime] Resolve live predecessor item when previous_item_id is deleted during tool calls",
+      "modified_files": [
+        "vllm_omni/entrypoints/openai/realtime/connection.py",
+        "tests/entrypoints/openai_api/test_realtime_prompt_preflight.py"
+      ],
+      "verification": [
+        "ast.parse passed",
+        "AudioFullDuplexSessionState deletion/chaining scenarios passed"
+      ]
     }
   ]
 }
