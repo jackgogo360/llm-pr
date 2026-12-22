@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20",
+  "updated_at": "2026-12-22",
   "prs": [
     {
       "id": "PR-01",
@@ -563,6 +563,262 @@
       "verification": [
         "go test (passed)",
         "go vet & gofmt (clean)"
+      ]
+    },
+    {
+      "id": "PR-22",
+      "upstream_repo": "ray-project/ray",
+      "issue_number": 68998,
+      "issue_url": "https://github.com/ray-project/ray/issues/68998",
+      "issue_title": "[Serve] Sync methods run on a new thread per request, leaking memory over time from per-thread state (e.g. PyTorch cuDNN)",
+      "fork_repo": "jackgogo360/ray",
+      "fork_url": "https://github.com/jackgogo360/ray",
+      "branch": "fix/serve-sync-threadpool-reuse",
+      "branch_url": "https://github.com/jackgogo360/ray/tree/fix/serve-sync-threadpool-reuse",
+      "compare_url": "https://github.com/ray-project/ray/compare/master...jackgogo360:ray:fix/serve-sync-threadpool-reuse?expand=1",
+      "pr_number": 69293,
+      "pr_url": "https://github.com/ray-project/ray/pull/69293",
+      "status": "open",
+      "commit_sha": "c6fbfd1a92fe5590952c6273d0c393e003d535f6",
+      "pr_title": "[serve] Reuse per-replica ThreadPoolExecutor for sync methods",
+      "modified_files": [
+        "python/ray/serve/_private/replica.py",
+        "python/ray/serve/tests/unit/test_user_callable_wrapper.py"
+      ],
+      "verification": [
+        "pytest python/ray/serve/tests/unit/test_user_callable_wrapper.py (60 passed)",
+        "pytest python/ray/serve/tests/unit/test_local_testing_mode.py (9 passed)"
+      ]
+    },
+    {
+      "id": "PR-23",
+      "upstream_repo": "ray-project/ray",
+      "issue_number": 68424,
+      "issue_url": "https://github.com/ray-project/ray/issues/68424",
+      "issue_title": "[serve][llm] Direct streaming + PrefixCacheAffinityRouter hangs every request on the Python proxy path",
+      "fork_repo": "jackgogo360/ray",
+      "fork_url": "https://github.com/jackgogo360/ray",
+      "branch": "fix/prefix-router-no-prompt-fallback",
+      "branch_url": "https://github.com/jackgogo360/ray/tree/fix/prefix-router-no-prompt-fallback",
+      "compare_url": "https://github.com/ray-project/ray/compare/master...jackgogo360:ray:fix/prefix-router-no-prompt-fallback?expand=1",
+      "pr_number": 69294,
+      "pr_url": "https://github.com/ray-project/ray/pull/69294",
+      "status": "open",
+      "commit_sha": "5fb9aabd943f70fa12bbc4d6063c8b47feee72f2",
+      "pr_title": "[serve][llm] Fall back to power-of-two routing when request lacks prompt or messages",
+      "modified_files": [
+        "python/ray/llm/_internal/serve/routing_policies/prefix_aware/prefix_aware_router.py",
+        "python/ray/llm/tests/serve/cpu/deployments/test_prefix_aware_request_router.py"
+      ],
+      "verification": [
+        "pytest python/ray/llm/tests/serve/cpu/deployments/test_prefix_aware_request_router.py (29 passed)"
+      ]
+    },
+    {
+      "id": "PR-24",
+      "upstream_repo": "jundot/omlx",
+      "issue_number": 6760,
+      "issue_url": "https://github.com/jundot/omlx/issues/6760",
+      "issue_title": "Prefill Accelerator pairing behind NAT stores the source IP instead of a reachable address",
+      "fork_repo": "jackgogo360/omlx",
+      "fork_url": "https://github.com/jackgogo360/omlx",
+      "branch": "fix/nat-pairing-reachable-addrs",
+      "branch_url": "https://github.com/jackgogo360/omlx/tree/fix/nat-pairing-reachable-addrs",
+      "compare_url": "https://github.com/jundot/omlx/compare/main...jackgogo360:omlx:fix/nat-pairing-reachable-addrs?expand=1",
+      "pr_number": 6838,
+      "pr_url": "https://github.com/jundot/omlx/pull/6838",
+      "status": "open",
+      "commit_sha": "1553247b3c0ef160a74c450b4d0b141bdaf056b0",
+      "pr_title": "fix(cluster): preserve and verify NAT helper addresses during pairing",
+      "modified_files": [
+        "omlx/cluster/discovery_routes.py",
+        "omlx/cluster/pairing.py",
+        "omlx/cluster/pairing_routes.py",
+        "omlx/cluster/registry.py",
+        "tests/test_cluster_pairing.py"
+      ],
+      "verification": [
+        "pytest tests/test_cluster_device_registry.py tests/test_cluster_pairing.py tests/test_cluster_discovery_routes.py (107 passed)"
+      ]
+    },
+    {
+      "id": "PR-25",
+      "upstream_repo": "jundot/omlx",
+      "issue_number": 6747,
+      "issue_url": "https://github.com/jundot/omlx/issues/6747",
+      "issue_title": "`Serving ID is not a stable identifier for a model — org prefix is dropped inconsistently, casing varies, and repo ID is not exposed as a field`",
+      "fork_repo": "jackgogo360/omlx",
+      "fork_url": "https://github.com/jackgogo360/omlx",
+      "branch": "fix/model-repo-id",
+      "branch_url": "https://github.com/jackgogo360/omlx/tree/fix/model-repo-id",
+      "compare_url": "https://github.com/jundot/omlx/compare/main...jackgogo360:omlx:fix/model-repo-id?expand=1",
+      "pr_number": 6839,
+      "pr_url": "https://github.com/jundot/omlx/pull/6839",
+      "status": "open",
+      "commit_sha": "fea9fbdb3040208df4d35ce0f606d7a5aed51078",
+      "pr_title": "feat(models): expose canonical repo_id, resolve endpoint, and models list CLI",
+      "modified_files": [
+        "omlx/admin/routes.py",
+        "omlx/cli.py",
+        "omlx/model_discovery.py",
+        "tests/test_model_discovery.py"
+      ],
+      "verification": [
+        "pytest tests/test_model_discovery.py -k 'not TestGgufDiscovery' (246 passed, 12 deselected)",
+        "pytest tests/test_active_models_visibility.py (16 passed)"
+      ]
+    },
+    {
+      "id": "PR-26",
+      "upstream_repo": "jundot/omlx",
+      "issue_number": 6705,
+      "issue_url": "https://github.com/jundot/omlx/issues/6705",
+      "issue_title": "Race condition: model discovery replaces entries during unload settle barrier",
+      "fork_repo": "jackgogo360/omlx",
+      "fork_url": "https://github.com/jackgogo360/omlx",
+      "branch": "fix/discover-preserve-unloading-entry",
+      "branch_url": "https://github.com/jackgogo360/omlx/tree/fix/discover-preserve-unloading-entry",
+      "compare_url": "https://github.com/jundot/omlx/compare/main...jackgogo360:omlx:fix/discover-preserve-unloading-entry?expand=1",
+      "pr_number": 6840,
+      "pr_url": "https://github.com/jundot/omlx/pull/6840",
+      "status": "open",
+      "commit_sha": "a454e343b383b1a4586540382f4a1f0578bfbb96",
+      "pr_title": "fix(pool): preserve unloading model entries across discover_models",
+      "modified_files": [
+        "omlx/engine_pool.py",
+        "tests/test_engine_pool.py"
+      ],
+      "verification": [
+        "pytest tests/test_engine_pool.py discovery & unload subset (17 passed)"
+      ]
+    },
+    {
+      "id": "PR-27",
+      "upstream_repo": "antirez/ds4",
+      "issue_number": 1467,
+      "issue_url": "https://github.com/antirez/ds4/issues/1467",
+      "issue_title": "Security hardening: seven findings from a static review of dd23541",
+      "fork_repo": "jackgogo360/ds4",
+      "fork_url": "https://github.com/jackgogo360/ds4",
+      "branch": "fix/security-hardening",
+      "branch_url": "https://github.com/jackgogo360/ds4/tree/fix/security-hardening",
+      "compare_url": "https://github.com/antirez/ds4/compare/main...jackgogo360:ds4:fix/security-hardening?expand=1",
+      "pr_number": 1483,
+      "pr_url": "https://github.com/antirez/ds4/pull/1483",
+      "status": "open",
+      "commit_sha": "2c81ac651a6fd00d84176a531f42cf35fccbff8d",
+      "pr_title": "security: harden lock file, HTTP Host/Origin checks, KV/trace permissions, script tokens, and CLI output",
+      "modified_files": [
+        "docs/CLIENTS.md",
+        "docs/SERVER.md",
+        "download_model.sh",
+        "ds4.c",
+        "ds4_agent.c",
+        "ds4_cli.c",
+        "ds4_kvstore.c",
+        "ds4_server.c"
+      ],
+      "verification": [
+        "sh -n download_model.sh (passed)",
+        "make cpu (5 binaries built, 0 warnings)",
+        "C security test ds4_security_kvstore_ok (passed)"
+      ]
+    },
+    {
+      "id": "PR-28",
+      "upstream_repo": "exo-explore/exo",
+      "issue_number": 2310,
+      "issue_url": "https://github.com/exo-explore/exo/issues/2310",
+      "issue_title": "[BUG] - MLX ring fails when master and workers disagree on the master's ring IP (directed-only edge lookup), and placement always selects the smallest cycle so multi-node clusters never form (pipeline stays world_size=1)",
+      "fork_repo": "jackgogo360/exo",
+      "fork_url": "https://github.com/jackgogo360/exo",
+      "branch": "fix/mlx-ring-asymmetric-connection-ip",
+      "branch_url": "https://github.com/jackgogo360/exo/tree/fix/mlx-ring-asymmetric-connection-ip",
+      "compare_url": "https://github.com/exo-explore/exo/compare/main...jackgogo360:exo:fix/mlx-ring-asymmetric-connection-ip?expand=1",
+      "pr_number": 2650,
+      "pr_url": "https://github.com/exo-explore/exo/pull/2650",
+      "status": "open",
+      "commit_sha": "ed5dae207aac5658c15384311f0c3cae68bf0329",
+      "pr_title": "fix(master): fall back to advertised neighbor interface IPs when ring edge is unidirectional",
+      "modified_files": [
+        "src/exo/master/placement_utils.py",
+        "src/exo/master/tests/test_placement_utils.py"
+      ],
+      "verification": [
+        "pytest src/exo/master/tests/test_placement_utils.py src/exo/master/tests/test_placement.py (51 passed)"
+      ]
+    },
+    {
+      "id": "PR-29",
+      "upstream_repo": "exo-explore/exo",
+      "issue_number": 2624,
+      "issue_url": "https://github.com/exo-explore/exo/issues/2624",
+      "issue_title": "[BUG] Pipeline layer allocator causes false OOMs on heterogeneous clusters when remainder rounding exceeds a node's available memory",
+      "fork_repo": "jackgogo360/exo",
+      "fork_url": "https://github.com/jackgogo360/exo",
+      "branch": "fix/pipeline-layer-allocation-capacity",
+      "branch_url": "https://github.com/jackgogo360/exo/tree/fix/pipeline-layer-allocation-capacity",
+      "compare_url": "https://github.com/exo-explore/exo/compare/main...jackgogo360:exo:fix/pipeline-layer-allocation-capacity?expand=1",
+      "pr_number": 2651,
+      "pr_url": "https://github.com/exo-explore/exo/pull/2651",
+      "status": "open",
+      "commit_sha": "c6b0afb62c9a9bfbf55ce3f5e73052cd314be3b5",
+      "pr_title": "fix(master): respect per-node layer memory ceilings during remainder allocation",
+      "modified_files": [
+        "src/exo/master/placement_utils.py",
+        "src/exo/master/tests/test_placement_utils.py"
+      ],
+      "verification": [
+        "pytest src/exo/master/tests/test_placement_utils.py src/exo/master/tests/test_placement.py (51 passed)"
+      ]
+    },
+    {
+      "id": "PR-30",
+      "upstream_repo": "exo-explore/exo",
+      "issue_number": 2623,
+      "issue_url": "https://github.com/exo-explore/exo/issues/2623",
+      "issue_title": "exo: code execution from custom vision models, the MLX vision encoder hardcodes trust_remote_code=True for the image processor (CWE-94)",
+      "fork_repo": "jackgogo360/exo",
+      "fork_url": "https://github.com/jackgogo360/exo",
+      "branch": "fix/vision-trust-remote-code",
+      "branch_url": "https://github.com/jackgogo360/exo/tree/fix/vision-trust-remote-code",
+      "compare_url": "https://github.com/exo-explore/exo/compare/main...jackgogo360:exo:fix/vision-trust-remote-code?expand=1",
+      "pr_number": 2652,
+      "pr_url": "https://github.com/exo-explore/exo/pull/2652",
+      "status": "open",
+      "commit_sha": "796b85dbf4e27b138859b957c4f430de4632a598",
+      "pr_title": "fix(security): respect trust_remote_code when loading vision auto image processor",
+      "modified_files": [
+        "src/exo/worker/engines/mlx/utils_mlx.py",
+        "src/exo/worker/engines/mlx/vision.py",
+        "src/exo/worker/tests/test_vision_trust_remote_code.py"
+      ],
+      "verification": [
+        "pytest src/exo/worker/tests/test_vision_trust_remote_code.py (2 passed)"
+      ]
+    },
+    {
+      "id": "PR-31",
+      "upstream_repo": "exo-explore/exo",
+      "issue_number": 2625,
+      "issue_url": "https://github.com/exo-explore/exo/issues/2625",
+      "issue_title": "[BUG] DownloadCoordinator deadlocks permanently in _stop() when a blocking disk syscall hangs (e.g. macOS TCC removable volume prompt)",
+      "fork_repo": "jackgogo360/exo",
+      "fork_url": "https://github.com/jackgogo360/exo",
+      "branch": "fix/download-coordinator-stop-timeout",
+      "branch_url": "https://github.com/jackgogo360/exo/tree/fix/download-coordinator-stop-timeout",
+      "compare_url": "https://github.com/exo-explore/exo/compare/main...jackgogo360:exo:fix/download-coordinator-stop-timeout?expand=1",
+      "pr_number": 2653,
+      "pr_url": "https://github.com/exo-explore/exo/pull/2653",
+      "status": "open",
+      "commit_sha": "b14f4e4efd34613c06080e876e3228376aa370b6",
+      "pr_title": "fix(download): bound _stop wait with stop_timeout to avoid command deadlock",
+      "modified_files": [
+        "src/exo/download/coordinator.py",
+        "src/exo/download/tests/test_download_coordinator.py"
+      ],
+      "verification": [
+        "pytest src/exo/download/tests/test_download_coordinator.py (13 passed)"
       ]
     }
   ]

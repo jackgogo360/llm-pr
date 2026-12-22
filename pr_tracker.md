@@ -1,6 +1,6 @@
 # PR 跟踪档案（PR Tracker）
 
-> 最后更新时间：`2026-12-20`｜维护脚本/数据：[pr_tracker.json](pr_tracker.json)
+> 最后更新时间：`2026-12-22`｜维护脚本/数据：[pr_tracker.json](pr_tracker.json)
 
 ## 一、总览表
 
@@ -27,6 +27,16 @@
 | PR-19 | [mastra-ai/mastra](https://github.com/mastra-ai/mastra) | [#33839](https://github.com/mastra-ai/mastra/issues/33839) | [jackgogo360/mastra (`fix/filter-plain-date-primitive`)](https://github.com/jackgogo360/mastra/tree/fix/filter-plain-date-primitive) | [Compare](https://github.com/mastra-ai/mastra/compare/main...jackgogo360:mastra:fix/filter-plain-date-primitive?expand=1) | —（上游禁用外部 PR） | `Pushed to Fork` | `4e39f35` |
 | PR-20 | [openai/openai-agents-python](https://github.com/openai/openai-agents-python) | [#6803](https://github.com/openai/openai-agents-python/issues/6803) | [jackgogo360/openai-agents-python (`fix/run-streamed-teardown-cancellation`)](https://github.com/jackgogo360/openai-agents-python/tree/fix/run-streamed-teardown-cancellation) | [Compare](https://github.com/openai/openai-agents-python/compare/main...jackgogo360:openai-agents-python:fix/run-streamed-teardown-cancellation?expand=1) | —（仅限协作者提交 PR） | `Pushed to Fork` | `04c31c5` |
 | PR-21 | [Tencent/WeKnora](https://github.com/Tencent/WeKnora) | [#7098](https://github.com/Tencent/WeKnora/issues/7098) | [jackgogo360/WeKnora (`fix/delegated-session-owner-auth-source`)](https://github.com/jackgogo360/WeKnora/tree/fix/delegated-session-owner-auth-source) | [Compare](https://github.com/Tencent/WeKnora/compare/main...jackgogo360:WeKnora:fix/delegated-session-owner-auth-source?expand=1) | [#7102](https://github.com/Tencent/WeKnora/pull/7102) | `Open` | `a5faaef` |
+| PR-22 | [ray-project/ray](https://github.com/ray-project/ray) | [#68998](https://github.com/ray-project/ray/issues/68998) | [jackgogo360/ray (`fix/serve-sync-threadpool-reuse`)](https://github.com/jackgogo360/ray/tree/fix/serve-sync-threadpool-reuse) | [Compare](https://github.com/ray-project/ray/compare/master...jackgogo360:ray:fix/serve-sync-threadpool-reuse?expand=1) | [#69293](https://github.com/ray-project/ray/pull/69293) | `Open` | `c6fbfd1` |
+| PR-23 | [ray-project/ray](https://github.com/ray-project/ray) | [#68424](https://github.com/ray-project/ray/issues/68424) | [jackgogo360/ray (`fix/prefix-router-no-prompt-fallback`)](https://github.com/jackgogo360/ray/tree/fix/prefix-router-no-prompt-fallback) | [Compare](https://github.com/ray-project/ray/compare/master...jackgogo360:ray:fix/prefix-router-no-prompt-fallback?expand=1) | [#69294](https://github.com/ray-project/ray/pull/69294) | `Open` | `5fb9aab` |
+| PR-24 | [jundot/omlx](https://github.com/jundot/omlx) | [#6760](https://github.com/jundot/omlx/issues/6760) | [jackgogo360/omlx (`fix/nat-pairing-reachable-addrs`)](https://github.com/jackgogo360/omlx/tree/fix/nat-pairing-reachable-addrs) | [Compare](https://github.com/jundot/omlx/compare/main...jackgogo360:omlx:fix/nat-pairing-reachable-addrs?expand=1) | [#6838](https://github.com/jundot/omlx/pull/6838) | `Open` | `1553247` |
+| PR-25 | [jundot/omlx](https://github.com/jundot/omlx) | [#6747](https://github.com/jundot/omlx/issues/6747) | [jackgogo360/omlx (`fix/model-repo-id`)](https://github.com/jackgogo360/omlx/tree/fix/model-repo-id) | [Compare](https://github.com/jundot/omlx/compare/main...jackgogo360:omlx:fix/model-repo-id?expand=1) | [#6839](https://github.com/jundot/omlx/pull/6839) | `Open` | `fea9fbd` |
+| PR-26 | [jundot/omlx](https://github.com/jundot/omlx) | [#6705](https://github.com/jundot/omlx/issues/6705) | [jackgogo360/omlx (`fix/discover-preserve-unloading-entry`)](https://github.com/jackgogo360/omlx/tree/fix/discover-preserve-unloading-entry) | [Compare](https://github.com/jundot/omlx/compare/main...jackgogo360:omlx:fix/discover-preserve-unloading-entry?expand=1) | [#6840](https://github.com/jundot/omlx/pull/6840) | `Open` | `a454e34` |
+| PR-27 | [antirez/ds4](https://github.com/antirez/ds4) | [#1467](https://github.com/antirez/ds4/issues/1467) | [jackgogo360/ds4 (`fix/security-hardening`)](https://github.com/jackgogo360/ds4/tree/fix/security-hardening) | [Compare](https://github.com/antirez/ds4/compare/main...jackgogo360:ds4:fix/security-hardening?expand=1) | [#1483](https://github.com/antirez/ds4/pull/1483) | `Open` | `2c81ac6` |
+| PR-28 | [exo-explore/exo](https://github.com/exo-explore/exo) | [#2310](https://github.com/exo-explore/exo/issues/2310) | [jackgogo360/exo (`fix/mlx-ring-asymmetric-connection-ip`)](https://github.com/jackgogo360/exo/tree/fix/mlx-ring-asymmetric-connection-ip) | [Compare](https://github.com/exo-explore/exo/compare/main...jackgogo360:exo:fix/mlx-ring-asymmetric-connection-ip?expand=1) | [#2650](https://github.com/exo-explore/exo/pull/2650) | `Open` | `ed5dae2` |
+| PR-29 | [exo-explore/exo](https://github.com/exo-explore/exo) | [#2624](https://github.com/exo-explore/exo/issues/2624) | [jackgogo360/exo (`fix/pipeline-layer-allocation-capacity`)](https://github.com/jackgogo360/exo/tree/fix/pipeline-layer-allocation-capacity) | [Compare](https://github.com/exo-explore/exo/compare/main...jackgogo360:exo:fix/pipeline-layer-allocation-capacity?expand=1) | [#2651](https://github.com/exo-explore/exo/pull/2651) | `Open` | `c6b0afb` |
+| PR-30 | [exo-explore/exo](https://github.com/exo-explore/exo) | [#2623](https://github.com/exo-explore/exo/issues/2623) | [jackgogo360/exo (`fix/vision-trust-remote-code`)](https://github.com/jackgogo360/exo/tree/fix/vision-trust-remote-code) | [Compare](https://github.com/exo-explore/exo/compare/main...jackgogo360:exo:fix/vision-trust-remote-code?expand=1) | [#2652](https://github.com/exo-explore/exo/pull/2652) | `Open` | `796b85d` |
+| PR-31 | [exo-explore/exo](https://github.com/exo-explore/exo) | [#2625](https://github.com/exo-explore/exo/issues/2625) | [jackgogo360/exo (`fix/download-coordinator-stop-timeout`)](https://github.com/jackgogo360/exo/tree/fix/download-coordinator-stop-timeout) | [Compare](https://github.com/exo-explore/exo/compare/main...jackgogo360:exo:fix/download-coordinator-stop-timeout?expand=1) | [#2653](https://github.com/exo-explore/exo/pull/2653) | `Open` | `b14f4e4` |
 
 ---
 
@@ -560,4 +570,216 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - [x] 已提交上游 PR：https://github.com/Tencent/WeKnora/pull/7102
 - [ ] 关注 CI 与 Reviewer 反馈
 
+---
 
+### PR-22：`ray-project/ray` — `[serve] Reuse per-replica ThreadPoolExecutor for sync methods`
+- **当前状态**：`Open`
+- **关联 Issue**：[#68998 - [Serve] Sync methods run on a new thread per request, leaking memory over time from per-thread state (e.g. PyTorch cuDNN)](https://github.com/ray-project/ray/issues/68998)
+- **Fork 仓库**：https://github.com/jackgogo360/ray
+- **分支链接**：https://github.com/jackgogo360/ray/tree/fix/serve-sync-threadpool-reuse
+- **上游 PR 链接**：https://github.com/ray-project/ray/pull/69293
+- **Commit SHA**：`c6fbfd1a92fe5590952c6273d0c393e003d535f6`
+
+#### 问题背景与改动
+- 将 `UserCallableWrapper` 同步方法从 `anyio.to_thread.run_sync` 切换为按副本有界复用的 `concurrent.futures.ThreadPoolExecutor`，保留上下文并在析构时关闭，避免每次请求销毁线程。
+- 涉及文件：`python/ray/serve/_private/replica.py`、`python/ray/serve/tests/unit/test_user_callable_wrapper.py`
+
+#### 验证结果
+- pytest python/ray/serve/tests/unit/test_user_callable_wrapper.py (60 passed)
+- pytest python/ray/serve/tests/unit/test_local_testing_mode.py (9 passed)
+
+#### 后续跟踪事项
+- [x] 已提交上游 PR：https://github.com/ray-project/ray/pull/69293
+- [ ] 关注 CI 与 Reviewer 反馈
+
+---
+
+### PR-23：`ray-project/ray` — `[serve][llm] Fall back to power-of-two routing when request lacks prompt or messages`
+- **当前状态**：`Open`
+- **关联 Issue**：[#68424 - [serve][llm] Direct streaming + PrefixCacheAffinityRouter hangs every request on the Python proxy path](https://github.com/ray-project/ray/issues/68424)
+- **Fork 仓库**：https://github.com/jackgogo360/ray
+- **分支链接**：https://github.com/jackgogo360/ray/tree/fix/prefix-router-no-prompt-fallback
+- **上游 PR 链接**：https://github.com/ray-project/ray/pull/69294
+- **Commit SHA**：`5fb9aabd943f70fa12bbc4d6063c8b47feee72f2`
+
+#### 问题背景与改动
+- 在 `PrefixCacheAffinityRouter._prefix_match_best_replicas` 和 `on_request_routed` 捕获缺少 `prompt`/`messages` 引发的 `ValueError`，回退至 power-of-two 路由。
+- 涉及文件：`python/ray/llm/_internal/serve/routing_policies/prefix_aware/prefix_aware_router.py`、`python/ray/llm/tests/serve/cpu/deployments/test_prefix_aware_request_router.py`
+
+#### 验证结果
+- pytest python/ray/llm/tests/serve/cpu/deployments/test_prefix_aware_request_router.py (29 passed)
+
+#### 后续跟踪事项
+- [x] 已提交上游 PR：https://github.com/ray-project/ray/pull/69294
+- [ ] 关注 CI 与 Reviewer 反馈
+
+---
+
+### PR-24：`jundot/omlx` — `fix(cluster): preserve and verify NAT helper addresses during pairing`
+- **当前状态**：`Open`
+- **关联 Issue**：[#6760 - Prefill Accelerator pairing behind NAT stores the source IP instead of a reachable address](https://github.com/jundot/omlx/issues/6760)
+- **Fork 仓库**：https://github.com/jackgogo360/omlx
+- **分支链接**：https://github.com/jackgogo360/omlx/tree/fix/nat-pairing-reachable-addrs
+- **上游 PR 链接**：https://github.com/jundot/omlx/pull/6838
+- **Commit SHA**：`1553247b3c0ef160a74c450b4d0b141bdaf056b0`
+
+#### 问题背景与改动
+- 集群配对请求保留 `advertised_addrs`、主动探测 `/api/cluster/node_id` 校验可达地址，并在审批和更新接口优先使用校验地址而非覆盖为 NAT 源 IP。
+- 涉及文件：`omlx/cluster/discovery_routes.py`、`omlx/cluster/pairing.py`、`omlx/cluster/pairing_routes.py`、`omlx/cluster/registry.py`、`tests/test_cluster_pairing.py`
+
+#### 验证结果
+- pytest tests/test_cluster_device_registry.py tests/test_cluster_pairing.py tests/test_cluster_discovery_routes.py (107 passed)
+
+#### 后续跟踪事项
+- [x] 已提交上游 PR：https://github.com/jundot/omlx/pull/6838
+- [ ] 关注 CI 与 Reviewer 反馈
+
+---
+
+### PR-25：`jundot/omlx` — `feat(models): expose canonical repo_id, resolve endpoint, and models list CLI`
+- **当前状态**：`Open`
+- **关联 Issue**：[#6747 - `Serving ID is not a stable identifier for a model — org prefix is dropped inconsistently, casing varies, and repo ID is not exposed as a field`](https://github.com/jundot/omlx/issues/6747)
+- **Fork 仓库**：https://github.com/jackgogo360/omlx
+- **分支链接**：https://github.com/jackgogo360/omlx/tree/fix/model-repo-id
+- **上游 PR 链接**：https://github.com/jundot/omlx/pull/6839
+- **Commit SHA**：`fea9fbdb3040208df4d35ce0f606d7a5aed51078`
+
+#### 问题背景与改动
+- 新增规范 `repo_id` 推导、`GET /admin/api/models/resolve`、模型列表 `repo_id` 字段以及 `omlx models list` CLI。
+- 涉及文件：`omlx/admin/routes.py`、`omlx/cli.py`、`omlx/model_discovery.py`、`tests/test_model_discovery.py`
+
+#### 验证结果
+- pytest tests/test_model_discovery.py -k 'not TestGgufDiscovery' (246 passed, 12 deselected)
+- pytest tests/test_active_models_visibility.py (16 passed)
+
+#### 后续跟踪事项
+- [x] 已提交上游 PR：https://github.com/jundot/omlx/pull/6839
+- [ ] 关注 CI 与 Reviewer 反馈
+
+---
+
+### PR-26：`jundot/omlx` — `fix(pool): preserve unloading model entries across discover_models`
+- **当前状态**：`Open`
+- **关联 Issue**：[#6705 - Race condition: model discovery replaces entries during unload settle barrier](https://github.com/jundot/omlx/issues/6705)
+- **Fork 仓库**：https://github.com/jackgogo360/omlx
+- **分支链接**：https://github.com/jackgogo360/omlx/tree/fix/discover-preserve-unloading-entry
+- **上游 PR 链接**：https://github.com/jundot/omlx/pull/6840
+- **Commit SHA**：`a454e343b383b1a4586540382f4a1f0578bfbb96`
+
+#### 问题背景与改动
+- 在 `EnginePool.discover_models` 的条目复用与过期清理条件中加入 `model_id in self._unloading_models`，避免卸载 settle barrier 期间被覆盖或删掉条目。
+- 涉及文件：`omlx/engine_pool.py`、`tests/test_engine_pool.py`
+
+#### 验证结果
+- pytest tests/test_engine_pool.py discovery & unload subset (17 passed)
+
+#### 后续跟踪事项
+- [x] 已提交上游 PR：https://github.com/jundot/omlx/pull/6840
+- [ ] 关注 CI 与 Reviewer 反馈
+
+---
+
+### PR-27：`antirez/ds4` — `security: harden lock file, HTTP Host/Origin checks, KV/trace permissions, script tokens, and CLI output`
+- **当前状态**：`Open`
+- **关联 Issue**：[#1467 - Security hardening: seven findings from a static review of dd23541](https://github.com/antirez/ds4/issues/1467)
+- **Fork 仓库**：https://github.com/jackgogo360/ds4
+- **分支链接**：https://github.com/jackgogo360/ds4/tree/fix/security-hardening
+- **上游 PR 链接**：https://github.com/antirez/ds4/pull/1483
+- **Commit SHA**：`2c81ac651a6fd00d84176a531f42cf35fccbff8d`
+
+#### 问题背景与改动
+- 加固实例锁路径与 `O_NOFOLLOW`/`fstat` 校验、KV 临时文件独占权限、HTTP `Host`/`Origin` 与 `--trace` 检查、CLI/Agent 终端转义过滤及 `download_model.sh` token 传参。
+- 涉及文件：`docs/CLIENTS.md`、`docs/SERVER.md`、`download_model.sh`、`ds4.c`、`ds4_agent.c`、`ds4_cli.c`、`ds4_kvstore.c`、`ds4_server.c`
+
+#### 验证结果
+- sh -n download_model.sh (passed)
+- make cpu (5 binaries built, 0 warnings)
+- C security test ds4_security_kvstore_ok (passed)
+
+#### 后续跟踪事项
+- [x] 已提交上游 PR：https://github.com/antirez/ds4/pull/1483
+- [ ] 关注 CI 与 Reviewer 反馈
+
+---
+
+### PR-28：`exo-explore/exo` — `fix(master): fall back to advertised neighbor interface IPs when ring edge is unidirectional`
+- **当前状态**：`Open`
+- **关联 Issue**：[#2310 - [BUG] - MLX ring fails when master and workers disagree on the master's ring IP (directed-only edge lookup), and placement always selects the smallest cycle so multi-node clusters never form (pipeline stays world_size=1)](https://github.com/exo-explore/exo/issues/2310)
+- **Fork 仓库**：https://github.com/jackgogo360/exo
+- **分支链接**：https://github.com/jackgogo360/exo/tree/fix/mlx-ring-asymmetric-connection-ip
+- **上游 PR 链接**：https://github.com/exo-explore/exo/pull/2650
+- **Commit SHA**：`ed5dae207aac5658c15384311f0c3cae68bf0329`
+
+#### 问题背景与改动
+- 在 `find_ip_prioritised` 缺乏正向 `SocketConnection` 且存在反向环边时，回退选用邻居广播的非回环/非链路本地接口 IP。
+- 涉及文件：`src/exo/master/placement_utils.py`、`src/exo/master/tests/test_placement_utils.py`
+
+#### 验证结果
+- pytest src/exo/master/tests/test_placement_utils.py src/exo/master/tests/test_placement.py (51 passed)
+
+#### 后续跟踪事项
+- [x] 已提交上游 PR：https://github.com/exo-explore/exo/pull/2650
+- [ ] 关注 CI 与 Reviewer 反馈
+
+---
+
+### PR-29：`exo-explore/exo` — `fix(master): respect per-node layer memory ceilings during remainder allocation`
+- **当前状态**：`Open`
+- **关联 Issue**：[#2624 - [BUG] Pipeline layer allocator causes false OOMs on heterogeneous clusters when remainder rounding exceeds a node's available memory](https://github.com/exo-explore/exo/issues/2624)
+- **Fork 仓库**：https://github.com/jackgogo360/exo
+- **分支链接**：https://github.com/jackgogo360/exo/tree/fix/pipeline-layer-allocation-capacity
+- **上游 PR 链接**：https://github.com/exo-explore/exo/pull/2651
+- **Commit SHA**：`c6b0afb62c9a9bfbf55ce3f5e73052cd314be3b5`
+
+#### 问题背景与改动
+- 从 `_allocate_and_validate_layers` 向 `allocate_layers_proportionally` 传入单节点精确可容纳层数上限，避免余数层导致异构集群假性 OOM。
+- 涉及文件：`src/exo/master/placement_utils.py`、`src/exo/master/tests/test_placement_utils.py`
+
+#### 验证结果
+- pytest src/exo/master/tests/test_placement_utils.py src/exo/master/tests/test_placement.py (51 passed)
+
+#### 后续跟踪事项
+- [x] 已提交上游 PR：https://github.com/exo-explore/exo/pull/2651
+- [ ] 关注 CI 与 Reviewer 反馈
+
+---
+
+### PR-30：`exo-explore/exo` — `fix(security): respect trust_remote_code when loading vision auto image processor`
+- **当前状态**：`Open`
+- **关联 Issue**：[#2623 - exo: code execution from custom vision models, the MLX vision encoder hardcodes trust_remote_code=True for the image processor (CWE-94)](https://github.com/exo-explore/exo/issues/2623)
+- **Fork 仓库**：https://github.com/jackgogo360/exo
+- **分支链接**：https://github.com/jackgogo360/exo/tree/fix/vision-trust-remote-code
+- **上游 PR 链接**：https://github.com/exo-explore/exo/pull/2652
+- **Commit SHA**：`796b85dbf4e27b138859b957c4f430de4632a598`
+
+#### 问题背景与改动
+- 移除 MLX 视觉处理器中硬编码的 `trust_remote_code=True`，改为透传 `model_card.trust_remote_code`（默认 `False`）。
+- 涉及文件：`src/exo/worker/engines/mlx/utils_mlx.py`、`src/exo/worker/engines/mlx/vision.py`、`src/exo/worker/tests/test_vision_trust_remote_code.py`
+
+#### 验证结果
+- pytest src/exo/worker/tests/test_vision_trust_remote_code.py (2 passed)
+
+#### 后续跟踪事项
+- [x] 已提交上游 PR：https://github.com/exo-explore/exo/pull/2652
+- [ ] 关注 CI 与 Reviewer 反馈
+
+---
+
+### PR-31：`exo-explore/exo` — `fix(download): bound _stop wait with stop_timeout to avoid command deadlock`
+- **当前状态**：`Open`
+- **关联 Issue**：[#2625 - [BUG] DownloadCoordinator deadlocks permanently in _stop() when a blocking disk syscall hangs (e.g. macOS TCC removable volume prompt)](https://github.com/exo-explore/exo/issues/2625)
+- **Fork 仓库**：https://github.com/jackgogo360/exo
+- **分支链接**：https://github.com/jackgogo360/exo/tree/fix/download-coordinator-stop-timeout
+- **上游 PR 链接**：https://github.com/exo-explore/exo/pull/2653
+- **Commit SHA**：`b14f4e4efd34613c06080e876e3228376aa370b6`
+
+#### 问题背景与改动
+- 为 `DownloadCoordinator._stop()` 增加 `stop_timeout` 超时上限，超时后放弃旧句柄并阻止阻塞线程事后回写过期状态。
+- 涉及文件：`src/exo/download/coordinator.py`、`src/exo/download/tests/test_download_coordinator.py`
+
+#### 验证结果
+- pytest src/exo/download/tests/test_download_coordinator.py (13 passed)
+
+#### 后续跟踪事项
+- [x] 已提交上游 PR：https://github.com/exo-explore/exo/pull/2653
+- [ ] 关注 CI 与 Reviewer 反馈
