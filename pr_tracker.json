@@ -1585,6 +1585,85 @@
         "Standalone stdlib Go 1.24 module go test -race -v ./pkg/utils/paschedules/...: TestAllDSTAndBaselineCases 23/23 passed, TestExhaustiveMinuteSweepMatchesActiveAt 20,160 queries passed (1.145s)"
       ],
       "notes": "按 AIBrix PR 模板要求保持 Draft（Cluster verification status: pending_external，无 K8s 集群）；DCO 已通过（completed/success），无需手动签 CLA。"
+    },
+    {
+      "id": "PR-60",
+      "upstream_repo": "tile-ai/tilelang",
+      "issue_number": 5375,
+      "issue_url": "https://github.com/tile-ai/tilelang/issues/5375",
+      "issue_title": "[Bug] `examples/blocksparse_attention/block_sparse_attn_triton.py`: `k_block_end` omits `PAST_LEN`, `Out` store masks by `N_CTX` instead of `Q_LEN`, and masked tiles produce `exp(-inf - (-inf)) = NaN`",
+      "fork_repo": "jackgogo360/tilelang",
+      "fork_url": "https://github.com/jackgogo360/tilelang",
+      "branch": "fix/blocksparse-attn-triton-past-len-nan",
+      "branch_url": "https://github.com/jackgogo360/tilelang/tree/fix/blocksparse-attn-triton-past-len-nan",
+      "compare_url": "https://github.com/tile-ai/tilelang/compare/main...jackgogo360:tilelang:fix/blocksparse-attn-triton-past-len-nan?expand=1",
+      "pr_number": 5401,
+      "pr_url": "https://github.com/tile-ai/tilelang/pull/5401",
+      "status": "open",
+      "commit_sha": "f2dcd9bcd5b6d1509106939d9e454bdce6e5d9eb",
+      "pr_title": "[BugFix][Example] Handle PAST_LEN, Q_LEN store mask, and all-masked rows in block_sparse_attn_triton",
+      "modified_files": [
+        "examples/blocksparse_attention/block_sparse_attn_triton.py"
+      ],
+      "verification": [
+        "python3 -m py_compile and ast.parse passed",
+        "IEEE-754 Python simulation across 7 cases (chunked prefill, unaligned PAST_LEN/N_CTX/Q_LEN, BLOCK_M<BLOCK_N, leading -inf tile, all-masked rows): all NaN/OOB eliminated, max err <= 2.22e-16",
+        "pre-commit.ci - pr: SUCCESS"
+      ],
+      "notes": "无需手动签 CLA；无 GPU 环境，待 CI 执行 Triton/CUDA 测试。"
+    },
+    {
+      "id": "PR-61",
+      "upstream_repo": "hpcaitech/ColossalAI",
+      "issue_number": 6428,
+      "issue_url": "https://github.com/hpcaitech/ColossalAI/issues/6428",
+      "issue_title": "[BUG]: Q/K cross-wiring in `fused_rotary_emb` Triton kernel",
+      "fork_repo": "jackgogo360/ColossalAI",
+      "fork_url": "https://github.com/jackgogo360/ColossalAI",
+      "branch": "fix/fused-rotary-emb-qk-cross-wiring",
+      "branch_url": "https://github.com/jackgogo360/ColossalAI/tree/fix/fused-rotary-emb-qk-cross-wiring",
+      "compare_url": "https://github.com/hpcaitech/ColossalAI/compare/main...jackgogo360:ColossalAI:fix/fused-rotary-emb-qk-cross-wiring?expand=1",
+      "pr_number": 6650,
+      "pr_url": "https://github.com/hpcaitech/ColossalAI/pull/6650",
+      "status": "open",
+      "commit_sha": "8862e7c287b05f23f071c9b2b815e6d6fb746644",
+      "pr_title": "[kernel]: fix Q/K cross-wiring, k_token_stride, and k_head_num in fused_rotary_emb",
+      "modified_files": [
+        "colossalai/kernel/triton/fused_rotary_embedding.py",
+        "tests/test_infer/test_kernels/triton/test_fused_rotary_embedding.py"
+      ],
+      "verification": [
+        "python3 -m py_compile and ast.parse passed on both modified files",
+        "AST-extracted formula/offset check (q_token_stride!=k_token_stride, MHA/GQA/reverse): old err=8.029..10.600 -> new err=0.00e+00, k_head_num exact"
+      ],
+      "notes": "无需手动签 CLA；待 pre-commit.ci 与 GPU 环境验证（原测试保留 skip 标记）。"
+    },
+    {
+      "id": "PR-62",
+      "upstream_repo": "InternLM/lmdeploy",
+      "issue_number": 5417,
+      "issue_url": "https://github.com/InternLM/lmdeploy/issues/5417",
+      "issue_title": "[Bug] hc_scale_mixes (DeepSeek-V4 dsv4 kernels) silently computes wrong results for non-contiguous mixes / x_fp32 (flat-offset Gluon loads, no contiguity check)",
+      "fork_repo": "jackgogo360/lmdeploy",
+      "fork_url": "https://github.com/jackgogo360/lmdeploy",
+      "branch": "fix/hc-scale-mixes-contiguity",
+      "branch_url": "https://github.com/jackgogo360/lmdeploy/tree/fix/hc-scale-mixes-contiguity",
+      "compare_url": "https://github.com/InternLM/lmdeploy/compare/main...jackgogo360:lmdeploy:fix/hc-scale-mixes-contiguity?expand=1",
+      "pr_number": null,
+      "pr_url": null,
+      "status": "pushed_fork_only",
+      "commit_sha": "7a0c962db07aac30190d2addc6589c8056bef726",
+      "pr_title": "[Fix] Assert contiguity in hc_scale_mixes before flat-offset kernel launch",
+      "modified_files": [
+        "lmdeploy/pytorch/kernels/cuda/dsv4/hc_pre_fused.py",
+        "tests/pytorch/kernel/test_dsv4_hc_pre_fused.py"
+      ],
+      "verification": [
+        "python3 -m py_compile and ast.parse passed on both modified files",
+        "Isolated CPU AST harness: contiguous launches=1; non-contiguous mixes/x_fp32 raise AssertionError before kernel launch (launches=0)"
+      ],
+      "notes": "POST /repos/InternLM/lmdeploy/pulls 返回 HTTP 404（可能受仓库临时 PR 创建限制影响），已推送 fork 分支并在 Issue #5417 留言附带对比链接。",
+      "issue_comment_url": "https://github.com/InternLM/lmdeploy/issues/5417#issuecomment-7964213681"
     }
   ]
 }

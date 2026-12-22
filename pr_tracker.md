@@ -65,6 +65,9 @@
 | PR-57 | [pytorch/pytorch](https://github.com/pytorch/pytorch) | [#210760](https://github.com/pytorch/pytorch/issues/210760) | [jackgogo360/pytorch (`fix/filestore-ms-timeout`)](https://github.com/jackgogo360/pytorch/tree/fix/filestore-ms-timeout) | [Compare](https://github.com/pytorch/pytorch/compare/main...jackgogo360:pytorch:fix/filestore-ms-timeout?expand=1) | [#210789](https://github.com/pytorch/pytorch/pull/210789) | `Open` | `4794976` |
 | PR-58 | [InternLM/lmdeploy](https://github.com/InternLM/lmdeploy) | [#5370](https://github.com/InternLM/lmdeploy/issues/5370) | [jackgogo360/lmdeploy (`fix/ssm-eviction-continue-until-state-free`)](https://github.com/jackgogo360/lmdeploy/tree/fix/ssm-eviction-continue-until-state-free) | [Compare](https://github.com/InternLM/lmdeploy/compare/main...jackgogo360:lmdeploy:fix/ssm-eviction-continue-until-state-free?expand=1) | [#5452](https://github.com/InternLM/lmdeploy/pull/5452) | `Open` | `3c67ca8` |
 | PR-59 | [vllm-project/aibrix](https://github.com/vllm-project/aibrix) | [#3905](https://github.com/vllm-project/aibrix/issues/3905) | [jackgogo360/aibrix (`fix/paschedules-dst-next-transition`)](https://github.com/jackgogo360/aibrix/tree/fix/paschedules-dst-next-transition) | [Compare](https://github.com/vllm-project/aibrix/compare/main...jackgogo360:aibrix:fix/paschedules-dst-next-transition?expand=1) | [#3980](https://github.com/vllm-project/aibrix/pull/3980) | `Draft` | `b4c4fa5` |
+| PR-60 | [tile-ai/tilelang](https://github.com/tile-ai/tilelang) | [#5375](https://github.com/tile-ai/tilelang/issues/5375) | [jackgogo360/tilelang (`fix/blocksparse-attn-triton-past-len-nan`)](https://github.com/jackgogo360/tilelang/tree/fix/blocksparse-attn-triton-past-len-nan) | [Compare](https://github.com/tile-ai/tilelang/compare/main...jackgogo360:tilelang:fix/blocksparse-attn-triton-past-len-nan?expand=1) | [#5401](https://github.com/tile-ai/tilelang/pull/5401) | `Open` | `f2dcd9b` |
+| PR-61 | [hpcaitech/ColossalAI](https://github.com/hpcaitech/ColossalAI) | [#6428](https://github.com/hpcaitech/ColossalAI/issues/6428) | [jackgogo360/ColossalAI (`fix/fused-rotary-emb-qk-cross-wiring`)](https://github.com/jackgogo360/ColossalAI/tree/fix/fused-rotary-emb-qk-cross-wiring) | [Compare](https://github.com/hpcaitech/ColossalAI/compare/main...jackgogo360:ColossalAI:fix/fused-rotary-emb-qk-cross-wiring?expand=1) | [#6650](https://github.com/hpcaitech/ColossalAI/pull/6650) | `Open` | `8862e7c` |
+| PR-62 | [InternLM/lmdeploy](https://github.com/InternLM/lmdeploy) | [#5417](https://github.com/InternLM/lmdeploy/issues/5417) | [jackgogo360/lmdeploy (`fix/hc-scale-mixes-contiguity`)](https://github.com/jackgogo360/lmdeploy/tree/fix/hc-scale-mixes-contiguity) | [Compare](https://github.com/InternLM/lmdeploy/compare/main...jackgogo360:lmdeploy:fix/hc-scale-mixes-contiguity?expand=1) | —（已留言） | `Pushed (Fork Only)` | `7a0c962` |
 
 ---
 
@@ -1429,3 +1432,69 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 #### 后续跟踪事项
 - [x] 已提交上游 Draft PR：https://github.com/vllm-project/aibrix/pull/3980（`DCO` 已通过，无需手动签 CLA）
 - [ ] 按 AIBrix PR 模板要求等待外部 K8s 集群验证或维护者豁免后再转为 Ready for review
+
+---
+
+### PR-60：`tile-ai/tilelang` — `[BugFix][Example] Handle PAST_LEN, Q_LEN store mask, and all-masked rows in block_sparse_attn_triton`
+- **当前状态**：`Open`
+- **关联 Issue**：[#5375 - `block_sparse_attn_triton.py`: `k_block_end` omits `PAST_LEN`, `Out` store masks by `N_CTX`, and masked tiles produce `NaN`](https://github.com/tile-ai/tilelang/issues/5375)
+- **Fork 仓库**：https://github.com/jackgogo360/tilelang
+- **分支链接**：https://github.com/jackgogo360/tilelang/tree/fix/blocksparse-attn-triton-past-len-nan
+- **上游 PR 链接**：https://github.com/tile-ai/tilelang/pull/5401
+- **Commit SHA**：`f2dcd9bcd5b6d1509106939d9e454bdce6e5d9eb`
+
+#### 问题背景与改动
+- `examples/blocksparse_attention/block_sparse_attn_triton.py`：`k_block_end` 补加 `PAST_LEN`；以 `col_idx >= (start_m * BLOCK_M + PAST_LEN) // BLOCK_N` 判定因果块并移除 `LAST_K_BLOCK` 的 `tl.constexpr`；对 `k`/`v` 加载增加 `start_n + offs_n < seqlen_k` 边界掩码；在线 softmax 使用 `safe_m_ij` 与 `alpha` 守卫防止 `-inf - (-inf) = NaN`，并对 `l_i == 0` 守卫 `l_recip`；输出写回掩码由 `N_CTX` 改为 `Q_LEN`。
+
+#### 验证结果
+- `python3 -m py_compile` 与 `ast.parse` 通过；`pre-commit.ci - pr` 已返回 `SUCCESS`。
+- IEEE-754 Python 参考仿真覆盖 7 组场景（对齐/非对齐 `PAST_LEN`/`N_CTX`/`Q_LEN`、`BLOCK_M < BLOCK_N`、首块全 `-inf`、全屏蔽行、部分行全屏蔽），全部消除 `NaN` 与越界读写，最大误差 `<= 2.22e-16`。
+
+#### 后续跟踪事项
+- [x] 已提交上游 PR：https://github.com/tile-ai/tilelang/pull/5401（无需手动签 CLA）
+- [ ] 待 GPU CI 执行 `examples/blocksparse_attention/test_example_blocksparse_attention.py`
+
+---
+
+### PR-61：`hpcaitech/ColossalAI` — `[kernel]: fix Q/K cross-wiring, k_token_stride, and k_head_num in fused_rotary_emb`
+- **当前状态**：`Open`
+- **关联 Issue**：[#6428 - Q/K cross-wiring in `fused_rotary_emb` Triton kernel](https://github.com/hpcaitech/ColossalAI/issues/6428)
+- **Fork 仓库**：https://github.com/jackgogo360/ColossalAI
+- **分支链接**：https://github.com/jackgogo360/ColossalAI/tree/fix/fused-rotary-emb-qk-cross-wiring
+- **上游 PR 链接**：https://github.com/hpcaitech/ColossalAI/pull/6650
+- **Commit SHA**：`8862e7c287b05f23f071c9b2b815e6d6fb746644`
+
+#### 问题背景与改动
+- `colossalai/kernel/triton/fused_rotary_embedding.py`：修复 `out_q1`（`q_0 * sin + q_1 * cos`）、`out_k0`（`k_0 * cos - k_1 * sin`）、`off_k1` 步长（`k_token_stride`），并改用 `k_head_num = k.shape[1]` 与 `max(q_head_num, k_head_num)` 作为 launch grid。
+- `tests/test_infer/test_kernels/triton/test_fused_rotary_embedding.py`：补全两处缺失的 `assert torch.allclose(...)`（保留现有 skip 标记）。
+
+#### 验证结果
+- 两个修改文件均通过 `python3 -m py_compile` 与 `ast.parse`。
+- AST 提取公式与步长验证（`q_token_stride != k_token_stride`，含 `Q=6/K=6`、`Q=8/K=2`、`Q=2/K=6`）：基线最大误差 `8.029..10.600` -> 补丁后 `0.00e+00`，`k_head_num` 一致。
+
+#### 后续跟踪事项
+- [x] 已提交上游 PR：https://github.com/hpcaitech/ColossalAI/pull/6650（无需手动签 CLA）
+- [ ] 关注 `pre-commit.ci` 与 GPU 验证结果
+
+---
+
+### PR-62：`InternLM/lmdeploy` — `[Fix] Assert contiguity in hc_scale_mixes before flat-offset kernel launch`
+- **当前状态**：`Pushed (Fork Only)`
+- **关联 Issue**：[#5417 - `hc_scale_mixes` silently computes wrong results for non-contiguous `mixes` / `x_fp32`](https://github.com/InternLM/lmdeploy/issues/5417)
+- **Fork 仓库**：https://github.com/jackgogo360/lmdeploy
+- **分支链接**：https://github.com/jackgogo360/lmdeploy/tree/fix/hc-scale-mixes-contiguity
+- **提交 PR 链接**：https://github.com/InternLM/lmdeploy/compare/main...jackgogo360:lmdeploy:fix/hc-scale-mixes-contiguity?expand=1
+- **Issue 留言**：https://github.com/InternLM/lmdeploy/issues/5417#issuecomment-7964213681
+- **Commit SHA**：`7a0c962db07aac30190d2addc6589c8056bef726`
+
+#### 问题背景与改动
+- `lmdeploy/pytorch/kernels/cuda/dsv4/hc_pre_fused.py`：在 `hc_scale_mixes` 中增加 `assert mixes.is_contiguous()` 与 `assert x_fp32.is_contiguous()`（与同目录 `hc_prepost.py` 风格一致）。
+- `tests/pytorch/kernel/test_dsv4_hc_pre_fused.py`：新增 `test_scale_mixes_rejects_non_contiguous_inputs`。
+
+#### 验证结果
+- 两个修改文件均通过 `python3 -m py_compile` 与 `ast.parse`。
+- 隔离 CPU AST 校验：连续输入正常启动（`launches=1`），非连续 `mixes` / `x_fp32` 均在启动前抛出 `AssertionError`（`launches=0`）。
+
+#### 后续跟踪事项
+- [x] 分支已推送并在 Issue #5417 留言（API 创建 PR 返回 HTTP 404）
+- [ ] 可在浏览器通过 Compare 链接尝试手动发起 PR，或等待维护者跟进
