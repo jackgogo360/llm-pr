@@ -62,6 +62,9 @@
 | PR-54 | [vllm-project/vllm-ascend](https://github.com/vllm-project/vllm-ascend) | [#27783](https://github.com/vllm-project/vllm-ascend/issues/27783) | [jackgogo360/vllm-ascend (`fix/layerwise-exists-fail-closed`)](https://github.com/jackgogo360/vllm-ascend/tree/fix/layerwise-exists-fail-closed) | [Compare](https://github.com/vllm-project/vllm-ascend/compare/main...jackgogo360:vllm-ascend:fix/layerwise-exists-fail-closed?expand=1) | [#27786](https://github.com/vllm-project/vllm-ascend/pull/27786) | `Open` | `9fc5937` |
 | PR-55 | [flashinfer-ai/flashinfer](https://github.com/flashinfer-ai/flashinfer) | [#11188](https://github.com/flashinfer-ai/flashinfer/issues/11188) | [jackgogo360/flashinfer (`fix/fmha-reduction-empty-splits`)](https://github.com/jackgogo360/flashinfer/tree/fix/fmha-reduction-empty-splits) | [Compare](https://github.com/flashinfer-ai/flashinfer/compare/main...jackgogo360:flashinfer:fix/fmha-reduction-empty-splits?expand=1) | [#11203](https://github.com/flashinfer-ai/flashinfer/pull/11203) | `Open` | `209378b` |
 | PR-56 | [deepseek-ai/DeepGEMM](https://github.com/deepseek-ai/DeepGEMM) | [#582](https://github.com/deepseek-ai/DeepGEMM/issues/582) | [jackgogo360/DeepGEMM (`fix/tma-cd-inner-dim-alignment`)](https://github.com/jackgogo360/DeepGEMM/tree/fix/tma-cd-inner-dim-alignment) | [Compare](https://github.com/deepseek-ai/DeepGEMM/compare/main...jackgogo360:DeepGEMM:fix/tma-cd-inner-dim-alignment?expand=1) | [#587](https://github.com/deepseek-ai/DeepGEMM/pull/587) | `Open` | `f26b64c` |
+| PR-57 | [pytorch/pytorch](https://github.com/pytorch/pytorch) | [#210760](https://github.com/pytorch/pytorch/issues/210760) | [jackgogo360/pytorch (`fix/filestore-ms-timeout`)](https://github.com/jackgogo360/pytorch/tree/fix/filestore-ms-timeout) | [Compare](https://github.com/pytorch/pytorch/compare/main...jackgogo360:pytorch:fix/filestore-ms-timeout?expand=1) | [#210789](https://github.com/pytorch/pytorch/pull/210789) | `Open` | `4794976` |
+| PR-58 | [InternLM/lmdeploy](https://github.com/InternLM/lmdeploy) | [#5370](https://github.com/InternLM/lmdeploy/issues/5370) | [jackgogo360/lmdeploy (`fix/ssm-eviction-continue-until-state-free`)](https://github.com/jackgogo360/lmdeploy/tree/fix/ssm-eviction-continue-until-state-free) | [Compare](https://github.com/InternLM/lmdeploy/compare/main...jackgogo360:lmdeploy:fix/ssm-eviction-continue-until-state-free?expand=1) | [#5452](https://github.com/InternLM/lmdeploy/pull/5452) | `Open` | `3c67ca8` |
+| PR-59 | [vllm-project/aibrix](https://github.com/vllm-project/aibrix) | [#3905](https://github.com/vllm-project/aibrix/issues/3905) | [jackgogo360/aibrix (`fix/paschedules-dst-next-transition`)](https://github.com/jackgogo360/aibrix/tree/fix/paschedules-dst-next-transition) | [Compare](https://github.com/vllm-project/aibrix/compare/main...jackgogo360:aibrix:fix/paschedules-dst-next-transition?expand=1) | [#3980](https://github.com/vllm-project/aibrix/pull/3980) | `Draft` | `b4c4fa5` |
 
 ---
 
@@ -1360,3 +1363,69 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/deepseek-ai/DeepGEMM/pull/587（无需手动 CLA）
 - [ ] 关注 Reviewer 反馈与 SM90/SM100 CI 结果
+
+---
+
+### PR-57：`pytorch/pytorch` — `[c10d] Cast FileStore elapsed time to milliseconds for timeouts`
+- **当前状态**：`Open`
+- **关联 Issue**：[#210760 - `c10d::FileStore::get` and `FileStore::wait` truncate elapsed time to whole seconds when comparing against millisecond `timeout_`](https://github.com/pytorch/pytorch/issues/210760)
+- **Fork 仓库**：https://github.com/jackgogo360/pytorch
+- **分支链接**：https://github.com/jackgogo360/pytorch/tree/fix/filestore-ms-timeout
+- **上游 PR 链接**：https://github.com/pytorch/pytorch/pull/210789
+- **Commit SHA**：`47949764b79249e604892b84a2e69af271ccdf08`
+
+#### 问题背景与改动
+- 在 `torch/csrc/distributed/c10d/FileStore.cpp` 的三处重试超时循环（`File::File` 构造函数 `ENOENT` 重试、`FileStore::get`、`FileStore::wait`）中，将 `std::chrono::duration_cast<std::chrono::seconds>` 改为 `std::chrono::milliseconds`，修复亚秒级及小数秒超时被截断到整秒（如 `100ms` 实际阻塞 > `1s`）的问题。
+- 在 `test/cpp/c10d/FileStoreTest.cpp` 新增 `TEST_F(FileStoreTest, testSubSecondTimeout)` 覆盖 `wait()` 与 `get()` 的 `100ms` 超时（断言 `>= 100ms` 且 `< 800ms`）。
+
+#### 验证结果
+- `clang-format` 校验并按 80 列规则格式化 `FileStore.cpp` 与 `FileStoreTest.cpp` 修改行。
+- 独立 `g++ -std=c++17 -O2 -Wall -Wextra -Werror` 测试等待循环：`old(100ms)=1009ms new(100ms)=101ms new(250ms)=253ms new(0ms)=10ms`。
+
+#### 后续跟踪事项
+- [x] 已提交上游 PR：https://github.com/pytorch/pytorch/pull/210789（`EasyCLA` 已通过，无需手动签 CLA）
+- [ ] 关注 CI 运行 `FileStoreTest.testSubSecondTimeout`
+
+---
+
+### PR-58：`InternLM/lmdeploy` — `[Fix] Keep evicting candidates until SSM runtime state is available`
+- **当前状态**：`Open`
+- **关联 Issue**：[#5370 - [Bug] RecomputeEvictionHelper._try_make_ssm_capacity() returns False prematurely when KV block capacity is met while SSM runtime state is still unavailable](https://github.com/InternLM/lmdeploy/issues/5370)
+- **Fork 仓库**：https://github.com/jackgogo360/lmdeploy
+- **分支链接**：https://github.com/jackgogo360/lmdeploy/tree/fix/ssm-eviction-continue-until-state-free
+- **上游 PR 链接**：https://github.com/InternLM/lmdeploy/pull/5452
+- **Commit SHA**：`3c67ca8a1252a2ffbbde0876504b7d762e8d62a5`
+
+#### 问题背景与改动
+- 在 `lmdeploy/pytorch/paging/eviction_helper/recompute_eviction_helper.py` 的 `_try_make_ssm_capacity()` 循环中，将 `if self._try_make_block_capacity(num_required_blocks): return has_free_state` 改为仅在 `has_free_state` 且 KV block 容量满足时提前返回 `True`，避免首条候选序列的 SSM state 仍被在途 checkpoint 占用时提前放弃后续可释放槽位的候选序列。
+- 在 `tests/pytorch/paging/test_scheduler_ssm.py` 新增 `test_ssm_eviction_continues_when_blocks_fit_but_state_unavailable`，覆盖首条保留+次条可释放（返回 `True`，回收 `[1, 2]`）与全部保留（返回 `False`，回收 `[1, 2, 3]`）。
+
+#### 验证结果
+- 两个修改文件均通过 `python3 -m py_compile` 与 `ruff check`。
+- Python 3.12 隔离测试对比 `HEAD` 与补丁：`baseline [2,1]->(False,[1])`、`patched [2,1]->(True,[1,2])`、`baseline [2,2,2]->(False,[1])`、`patched [2,2,2]->(False,[1,2,3])`，同时验证缺块及已持有槽位场景无回归。
+
+#### 后续跟踪事项
+- [x] 已提交上游 PR：https://github.com/InternLM/lmdeploy/pull/5452
+- [ ] 关注 CI（`tests/pytorch/paging/test_scheduler_ssm.py`）执行结果与 CLA 提示（当前暂未出现 CLA 拦截）
+
+---
+
+### PR-59：`vllm-project/aibrix` — `[Bug] Handle DST gaps and repeated hours in NextTransition`
+- **当前状态**：`Draft`
+- **关联 Issue**：[#3905 - [Bug] PodAutoscaler NextTransition skips schedule changes during DST gaps and repeated hours](https://github.com/vllm-project/aibrix/issues/3905)
+- **Fork 仓库**：https://github.com/jackgogo360/aibrix
+- **分支链接**：https://github.com/jackgogo360/aibrix/tree/fix/paschedules-dst-next-transition
+- **上游 PR 链接**：https://github.com/vllm-project/aibrix/pull/3980
+- **Commit SHA**：`b4c4fa561459f83b39447820528c1523774d2ff2`
+
+#### 问题背景与改动
+- 在 `pkg/utils/paschedules/schedules.go` 将 `parsedSchedule.nextTransitionAfter` 改为基于 `time.Time.ZoneBounds()` 的恒定偏移分段扫描（8 天窗口）：对每个时区偏移跳变点（`segStart`）直接比较 `activeAt(segStart)` 与 `activeAt(segStart - 1ns)`，并在每个线性壁钟分段内按 UTC 偏移换算 `startMinute`/`endMinute` 候选时刻，修复夏令时回拨重复小时、春拨跳空进入窗口及跳出激活窗口时 `NextTransition` 与 `Resolve` 不一致的问题。
+- 在 `pkg/utils/paschedules/schedules_test.go` 新增 `TestNextTransitionDuringDSTGapsAndRepeatedHours`（覆盖回拨二次出现、两次之间、回拨跳出激活窗口、春拨跳空进入、纯跳空窗口跳过及次日对照）。
+
+#### 验证结果
+- `gofmt -l pkg/utils/paschedules/` 无输出（clean）。
+- 独立 stdlib-only Go 1.24 模块运行 `go test -race -v ./pkg/utils/paschedules/...`（`1.145s`）：`TestAllDSTAndBaselineCases` 23/23 通过；`TestExhaustiveMinuteSweepMatchesActiveAt` 对 2026 年纽约与圣地亚哥 DST 周末 7 组配置共 20,160 次分钟级查询全部与 `activeAt` 一致。
+
+#### 后续跟踪事项
+- [x] 已提交上游 Draft PR：https://github.com/vllm-project/aibrix/pull/3980（`DCO` 已通过，无需手动签 CLA）
+- [ ] 按 AIBrix PR 模板要求等待外部 K8s 集群验证或维护者豁免后再转为 Ready for review

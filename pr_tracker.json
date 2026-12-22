@@ -1507,6 +1507,84 @@
         "g++ -std=c++17 -O2 -Wall -Wextra -Werror on extracted alignment check across 15 cases (all passed)"
       ],
       "notes": "无需手动签 CLA；已核对 tests/generators.py 与 tests/test_einsum.py 均使用 16 字节对齐宽度。"
+    },
+    {
+      "id": "PR-57",
+      "upstream_repo": "pytorch/pytorch",
+      "issue_number": 210760,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/210760",
+      "issue_title": "`c10d::FileStore::get` and `FileStore::wait` truncate elapsed time to whole seconds when comparing against millisecond `timeout_`",
+      "fork_repo": "jackgogo360/pytorch",
+      "fork_url": "https://github.com/jackgogo360/pytorch",
+      "branch": "fix/filestore-ms-timeout",
+      "branch_url": "https://github.com/jackgogo360/pytorch/tree/fix/filestore-ms-timeout",
+      "compare_url": "https://github.com/pytorch/pytorch/compare/main...jackgogo360:pytorch:fix/filestore-ms-timeout?expand=1",
+      "pr_number": 210789,
+      "pr_url": "https://github.com/pytorch/pytorch/pull/210789",
+      "status": "open",
+      "commit_sha": "47949764b79249e604892b84a2e69af271ccdf08",
+      "pr_title": "[c10d] Cast FileStore elapsed time to milliseconds for timeouts",
+      "modified_files": [
+        "torch/csrc/distributed/c10d/FileStore.cpp",
+        "test/cpp/c10d/FileStoreTest.cpp"
+      ],
+      "verification": [
+        "clang-format checked on modified lines of FileStore.cpp and FileStoreTest.cpp",
+        "Standalone g++ -std=c++17 -O2 -Wall -Wextra -Werror test of wait loop: old(100ms)=1009ms new(100ms)=101ms new(250ms)=253ms new(0ms)=10ms"
+      ],
+      "notes": "EasyCLA 已通过（success），无需手动签 CLA；待 CI 运行 FileStoreTest.testSubSecondTimeout。"
+    },
+    {
+      "id": "PR-58",
+      "upstream_repo": "InternLM/lmdeploy",
+      "issue_number": 5370,
+      "issue_url": "https://github.com/InternLM/lmdeploy/issues/5370",
+      "issue_title": "[Bug] RecomputeEvictionHelper._try_make_ssm_capacity() returns False prematurely when KV block capacity is met while SSM runtime state is still unavailable",
+      "fork_repo": "jackgogo360/lmdeploy",
+      "fork_url": "https://github.com/jackgogo360/lmdeploy",
+      "branch": "fix/ssm-eviction-continue-until-state-free",
+      "branch_url": "https://github.com/jackgogo360/lmdeploy/tree/fix/ssm-eviction-continue-until-state-free",
+      "compare_url": "https://github.com/InternLM/lmdeploy/compare/main...jackgogo360:lmdeploy:fix/ssm-eviction-continue-until-state-free?expand=1",
+      "pr_number": 5452,
+      "pr_url": "https://github.com/InternLM/lmdeploy/pull/5452",
+      "status": "open",
+      "commit_sha": "3c67ca8a1252a2ffbbde0876504b7d762e8d62a5",
+      "pr_title": "[Fix] Keep evicting candidates until SSM runtime state is available",
+      "modified_files": [
+        "lmdeploy/pytorch/paging/eviction_helper/recompute_eviction_helper.py",
+        "tests/pytorch/paging/test_scheduler_ssm.py"
+      ],
+      "verification": [
+        "python3 -m py_compile and ruff check passed on both modified files",
+        "Isolated Python 3.12 harness: baseline [2,1]->(False,[1]), patched [2,1]->(True,[1,2]), baseline [2,2,2]->(False,[1]), patched [2,2,2]->(False,[1,2,3])"
+      ],
+      "notes": "无需手动签 CLA（注：如维护者首次要求 OpenMMLab CLA，需以提示为准）；待 CI 运行含 torch 的 tests/pytorch/paging/test_scheduler_ssm.py。"
+    },
+    {
+      "id": "PR-59",
+      "upstream_repo": "vllm-project/aibrix",
+      "issue_number": 3905,
+      "issue_url": "https://github.com/vllm-project/aibrix/issues/3905",
+      "issue_title": "[Bug] PodAutoscaler NextTransition skips schedule changes during DST gaps and repeated hours",
+      "fork_repo": "jackgogo360/aibrix",
+      "fork_url": "https://github.com/jackgogo360/aibrix",
+      "branch": "fix/paschedules-dst-next-transition",
+      "branch_url": "https://github.com/jackgogo360/aibrix/tree/fix/paschedules-dst-next-transition",
+      "compare_url": "https://github.com/vllm-project/aibrix/compare/main...jackgogo360:aibrix:fix/paschedules-dst-next-transition?expand=1",
+      "pr_number": 3980,
+      "pr_url": "https://github.com/vllm-project/aibrix/pull/3980",
+      "status": "draft",
+      "commit_sha": "b4c4fa561459f83b39447820528c1523774d2ff2",
+      "pr_title": "[Bug] Handle DST gaps and repeated hours in NextTransition",
+      "modified_files": [
+        "pkg/utils/paschedules/schedules.go",
+        "pkg/utils/paschedules/schedules_test.go"
+      ],
+      "verification": [
+        "gofmt -l pkg/utils/paschedules/ (clean)",
+        "Standalone stdlib Go 1.24 module go test -race -v ./pkg/utils/paschedules/...: TestAllDSTAndBaselineCases 23/23 passed, TestExhaustiveMinuteSweepMatchesActiveAt 20,160 queries passed (1.145s)"
+      ],
+      "notes": "按 AIBrix PR 模板要求保持 Draft（Cluster verification status: pending_external，无 K8s 集群）；DCO 已通过（completed/success），无需手动签 CLA。"
     }
   ]
 }
