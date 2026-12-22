@@ -37,6 +37,10 @@
 | PR-29 | [exo-explore/exo](https://github.com/exo-explore/exo) | [#2624](https://github.com/exo-explore/exo/issues/2624) | [jackgogo360/exo (`fix/pipeline-layer-allocation-capacity`)](https://github.com/jackgogo360/exo/tree/fix/pipeline-layer-allocation-capacity) | [Compare](https://github.com/exo-explore/exo/compare/main...jackgogo360:exo:fix/pipeline-layer-allocation-capacity?expand=1) | [#2651](https://github.com/exo-explore/exo/pull/2651) | `Open` | `c6b0afb` |
 | PR-30 | [exo-explore/exo](https://github.com/exo-explore/exo) | [#2623](https://github.com/exo-explore/exo/issues/2623) | [jackgogo360/exo (`fix/vision-trust-remote-code`)](https://github.com/jackgogo360/exo/tree/fix/vision-trust-remote-code) | [Compare](https://github.com/exo-explore/exo/compare/main...jackgogo360:exo:fix/vision-trust-remote-code?expand=1) | [#2652](https://github.com/exo-explore/exo/pull/2652) | `Open` | `796b85d` |
 | PR-31 | [exo-explore/exo](https://github.com/exo-explore/exo) | [#2625](https://github.com/exo-explore/exo/issues/2625) | [jackgogo360/exo (`fix/download-coordinator-stop-timeout`)](https://github.com/jackgogo360/exo/tree/fix/download-coordinator-stop-timeout) | [Compare](https://github.com/exo-explore/exo/compare/main...jackgogo360:exo:fix/download-coordinator-stop-timeout?expand=1) | [#2653](https://github.com/exo-explore/exo/pull/2653) | `Open` | `b14f4e4` |
+| PR-32 | [tbphp/gpt-load](https://github.com/tbphp/gpt-load) | [#1071](https://github.com/tbphp/gpt-load/issues/1071) | [jackgogo360/gpt-load (`perf/images-json-response-cpu`)](https://github.com/jackgogo360/gpt-load/tree/perf/images-json-response-cpu) | [Compare](https://github.com/tbphp/gpt-load/compare/main...jackgogo360:gpt-load:perf/images-json-response-cpu?expand=1) | [#1073](https://github.com/tbphp/gpt-load/pull/1073) | `Open` | `d38c3e2` |
+| PR-33 | [tbphp/gpt-load](https://github.com/tbphp/gpt-load) | [#1060](https://github.com/tbphp/gpt-load/issues/1060) | [jackgogo360/gpt-load (`feat/configurable-affinity-prefix-bytes`)](https://github.com/jackgogo360/gpt-load/tree/feat/configurable-affinity-prefix-bytes) | [Compare](https://github.com/tbphp/gpt-load/compare/main...jackgogo360:gpt-load:feat/configurable-affinity-prefix-bytes?expand=1) | [#1074](https://github.com/tbphp/gpt-load/pull/1074) | `Open` | `283857d` |
+| PR-34 | [tbphp/gpt-load](https://github.com/tbphp/gpt-load) | [#1058](https://github.com/tbphp/gpt-load/issues/1058) | [jackgogo360/gpt-load (`fix/vertex-gemini-helium-reasoning`)](https://github.com/jackgogo360/gpt-load/tree/fix/vertex-gemini-helium-reasoning) | [Compare](https://github.com/tbphp/gpt-load/compare/main...jackgogo360:gpt-load:fix/vertex-gemini-helium-reasoning?expand=1) | [#1075](https://github.com/tbphp/gpt-load/pull/1075) | `Open` | `ec187df` |
+| PR-35 | [katanemo/plano](https://github.com/katanemo/plano) | [#991](https://github.com/katanemo/plano/issues/991) | [jackgogo360/plano (`fix/switch-cost-cross-model-tokens`)](https://github.com/jackgogo360/plano/tree/fix/switch-cost-cross-model-tokens) | [Compare](https://github.com/katanemo/plano/compare/main...jackgogo360:plano:fix/switch-cost-cross-model-tokens?expand=1) | [#1077](https://github.com/katanemo/plano/pull/1077) | `Open` | `d40db4c` |
 
 ---
 
@@ -783,3 +787,94 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/exo-explore/exo/pull/2653
 - [ ] 关注 CI 与 Reviewer 反馈
+
+---
+
+### PR-32：`tbphp/gpt-load` — `perf(images): avoid full JSON decode and copy for large b64_json responses`
+- **当前状态**：`Open`
+- **关联 Issue**：[#1071 - gpt-load 2 处理大分辨率图片生成的 JSON 响应时，CPU 随响应体增大而线性升高](https://github.com/tbphp/gpt-load/issues/1071)
+- **Fork 仓库**：https://github.com/jackgogo360/gpt-load
+- **分支链接**：https://github.com/jackgogo360/gpt-load/tree/perf/images-json-response-cpu
+- **上游 PR 链接**：https://github.com/tbphp/gpt-load/pull/1073
+- **Commit SHA**：`d38c3e2498602d01a9772f8afa4de9b8ea9dcb53`
+
+#### 问题背景与改动
+- 在 `internal/dialect/json_scan.go` 新增零分配 RFC 8259 JSON 扫描器与 8 字节 SWAR `scanString` 快速跳过 `b64_json` 字符串；更新 model 重写、usage 解析与 `response_representation.go` 跳过 `protocol.OpenAIImages` 冗余 `bytes.Clone`。
+- 涉及文件：`internal/dialect/json_scan.go`、`internal/dialect/json_scan_test.go`、`internal/dialect/model_rewrite.go`、`internal/dialect/openai_images_usage.go`、`internal/execution/bifrost/mapping.go`、`internal/gateway/images_response_representation_test.go`、`internal/gateway/response_representation.go`
+
+#### 验证结果
+- `go test ./internal/dialect/... ./internal/execution/bifrost/... ./internal/gateway/...` (passed)
+- `BenchmarkExtractTopLevelJSONStringLargeB64JSON-4`: `10237569 ns/op, 111 B/op, 1 allocs/op`
+- `BenchmarkImagesResponseRepresentationLargeB64JSON-4`: `9620141 ns/op, 2736 B/op, 36 allocs/op`
+
+#### 后续跟踪事项
+- [x] 已提交上游 PR：https://github.com/tbphp/gpt-load/pull/1073
+- [ ] 关注 CI 与 Reviewer 反馈
+
+---
+
+### PR-33：`tbphp/gpt-load` — `feat(affinity): make prompt prefix byte limit configurable`
+- **当前状态**：`Open`
+- **关联 Issue**：[#1060 - 建议：affinity 提示词前缀截断长度（当前硬编码 4KB）支持配置](https://github.com/tbphp/gpt-load/issues/1060)
+- **Fork 仓库**：https://github.com/jackgogo360/gpt-load
+- **分支链接**：https://github.com/jackgogo360/gpt-load/tree/feat/configurable-affinity-prefix-bytes
+- **上游 PR 链接**：https://github.com/tbphp/gpt-load/pull/1074
+- **Commit SHA**：`283857d047b9c3f36f89ed82454a580fc32f22ee`
+
+#### 问题背景与改动
+- 新增运行时配置 `affinity_prompt_prefix_bytes`（默认 `4096`，范围 `1..1048576`），贯通 dialect、runtime settings、control API、HTTP/WebSocket affinity 链路与 classic/modern 双前端及三语 i18n。
+- 涉及文件：`internal/dialect/prompt_affinity.go`、`internal/state/runtime_settings.go`、`internal/control/settings.go`、`internal/gateway/{affinity.go,handler.go,websocket_turn.go}` 及 classic/modern 前端配置与 i18n
+
+#### 验证结果
+- `go test ./internal/dialect/... ./internal/state/... ./internal/control/... ./internal/gateway/...` (passed)
+- `go vet ./...` (passed)
+
+#### 后续跟踪事项
+- [x] 已提交上游 PR：https://github.com/tbphp/gpt-load/pull/1074
+- [ ] 关注 CI 与 Reviewer 反馈
+
+---
+
+### PR-34：`tbphp/gpt-load` — `fix(vertex): preserve reasoning_effort as thinkingLevel for gemini-helium`
+- **当前状态**：`Open`
+- **关联 Issue**：[#1058 - Google Vertex AI 渠道：上游模型为 gemini-helium 时，openai-completions 协议转换静默丢弃 reasoning_effort](https://github.com/tbphp/gpt-load/issues/1058)
+- **Fork 仓库**：https://github.com/jackgogo360/gpt-load
+- **分支链接**：https://github.com/jackgogo360/gpt-load/tree/fix/vertex-gemini-helium-reasoning
+- **上游 PR 链接**：https://github.com/tbphp/gpt-load/pull/1075
+- **Commit SHA**：`ec187df24db45f0c8745866ff585c927994745ad`
+
+#### 问题背景与改动
+- 通过 `schemas.SetCapabilityResolver(resolveBuiltinModelCapabilities)` 为 `gemini-helium` 补充推理能力元数据（`SupportsReasoning: true`、`SupportsReasoningEffort: true`、`ReasoningEffortLevels`），保留 `reasoning_effort` 转换为 `thinkingLevel`。
+- 涉及文件：`internal/execution/bifrost/model_capabilities.go`、`internal/execution/bifrost/gemini_helium_reasoning_test.go`
+
+#### 验证结果
+- `go test -v -run 'Test.*Helium' ./internal/execution/bifrost/...` (passed)
+- `go test ./internal/execution/bifrost/...` (passed)
+
+#### 后续跟踪事项
+- [x] 已提交上游 PR：https://github.com/tbphp/gpt-load/pull/1075
+- [ ] 关注 CI 与 Reviewer 反馈
+
+---
+
+### PR-35：`katanemo/plano` — `fix(router): account for cross-model tokenizer variance in switch cost`
+- **当前状态**：`Open`
+- **关联 Issue**：[#991 - Improve switch-cost accuracy: cross-model tokenizer variance](https://github.com/katanemo/plano/issues/991)
+- **Fork 仓库**：https://github.com/jackgogo360/plano
+- **分支链接**：https://github.com/jackgogo360/plano/tree/fix/switch-cost-cross-model-tokens
+- **上游 PR 链接**：https://github.com/katanemo/plano/pull/1077
+- **Commit SHA**：`d40db4c12d6b211fd298699d3f39852ff2bbc687`
+
+#### 问题背景与改动
+- 规范化 `common::tokenizer` provider 前缀映射，在 `brightstaff` 新增基于真实 `usage.prompt_tokens` 的 `TokenizerScale` EMA 跟踪与双侧 `switch_cost_in_usd_for_contexts` 估算、候选上下文缩放在线路由与观测指标。
+- 涉及文件：`crates/common/src/tokenizer.rs`、`crates/brightstaff/src/{metrics/mod.rs,streaming.rs,tracing/constants.rs,router/orchestrator.rs,handlers/routing_service.rs,handlers/llm/{mod.rs,session_router.rs}}`
+
+#### 验证结果
+- `cargo fmt --check` (passed)
+- `cargo test -p common` (63 passed + 1 doc-test)
+- `cargo test -p brightstaff` (304 lib + 4 bin + 2 doc-tests passed; 2 ignored Postgres tests + 1 ignored doc-test)
+
+#### 后续跟踪事项
+- [x] 已提交上游 PR：https://github.com/katanemo/plano/pull/1077
+- [ ] 关注 CI 与 Reviewer 反馈
+

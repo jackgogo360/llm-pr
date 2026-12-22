@@ -820,6 +820,139 @@
       "verification": [
         "pytest src/exo/download/tests/test_download_coordinator.py (13 passed)"
       ]
+    },
+    {
+      "id": "PR-32",
+      "upstream_repo": "tbphp/gpt-load",
+      "issue_number": 1071,
+      "issue_url": "https://github.com/tbphp/gpt-load/issues/1071",
+      "issue_title": "gpt-load 2 处理大分辨率图片生成的 JSON 响应时，CPU 随响应体增大而线性升高",
+      "fork_repo": "jackgogo360/gpt-load",
+      "fork_url": "https://github.com/jackgogo360/gpt-load",
+      "branch": "perf/images-json-response-cpu",
+      "branch_url": "https://github.com/jackgogo360/gpt-load/tree/perf/images-json-response-cpu",
+      "compare_url": "https://github.com/tbphp/gpt-load/compare/main...jackgogo360:gpt-load:perf/images-json-response-cpu?expand=1",
+      "pr_number": 1073,
+      "pr_url": "https://github.com/tbphp/gpt-load/pull/1073",
+      "status": "open",
+      "commit_sha": "d38c3e2498602d01a9772f8afa4de9b8ea9dcb53",
+      "pr_title": "perf(images): avoid full JSON decode and copy for large b64_json responses",
+      "modified_files": [
+        "internal/dialect/json_scan.go",
+        "internal/dialect/json_scan_test.go",
+        "internal/dialect/model_rewrite.go",
+        "internal/dialect/openai_images_usage.go",
+        "internal/execution/bifrost/mapping.go",
+        "internal/gateway/images_response_representation_test.go",
+        "internal/gateway/response_representation.go"
+      ],
+      "verification": [
+        "go test ./internal/dialect/... ./internal/execution/bifrost/... ./internal/gateway/... (passed)",
+        "BenchmarkExtractTopLevelJSONStringLargeB64JSON-4: 10237569 ns/op, 111 B/op, 1 allocs/op",
+        "BenchmarkImagesResponseRepresentationLargeB64JSON-4: 9620141 ns/op, 2736 B/op, 36 allocs/op",
+        "go vet ./... (passed)"
+      ]
+    },
+    {
+      "id": "PR-33",
+      "upstream_repo": "tbphp/gpt-load",
+      "issue_number": 1060,
+      "issue_url": "https://github.com/tbphp/gpt-load/issues/1060",
+      "issue_title": "建议：affinity 提示词前缀截断长度（当前硬编码 4KB）支持配置",
+      "fork_repo": "jackgogo360/gpt-load",
+      "fork_url": "https://github.com/jackgogo360/gpt-load",
+      "branch": "feat/configurable-affinity-prefix-bytes",
+      "branch_url": "https://github.com/jackgogo360/gpt-load/tree/feat/configurable-affinity-prefix-bytes",
+      "compare_url": "https://github.com/tbphp/gpt-load/compare/main...jackgogo360:gpt-load:feat/configurable-affinity-prefix-bytes?expand=1",
+      "pr_number": 1074,
+      "pr_url": "https://github.com/tbphp/gpt-load/pull/1074",
+      "status": "open",
+      "commit_sha": "283857d047b9c3f36f89ed82454a580fc32f22ee",
+      "pr_title": "feat(affinity): make prompt prefix byte limit configurable",
+      "modified_files": [
+        "internal/control/settings.go",
+        "internal/control/settings_test.go",
+        "internal/dialect/prompt_affinity.go",
+        "internal/dialect/prompt_affinity_test.go",
+        "internal/gateway/affinity.go",
+        "internal/gateway/affinity_test.go",
+        "internal/gateway/handler.go",
+        "internal/gateway/websocket_turn.go",
+        "internal/state/runtime_settings.go",
+        "internal/state/runtime_settings_test.go",
+        "web/src/frontends/classic/app/resources/settings.ts",
+        "web/src/frontends/classic/features/settings/RoutingSettingsSection.vue",
+        "web/src/frontends/classic/features/settings/SettingsView.vue",
+        "web/src/frontends/classic/features/settings/settings-patch.ts",
+        "web/src/frontends/classic/i18n/locales/en-US/settings.ts",
+        "web/src/frontends/classic/i18n/locales/ja-JP/settings.ts",
+        "web/src/frontends/classic/i18n/locales/zh-CN/settings.ts",
+        "web/src/frontends/modern/api/settings.ts",
+        "web/src/frontends/modern/features/settings/SettingsView.vue",
+        "web/src/frontends/modern/i18n/locales/settings-form.ts"
+      ],
+      "verification": [
+        "go test ./internal/dialect/... ./internal/state/... ./internal/control/... ./internal/gateway/... (passed)",
+        "go vet ./... (passed)"
+      ]
+    },
+    {
+      "id": "PR-34",
+      "upstream_repo": "tbphp/gpt-load",
+      "issue_number": 1058,
+      "issue_url": "https://github.com/tbphp/gpt-load/issues/1058",
+      "issue_title": "Google Vertex AI 渠道：上游模型为 gemini-helium 时，openai-completions 协议转换静默丢弃 reasoning_effort",
+      "fork_repo": "jackgogo360/gpt-load",
+      "fork_url": "https://github.com/jackgogo360/gpt-load",
+      "branch": "fix/vertex-gemini-helium-reasoning",
+      "branch_url": "https://github.com/jackgogo360/gpt-load/tree/fix/vertex-gemini-helium-reasoning",
+      "compare_url": "https://github.com/tbphp/gpt-load/compare/main...jackgogo360:gpt-load:fix/vertex-gemini-helium-reasoning?expand=1",
+      "pr_number": 1075,
+      "pr_url": "https://github.com/tbphp/gpt-load/pull/1075",
+      "status": "open",
+      "commit_sha": "ec187df24db45f0c8745866ff585c927994745ad",
+      "pr_title": "fix(vertex): preserve reasoning_effort as thinkingLevel for gemini-helium",
+      "modified_files": [
+        "internal/execution/bifrost/gemini_helium_reasoning_test.go",
+        "internal/execution/bifrost/model_capabilities.go"
+      ],
+      "verification": [
+        "go test -v -run 'Test.*Helium' ./internal/execution/bifrost/... (passed)",
+        "go test ./internal/execution/bifrost/... (passed)",
+        "go vet ./... (passed)"
+      ]
+    },
+    {
+      "id": "PR-35",
+      "upstream_repo": "katanemo/plano",
+      "issue_number": 991,
+      "issue_url": "https://github.com/katanemo/plano/issues/991",
+      "issue_title": "Improve switch-cost accuracy: cross-model tokenizer variance",
+      "fork_repo": "jackgogo360/plano",
+      "fork_url": "https://github.com/jackgogo360/plano",
+      "branch": "fix/switch-cost-cross-model-tokens",
+      "branch_url": "https://github.com/jackgogo360/plano/tree/fix/switch-cost-cross-model-tokens",
+      "compare_url": "https://github.com/katanemo/plano/compare/main...jackgogo360:plano:fix/switch-cost-cross-model-tokens?expand=1",
+      "pr_number": 1077,
+      "pr_url": "https://github.com/katanemo/plano/pull/1077",
+      "status": "open",
+      "commit_sha": "d40db4c12d6b211fd298699d3f39852ff2bbc687",
+      "pr_title": "fix(router): account for cross-model tokenizer variance in switch cost",
+      "modified_files": [
+        "crates/brightstaff/src/handlers/llm/mod.rs",
+        "crates/brightstaff/src/handlers/llm/session_router.rs",
+        "crates/brightstaff/src/handlers/routing_service.rs",
+        "crates/brightstaff/src/metrics/mod.rs",
+        "crates/brightstaff/src/router/orchestrator.rs",
+        "crates/brightstaff/src/streaming.rs",
+        "crates/brightstaff/src/tracing/constants.rs",
+        "crates/common/src/tokenizer.rs"
+      ],
+      "verification": [
+        "cargo fmt --check (passed)",
+        "cargo test -p common (63 passed + 1 doc-test)",
+        "cargo test -p brightstaff (304 lib + 4 bin + 2 doc-tests passed; 2 ignored Postgres tests + 1 ignored doc-test)"
+      ]
     }
   ]
 }
