@@ -1429,6 +1429,84 @@
         "CGO_ENABLED=0 go test -v -run 'TestQueryTerms|TestRenderTocDrilldown' ./internal/agentic_rag (passed)",
         "CGO_ENABLED=0 go test ./internal/agentic_rag/... (passed, 5.141s)"
       ]
+    },
+    {
+      "id": "PR-54",
+      "upstream_repo": "vllm-project/vllm-ascend",
+      "issue_number": 27783,
+      "issue_url": "https://github.com/vllm-project/vllm-ascend/issues/27783",
+      "issue_title": "[BugFix][KV Pool] Layerwise saves still treat a failed existence check as 'all missing' and issue PUTs (#26697 / #26698 only covered the whole-block path)",
+      "fork_repo": "jackgogo360/vllm-ascend",
+      "fork_url": "https://github.com/jackgogo360/vllm-ascend",
+      "branch": "fix/layerwise-exists-fail-closed",
+      "branch_url": "https://github.com/jackgogo360/vllm-ascend/tree/fix/layerwise-exists-fail-closed",
+      "compare_url": "https://github.com/vllm-project/vllm-ascend/compare/main...jackgogo360:vllm-ascend:fix/layerwise-exists-fail-closed?expand=1",
+      "pr_number": 27786,
+      "pr_url": "https://github.com/vllm-project/vllm-ascend/pull/27786",
+      "status": "open",
+      "commit_sha": "9fc5937145cfcce72d3a79e5caefbcd13ad79282",
+      "pr_title": "[BugFix][KV Pool] Fail closed on layerwise pre-PUT existence check failures",
+      "modified_files": [
+        "vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/layerwise/pool_worker.py",
+        "vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/layerwise/planes/block_key.py",
+        "tests/ut/distributed/ascend_store/test_pool_worker.py",
+        "tests/ut/distributed/ascend_store/test_mooncake_layerwise.py"
+      ],
+      "verification": [
+        "python3 -m py_compile on all 4 modified files (passed)",
+        "Isolated CPU Python 3.12 AST harness executing modified methods across valid, duplicate, exception, misaligned, bool/str, -900/-901/2, exists_for_save, offload _open_puts, and decode _prepare_single_put_session cases (all passed)"
+      ],
+      "notes": "DCO 检查已通过（completed/success），无需手动签 CLA；需 CI 运行完整 tests/ut/distributed/ascend_store/。"
+    },
+    {
+      "id": "PR-55",
+      "upstream_repo": "flashinfer-ai/flashinfer",
+      "issue_number": 11188,
+      "issue_url": "https://github.com/flashinfer-ai/flashinfer/issues/11188",
+      "issue_title": "[Bug] `fmhaReductionKernel` divides by `sumVal == 0` (`NaN`) and overflows `attentionSinkVal` to `+inf` on all-empty / all-masked KV splits (`-FLT_MAX` sentinel)",
+      "fork_repo": "jackgogo360/flashinfer",
+      "fork_url": "https://github.com/jackgogo360/flashinfer",
+      "branch": "fix/fmha-reduction-empty-splits",
+      "branch_url": "https://github.com/jackgogo360/flashinfer/tree/fix/fmha-reduction-empty-splits",
+      "compare_url": "https://github.com/flashinfer-ai/flashinfer/compare/main...jackgogo360:flashinfer:fix/fmha-reduction-empty-splits?expand=1",
+      "pr_number": 11203,
+      "pr_url": "https://github.com/flashinfer-ai/flashinfer/pull/11203",
+      "status": "open",
+      "commit_sha": "209378bb31e7d02c9182f2e733241bc2e24d195b",
+      "pr_title": "fix(fmha): guard empty split-KV reduction and dominating attention sinks",
+      "modified_files": [
+        "csrc/fmhaReduction.cu"
+      ],
+      "verification": [
+        "g++ -std=c++17 -O2 -Wall -Wextra -Werror -Wno-unknown-pragmas on extracted reduction loop across 7 cases (all passed)"
+      ],
+      "notes": "无需手动签 CLA；无 GPU 环境，待维护者触发 GPU CI。"
+    },
+    {
+      "id": "PR-56",
+      "upstream_repo": "deepseek-ai/DeepGEMM",
+      "issue_number": 582,
+      "issue_url": "https://github.com/deepseek-ai/DeepGEMM/issues/582",
+      "issue_title": "[Bug] SM90 GEMM accepts column-sliced outputs with unaligned logical row widths, overwriting adjacent columns or trapping",
+      "fork_repo": "jackgogo360/DeepGEMM",
+      "fork_url": "https://github.com/jackgogo360/DeepGEMM",
+      "branch": "fix/tma-cd-inner-dim-alignment",
+      "branch_url": "https://github.com/jackgogo360/DeepGEMM/tree/fix/tma-cd-inner-dim-alignment",
+      "compare_url": "https://github.com/deepseek-ai/DeepGEMM/compare/main...jackgogo360:DeepGEMM:fix/tma-cd-inner-dim-alignment?expand=1",
+      "pr_number": 587,
+      "pr_url": "https://github.com/deepseek-ai/DeepGEMM/pull/587",
+      "status": "open",
+      "commit_sha": "f26b64c3f1888789e005ff9dadd7c01511567261",
+      "pr_title": "Validate 16-byte logical output row width for TMA C/D stores",
+      "modified_files": [
+        "csrc/jit_kernels/impls/runtime_utils.hpp",
+        "csrc/jit_kernels/impls/sm90_bf16_gemm.hpp",
+        "csrc/jit_kernels/impls/sm90_fp8_gemm_1d2d.hpp"
+      ],
+      "verification": [
+        "g++ -std=c++17 -O2 -Wall -Wextra -Werror on extracted alignment check across 15 cases (all passed)"
+      ],
+      "notes": "无需手动签 CLA；已核对 tests/generators.py 与 tests/test_einsum.py 均使用 16 字节对齐宽度。"
     }
   ]
 }

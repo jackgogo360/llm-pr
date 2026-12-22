@@ -59,6 +59,9 @@
 | PR-51 | [mastra-ai/mastra](https://github.com/mastra-ai/mastra) | [#34237](https://github.com/mastra-ai/mastra/issues/34237) | [jackgogo360/mastra (`fix/caching-pubsub-live-subscribe-default`)](https://github.com/jackgogo360/mastra/tree/fix/caching-pubsub-live-subscribe-default) | [Compare](https://github.com/mastra-ai/mastra/compare/main...jackgogo360:mastra:fix/caching-pubsub-live-subscribe-default?expand=1) | —（上游禁用外部 PR） | `Pushed to Fork` | `bd056c4` |
 | PR-52 | [Arize-ai/phoenix](https://github.com/Arize-ai/phoenix) | [#19042](https://github.com/Arize-ai/phoenix/issues/19042) | [jackgogo360/phoenix (`fix/evaluator-input-mapping-ensure-ascii`)](https://github.com/jackgogo360/phoenix/tree/fix/evaluator-input-mapping-ensure-ascii) | [Compare](https://github.com/Arize-ai/phoenix/compare/main...jackgogo360:phoenix:fix/evaluator-input-mapping-ensure-ascii?expand=1) | [#19052](https://github.com/Arize-ai/phoenix/pull/19052) | `Open` | `4eea751` |
 | PR-53 | [infiniflow/ragflow](https://github.com/infiniflow/ragflow) | [#24051](https://github.com/infiniflow/ragflow/issues/24051) | [jackgogo360/ragflow (`fix/navigate-structure-unicode-query-terms`)](https://github.com/jackgogo360/ragflow/tree/fix/navigate-structure-unicode-query-terms) | [Compare](https://github.com/infiniflow/ragflow/compare/main...jackgogo360:ragflow:fix/navigate-structure-unicode-query-terms?expand=1) | [#24058](https://github.com/infiniflow/ragflow/pull/24058) | `Open` | `84c87f1` |
+| PR-54 | [vllm-project/vllm-ascend](https://github.com/vllm-project/vllm-ascend) | [#27783](https://github.com/vllm-project/vllm-ascend/issues/27783) | [jackgogo360/vllm-ascend (`fix/layerwise-exists-fail-closed`)](https://github.com/jackgogo360/vllm-ascend/tree/fix/layerwise-exists-fail-closed) | [Compare](https://github.com/vllm-project/vllm-ascend/compare/main...jackgogo360:vllm-ascend:fix/layerwise-exists-fail-closed?expand=1) | [#27786](https://github.com/vllm-project/vllm-ascend/pull/27786) | `Open` | `9fc5937` |
+| PR-55 | [flashinfer-ai/flashinfer](https://github.com/flashinfer-ai/flashinfer) | [#11188](https://github.com/flashinfer-ai/flashinfer/issues/11188) | [jackgogo360/flashinfer (`fix/fmha-reduction-empty-splits`)](https://github.com/jackgogo360/flashinfer/tree/fix/fmha-reduction-empty-splits) | [Compare](https://github.com/flashinfer-ai/flashinfer/compare/main...jackgogo360:flashinfer:fix/fmha-reduction-empty-splits?expand=1) | [#11203](https://github.com/flashinfer-ai/flashinfer/pull/11203) | `Open` | `209378b` |
+| PR-56 | [deepseek-ai/DeepGEMM](https://github.com/deepseek-ai/DeepGEMM) | [#582](https://github.com/deepseek-ai/DeepGEMM/issues/582) | [jackgogo360/DeepGEMM (`fix/tma-cd-inner-dim-alignment`)](https://github.com/jackgogo360/DeepGEMM/tree/fix/tma-cd-inner-dim-alignment) | [Compare](https://github.com/deepseek-ai/DeepGEMM/compare/main...jackgogo360:DeepGEMM:fix/tma-cd-inner-dim-alignment?expand=1) | [#587](https://github.com/deepseek-ai/DeepGEMM/pull/587) | `Open` | `f26b64c` |
 
 ---
 
@@ -1294,4 +1297,66 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - [x] 已提交上游 PR：https://github.com/infiniflow/ragflow/pull/24058
 - [ ] 关注 CI 与 Reviewer 反馈
 
+---
 
+### PR-54：`vllm-project/vllm-ascend` — `[BugFix][KV Pool] Fail closed on layerwise pre-PUT existence check failures`
+- **当前状态**：`Open`
+- **关联 Issue**：[#27783 - [BugFix][KV Pool] Layerwise saves still treat a failed existence check as 'all missing' and issue PUTs](https://github.com/vllm-project/vllm-ascend/issues/27783)
+- **Fork 仓库**：https://github.com/jackgogo360/vllm-ascend
+- **分支链接**：https://github.com/jackgogo360/vllm-ascend/tree/fix/layerwise-exists-fail-closed
+- **上游 PR 链接**：https://github.com/vllm-project/vllm-ascend/pull/27786
+- **Commit SHA**：`9fc5937145cfcce72d3a79e5caefbcd13ad79282`
+
+#### 问题背景与改动
+- 在 `layerwise/pool_worker.py` 为 `_probe_pool_missing_keys()` 与 `_pool_keys_missing()` 增加 `fail_open: bool = True`：预 PUT block-key 路径（`_filter_pool_existing_keys()` 及 `layerwise/planes/block_key.py` 解码端 `save_decode_cache` 调用点）改为 fail-closed（使用 `require_aligned_batch_results` 校验响应对齐与类型，拒绝非 `{0, 1}` 状态码并在异常/畸形/错误码时返回空集跳过保存）；`_filter_pool_existing_keys()` 同时优先调用类上定义的 `exists_for_save`（对齐 `KVTransferThread.check_keys_exist()`）；幂等 GVA `batch_alloc` 路径保留 `fail_open=True`。
+- 更新 `tests/ut/distributed/ascend_store/test_pool_worker.py` 现有参数化用例，并新增 `test_layerwise_pre_put_probe_fails_closed`、`test_filter_pool_existing_keys_prefers_exists_for_save` 及 `test_mooncake_layerwise.py` 的 `test_decode_save_skips_put_start_when_exists_probe_fails`。
+
+#### 验证结果
+- 4 个修改文件通过 `python3 -m py_compile`。
+- CPU Python 3.12 隔离 AST 校验执行真实方法（覆盖正常/重复键/异常/长度不匹配/`None`/`bool`/`str`/`-900`/`-901`/`2`/`exists_for_save`/`block_key_offload._open_puts`/`_prepare_single_put_session`）全部通过。
+
+#### 后续跟踪事项
+- [x] 已提交上游 PR：https://github.com/vllm-project/vllm-ascend/pull/27786（DCO 已通过，无需手动 CLA）
+- [ ] 待维护者触发 CI 运行完整 `tests/ut/distributed/ascend_store/`
+
+---
+
+### PR-55：`flashinfer-ai/flashinfer` — `fix(fmha): guard empty split-KV reduction and dominating attention sinks`
+- **当前状态**：`Open`
+- **关联 Issue**：[#11188 - [Bug] `fmhaReductionKernel` divides by `sumVal == 0` (`NaN`) and overflows `attentionSinkVal` to `+inf` on all-empty / all-masked KV splits](https://github.com/flashinfer-ai/flashinfer/issues/11188)
+- **Fork 仓库**：https://github.com/jackgogo360/flashinfer
+- **分支链接**：https://github.com/jackgogo360/flashinfer/tree/fix/fmha-reduction-empty-splits
+- **上游 PR 链接**：https://github.com/flashinfer-ai/flashinfer/pull/11203
+- **Commit SHA**：`209378bb31e7d02c9182f2e733241bc2e24d195b`
+
+#### 问题背景与改动
+- 在 `csrc/fmhaReduction.cu` 将 `oldMaxVal`/`maxVal` 初始化为 `-INFINITY`，将 split-KV 归约体置于 `isActiveSplit = isValidCtaIdxKv && (localSum > 0.f)` 保护下并在 `sumVal == 0.f` 时置 `corrScale0 = 0.f`，避免空/尾部填充 split 触发 `-inf - (-inf)` 或混入无效 `partialO`。
+- 在缩放后的 log2 域将 `attentionSinksPtr` 纳入联合最大值：当 sink 主导时先重缩放既有 `sumVal`/`outputVals` 再累加 sink 权重（E4M3 为 `448.f`），避免 `exp2f` 溢出为 `+inf`；并对 `normalizedScale` 增加 `sumVal > 0.f` 保护避免 `0 / 0 = NaN`。
+
+#### 验证结果
+- 提取归约循环以 `g++ -std=c++17 -O2 -Wall -Wextra -Werror -Wno-unknown-pragmas` 编译运行 7 组测试（全空 `-FLT_MAX`/`-INFINITY`、带/不带 sink、`-INFINITY` sink、超大 sink `100.0`、尾部填充混合及 E4M3 模式）全部通过。
+
+#### 后续跟踪事项
+- [x] 已提交上游 PR：https://github.com/flashinfer-ai/flashinfer/pull/11203（无需手动 CLA）
+- [ ] 待维护者触发 GPU CI（`tests/attention/`）
+
+---
+
+### PR-56：`deepseek-ai/DeepGEMM` — `Validate 16-byte logical output row width for TMA C/D stores`
+- **当前状态**：`Open`
+- **关联 Issue**：[#582 - [Bug] SM90 GEMM accepts column-sliced outputs with unaligned logical row widths, overwriting adjacent columns or trapping](https://github.com/deepseek-ai/DeepGEMM/issues/582)
+- **Fork 仓库**：https://github.com/jackgogo360/DeepGEMM
+- **分支链接**：https://github.com/jackgogo360/DeepGEMM/tree/fix/tma-cd-inner-dim-alignment
+- **上游 PR 链接**：https://github.com/deepseek-ai/DeepGEMM/pull/587
+- **Commit SHA**：`f26b64c3f1888789e005ff9dadd7c01511567261`
+
+#### 问题背景与改动
+- 在 `csrc/jit_kernels/impls/runtime_utils.hpp` 的 `make_tma_cd_desc` 中校验 `(uint64_t(shape_n) * uint64_t(t.element_size())) % 16u == 0u`，在 host 侧拦截列切片物理步长对齐但逻辑行宽未对齐 16 字节的输出视图，同时不影响 cuBLASLt 非 TMA 路径及只读输入描述符。
+- 在直接使用 `make_tma_3d_desc` 构建输出描述符的 `sm90_fp8_bmm`（`n % 8 == 0`）、`sm90_bf16_bhr_hdr_bhd` 与 `sm90_bf16_bhd_hdr_bhr` 中补充等价 host 校验。
+
+#### 验证结果
+- 提取校验逻辑以 `g++ -std=c++17 -O2 -Wall -Wextra -Werror` 编译运行 15 组用例（覆盖 BF16 `132/136`、FP32 `130/132`、FP8 `132/128` 边界及大 `N` 防溢出）全部通过；已确认 `tests/generators.py` 与 `tests/test_einsum.py` 全部测试宽度均满足 16 字节对齐。
+
+#### 后续跟踪事项
+- [x] 已提交上游 PR：https://github.com/deepseek-ai/DeepGEMM/pull/587（无需手动 CLA）
+- [ ] 关注 Reviewer 反馈与 SM90/SM100 CI 结果
