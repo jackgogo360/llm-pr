@@ -41,6 +41,9 @@
 | PR-33 | [tbphp/gpt-load](https://github.com/tbphp/gpt-load) | [#1060](https://github.com/tbphp/gpt-load/issues/1060) | [jackgogo360/gpt-load (`feat/configurable-affinity-prefix-bytes`)](https://github.com/jackgogo360/gpt-load/tree/feat/configurable-affinity-prefix-bytes) | [Compare](https://github.com/tbphp/gpt-load/compare/main...jackgogo360:gpt-load:feat/configurable-affinity-prefix-bytes?expand=1) | [#1074](https://github.com/tbphp/gpt-load/pull/1074) | `Open` | `283857d` |
 | PR-34 | [tbphp/gpt-load](https://github.com/tbphp/gpt-load) | [#1058](https://github.com/tbphp/gpt-load/issues/1058) | [jackgogo360/gpt-load (`fix/vertex-gemini-helium-reasoning`)](https://github.com/jackgogo360/gpt-load/tree/fix/vertex-gemini-helium-reasoning) | [Compare](https://github.com/tbphp/gpt-load/compare/main...jackgogo360:gpt-load:fix/vertex-gemini-helium-reasoning?expand=1) | [#1075](https://github.com/tbphp/gpt-load/pull/1075) | `Open` | `ec187df` |
 | PR-35 | [katanemo/plano](https://github.com/katanemo/plano) | [#991](https://github.com/katanemo/plano/issues/991) | [jackgogo360/plano (`fix/switch-cost-cross-model-tokens`)](https://github.com/jackgogo360/plano/tree/fix/switch-cost-cross-model-tokens) | [Compare](https://github.com/katanemo/plano/compare/main...jackgogo360:plano:fix/switch-cost-cross-model-tokens?expand=1) | [#1077](https://github.com/katanemo/plano/pull/1077) | `Open` | `d40db4c` |
+| PR-36 | [Project-HAMi/HAMi](https://github.com/Project-HAMi/HAMi) | [#3872](https://github.com/Project-HAMi/HAMi/issues/3872) | [jackgogo360/HAMi (`fix/superpod-skip-released-reservation`)](https://github.com/jackgogo360/HAMi/tree/fix/superpod-skip-released-reservation) | [Compare](https://github.com/Project-HAMi/HAMi/compare/master...jackgogo360:HAMi:fix/superpod-skip-released-reservation?expand=1) | [#3874](https://github.com/Project-HAMi/HAMi/pull/3874) | `Open` | `207d53d` |
+| PR-37 | [looplj/axonhub](https://github.com/looplj/axonhub) | [#3244](https://github.com/looplj/axonhub/issues/3244) | [jackgogo360/axonhub (`fix/responses-ws-interrupt`)](https://github.com/jackgogo360/axonhub/tree/fix/responses-ws-interrupt) | [Compare](https://github.com/looplj/axonhub/compare/unstable...jackgogo360:axonhub:fix/responses-ws-interrupt?expand=1) | [#3266](https://github.com/looplj/axonhub/pull/3266) | `Open` | `808f96f` |
+| PR-38 | [looplj/axonhub](https://github.com/looplj/axonhub) | [#3241](https://github.com/looplj/axonhub/issues/3241) | [jackgogo360/axonhub (`fix/round-robin-cursor`)](https://github.com/jackgogo360/axonhub/tree/fix/round-robin-cursor) | [Compare](https://github.com/looplj/axonhub/compare/unstable...jackgogo360:axonhub:fix/round-robin-cursor?expand=1) | [#3267](https://github.com/looplj/axonhub/pull/3267) | `Open` | `4490c67` |
 
 ---
 
@@ -878,3 +881,73 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - [x] 已提交上游 PR：https://github.com/katanemo/plano/pull/1077
 - [ ] 关注 CI 与 Reviewer 反馈
 
+---
+
+### PR-36：`Project-HAMi/HAMi` — `fix(scheduler): skip released reservation annotations in superpod`
+- **当前状态**：`Open`
+- **关联 Issue**：[#3872 - Superpod filter counts a released allocation until the cleanup patch reaches the informer](https://github.com/Project-HAMi/HAMi/issues/3872)
+- **Fork 仓库**：https://github.com/jackgogo360/HAMi
+- **分支链接**：https://github.com/jackgogo360/HAMi/tree/fix/superpod-skip-released-reservation
+- **上游 PR 链接**：https://github.com/Project-HAMi/HAMi/pull/3874
+- **Commit SHA**：`207d53d35688697f36a75aab823118190bab9929`
+
+#### 问题背景与改动
+- 在 `pkg/scheduler/superpod.go` 的 `prepareSuperpodContext` 与 `collectAnchoredTaskReservations` 中，读取 Pod `AssignedNodeAnnotations` 回退路径前增加 `!s.reservationReleased(...)` 校验，避免刚释放预留但 informer 清理尚未同步时仍被计入节点用量。
+- 新增 `pkg/scheduler/superpod_released_reservation_test.go` 回归测试 `TestSuperpodSkipsReleasedAllocationAnnotations`。
+
+#### 验证结果
+- `gofmt -l ./pkg/scheduler/...` (clean)
+- `go vet ./pkg/scheduler/...` (passed)
+- `go test -v -run TestSuperpodSkipsReleasedAllocationAnnotations ./pkg/scheduler` (passed, `0.13s`)
+- `go test ./pkg/scheduler/...` (passed, `pkg/scheduler 64.092s`)
+
+#### 后续跟踪事项
+- [x] 已提交上游 PR：https://github.com/Project-HAMi/HAMi/pull/3874
+- [ ] 关注 CI 与 Reviewer 反馈
+
+---
+
+### PR-37：`looplj/axonhub` — `fix(api): support response.interrupt on Responses WebSocket`
+- **当前状态**：`Open`
+- **关联 Issue**：[#3244 - [Bug/错误]: Responses WebSocket 不支持 response.interrupt，导致 400 错误](https://github.com/looplj/axonhub/issues/3244)
+- **Fork 仓库**：https://github.com/jackgogo360/axonhub
+- **分支链接**：https://github.com/jackgogo360/axonhub/tree/fix/responses-ws-interrupt
+- **上游 PR 链接**：https://github.com/looplj/axonhub/pull/3266
+- **Commit SHA**：`808f96fde4f3b42b949589fac66554d80d70d970`
+
+#### 问题背景与改动
+- 在 `internal/server/api/responses_websocket.go` 中支持 `response.interrupt` 事件解析、lane 串行前抢占分发、取消活跃流转并快照已完成 `response.output_item.done`，返回 `response.incomplete`（`incomplete_details: {"reason": "interrupted"}`）且保持 WebSocket 连接可继续复用。
+- 新增 `internal/server/api/responses_websocket_interrupt_test.go` 测试活动流中断保留已完成项、多 lane 隔离与空操作中断。
+
+#### 验证结果
+- `gofmt -l ./internal/server/api/...` (clean)
+- `go test -v -run 'TestResponsesWebSocketInterrupt' ./internal/server/api` (passed, `0.068s`)
+- `go test -run 'TestResponsesWebSocket|TestStreamDeliveryWebSocket|TestResponsesProtocol' ./internal/server/api` (passed, `13.502s`)
+
+#### 后续跟踪事项
+- [x] 已提交上游 PR：https://github.com/looplj/axonhub/pull/3266
+- [ ] 关注 CI 与 Reviewer 反馈
+
+---
+
+### PR-38：`looplj/axonhub` — `fix(orchestrator): enforce strict per-model-priority cursor rotation for round-robin`
+- **当前状态**：`Open`
+- **关联 Issue**：[#3241 - [Bug/错误]: 负载均衡「轮询」策略不是真轮询：低频请求永远命中第一条渠道，长期请求量无法平均](https://github.com/looplj/axonhub/issues/3241)
+- **Fork 仓库**：https://github.com/jackgogo360/axonhub
+- **分支链接**：https://github.com/jackgogo360/axonhub/tree/fix/round-robin-cursor
+- **上游 PR 链接**：https://github.com/looplj/axonhub/pull/3267
+- **Commit SHA**：`4490c67004f41c2a0b55729b46bd06d8336e6f63`
+
+#### 问题背景与改动
+- 在 `internal/server/orchestrator/load_balancer.go` 实现按 `(model, priority)` 隔离的 `roundRobinCursorStore`、`WithStrictRoundRobinCursor()`、`TrackModelSelection` 与 `sortStrictRoundRobin`，按 `Channel.ID` 递增原子游标轮转，忽略历史计数/权重/延迟/软限流分数，仅保留健康度与硬不可用作为降级层级。
+- 更新 `candidates.go`、`orchestrator.go` 与 `realtime.go` 接入严格游标模式，并在 `lb_strict_round_robin_test.go` 新增 4 组单测。
+
+#### 验证结果
+- `gofmt -l ./internal/server/orchestrator/...` (clean)
+- `go vet ./internal/server/orchestrator/...` (passed)
+- `go test -v -run 'TestStrictRoundRobin' ./internal/server/orchestrator` (passed, `0.052s`)
+- `go test ./internal/server/orchestrator/...` (passed, `13.226s`)
+
+#### 后续跟踪事项
+- [x] 已提交上游 PR：https://github.com/looplj/axonhub/pull/3267
+- [ ] 关注 CI 与 Reviewer 反馈

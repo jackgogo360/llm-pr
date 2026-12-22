@@ -953,6 +953,89 @@
         "cargo test -p common (63 passed + 1 doc-test)",
         "cargo test -p brightstaff (304 lib + 4 bin + 2 doc-tests passed; 2 ignored Postgres tests + 1 ignored doc-test)"
       ]
+    },
+    {
+      "id": "PR-36",
+      "upstream_repo": "Project-HAMi/HAMi",
+      "issue_number": 3872,
+      "issue_url": "https://github.com/Project-HAMi/HAMi/issues/3872",
+      "issue_title": "Superpod filter counts a released allocation until the cleanup patch reaches the informer",
+      "fork_repo": "jackgogo360/HAMi",
+      "fork_url": "https://github.com/jackgogo360/HAMi",
+      "branch": "fix/superpod-skip-released-reservation",
+      "branch_url": "https://github.com/jackgogo360/HAMi/tree/fix/superpod-skip-released-reservation",
+      "compare_url": "https://github.com/Project-HAMi/HAMi/compare/master...jackgogo360:HAMi:fix/superpod-skip-released-reservation?expand=1",
+      "pr_number": 3874,
+      "pr_url": "https://github.com/Project-HAMi/HAMi/pull/3874",
+      "status": "open",
+      "commit_sha": "207d53d35688697f36a75aab823118190bab9929",
+      "pr_title": "fix(scheduler): skip released reservation annotations in superpod",
+      "modified_files": [
+        "pkg/scheduler/superpod.go",
+        "pkg/scheduler/superpod_released_reservation_test.go"
+      ],
+      "verification": [
+        "gofmt -l ./pkg/scheduler/... (clean)",
+        "go vet ./pkg/scheduler/... (passed)",
+        "go test -v -run TestSuperpodSkipsReleasedAllocationAnnotations ./pkg/scheduler (passed, 0.13s)",
+        "go test ./pkg/scheduler/... (passed, pkg/scheduler 64.092s)"
+      ]
+    },
+    {
+      "id": "PR-37",
+      "upstream_repo": "looplj/axonhub",
+      "issue_number": 3244,
+      "issue_url": "https://github.com/looplj/axonhub/issues/3244",
+      "issue_title": "[Bug/错误]: Responses WebSocket 不支持 response.interrupt，导致 400 错误",
+      "fork_repo": "jackgogo360/axonhub",
+      "fork_url": "https://github.com/jackgogo360/axonhub",
+      "branch": "fix/responses-ws-interrupt",
+      "branch_url": "https://github.com/jackgogo360/axonhub/tree/fix/responses-ws-interrupt",
+      "compare_url": "https://github.com/looplj/axonhub/compare/unstable...jackgogo360:axonhub:fix/responses-ws-interrupt?expand=1",
+      "pr_number": 3266,
+      "pr_url": "https://github.com/looplj/axonhub/pull/3266",
+      "status": "open",
+      "commit_sha": "808f96fde4f3b42b949589fac66554d80d70d970",
+      "pr_title": "fix(api): support response.interrupt on Responses WebSocket",
+      "modified_files": [
+        "internal/server/api/responses_websocket.go",
+        "internal/server/api/responses_websocket_interrupt_test.go"
+      ],
+      "verification": [
+        "gofmt -l ./internal/server/api/... (clean)",
+        "go test -v -run 'TestResponsesWebSocketInterrupt' ./internal/server/api (passed, 0.068s)",
+        "go test -run 'TestResponsesWebSocket|TestStreamDeliveryWebSocket|TestResponsesProtocol' ./internal/server/api (passed, 13.502s)"
+      ]
+    },
+    {
+      "id": "PR-38",
+      "upstream_repo": "looplj/axonhub",
+      "issue_number": 3241,
+      "issue_url": "https://github.com/looplj/axonhub/issues/3241",
+      "issue_title": "[Bug/错误]: 负载均衡「轮询」策略不是真轮询：低频请求永远命中第一条渠道，长期请求量无法平均",
+      "fork_repo": "jackgogo360/axonhub",
+      "fork_url": "https://github.com/jackgogo360/axonhub",
+      "branch": "fix/round-robin-cursor",
+      "branch_url": "https://github.com/jackgogo360/axonhub/tree/fix/round-robin-cursor",
+      "compare_url": "https://github.com/looplj/axonhub/compare/unstable...jackgogo360:axonhub:fix/round-robin-cursor?expand=1",
+      "pr_number": 3267,
+      "pr_url": "https://github.com/looplj/axonhub/pull/3267",
+      "status": "open",
+      "commit_sha": "4490c67004f41c2a0b55729b46bd06d8336e6f63",
+      "pr_title": "fix(orchestrator): enforce strict per-model-priority cursor rotation for round-robin",
+      "modified_files": [
+        "internal/server/orchestrator/candidates.go",
+        "internal/server/orchestrator/lb_strict_round_robin_test.go",
+        "internal/server/orchestrator/load_balancer.go",
+        "internal/server/orchestrator/orchestrator.go",
+        "internal/server/orchestrator/realtime.go"
+      ],
+      "verification": [
+        "gofmt -l ./internal/server/orchestrator/... (clean)",
+        "go vet ./internal/server/orchestrator/... (passed)",
+        "go test -v -run 'TestStrictRoundRobin' ./internal/server/orchestrator (passed, 0.052s)",
+        "go test ./internal/server/orchestrator/... (passed, 13.226s)"
+      ]
     }
   ]
 }
