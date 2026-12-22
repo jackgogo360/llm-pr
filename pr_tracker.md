@@ -42,11 +42,11 @@
 | PR-34 | [tbphp/gpt-load](https://github.com/tbphp/gpt-load) | [#1058](https://github.com/tbphp/gpt-load/issues/1058) | [jackgogo360/gpt-load (`fix/vertex-gemini-helium-reasoning`)](https://github.com/jackgogo360/gpt-load/tree/fix/vertex-gemini-helium-reasoning) | [Compare](https://github.com/tbphp/gpt-load/compare/main...jackgogo360:gpt-load:fix/vertex-gemini-helium-reasoning?expand=1) | [#1075](https://github.com/tbphp/gpt-load/pull/1075) | `Open` | `ec187df` |
 | PR-35 | [katanemo/plano](https://github.com/katanemo/plano) | [#991](https://github.com/katanemo/plano/issues/991) | [jackgogo360/plano (`fix/switch-cost-cross-model-tokens`)](https://github.com/jackgogo360/plano/tree/fix/switch-cost-cross-model-tokens) | [Compare](https://github.com/katanemo/plano/compare/main...jackgogo360:plano:fix/switch-cost-cross-model-tokens?expand=1) | [#1077](https://github.com/katanemo/plano/pull/1077) | `Open` | `d40db4c` |
 | PR-36 | [Project-HAMi/HAMi](https://github.com/Project-HAMi/HAMi) | [#3872](https://github.com/Project-HAMi/HAMi/issues/3872) | [jackgogo360/HAMi (`fix/superpod-skip-released-reservation`)](https://github.com/jackgogo360/HAMi/tree/fix/superpod-skip-released-reservation) | [Compare](https://github.com/Project-HAMi/HAMi/compare/master...jackgogo360:HAMi:fix/superpod-skip-released-reservation?expand=1) | [#3874](https://github.com/Project-HAMi/HAMi/pull/3874) | `Closed` | `207d53d` |
-| PR-37 | [looplj/axonhub](https://github.com/looplj/axonhub) | [#3244](https://github.com/looplj/axonhub/issues/3244) | [jackgogo360/axonhub (`fix/responses-ws-interrupt`)](https://github.com/jackgogo360/axonhub/tree/fix/responses-ws-interrupt) | [Compare](https://github.com/looplj/axonhub/compare/unstable...jackgogo360:axonhub:fix/responses-ws-interrupt?expand=1) | [#3266](https://github.com/looplj/axonhub/pull/3266) | `Open` | `5b00dae` |
+| PR-37 | [looplj/axonhub](https://github.com/looplj/axonhub) | [#3244](https://github.com/looplj/axonhub/issues/3244) | [jackgogo360/axonhub (`fix/responses-ws-interrupt`)](https://github.com/jackgogo360/axonhub/tree/fix/responses-ws-interrupt) | [Compare](https://github.com/looplj/axonhub/compare/unstable...jackgogo360:axonhub:fix/responses-ws-interrupt?expand=1) | [#3266](https://github.com/looplj/axonhub/pull/3266) | `Open` | `3cee859` |
 | PR-38 | [looplj/axonhub](https://github.com/looplj/axonhub) | [#3241](https://github.com/looplj/axonhub/issues/3241) | [jackgogo360/axonhub (`fix/round-robin-cursor`)](https://github.com/jackgogo360/axonhub/tree/fix/round-robin-cursor) | [Compare](https://github.com/looplj/axonhub/compare/unstable...jackgogo360:axonhub:fix/round-robin-cursor?expand=1) | [#3267](https://github.com/looplj/axonhub/pull/3267) | `Open` | `6924504` |
 | PR-39 | [thu-pacman/chitu](https://github.com/thu-pacman/chitu) | [#168](https://github.com/thu-pacman/chitu/issues/168) | [jackgogo360/chitu (`fix/responses-reasoning-tool-order`)](https://github.com/jackgogo360/chitu/tree/fix/responses-reasoning-tool-order) | [Compare](https://github.com/thu-pacman/chitu/compare/public-main...jackgogo360:chitu:fix/responses-reasoning-tool-order?expand=1) | [#174](https://github.com/thu-pacman/chitu/pull/174) | `Open` | `fb143e4` |
 | PR-40 | [SafeAILab/EAGLE](https://github.com/SafeAILab/EAGLE) | [#306](https://github.com/SafeAILab/EAGLE/issues/306) | [jackgogo360/EAGLE (`fix/qwen3-kv-loss-kwargs`)](https://github.com/jackgogo360/EAGLE/tree/fix/qwen3-kv-loss-kwargs) | [Compare](https://github.com/SafeAILab/EAGLE/compare/main...jackgogo360:EAGLE:fix/qwen3-kv-loss-kwargs?expand=1) | [#347](https://github.com/SafeAILab/EAGLE/pull/347) | `Open` | `f231d5c` |
-| PR-41 | [kubeai-project/kubeai](https://github.com/kubeai-project/kubeai) | [#814](https://github.com/kubeai-project/kubeai/issues/814) | [jackgogo360/kubeai (`fix/openai-realtime-websocket`)](https://github.com/jackgogo360/kubeai/tree/fix/openai-realtime-websocket) | [Compare](https://github.com/kubeai-project/kubeai/compare/main...jackgogo360:kubeai:fix/openai-realtime-websocket?expand=1) | [#817](https://github.com/kubeai-project/kubeai/pull/817) | `Open` | `00ab471` |
+| PR-41 | [kubeai-project/kubeai](https://github.com/kubeai-project/kubeai) | [#814](https://github.com/kubeai-project/kubeai/issues/814) | [jackgogo360/kubeai (`fix/openai-realtime-websocket`)](https://github.com/jackgogo360/kubeai/tree/fix/openai-realtime-websocket) | [Compare](https://github.com/kubeai-project/kubeai/compare/main...jackgogo360:kubeai:fix/openai-realtime-websocket?expand=1) | [#817](https://github.com/kubeai-project/kubeai/pull/817) | `Open` | `ce85f5f` |
 | PR-42 | [mlc-ai/xgrammar](https://github.com/mlc-ai/xgrammar) | [#1187](https://github.com/mlc-ai/xgrammar/issues/1187) | [jackgogo360/xgrammar (`fix/float-range-scientific-notation`)](https://github.com/jackgogo360/xgrammar/tree/fix/float-range-scientific-notation) | [Compare](https://github.com/mlc-ai/xgrammar/compare/main...jackgogo360:xgrammar:fix/float-range-scientific-notation?expand=1) | [#1213](https://github.com/mlc-ai/xgrammar/pull/1213) | `Open` | `90e7911` |
 | PR-43 | [mlc-ai/xgrammar](https://github.com/mlc-ai/xgrammar) | [#1205](https://github.com/mlc-ai/xgrammar/issues/1205) | [jackgogo360/xgrammar (`fix/schema-constraints-beside-enum-const-ref`)](https://github.com/jackgogo360/xgrammar/tree/fix/schema-constraints-beside-enum-const-ref) | [Compare](https://github.com/mlc-ai/xgrammar/compare/main...jackgogo360:xgrammar:fix/schema-constraints-beside-enum-const-ref?expand=1) | [#1214](https://github.com/mlc-ai/xgrammar/pull/1214) | `Open` | `12ba159` |
 | PR-44 | [flagos-ai/FlagGems](https://github.com/flagos-ai/FlagGems) | [#12783](https://github.com/flagos-ai/FlagGems/issues/12783) | [jackgogo360/FlagGems (`fix/ascend-sdpa-attn-mask`)](https://github.com/jackgogo360/FlagGems/tree/fix/ascend-sdpa-attn-mask) | [Compare](https://github.com/flagos-ai/FlagGems/compare/master...jackgogo360:FlagGems:fix/ascend-sdpa-attn-mask?expand=1) | [#12805](https://github.com/flagos-ai/FlagGems/pull/12805) | `Open` | `c1bf4cb` |
@@ -926,20 +926,20 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - **Fork 仓库**：https://github.com/jackgogo360/axonhub
 - **分支链接**：https://github.com/jackgogo360/axonhub/tree/fix/responses-ws-interrupt
 - **上游 PR 链接**：https://github.com/looplj/axonhub/pull/3266
-- **Commit SHA**：`5b00dae8125c519690dfcfad12b7c970b051f15d`
+- **Commit SHA**：`3cee859653fa9504c1c1baa26ba77ceb3442f423`
 
 #### 问题背景与改动
 - 在 `internal/server/api/responses_websocket.go` 中支持 `response.interrupt` 事件解析、lane 串行前抢占分发、取消活跃流转并快照已完成 `response.output_item.done`，返回 `response.incomplete`（`incomplete_details: {"reason": "interrupted"}`）且保持 WebSocket 连接可继续复用。
-- 新增 `internal/server/api/responses_websocket_interrupt_test.go` 测试活动流中断保留已完成项、多 lane 隔离与空操作中断。
+- 当连接级 64 MiB `retainedBudget` 不足以完整保留已完成输出时标记 `outputTruncated` 并释放已保留字节，使中断显式返回 `server_error`（`responses_incomplete_output_budget_exceeded`）而非静默缺失输出。
+- 在 `internal/server/api/responses_websocket_interrupt_test.go` 测试活动流中断保留已完成项、多 lane 隔离、空操作中断以及预算溢出显式错误。
 
 #### 验证结果
-- `gofmt -l ./internal/server/api/...` (clean)
-- `go test -v -run 'TestResponsesWebSocketInterrupt' ./internal/server/api` (passed, `0.068s`)
-- `go test -run 'TestResponsesWebSocket|TestStreamDeliveryWebSocket|TestResponsesProtocol' ./internal/server/api` (passed, `13.502s`)
+- `go test ./internal/server/api/...` (passed, `20.130s`)
 
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/looplj/axonhub/pull/3266
 - [x] 已要求指定 `response_id` 时精确匹配并将 turn 快照纳入 64 MiB `retainedBudget`
+- [x] 已处理 `retainedBudget` 溢出时显式报错的评审意见
 - [ ] 关注 CI 与 Reviewer 反馈
 
 ---
@@ -1016,20 +1016,21 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - **Fork 仓库**：https://github.com/jackgogo360/kubeai
 - **分支链接**：https://github.com/jackgogo360/kubeai/tree/fix/openai-realtime-websocket
 - **上游 PR 链接**：https://github.com/kubeai-project/kubeai/pull/817
-- **Commit SHA**：`00ab471a2b1bc6399792a4956489f6df024acd99`
+- **Commit SHA**：`ce85f5f41af9ee533f46cb74a67d84e21cfbe10b`
 
 #### 问题背景与改动
 - 在 `internal/openaiserver/handler.go` 注册 `/openai/v1/realtime`，在 `internal/apiutils/request.go` 新增 `RealtimePath` 与 `ParseRequestWithQuery` 解析 query 参数 `model`（支持 `model_adapter` 拆分）。
 - 在 `internal/modelproxy/{handler,request}.go` 限定 `GET` 方法、传递 query 参数并在存在 adapter 时改写上游 `model` 参数，补充端到端 WebSocket `101 Switching Protocols` 握手及双向透传测试。
+- 在 `internal/openaiserver/api_routes_test.go` 的 `TestRealtimeWebSocketProxy` 中补充连接关闭后 `inference_requests_active` gauge 回落至 `0` 的断言。
 
 #### 验证结果
-- `gofmt -l ./internal` (clean)
-- `go vet ./internal/apiutils/... ./internal/modelproxy/... ./internal/openaiserver/...` (passed)
-- `go test -v ./internal/apiutils/... ./internal/modelproxy/... ./internal/openaiserver/...` (passed)
+- `go test -v -run TestRealtimeWebSocketProxy ./internal/openaiserver/...` (passed, `0.083s`)
+- `go test ./internal/openaiserver/...` (passed, `0.857s`)
 
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/kubeai-project/kubeai/pull/817
 - [x] 已将隧道测试单次 `Read` 改为 `io.ReadFull` 消除短读波动并验证通过
+- [x] 已补充连接关闭后 `inference_requests_active` 指标回落至 `0` 的断言
 - [ ] 关注 CI 与 Reviewer 反馈
 
 ---
@@ -1114,7 +1115,8 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/pytorch/pytorch/pull/210741
-- [ ] 需要完成 Linux Foundation EasyCLA 签署，并等待 Maintainer 审核及 `actionable` / `ciflow` 放行
+- [x] 已完成 Linux Foundation EasyCLA 签署
+- [ ] 等待 Maintainer 审核及 `actionable` / `ciflow` 放行
 
 ---
 

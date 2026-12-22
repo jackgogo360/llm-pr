@@ -1009,18 +1009,16 @@
       "pr_number": 3266,
       "pr_url": "https://github.com/looplj/axonhub/pull/3266",
       "status": "open",
-      "commit_sha": "5b00dae8125c519690dfcfad12b7c970b051f15d",
+      "commit_sha": "3cee859653fa9504c1c1baa26ba77ceb3442f423",
       "pr_title": "fix(api): support response.interrupt on Responses WebSocket",
       "modified_files": [
         "internal/server/api/responses_websocket.go",
         "internal/server/api/responses_websocket_interrupt_test.go"
       ],
       "verification": [
-        "gofmt -l ./internal/server/api/responses_websocket*.go (clean)",
-        "go test -v -run 'TestResponsesWebSocketInterrupt|TestResponsesWebSocketActiveTurnRetainedBudget' ./internal/server/api (passed, 0.075s)",
-        "go test -run 'TestResponsesWebSocket|TestStreamDeliveryWebSocket|TestResponsesProtocol' ./internal/server/api (passed, 14.957s)"
+        "go test ./internal/server/api/... (passed, 20.130s)"
       ],
-      "notes": "已按评审意见修改：tryInterrupt 在提供 response_id 时强制精确匹配且保留无 ID 中断能力，并将 responseRaw/completedItems 快照接入连接级 64 MiB retainedBudget 并在 turn 结束时释放。"
+      "notes": "已按第二轮评审意见修改：当 retainedBudget 不足导致已完成输出无法完整保留时标记 outputTruncated 并释放已保留字节，response.interrupt 返回显式 server_error（responses_incomplete_output_budget_exceeded）而非静默截断 response.incomplete。"
     },
     {
       "id": "PR-38",
@@ -1114,7 +1112,7 @@
       "pr_number": 817,
       "pr_url": "https://github.com/kubeai-project/kubeai/pull/817",
       "status": "open",
-      "commit_sha": "00ab471a2b1bc6399792a4956489f6df024acd99",
+      "commit_sha": "ce85f5f41af9ee533f46cb74a67d84e21cfbe10b",
       "pr_title": "feat(openaiserver): proxy /openai/v1/realtime WebSocket endpoint",
       "modified_files": [
         "internal/apiutils/request.go",
@@ -1125,10 +1123,10 @@
         "internal/openaiserver/handler.go"
       ],
       "verification": [
-        "gofmt & go vet ./internal/apiutils/... ./internal/modelproxy/... ./internal/openaiserver/... (clean)",
-        "go test -v ./internal/apiutils/... ./internal/modelproxy/... ./internal/openaiserver/... (passed)"
+        "go test -v -run TestRealtimeWebSocketProxy ./internal/openaiserver/... (passed, 0.083s)",
+        "go test ./internal/openaiserver/... (passed, 0.857s)"
       ],
-      "notes": "已按评审意见将 WebSocket 隧道测试两端读载荷替换为 io.ReadFull 以消除短读波动。"
+      "notes": "已按第二轮评审意见在 TestRealtimeWebSocketProxy 中关闭 WebSocket 连接并等待 backend 释放后，校验 inference_requests_active 指标回落至 0。"
     },
     {
       "id": "PR-42",
