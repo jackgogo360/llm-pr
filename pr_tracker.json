@@ -1664,6 +1664,88 @@
       ],
       "notes": "POST /repos/InternLM/lmdeploy/pulls 返回 HTTP 404（可能受仓库临时 PR 创建限制影响），已推送 fork 分支并在 Issue #5417 留言附带对比链接。",
       "issue_comment_url": "https://github.com/InternLM/lmdeploy/issues/5417#issuecomment-7964213681"
+    },
+    {
+      "id": "PR-63",
+      "upstream_repo": "vllm-project/aibrix",
+      "issue_number": 3981,
+      "issue_url": "https://github.com/vllm-project/aibrix/issues/3981",
+      "issue_title": "[Bug] AIBrix cannot read vLLM’s request_success_total counter",
+      "fork_repo": "jackgogo360/aibrix",
+      "fork_url": "https://github.com/jackgogo360/aibrix",
+      "branch": "fix/vllm-request-success-total",
+      "branch_url": "https://github.com/jackgogo360/aibrix/tree/fix/vllm-request-success-total",
+      "compare_url": "https://github.com/vllm-project/aibrix/compare/main...jackgogo360:aibrix:fix/vllm-request-success-total?expand=1",
+      "pr_number": 3982,
+      "pr_url": "https://github.com/vllm-project/aibrix/pull/3982",
+      "status": "draft",
+      "commit_sha": "845ba801ca7f67d9f66d706dde8666ea6171471b",
+      "pr_title": "[Bug] Read vllm:request_success_total and sum finished_reason series",
+      "modified_files": [
+        "pkg/metrics/metrics.go",
+        "pkg/metrics/engine_fetcher_test.go",
+        "docs/source/features/model-serving/multi-engine.rst",
+        "docs/source/locale/zh_CN/LC_MESSAGES/features/model-serving/multi-engine.po"
+      ],
+      "verification": [
+        "gofmt -l pkg/metrics/metrics.go pkg/metrics/engine_fetcher_test.go (clean)",
+        "Verified pkg/metrics/testdata/vllm_metrics.txt totals: vllm:request_success_total=273958.0, vllm:generation_tokens_total=37828635.0",
+        "DCO: completed/success, docs/readthedocs.org:aibrix: success"
+      ],
+      "notes": "按 AIBrix PR 模板保持 Draft（Cluster verification status: pending_external，无 K8s 集群）；离线环境无 Go module proxy，待 CI 执行完整 pkg/metrics 单测；无需手动签 CLA。"
+    },
+    {
+      "id": "PR-64",
+      "upstream_repo": "vllm-project/aibrix",
+      "issue_number": 3974,
+      "issue_url": "https://github.com/vllm-project/aibrix/issues/3974",
+      "issue_title": "[Bug] An interrupted multi-file model download is reported as downloaded and never resumes",
+      "fork_repo": "jackgogo360/aibrix",
+      "fork_url": "https://github.com/jackgogo360/aibrix",
+      "branch": "fix/downloader-track-pending-files",
+      "branch_url": "https://github.com/jackgogo360/aibrix/tree/fix/downloader-track-pending-files",
+      "compare_url": "https://github.com/vllm-project/aibrix/compare/main...jackgogo360:aibrix:fix/downloader-track-pending-files?expand=1",
+      "pr_number": 3983,
+      "pr_url": "https://github.com/vllm-project/aibrix/pull/3983",
+      "status": "draft",
+      "commit_sha": "de5dee6ff390b8a6475d851cd9510e5a0ff61580",
+      "pr_title": "[Bug] Track planned multi-file downloads before per-file transfers",
+      "modified_files": [
+        "python/aibrix/aibrix/downloader/base.py",
+        "python/aibrix/tests/downloader/test_entity.py"
+      ],
+      "verification": [
+        "python3 -m py_compile on both modified files (passed)",
+        "Real BaseDownloader.download_directory() and DownloadModel.infer_from_model_path() verified with stdlib fcntl FileLock shim (partial range=True/False -> no_operation, resume -> downloaded, active lock -> downloading, traversal excluded, UNKNOWN source untouched)",
+        "DCO: completed/success, docs/readthedocs.org:aibrix: success"
+      ],
+      "notes": "按 AIBrix PR 模板保持 Draft（Cluster verification status: pending_external，无 K8s 集群）；待 CI 执行完整 Python 测试；无需手动签 CLA。"
+    },
+    {
+      "id": "PR-65",
+      "upstream_repo": "flashinfer-ai/flashinfer",
+      "issue_number": 11207,
+      "issue_url": "https://github.com/flashinfer-ai/flashinfer/issues/11207",
+      "issue_title": "TorchDistBackend.Split builds the wrong sub-group for a torch.distributed subgroup (breaks moe_ep NVLink setup on EP subgroups)",
+      "fork_repo": "jackgogo360/flashinfer",
+      "fork_url": "https://github.com/jackgogo360/flashinfer",
+      "branch": "fix/torch-dist-backend-split-subgroup",
+      "branch_url": "https://github.com/jackgogo360/flashinfer/tree/fix/torch-dist-backend-split-subgroup",
+      "compare_url": "https://github.com/flashinfer-ai/flashinfer/compare/main...jackgogo360:flashinfer:fix/torch-dist-backend-split-subgroup?expand=1",
+      "pr_number": 11210,
+      "pr_url": "https://github.com/flashinfer-ai/flashinfer/pull/11210",
+      "status": "open",
+      "commit_sha": "f317a124c7415df6ed19122e4f161f2cdf64ebac",
+      "pr_title": "fix(comm): use global ranks and local sync in TorchDistBackend.Split for subgroups",
+      "modified_files": [
+        "flashinfer/comm/comm_backend.py",
+        "tests/comm/test_comm_backend.py"
+      ],
+      "verification": [
+        "python3 -m py_compile on both modified files (passed)",
+        "Executed 9 unit tests in tests/comm/test_comm_backend.py with minimal torch.distributed import stub (9/9 passed)"
+      ],
+      "notes": "对照本地 PyTorch torch/distributed/distributed_c10d.py 确认 new_subgroups_by_enumeration 要求 WORLD 全员参与、strict subgroup 应使用 new_group(my_ranks, use_local_synchronization=True)；无需手动签 CLA；待 CI 执行真实 Gloo 多进程测试。"
     }
   ]
 }

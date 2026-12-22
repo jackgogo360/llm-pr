@@ -68,6 +68,9 @@
 | PR-60 | [tile-ai/tilelang](https://github.com/tile-ai/tilelang) | [#5375](https://github.com/tile-ai/tilelang/issues/5375) | [jackgogo360/tilelang (`fix/blocksparse-attn-triton-past-len-nan`)](https://github.com/jackgogo360/tilelang/tree/fix/blocksparse-attn-triton-past-len-nan) | [Compare](https://github.com/tile-ai/tilelang/compare/main...jackgogo360:tilelang:fix/blocksparse-attn-triton-past-len-nan?expand=1) | [#5401](https://github.com/tile-ai/tilelang/pull/5401) | `Open` | `f2dcd9b` |
 | PR-61 | [hpcaitech/ColossalAI](https://github.com/hpcaitech/ColossalAI) | [#6428](https://github.com/hpcaitech/ColossalAI/issues/6428) | [jackgogo360/ColossalAI (`fix/fused-rotary-emb-qk-cross-wiring`)](https://github.com/jackgogo360/ColossalAI/tree/fix/fused-rotary-emb-qk-cross-wiring) | [Compare](https://github.com/hpcaitech/ColossalAI/compare/main...jackgogo360:ColossalAI:fix/fused-rotary-emb-qk-cross-wiring?expand=1) | [#6650](https://github.com/hpcaitech/ColossalAI/pull/6650) | `Open` | `8862e7c` |
 | PR-62 | [InternLM/lmdeploy](https://github.com/InternLM/lmdeploy) | [#5417](https://github.com/InternLM/lmdeploy/issues/5417) | [jackgogo360/lmdeploy (`fix/hc-scale-mixes-contiguity`)](https://github.com/jackgogo360/lmdeploy/tree/fix/hc-scale-mixes-contiguity) | [Compare](https://github.com/InternLM/lmdeploy/compare/main...jackgogo360:lmdeploy:fix/hc-scale-mixes-contiguity?expand=1) | —（已留言） | `Pushed (Fork Only)` | `7a0c962` |
+| PR-63 | [vllm-project/aibrix](https://github.com/vllm-project/aibrix) | [#3981](https://github.com/vllm-project/aibrix/issues/3981) | [jackgogo360/aibrix (`fix/vllm-request-success-total`)](https://github.com/jackgogo360/aibrix/tree/fix/vllm-request-success-total) | [Compare](https://github.com/vllm-project/aibrix/compare/main...jackgogo360:aibrix:fix/vllm-request-success-total?expand=1) | [#3982](https://github.com/vllm-project/aibrix/pull/3982) | `Draft` | `845ba80` |
+| PR-64 | [vllm-project/aibrix](https://github.com/vllm-project/aibrix) | [#3974](https://github.com/vllm-project/aibrix/issues/3974) | [jackgogo360/aibrix (`fix/downloader-track-pending-files`)](https://github.com/jackgogo360/aibrix/tree/fix/downloader-track-pending-files) | [Compare](https://github.com/vllm-project/aibrix/compare/main...jackgogo360:aibrix:fix/downloader-track-pending-files?expand=1) | [#3983](https://github.com/vllm-project/aibrix/pull/3983) | `Draft` | `de5dee6` |
+| PR-65 | [flashinfer-ai/flashinfer](https://github.com/flashinfer-ai/flashinfer) | [#11207](https://github.com/flashinfer-ai/flashinfer/issues/11207) | [jackgogo360/flashinfer (`fix/torch-dist-backend-split-subgroup`)](https://github.com/jackgogo360/flashinfer/tree/fix/torch-dist-backend-split-subgroup) | [Compare](https://github.com/flashinfer-ai/flashinfer/compare/main...jackgogo360:flashinfer:fix/torch-dist-backend-split-subgroup?expand=1) | [#11210](https://github.com/flashinfer-ai/flashinfer/pull/11210) | `Open` | `f317a12` |
 
 ---
 
@@ -1498,3 +1501,73 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 #### 后续跟踪事项
 - [x] 分支已推送并在 Issue #5417 留言（API 创建 PR 返回 HTTP 404）
 - [ ] 可在浏览器通过 Compare 链接尝试手动发起 PR，或等待维护者跟进
+
+---
+
+### PR-63：`vllm-project/aibrix` — `[Bug] Read vllm:request_success_total and sum finished_reason series`
+- **当前状态**：`Draft`
+- **关联 Issue**：[#3981 - AIBrix cannot read vLLM’s request_success_total counter](https://github.com/vllm-project/aibrix/issues/3981)
+- **Fork 仓库**：https://github.com/jackgogo360/aibrix
+- **分支链接**：https://github.com/jackgogo360/aibrix/tree/fix/vllm-request-success-total
+- **上游 PR 链接**：https://github.com/vllm-project/aibrix/pull/3982
+- **Commit SHA**：`845ba801ca7f67d9f66d706dde8666ea6171471b`
+
+#### 问题背景与改动
+- `pkg/metrics/metrics.go`：将 `RequestSuccessTotal` 的 vLLM 指标映射从错误的 `vllm:num_requests_success_total` 改为 `vllm:request_success_total`，并开启 `sumPodRequestCounter: true`，使直接读取（`FetchTypedMetric`）通过 `sumPodCounter` 对多 `finished_reason` 序列稳定求和，同时保留 `MetricScope: PodModelMetricScope` 让批量读取继续按 `model_name` 独立聚合。
+- `pkg/metrics/engine_fetcher_test.go`：同步更新 `vllm-omni` 测试样例指标名，并新增 `TestEngineMetricsFetcher_RequestSuccessTotal`（覆盖 `testdata/vllm_metrics.txt` fixture、`finished_reason` 顺序无关求和、多模型批量隔离与无关指标保留）。
+- `docs/source/features/model-serving/multi-engine.rst` 与 `docs/source/locale/zh_CN/LC_MESSAGES/features/model-serving/multi-engine.po`：同步修正文档表中的 vLLM 指标名。
+
+#### 验证结果
+- `gofmt -l pkg/metrics/metrics.go pkg/metrics/engine_fetcher_test.go` 无输出（clean）。
+- 核验 `pkg/metrics/testdata/vllm_metrics.txt`：`vllm:request_success_total` 合计 `273958.0`，`vllm:generation_tokens_total` 为 `37828635.0`。
+- 上游检查：`DCO: completed/success`、`docs/readthedocs.org:aibrix: success`。
+
+#### 后续跟踪事项
+- [x] 已提交上游 Draft PR：https://github.com/vllm-project/aibrix/pull/3982（无需手动签 CLA）
+- [ ] 离线环境无 Go module proxy，待 CI 运行 `pkg/metrics` 单测；按 AIBrix PR 模板等待外部 K8s 集群验证或维护者豁免
+
+---
+
+### PR-64：`vllm-project/aibrix` — `[Bug] Track planned multi-file downloads before per-file transfers`
+- **当前状态**：`Draft`
+- **关联 Issue**：[#3974 - An interrupted multi-file model download is reported as downloaded and never resumes](https://github.com/vllm-project/aibrix/issues/3974)
+- **Fork 仓库**：https://github.com/jackgogo360/aibrix
+- **分支链接**：https://github.com/jackgogo360/aibrix/tree/fix/downloader-track-pending-files
+- **上游 PR 链接**：https://github.com/vllm-project/aibrix/pull/3983
+- **Commit SHA**：`de5dee6ff390b8a6475d851cd9510e5a0ff61580`
+
+#### 问题背景与改动
+- `python/aibrix/aibrix/downloader/base.py`：新增 `BaseDownloader._register_pending_files()` 并在 `download_directory()` 计算 `filtered_files` 后、启动任何单文件 metadata 查询或传输之前调用，使用 `touch(exist_ok=False)`（忽略 `FileExistsError`）预创建全部计划文件的 `.lock` 文件；保留 `RemoteSource.UNKNOWN` 不落盘，并对目标路径与锁路径均执行 `os.path.realpath` + `os.path.commonpath` 越界防护。
+- `python/aibrix/tests/downloader/test_entity.py`：新增 `test_download_directory_tracks_pending_files_before_download`，覆盖 range 与多线程两种路径、部分失败返回 `no_operation`、`..` 越界路径过滤以及重试后转为 `downloaded`。
+
+#### 验证结果
+- 两个改动文件通过 `python3 -m py_compile`。
+- 使用标准库 `fcntl` 实现的最小 `FileLock` 替身执行真实 `BaseDownloader.download_directory()` 与 `DownloadModel.infer_from_model_path()`：partial（range=`True`/`False`）→ `no_operation`，resume → `downloaded`，持锁中 → `downloading`，越界路径未写入，`RemoteSource.UNKNOWN` 无副作用。
+- 上游检查：`DCO: completed/success`、`docs/readthedocs.org:aibrix: success`。
+
+#### 后续跟踪事项
+- [x] 已提交上游 Draft PR：https://github.com/vllm-project/aibrix/pull/3983（无需手动签 CLA）
+- [ ] 待 CI 执行完整 Python 测试；按 AIBrix PR 模板等待外部 K8s 集群验证或维护者豁免
+
+---
+
+### PR-65：`flashinfer-ai/flashinfer` — `fix(comm): use global ranks and local sync in TorchDistBackend.Split for subgroups`
+- **当前状态**：`Open`
+- **关联 Issue**：[#11207 - TorchDistBackend.Split builds the wrong sub-group for a torch.distributed subgroup](https://github.com/flashinfer-ai/flashinfer/issues/11207)
+- **Fork 仓库**：https://github.com/jackgogo360/flashinfer
+- **分支链接**：https://github.com/jackgogo360/flashinfer/tree/fix/torch-dist-backend-split-subgroup
+- **上游 PR 链接**：https://github.com/flashinfer-ai/flashinfer/pull/11210
+- **Commit SHA**：`f317a124c7415df6ed19122e4f161f2cdf64ebac`
+
+#### 问题背景与改动
+- `flashinfer/comm/comm_backend.py`：`TorchDistBackend.Split()` 原先收集组内局部 rank（`self.Get_rank()`）且总是调用要求 `WORLD` 全员参与的 `new_subgroups_by_enumeration()`；现改为当 `self._group is not None` 时通过 `self._dist.get_global_rank(self._group, self.Get_rank())` 收集全局 rank，并在 `self._group` 为严格子组（`self.Get_size() < self._dist.get_world_size()`）时改用 `self._dist.new_group(my_ranks, use_local_synchronization=True)`，随后保持父组 `self.barrier()`；全量 WORLD 组继续沿用 `new_subgroups_by_enumeration()`。
+- `tests/comm/test_comm_backend.py`：为 `_FakeDist` 补齐 `get_global_rank()` 与 `use_local_synchronization` 调用记录、修正子组 `all_gather_object()` 索引，并新增 `test_torch_dist_backend_split_on_strict_subgroup_uses_global_ranks_and_local_sync`（模拟 world=8 下的 `{4,5,6,7}` 子组）与 `test_torch_dist_backend_split_on_full_world_group_uses_enumeration`。
+
+#### 验证结果
+- 两个改动文件通过 `python3 -m py_compile`。
+- 注入最小 `torch.distributed` import stub 后运行 `tests/comm/test_comm_backend.py` 中全部 9 项单测（含新增 2 项子组测试）：**9/9 passed**。
+- 对照本地 PyTorch `torch/distributed/distributed_c10d.py` 核验了 `new_subgroups_by_enumeration`、`new_group(use_local_synchronization=True)` 与 `_hash_ranks_to_str` 的语义一致。
+
+#### 后续跟踪事项
+- [x] 已提交上游 PR：https://github.com/flashinfer-ai/flashinfer/pull/11210（无需手动签 CLA）
+- [ ] 待 CI 执行 `tests/comm/test_comm_backend.py` 的真实 Gloo 多进程验证
