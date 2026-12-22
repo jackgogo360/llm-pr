@@ -1277,6 +1277,158 @@
         "ast.parse passed",
         "AudioFullDuplexSessionState deletion/chaining scenarios passed"
       ]
+    },
+    {
+      "id": "PR-48",
+      "upstream_repo": "BerriAI/litellm",
+      "issue_number": 60564,
+      "issue_url": "https://github.com/BerriAI/litellm/issues/60564",
+      "issue_title": "[Bug]: OpenRouter Chat rewrites explicit reasoning_effort=max to xhigh",
+      "fork_repo": "jackgogo360/litellm",
+      "fork_url": "https://github.com/jackgogo360/litellm",
+      "branch": "fix/openrouter-reasoning-effort-max",
+      "branch_url": "https://github.com/jackgogo360/litellm/tree/fix/openrouter-reasoning-effort-max",
+      "compare_url": "https://github.com/BerriAI/litellm/compare/main...jackgogo360:litellm:fix/openrouter-reasoning-effort-max?expand=1",
+      "pr_number": 60570,
+      "pr_url": "https://github.com/BerriAI/litellm/pull/60570",
+      "status": "open",
+      "commit_sha": "92bb165902bcde95bdc4142c9fbfb4a194447897",
+      "pr_title": "fix(openrouter): preserve explicit reasoning_effort=max",
+      "modified_files": [
+        "litellm/llms/openrouter/chat/transformation.py",
+        "tests/unit/llms/openrouter/chat/test_openrouter_chat_transformation.py"
+      ],
+      "verification": [
+        "pytest tests/unit/llms/openrouter/chat/test_openrouter_chat_transformation.py -k reasoning_effort -v (5 passed)",
+        "pytest tests/unit/llms/openrouter/chat/test_openrouter_chat_transformation.py -k \"not sdk_retry\" -q (78 passed, 1 deselected)"
+      ]
+    },
+    {
+      "id": "PR-49",
+      "upstream_repo": "MoonshotAI/kimi-code",
+      "issue_number": 6777,
+      "issue_url": "https://github.com/MoonshotAI/kimi-code/issues/6777",
+      "issue_title": "OpenAI streaming requests overwrite include_obfuscation supplied through the Kimi provider's extra_body",
+      "fork_repo": "jackgogo360/kimi-code",
+      "fork_url": "https://github.com/jackgogo360/kimi-code",
+      "branch": "fix/openai-stream-options-merge",
+      "branch_url": "https://github.com/jackgogo360/kimi-code/tree/fix/openai-stream-options-merge",
+      "compare_url": "https://github.com/MoonshotAI/kimi-code/compare/main...jackgogo360:kimi-code:fix/openai-stream-options-merge?expand=1",
+      "pr_number": 6779,
+      "pr_url": "https://github.com/MoonshotAI/kimi-code/pull/6779",
+      "status": "open",
+      "commit_sha": "483ebd54b3394584905100b7dca801a777392d47",
+      "pr_title": "fix(openai): preserve stream_options fields when enabling include_usage",
+      "modified_files": [
+        "packages/core/src/llm/builtin/protocol/openai/index.ts",
+        "packages/core/test/llm/openai/fixtures/transport/index.ts",
+        "packages/core/test/llm/openai/fixtures/transport/stream-options-merge.ts",
+        "packages/core/test/llm/kimi/fixtures/transport/index.ts",
+        "packages/core/test/llm/kimi/fixtures/transport/openai-stream-options.ts"
+      ],
+      "verification": [
+        "Vitest openAIProtocol.sendStream & kimiOpenAIProtocol stream_options merge checks (3/3 passed)"
+      ]
+    },
+    {
+      "id": "PR-50",
+      "upstream_repo": "mastra-ai/mastra",
+      "issue_number": 34231,
+      "issue_url": "https://github.com/mastra-ai/mastra/issues/34231",
+      "issue_title": "[BUG] DurableAgent.recoverActiveRuns drops the failure terminal on the thread stream when the recovered run's workflow fails",
+      "fork_repo": "jackgogo360/mastra",
+      "fork_url": "https://github.com/jackgogo360/mastra",
+      "branch": "fix/durable-recover-active-runs-error-cleanup",
+      "branch_url": "https://github.com/jackgogo360/mastra/tree/fix/durable-recover-active-runs-error-cleanup",
+      "compare_url": "https://github.com/mastra-ai/mastra/compare/main...jackgogo360:mastra:fix/durable-recover-active-runs-error-cleanup?expand=1",
+      "pr_number": null,
+      "pr_url": null,
+      "status": "pushed_to_fork",
+      "commit_sha": "803cfdf5510b1bd3f9948ff081abc54f656fdb46",
+      "pr_title": "fix(core): defer recoverActiveRuns cleanup until terminal error delivery",
+      "modified_files": [
+        "packages/core/src/agent/agent.ts",
+        "packages/core/src/agent/durable/__tests__/recover-active-runs.test.ts"
+      ],
+      "verification": [
+        "vitest run src/agent/durable/__tests__/recover-active-runs.test.ts (passed across both default and durable-other-storage-version, 0 type errors)"
+      ],
+      "issue_comment_url": "https://github.com/mastra-ai/mastra/issues/34231#issuecomment-7949367543"
+    },
+    {
+      "id": "PR-51",
+      "upstream_repo": "mastra-ai/mastra",
+      "issue_number": 34237,
+      "issue_url": "https://github.com/mastra-ai/mastra/issues/34237",
+      "issue_title": "[BUG] CachingPubSub.subscribe() replays historical Redis Streams events despite its documented live-only behavior",
+      "fork_repo": "jackgogo360/mastra",
+      "fork_url": "https://github.com/jackgogo360/mastra",
+      "branch": "fix/caching-pubsub-live-subscribe-default",
+      "branch_url": "https://github.com/jackgogo360/mastra/tree/fix/caching-pubsub-live-subscribe-default",
+      "compare_url": "https://github.com/mastra-ai/mastra/compare/main...jackgogo360:mastra:fix/caching-pubsub-live-subscribe-default?expand=1",
+      "pr_number": null,
+      "pr_url": null,
+      "status": "pushed_to_fork",
+      "commit_sha": "bd056c41898e541bd3c8679f0881a85e74dbe6d4",
+      "pr_title": "fix(core): default CachingPubSub.subscribe startFrom to latest",
+      "modified_files": [
+        "packages/core/src/events/caching-pubsub.ts",
+        "packages/core/src/events/caching-pubsub.test.ts"
+      ],
+      "verification": [
+        "vitest run src/events/caching-pubsub.test.ts (113 passed, 0 type errors)"
+      ],
+      "issue_comment_url": "https://github.com/mastra-ai/mastra/issues/34237#issuecomment-7949367832"
+    },
+    {
+      "id": "PR-52",
+      "upstream_repo": "Arize-ai/phoenix",
+      "issue_number": 19042,
+      "issue_url": "https://github.com/Arize-ai/phoenix/issues/19042",
+      "issue_title": "[BUG]: Built-in evaluators silently fail on non-English text when mapped to an object (since v23)",
+      "fork_repo": "jackgogo360/phoenix",
+      "fork_url": "https://github.com/jackgogo360/phoenix",
+      "branch": "fix/evaluator-input-mapping-ensure-ascii",
+      "branch_url": "https://github.com/jackgogo360/phoenix/tree/fix/evaluator-input-mapping-ensure-ascii",
+      "compare_url": "https://github.com/Arize-ai/phoenix/compare/main...jackgogo360:phoenix:fix/evaluator-input-mapping-ensure-ascii?expand=1",
+      "pr_number": 19052,
+      "pr_url": "https://github.com/Arize-ai/phoenix/pull/19052",
+      "status": "open",
+      "commit_sha": "4eea751e0c2fb64666e02c73615bb355297499eb",
+      "pr_title": "fix(evaluators): preserve non-ASCII text in JSON-serialized input mappings",
+      "modified_files": [
+        "src/phoenix/server/evaluators/input_mapping.py",
+        "tests/unit/server/evaluators/test_evaluators.py"
+      ],
+      "verification": [
+        "Verified cast_template_variable_types and _JSONRenderedDict.__str__ preserve non-ASCII Arabic, French, and Chinese text without \\uXXXX escaping",
+        "CLAAssistant check passed via PR comment"
+      ]
+    },
+    {
+      "id": "PR-53",
+      "upstream_repo": "infiniflow/ragflow",
+      "issue_number": 24051,
+      "issue_url": "https://github.com/infiniflow/ragflow/issues/24051",
+      "issue_title": "[Bug]: navigate_structure discards Chinese query terms and falls back to a flat outline",
+      "fork_repo": "jackgogo360/ragflow",
+      "fork_url": "https://github.com/jackgogo360/ragflow",
+      "branch": "fix/navigate-structure-unicode-query-terms",
+      "branch_url": "https://github.com/jackgogo360/ragflow/tree/fix/navigate-structure-unicode-query-terms",
+      "compare_url": "https://github.com/infiniflow/ragflow/compare/main...jackgogo360:ragflow:fix/navigate-structure-unicode-query-terms?expand=1",
+      "pr_number": 24058,
+      "pr_url": "https://github.com/infiniflow/ragflow/pull/24058",
+      "status": "open",
+      "commit_sha": "84c87f14ebbf2319547250a85036f9feca755262",
+      "pr_title": "fix(agentic_rag): support Unicode and CJK query terms in navigate_structure",
+      "modified_files": [
+        "internal/agentic_rag/tool_navigate_structure.go",
+        "internal/agentic_rag/tool_navigate_structure_test.go"
+      ],
+      "verification": [
+        "CGO_ENABLED=0 go test -v -run 'TestQueryTerms|TestRenderTocDrilldown' ./internal/agentic_rag (passed)",
+        "CGO_ENABLED=0 go test ./internal/agentic_rag/... (passed, 5.141s)"
+      ]
     }
   ]
 }

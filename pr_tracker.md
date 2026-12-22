@@ -53,6 +53,12 @@
 | PR-45 | [pytorch/pytorch](https://github.com/pytorch/pytorch) | [#210542](https://github.com/pytorch/pytorch/issues/210542) | [jackgogo360/pytorch (`fix/ddp-python-reducer-sync-buffers`)](https://github.com/jackgogo360/pytorch/tree/fix/ddp-python-reducer-sync-buffers) | [Compare](https://github.com/pytorch/pytorch/compare/main...jackgogo360:pytorch:fix/ddp-python-reducer-sync-buffers?expand=1) | [#210741](https://github.com/pytorch/pytorch/pull/210741) | `Open` | `f664248` |
 | PR-46 | [verl-project/verl](https://github.com/verl-project/verl) | [#9420](https://github.com/verl-project/verl/issues/9420) | [jackgogo360/verl (`fix/delta-sharded-retry-reseed`)](https://github.com/jackgogo360/verl/tree/fix/delta-sharded-retry-reseed) | [Compare](https://github.com/verl-project/verl/compare/main...jackgogo360:verl:fix/delta-sharded-retry-reseed?expand=1) | [#9430](https://github.com/verl-project/verl/pull/9430) | `Open` | `95c478a` |
 | PR-47 | [vllm-project/vllm-omni](https://github.com/vllm-project/vllm-omni) | [#12821](https://github.com/vllm-project/vllm-omni/issues/12821) | [jackgogo360/vllm-omni (`fix/realtime-tool-call-deleted-prev-item`)](https://github.com/jackgogo360/vllm-omni/tree/fix/realtime-tool-call-deleted-prev-item) | [Compare](https://github.com/vllm-project/vllm-omni/compare/main...jackgogo360:vllm-omni:fix/realtime-tool-call-deleted-prev-item?expand=1) | [#12824](https://github.com/vllm-project/vllm-omni/pull/12824) | `Open` | `30365ea` |
+| PR-48 | [BerriAI/litellm](https://github.com/BerriAI/litellm) | [#60564](https://github.com/BerriAI/litellm/issues/60564) | [jackgogo360/litellm (`fix/openrouter-reasoning-effort-max`)](https://github.com/jackgogo360/litellm/tree/fix/openrouter-reasoning-effort-max) | [Compare](https://github.com/BerriAI/litellm/compare/main...jackgogo360:litellm:fix/openrouter-reasoning-effort-max?expand=1) | [#60570](https://github.com/BerriAI/litellm/pull/60570) | `Open` | `92bb165` |
+| PR-49 | [MoonshotAI/kimi-code](https://github.com/MoonshotAI/kimi-code) | [#6777](https://github.com/MoonshotAI/kimi-code/issues/6777) | [jackgogo360/kimi-code (`fix/openai-stream-options-merge`)](https://github.com/jackgogo360/kimi-code/tree/fix/openai-stream-options-merge) | [Compare](https://github.com/MoonshotAI/kimi-code/compare/main...jackgogo360:kimi-code:fix/openai-stream-options-merge?expand=1) | [#6779](https://github.com/MoonshotAI/kimi-code/pull/6779) | `Open` | `483ebd5` |
+| PR-50 | [mastra-ai/mastra](https://github.com/mastra-ai/mastra) | [#34231](https://github.com/mastra-ai/mastra/issues/34231) | [jackgogo360/mastra (`fix/durable-recover-active-runs-error-cleanup`)](https://github.com/jackgogo360/mastra/tree/fix/durable-recover-active-runs-error-cleanup) | [Compare](https://github.com/mastra-ai/mastra/compare/main...jackgogo360:mastra:fix/durable-recover-active-runs-error-cleanup?expand=1) | —（上游禁用外部 PR） | `Pushed to Fork` | `803cfdf` |
+| PR-51 | [mastra-ai/mastra](https://github.com/mastra-ai/mastra) | [#34237](https://github.com/mastra-ai/mastra/issues/34237) | [jackgogo360/mastra (`fix/caching-pubsub-live-subscribe-default`)](https://github.com/jackgogo360/mastra/tree/fix/caching-pubsub-live-subscribe-default) | [Compare](https://github.com/mastra-ai/mastra/compare/main...jackgogo360:mastra:fix/caching-pubsub-live-subscribe-default?expand=1) | —（上游禁用外部 PR） | `Pushed to Fork` | `bd056c4` |
+| PR-52 | [Arize-ai/phoenix](https://github.com/Arize-ai/phoenix) | [#19042](https://github.com/Arize-ai/phoenix/issues/19042) | [jackgogo360/phoenix (`fix/evaluator-input-mapping-ensure-ascii`)](https://github.com/jackgogo360/phoenix/tree/fix/evaluator-input-mapping-ensure-ascii) | [Compare](https://github.com/Arize-ai/phoenix/compare/main...jackgogo360:phoenix:fix/evaluator-input-mapping-ensure-ascii?expand=1) | [#19052](https://github.com/Arize-ai/phoenix/pull/19052) | `Open` | `4eea751` |
+| PR-53 | [infiniflow/ragflow](https://github.com/infiniflow/ragflow) | [#24051](https://github.com/infiniflow/ragflow/issues/24051) | [jackgogo360/ragflow (`fix/navigate-structure-unicode-query-terms`)](https://github.com/jackgogo360/ragflow/tree/fix/navigate-structure-unicode-query-terms) | [Compare](https://github.com/infiniflow/ragflow/compare/main...jackgogo360:ragflow:fix/navigate-structure-unicode-query-terms?expand=1) | [#24058](https://github.com/infiniflow/ragflow/pull/24058) | `Open` | `84c87f1` |
 
 ---
 
@@ -1160,4 +1166,132 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/vllm-project/vllm-omni/pull/12824
 - [ ] 关注 CI 与 Reviewer 反馈
+
+---
+
+### PR-48：`BerriAI/litellm` — `fix(openrouter): preserve explicit reasoning_effort=max`
+- **当前状态**：`Open`
+- **关联 Issue**：[#60564 - [Bug]: OpenRouter Chat rewrites explicit reasoning_effort=max to xhigh](https://github.com/BerriAI/litellm/issues/60564)
+- **Fork 仓库**：https://github.com/jackgogo360/litellm
+- **分支链接**：https://github.com/jackgogo360/litellm/tree/fix/openrouter-reasoning-effort-max
+- **上游 PR 链接**：https://github.com/BerriAI/litellm/pull/60570
+- **Commit SHA**：`92bb165902bcde95bdc4142c9fbfb4a194447897`
+
+#### 问题背景与改动
+- 移除 `litellm/llms/openrouter/chat/transformation.py` 中 `OpenrouterConfig.map_openai_params` 将 `reasoning_effort="max"` 改写为 `"xhigh"` 的逻辑，使显式 `"max"` 原样透传给 OpenRouter。
+- 更新 `tests/unit/llms/openrouter/chat/test_openrouter_chat_transformation.py` 中的 `test_openrouter_reasoning_effort_max_passes_through`。
+
+#### 验证结果
+- `pytest tests/unit/llms/openrouter/chat/test_openrouter_chat_transformation.py -k reasoning_effort -v`：`5 passed`
+- `pytest tests/unit/llms/openrouter/chat/test_openrouter_chat_transformation.py -k "not sdk_retry" -q`：`78 passed, 1 deselected`
+
+#### 后续跟踪事项
+- [x] 已提交上游 PR：https://github.com/BerriAI/litellm/pull/60570
+- [ ] 关注 CI 与 Reviewer 反馈
+
+---
+
+### PR-49：`MoonshotAI/kimi-code` — `fix(openai): preserve stream_options fields when enabling include_usage`
+- **当前状态**：`Open`
+- **关联 Issue**：[#6777 - OpenAI streaming requests overwrite include_obfuscation supplied through the Kimi provider's extra_body](https://github.com/MoonshotAI/kimi-code/issues/6777)
+- **Fork 仓库**：https://github.com/jackgogo360/kimi-code
+- **分支链接**：https://github.com/jackgogo360/kimi-code/tree/fix/openai-stream-options-merge
+- **上游 PR 链接**：https://github.com/MoonshotAI/kimi-code/pull/6779
+- **Commit SHA**：`483ebd54b3394584905100b7dca801a777392d47`
+
+#### 问题背景与改动
+- 修复 `packages/core/src/llm/builtin/protocol/openai/index.ts` 中 `openAIProtocol.sendStream` 直接覆写 `stream_options: { include_usage: true }` 的问题，改为合并 `request.params.stream_options` 后再开启 `include_usage: true`，保留 `include_obfuscation` 等字段。
+- 在 `packages/core/test/llm/openai/fixtures/transport/stream-options-merge.ts` 与 `packages/core/test/llm/kimi/fixtures/transport/openai-stream-options.ts` 新增传输回归夹具。
+
+#### 验证结果
+- Vitest 直接验证 `openAIProtocol.sendStream` 与 `kimiOpenAIProtocol`（3/3 通过）。
+
+#### 后续跟踪事项
+- [x] 已提交上游 PR：https://github.com/MoonshotAI/kimi-code/pull/6779
+- [ ] 关注 CI 与 Reviewer 反馈
+
+---
+
+### PR-50：`mastra-ai/mastra` — `fix(core): defer recoverActiveRuns cleanup until terminal error delivery`
+- **当前状态**：`Pushed to Fork`（上游仓库关闭外部 Fork PR）
+- **关联 Issue**：[#34231 - [BUG] DurableAgent.recoverActiveRuns drops the failure terminal on the thread stream when the recovered run's workflow fails](https://github.com/mastra-ai/mastra/issues/34231)
+- **Fork 仓库**：https://github.com/jackgogo360/mastra
+- **分支链接**：https://github.com/jackgogo360/mastra/tree/fix/durable-recover-active-runs-error-cleanup
+- **Compare 链接**：https://github.com/mastra-ai/mastra/compare/main...jackgogo360:mastra:fix/durable-recover-active-runs-error-cleanup?expand=1
+- **Commit SHA**：`803cfdf5510b1bd3f9948ff081abc54f656fdb46`
+
+#### 问题背景与改动
+- 移除 `packages/core/src/agent/agent.ts` 中 `recoverActiveRuns()` 在 `await workflowExecution` 异常捕获块内同步调用 `cleanup()` 的逻辑，避免错误事件尚未转发至 thread stream（`thread-run-status: failed`）并释放租约前提前关闭 reader 与续传。
+- 在 `packages/core/src/agent/durable/__tests__/recover-active-runs.test.ts` 新增失败恢复延迟清理回归测试。
+
+#### 验证结果
+- `vitest run src/agent/durable/__tests__/recover-active-runs.test.ts`（覆盖 `default` 与 `durable-other-storage-version` 项目）全部通过，0 类型错误。
+
+#### 后续跟踪事项
+- [x] 已在 Issue #34231 下留言附上修复说明与 Fork 分支：https://github.com/mastra-ai/mastra/issues/34231#issuecomment-7949367543
+
+---
+
+### PR-51：`mastra-ai/mastra` — `fix(core): default CachingPubSub.subscribe startFrom to latest`
+- **当前状态**：`Pushed to Fork`（上游仓库关闭外部 Fork PR）
+- **关联 Issue**：[#34237 - [BUG] CachingPubSub.subscribe() replays historical Redis Streams events despite its documented live-only behavior](https://github.com/mastra-ai/mastra/issues/34237)
+- **Fork 仓库**：https://github.com/jackgogo360/mastra
+- **分支链接**：https://github.com/jackgogo360/mastra/tree/fix/caching-pubsub-live-subscribe-default
+- **Compare 链接**：https://github.com/mastra-ai/mastra/compare/main...jackgogo360:mastra:fix/caching-pubsub-live-subscribe-default?expand=1
+- **Commit SHA**：`bd056c41898e541bd3c8679f0881a85e74dbe6d4`
+
+#### 问题背景与改动
+- 修复 `packages/core/src/events/caching-pubsub.ts` 中 `CachingPubSub.subscribe()` 未传 `startFrom` 时透传 `undefined` 导致 `RedisStreamsPubSub` 回放历史事件的问题，默认补全 `startFrom: 'latest'`（显式传入时原样透传）。
+- 在 `packages/core/src/events/caching-pubsub.test.ts` 新增默认 `'latest'` 与显式 `'earliest'` 单元测试。
+
+#### 验证结果
+- `vitest run src/events/caching-pubsub.test.ts`：113 passed，0 类型错误。
+
+#### 后续跟踪事项
+- [x] 已在 Issue #34237 下留言附上修复说明与 Fork 分支：https://github.com/mastra-ai/mastra/issues/34237#issuecomment-7949367832
+
+---
+
+### PR-52：`Arize-ai/phoenix` — `fix(evaluators): preserve non-ASCII text in JSON-serialized input mappings`
+- **当前状态**：`Open`
+- **关联 Issue**：[#19042 - [BUG]: Built-in evaluators silently fail on non-English text when mapped to an object (since v23)](https://github.com/Arize-ai/phoenix/issues/19042)
+- **Fork 仓库**：https://github.com/jackgogo360/phoenix
+- **分支链接**：https://github.com/jackgogo360/phoenix/tree/fix/evaluator-input-mapping-ensure-ascii
+- **上游 PR 链接**：https://github.com/Arize-ai/phoenix/pull/19052
+- **Commit SHA**：`4eea751e0c2fb64666e02c73615bb355297499eb`
+
+#### 问题背景与改动
+- 在 `src/phoenix/server/evaluators/input_mapping.py` 的 `_JSONRenderedDict.__str__` 与 `cast_template_variable_types` 两处 `json.dumps(..., default=str)` 补充 `ensure_ascii=False`，避免非英文（阿拉伯语、法语重音、中文等）被转义为 `\uXXXX`。
+- 在 `tests/unit/server/evaluators/test_evaluators.py` 新增多语言回归测试。
+
+#### 验证结果
+- 验证 `cast_template_variable_types` 与 `_JSONRenderedDict.__str__` 对 `"استرداد validé 退款"` 输出无 ASCII 转义；已在 PR 评论签署 CLA（`CLAAssistant` 检查 `SUCCESS`）。
+
+#### 后续跟踪事项
+- [x] 已提交上游 PR：https://github.com/Arize-ai/phoenix/pull/19052
+- [x] 已完成 `CLAAssistant` 评论签署（通过）
+- [ ] 关注 CI 与 Reviewer 反馈
+
+---
+
+### PR-53：`infiniflow/ragflow` — `fix(agentic_rag): support Unicode and CJK query terms in navigate_structure`
+- **当前状态**：`Open`
+- **关联 Issue**：[#24051 - [Bug]: navigate_structure discards Chinese query terms and falls back to a flat outline](https://github.com/infiniflow/ragflow/issues/24051)
+- **Fork 仓库**：https://github.com/jackgogo360/ragflow
+- **分支链接**：https://github.com/jackgogo360/ragflow/tree/fix/navigate-structure-unicode-query-terms
+- **上游 PR 链接**：https://github.com/infiniflow/ragflow/pull/24058
+- **Commit SHA**：`84c87f14ebbf2319547250a85036f9feca755262`
+
+#### 问题背景与改动
+- 修复 `internal/agentic_rag/tool_navigate_structure.go` 中 `queryTerms` 仅识别 ASCII `[a-z0-9_]` 字节导致中文查询词被丢弃并回退到扁平目录的问题：改为按 Unicode rune 分词，保留长度 `>= 2` 的非 CJK 词元以及重叠 CJK 二元词（去重保序）。
+- 在 `internal/agentic_rag/tool_navigate_structure_test.go` 新增中英文混合分词及 `renderTocDrilldown("证书轮换周期是多少", ...)` 回归测试。
+
+#### 验证结果
+- `CGO_ENABLED=0 go test -v -run 'TestQueryTerms|TestRenderTocDrilldown' ./internal/agentic_rag` 通过。
+- `CGO_ENABLED=0 go test ./internal/agentic_rag/...` 通过（`5.141s`）。
+
+#### 后续跟踪事项
+- [x] 已提交上游 PR：https://github.com/infiniflow/ragflow/pull/24058
+- [ ] 关注 CI 与 Reviewer 反馈
+
 
