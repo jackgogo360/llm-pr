@@ -585,17 +585,16 @@
       "pr_number": 69293,
       "pr_url": "https://github.com/ray-project/ray/pull/69293",
       "status": "open",
-      "commit_sha": "c6fbfd1a92fe5590952c6273d0c393e003d535f6",
+      "commit_sha": "3c5dde620958f9cd11d2e5b43a5a93bec94121a3",
       "pr_title": "[serve] Reuse per-replica ThreadPoolExecutor for sync methods",
       "modified_files": [
         "python/ray/serve/_private/replica.py",
         "python/ray/serve/tests/unit/test_user_callable_wrapper.py"
       ],
       "verification": [
-        "pytest python/ray/serve/tests/unit/test_user_callable_wrapper.py (60 passed)",
-        "pytest python/ray/serve/tests/unit/test_local_testing_mode.py (9 passed)"
+        "pytest python/ray/serve/tests/unit/test_user_callable_wrapper.py python/ray/serve/tests/unit/test_local_testing_mode.py (70 passed in 1.99s)"
       ],
-      "notes": "DCO 检查失败（需补充 Signed-off-by 签名）；另有自动化评审提出 1 条 High 级线程池一致性建议。"
+      "notes": "已补签 DCO（DCO: completed/success）并将同步生成器 _call_user_generator 一并迁入可复用 _sync_method_threadpool（同时保留 anyio limiter 对齐以兼容现有 FastAPI/test_thread_limit_set_to_max_ongoing_requests 契约）。"
     },
     {
       "id": "PR-23",
@@ -611,16 +610,16 @@
       "pr_number": 69294,
       "pr_url": "https://github.com/ray-project/ray/pull/69294",
       "status": "open",
-      "commit_sha": "5fb9aabd943f70fa12bbc4d6063c8b47feee72f2",
+      "commit_sha": "c2dcbeaccc4af137bc2e8718b153de49ba453635",
       "pr_title": "[serve][llm] Fall back to power-of-two routing when request lacks prompt or messages",
       "modified_files": [
         "python/ray/llm/_internal/serve/routing_policies/prefix_aware/prefix_aware_router.py",
         "python/ray/llm/tests/serve/cpu/deployments/test_prefix_aware_request_router.py"
       ],
       "verification": [
-        "pytest python/ray/llm/tests/serve/cpu/deployments/test_prefix_aware_request_router.py (29 passed)"
+        "pytest python/ray/llm/tests/serve/cpu/deployments/test_prefix_aware_request_router.py (29 passed in 36.61s)"
       ],
-      "notes": "DCO 检查失败（需补充 Signed-off-by 签名）；另有自动化评审提出 1 条 Medium 级测试断言精度建议。"
+      "notes": "已补签 DCO（DCO: completed/success）并按评审意见将回退单测断言收紧为 assert chosen == r1。"
     },
     {
       "id": "PR-24",
@@ -846,7 +845,7 @@
       "pr_number": 1073,
       "pr_url": "https://github.com/tbphp/gpt-load/pull/1073",
       "status": "open",
-      "commit_sha": "d38c3e2498602d01a9772f8afa4de9b8ea9dcb53",
+      "commit_sha": "f15cb99221f2c1f68aa68e77f5afac7944695fcb",
       "pr_title": "perf(images): avoid full JSON decode and copy for large b64_json responses",
       "modified_files": [
         "internal/dialect/json_scan.go",
@@ -858,12 +857,11 @@
         "internal/gateway/response_representation.go"
       ],
       "verification": [
-        "go test ./internal/dialect/... ./internal/execution/bifrost/... ./internal/gateway/... (passed)",
-        "BenchmarkExtractTopLevelJSONStringLargeB64JSON-4: 10237569 ns/op, 111 B/op, 1 allocs/op",
-        "BenchmarkImagesResponseRepresentationLargeB64JSON-4: 9620141 ns/op, 2736 B/op, 36 allocs/op",
-        "go vet ./... (passed)"
+        "go vet ./... (passed)",
+        "go test -v -run 'Test.*JSON|TestOpenAIImages' ./internal/dialect/... (passed)",
+        "go test ./internal/dialect/... ./internal/execution/bifrost/... ./internal/gateway/... (passed)"
       ],
-      "notes": "自动化评审提出 1 条 Major 建议（递归 JSON 扫描需增加最大嵌套深度限制）。"
+      "notes": "已按评审意见为 scanValue/scanObject/scanArray 与 scanImagesValue 增加 maxJSONNestingDepth=10000 嵌套深度保护，并补充边界单测。"
     },
     {
       "id": "PR-33",
@@ -879,7 +877,7 @@
       "pr_number": 1074,
       "pr_url": "https://github.com/tbphp/gpt-load/pull/1074",
       "status": "open",
-      "commit_sha": "283857d047b9c3f36f89ed82454a580fc32f22ee",
+      "commit_sha": "77fd9647c62756e3c373fb5ead5087acb4376bfc",
       "pr_title": "feat(affinity): make prompt prefix byte limit configurable",
       "modified_files": [
         "internal/control/settings.go",
@@ -888,6 +886,7 @@
         "internal/dialect/prompt_affinity_test.go",
         "internal/gateway/affinity.go",
         "internal/gateway/affinity_test.go",
+        "internal/gateway/auto_model_test.go",
         "internal/gateway/handler.go",
         "internal/gateway/websocket_turn.go",
         "internal/state/runtime_settings.go",
@@ -904,10 +903,11 @@
         "web/src/frontends/modern/i18n/locales/settings-form.ts"
       ],
       "verification": [
-        "go test ./internal/dialect/... ./internal/state/... ./internal/control/... ./internal/gateway/... (passed)",
-        "go vet ./... (passed)"
+        "go vet ./... (passed)",
+        "go test -v -run 'TestAutoModelPreservesConfiguredAffinityPromptPrefixBytes|TestConfigurableAffinityPromptPrefixBytes' ./internal/gateway (passed)",
+        "go test ./internal/gateway/... (passed)"
       ],
-      "notes": "自动化评审提出 1 条 Major 建议（自动模型改写后再刷新亲和前缀，含 WebSocket 路径）。"
+      "notes": "已按评审意见将 refreshPromptAffinityPrefix 移至 HTTP 与 WebSocket 自动模型改写及重解析之后，并在 auto_model_test.go 新增回归测试。"
     },
     {
       "id": "PR-34",
@@ -1009,18 +1009,18 @@
       "pr_number": 3266,
       "pr_url": "https://github.com/looplj/axonhub/pull/3266",
       "status": "open",
-      "commit_sha": "808f96fde4f3b42b949589fac66554d80d70d970",
+      "commit_sha": "5b00dae8125c519690dfcfad12b7c970b051f15d",
       "pr_title": "fix(api): support response.interrupt on Responses WebSocket",
       "modified_files": [
         "internal/server/api/responses_websocket.go",
         "internal/server/api/responses_websocket_interrupt_test.go"
       ],
       "verification": [
-        "gofmt -l ./internal/server/api/... (clean)",
-        "go test -v -run 'TestResponsesWebSocketInterrupt' ./internal/server/api (passed, 0.068s)",
-        "go test -run 'TestResponsesWebSocket|TestStreamDeliveryWebSocket|TestResponsesProtocol' ./internal/server/api (passed, 13.502s)"
+        "gofmt -l ./internal/server/api/responses_websocket*.go (clean)",
+        "go test -v -run 'TestResponsesWebSocketInterrupt|TestResponsesWebSocketActiveTurnRetainedBudget' ./internal/server/api (passed, 0.075s)",
+        "go test -run 'TestResponsesWebSocket|TestStreamDeliveryWebSocket|TestResponsesProtocol' ./internal/server/api (passed, 14.957s)"
       ],
-      "notes": "自动化评审（4/5）提出 1 条 P1（tryInterrupt 未确认 response_id 时误中断默认 lane）与 1 条 P2（output 快照计入 64 MiB 内存预算）建议。"
+      "notes": "已按评审意见修改：tryInterrupt 在提供 response_id 时强制精确匹配且保留无 ID 中断能力，并将 responseRaw/completedItems 快照接入连接级 64 MiB retainedBudget 并在 turn 结束时释放。"
     },
     {
       "id": "PR-38",
@@ -1036,22 +1036,22 @@
       "pr_number": 3267,
       "pr_url": "https://github.com/looplj/axonhub/pull/3267",
       "status": "open",
-      "commit_sha": "4490c67004f41c2a0b55729b46bd06d8336e6f63",
+      "commit_sha": "69245046c2a98893ca957da28d45f6d70c9a5dab",
       "pr_title": "fix(orchestrator): enforce strict per-model-priority cursor rotation for round-robin",
       "modified_files": [
         "internal/server/orchestrator/candidates.go",
+        "internal/server/orchestrator/channel_limiter_manager.go",
         "internal/server/orchestrator/lb_strict_round_robin_test.go",
         "internal/server/orchestrator/load_balancer.go",
         "internal/server/orchestrator/orchestrator.go",
         "internal/server/orchestrator/realtime.go"
       ],
       "verification": [
-        "gofmt -l ./internal/server/orchestrator/... (clean)",
-        "go vet ./internal/server/orchestrator/... (passed)",
-        "go test -v -run 'TestStrictRoundRobin' ./internal/server/orchestrator (passed, 0.052s)",
-        "go test ./internal/server/orchestrator/... (passed, 13.226s)"
+        "gofmt & go vet ./internal/server/orchestrator/... (clean)",
+        "go test -v -run 'TestStrictRoundRobin' ./internal/server/orchestrator (passed, 0.056s)",
+        "go test ./internal/server/orchestrator/... (passed, 12.820s)"
       ],
-      "notes": "自动化评审（2/5）提出 3 条 P1（映射模型游标键不一致、并发选择竞态、全不健康渠道未轮转）与 1 条 P2 建议。"
+      "notes": "已按评审意见修改：1) SelectAll 原子推进 mapped 模型游标并恢复 realtime TrackSelection 避免映射键错配及并发同选；2) 全部候选不健康/硬不可用时轮转首个非空降级层；3) 通过 ChannelLimiterManager 在各协议编排器与 Realtime 间共享 roundRobinCursorStore。"
     },
     {
       "id": "PR-39",
@@ -1114,7 +1114,7 @@
       "pr_number": 817,
       "pr_url": "https://github.com/kubeai-project/kubeai/pull/817",
       "status": "open",
-      "commit_sha": "dc2ca9e54e5421503c65bc0fd2c55fe80daa350c",
+      "commit_sha": "00ab471a2b1bc6399792a4956489f6df024acd99",
       "pr_title": "feat(openaiserver): proxy /openai/v1/realtime WebSocket endpoint",
       "modified_files": [
         "internal/apiutils/request.go",
@@ -1125,11 +1125,10 @@
         "internal/openaiserver/handler.go"
       ],
       "verification": [
-        "gofmt -l ./internal (clean)",
-        "go vet ./internal/apiutils/... ./internal/modelproxy/... ./internal/openaiserver/... (passed)",
+        "gofmt & go vet ./internal/apiutils/... ./internal/modelproxy/... ./internal/openaiserver/... (clean)",
         "go test -v ./internal/apiutils/... ./internal/modelproxy/... ./internal/openaiserver/... (passed)"
       ],
-      "notes": "自动化评审提出 1 条 Minor 建议（WebSocket 隧道测试读载荷应处理 short read）。"
+      "notes": "已按评审意见将 WebSocket 隧道测试两端读载荷替换为 io.ReadFull 以消除短读波动。"
     },
     {
       "id": "PR-42",

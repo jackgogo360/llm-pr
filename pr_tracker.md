@@ -27,8 +27,8 @@
 | PR-19 | [mastra-ai/mastra](https://github.com/mastra-ai/mastra) | [#33839](https://github.com/mastra-ai/mastra/issues/33839) | [jackgogo360/mastra (`fix/filter-plain-date-primitive`)](https://github.com/jackgogo360/mastra/tree/fix/filter-plain-date-primitive) | [Compare](https://github.com/mastra-ai/mastra/compare/main...jackgogo360:mastra:fix/filter-plain-date-primitive?expand=1) | —（上游禁用外部 PR） | `Pushed to Fork` | `4e39f35` |
 | PR-20 | [openai/openai-agents-python](https://github.com/openai/openai-agents-python) | [#6803](https://github.com/openai/openai-agents-python/issues/6803) | [jackgogo360/openai-agents-python (`fix/run-streamed-teardown-cancellation`)](https://github.com/jackgogo360/openai-agents-python/tree/fix/run-streamed-teardown-cancellation) | [Compare](https://github.com/openai/openai-agents-python/compare/main...jackgogo360:openai-agents-python:fix/run-streamed-teardown-cancellation?expand=1) | —（仅限协作者提交 PR） | `Pushed to Fork` | `04c31c5` |
 | PR-21 | [Tencent/WeKnora](https://github.com/Tencent/WeKnora) | [#7098](https://github.com/Tencent/WeKnora/issues/7098) | [jackgogo360/WeKnora (`fix/delegated-session-owner-auth-source`)](https://github.com/jackgogo360/WeKnora/tree/fix/delegated-session-owner-auth-source) | [Compare](https://github.com/Tencent/WeKnora/compare/main...jackgogo360:WeKnora:fix/delegated-session-owner-auth-source?expand=1) | [#7102](https://github.com/Tencent/WeKnora/pull/7102) | `Open` | `a5faaef` |
-| PR-22 | [ray-project/ray](https://github.com/ray-project/ray) | [#68998](https://github.com/ray-project/ray/issues/68998) | [jackgogo360/ray (`fix/serve-sync-threadpool-reuse`)](https://github.com/jackgogo360/ray/tree/fix/serve-sync-threadpool-reuse) | [Compare](https://github.com/ray-project/ray/compare/master...jackgogo360:ray:fix/serve-sync-threadpool-reuse?expand=1) | [#69293](https://github.com/ray-project/ray/pull/69293) | `Open` | `c6fbfd1` |
-| PR-23 | [ray-project/ray](https://github.com/ray-project/ray) | [#68424](https://github.com/ray-project/ray/issues/68424) | [jackgogo360/ray (`fix/prefix-router-no-prompt-fallback`)](https://github.com/jackgogo360/ray/tree/fix/prefix-router-no-prompt-fallback) | [Compare](https://github.com/ray-project/ray/compare/master...jackgogo360:ray:fix/prefix-router-no-prompt-fallback?expand=1) | [#69294](https://github.com/ray-project/ray/pull/69294) | `Open` | `5fb9aab` |
+| PR-22 | [ray-project/ray](https://github.com/ray-project/ray) | [#68998](https://github.com/ray-project/ray/issues/68998) | [jackgogo360/ray (`fix/serve-sync-threadpool-reuse`)](https://github.com/jackgogo360/ray/tree/fix/serve-sync-threadpool-reuse) | [Compare](https://github.com/ray-project/ray/compare/master...jackgogo360:ray:fix/serve-sync-threadpool-reuse?expand=1) | [#69293](https://github.com/ray-project/ray/pull/69293) | `Open` | `3c5dde6` |
+| PR-23 | [ray-project/ray](https://github.com/ray-project/ray) | [#68424](https://github.com/ray-project/ray/issues/68424) | [jackgogo360/ray (`fix/prefix-router-no-prompt-fallback`)](https://github.com/jackgogo360/ray/tree/fix/prefix-router-no-prompt-fallback) | [Compare](https://github.com/ray-project/ray/compare/master...jackgogo360:ray:fix/prefix-router-no-prompt-fallback?expand=1) | [#69294](https://github.com/ray-project/ray/pull/69294) | `Open` | `c2dcbea` |
 | PR-24 | [jundot/omlx](https://github.com/jundot/omlx) | [#6760](https://github.com/jundot/omlx/issues/6760) | [jackgogo360/omlx (`fix/nat-pairing-reachable-addrs`)](https://github.com/jackgogo360/omlx/tree/fix/nat-pairing-reachable-addrs) | [Compare](https://github.com/jundot/omlx/compare/main...jackgogo360:omlx:fix/nat-pairing-reachable-addrs?expand=1) | [#6838](https://github.com/jundot/omlx/pull/6838) | `Closed (Template)` | `1553247` |
 | PR-25 | [jundot/omlx](https://github.com/jundot/omlx) | [#6747](https://github.com/jundot/omlx/issues/6747) | [jackgogo360/omlx (`fix/model-repo-id`)](https://github.com/jackgogo360/omlx/tree/fix/model-repo-id) | [Compare](https://github.com/jundot/omlx/compare/main...jackgogo360:omlx:fix/model-repo-id?expand=1) | [#6839](https://github.com/jundot/omlx/pull/6839) | `Closed (Template)` | `fea9fbd` |
 | PR-26 | [jundot/omlx](https://github.com/jundot/omlx) | [#6705](https://github.com/jundot/omlx/issues/6705) | [jackgogo360/omlx (`fix/discover-preserve-unloading-entry`)](https://github.com/jackgogo360/omlx/tree/fix/discover-preserve-unloading-entry) | [Compare](https://github.com/jundot/omlx/compare/main...jackgogo360:omlx:fix/discover-preserve-unloading-entry?expand=1) | [#6840](https://github.com/jundot/omlx/pull/6840) | `Closed (Template)` | `a454e34` |
@@ -37,16 +37,16 @@
 | PR-29 | [exo-explore/exo](https://github.com/exo-explore/exo) | [#2624](https://github.com/exo-explore/exo/issues/2624) | [jackgogo360/exo (`fix/pipeline-layer-allocation-capacity`)](https://github.com/jackgogo360/exo/tree/fix/pipeline-layer-allocation-capacity) | [Compare](https://github.com/exo-explore/exo/compare/main...jackgogo360:exo:fix/pipeline-layer-allocation-capacity?expand=1) | [#2651](https://github.com/exo-explore/exo/pull/2651) | `Open` | `c6b0afb` |
 | PR-30 | [exo-explore/exo](https://github.com/exo-explore/exo) | [#2623](https://github.com/exo-explore/exo/issues/2623) | [jackgogo360/exo (`fix/vision-trust-remote-code`)](https://github.com/jackgogo360/exo/tree/fix/vision-trust-remote-code) | [Compare](https://github.com/exo-explore/exo/compare/main...jackgogo360:exo:fix/vision-trust-remote-code?expand=1) | [#2652](https://github.com/exo-explore/exo/pull/2652) | `Open` | `796b85d` |
 | PR-31 | [exo-explore/exo](https://github.com/exo-explore/exo) | [#2625](https://github.com/exo-explore/exo/issues/2625) | [jackgogo360/exo (`fix/download-coordinator-stop-timeout`)](https://github.com/jackgogo360/exo/tree/fix/download-coordinator-stop-timeout) | [Compare](https://github.com/exo-explore/exo/compare/main...jackgogo360:exo:fix/download-coordinator-stop-timeout?expand=1) | [#2653](https://github.com/exo-explore/exo/pull/2653) | `Open` | `b14f4e4` |
-| PR-32 | [tbphp/gpt-load](https://github.com/tbphp/gpt-load) | [#1071](https://github.com/tbphp/gpt-load/issues/1071) | [jackgogo360/gpt-load (`perf/images-json-response-cpu`)](https://github.com/jackgogo360/gpt-load/tree/perf/images-json-response-cpu) | [Compare](https://github.com/tbphp/gpt-load/compare/main...jackgogo360:gpt-load:perf/images-json-response-cpu?expand=1) | [#1073](https://github.com/tbphp/gpt-load/pull/1073) | `Open` | `d38c3e2` |
-| PR-33 | [tbphp/gpt-load](https://github.com/tbphp/gpt-load) | [#1060](https://github.com/tbphp/gpt-load/issues/1060) | [jackgogo360/gpt-load (`feat/configurable-affinity-prefix-bytes`)](https://github.com/jackgogo360/gpt-load/tree/feat/configurable-affinity-prefix-bytes) | [Compare](https://github.com/tbphp/gpt-load/compare/main...jackgogo360:gpt-load:feat/configurable-affinity-prefix-bytes?expand=1) | [#1074](https://github.com/tbphp/gpt-load/pull/1074) | `Open` | `283857d` |
+| PR-32 | [tbphp/gpt-load](https://github.com/tbphp/gpt-load) | [#1071](https://github.com/tbphp/gpt-load/issues/1071) | [jackgogo360/gpt-load (`perf/images-json-response-cpu`)](https://github.com/jackgogo360/gpt-load/tree/perf/images-json-response-cpu) | [Compare](https://github.com/tbphp/gpt-load/compare/main...jackgogo360:gpt-load:perf/images-json-response-cpu?expand=1) | [#1073](https://github.com/tbphp/gpt-load/pull/1073) | `Open` | `f15cb99` |
+| PR-33 | [tbphp/gpt-load](https://github.com/tbphp/gpt-load) | [#1060](https://github.com/tbphp/gpt-load/issues/1060) | [jackgogo360/gpt-load (`feat/configurable-affinity-prefix-bytes`)](https://github.com/jackgogo360/gpt-load/tree/feat/configurable-affinity-prefix-bytes) | [Compare](https://github.com/tbphp/gpt-load/compare/main...jackgogo360:gpt-load:feat/configurable-affinity-prefix-bytes?expand=1) | [#1074](https://github.com/tbphp/gpt-load/pull/1074) | `Open` | `77fd964` |
 | PR-34 | [tbphp/gpt-load](https://github.com/tbphp/gpt-load) | [#1058](https://github.com/tbphp/gpt-load/issues/1058) | [jackgogo360/gpt-load (`fix/vertex-gemini-helium-reasoning`)](https://github.com/jackgogo360/gpt-load/tree/fix/vertex-gemini-helium-reasoning) | [Compare](https://github.com/tbphp/gpt-load/compare/main...jackgogo360:gpt-load:fix/vertex-gemini-helium-reasoning?expand=1) | [#1075](https://github.com/tbphp/gpt-load/pull/1075) | `Open` | `ec187df` |
 | PR-35 | [katanemo/plano](https://github.com/katanemo/plano) | [#991](https://github.com/katanemo/plano/issues/991) | [jackgogo360/plano (`fix/switch-cost-cross-model-tokens`)](https://github.com/jackgogo360/plano/tree/fix/switch-cost-cross-model-tokens) | [Compare](https://github.com/katanemo/plano/compare/main...jackgogo360:plano:fix/switch-cost-cross-model-tokens?expand=1) | [#1077](https://github.com/katanemo/plano/pull/1077) | `Open` | `d40db4c` |
 | PR-36 | [Project-HAMi/HAMi](https://github.com/Project-HAMi/HAMi) | [#3872](https://github.com/Project-HAMi/HAMi/issues/3872) | [jackgogo360/HAMi (`fix/superpod-skip-released-reservation`)](https://github.com/jackgogo360/HAMi/tree/fix/superpod-skip-released-reservation) | [Compare](https://github.com/Project-HAMi/HAMi/compare/master...jackgogo360:HAMi:fix/superpod-skip-released-reservation?expand=1) | [#3874](https://github.com/Project-HAMi/HAMi/pull/3874) | `Closed` | `207d53d` |
-| PR-37 | [looplj/axonhub](https://github.com/looplj/axonhub) | [#3244](https://github.com/looplj/axonhub/issues/3244) | [jackgogo360/axonhub (`fix/responses-ws-interrupt`)](https://github.com/jackgogo360/axonhub/tree/fix/responses-ws-interrupt) | [Compare](https://github.com/looplj/axonhub/compare/unstable...jackgogo360:axonhub:fix/responses-ws-interrupt?expand=1) | [#3266](https://github.com/looplj/axonhub/pull/3266) | `Open` | `808f96f` |
-| PR-38 | [looplj/axonhub](https://github.com/looplj/axonhub) | [#3241](https://github.com/looplj/axonhub/issues/3241) | [jackgogo360/axonhub (`fix/round-robin-cursor`)](https://github.com/jackgogo360/axonhub/tree/fix/round-robin-cursor) | [Compare](https://github.com/looplj/axonhub/compare/unstable...jackgogo360:axonhub:fix/round-robin-cursor?expand=1) | [#3267](https://github.com/looplj/axonhub/pull/3267) | `Open` | `4490c67` |
+| PR-37 | [looplj/axonhub](https://github.com/looplj/axonhub) | [#3244](https://github.com/looplj/axonhub/issues/3244) | [jackgogo360/axonhub (`fix/responses-ws-interrupt`)](https://github.com/jackgogo360/axonhub/tree/fix/responses-ws-interrupt) | [Compare](https://github.com/looplj/axonhub/compare/unstable...jackgogo360:axonhub:fix/responses-ws-interrupt?expand=1) | [#3266](https://github.com/looplj/axonhub/pull/3266) | `Open` | `5b00dae` |
+| PR-38 | [looplj/axonhub](https://github.com/looplj/axonhub) | [#3241](https://github.com/looplj/axonhub/issues/3241) | [jackgogo360/axonhub (`fix/round-robin-cursor`)](https://github.com/jackgogo360/axonhub/tree/fix/round-robin-cursor) | [Compare](https://github.com/looplj/axonhub/compare/unstable...jackgogo360:axonhub:fix/round-robin-cursor?expand=1) | [#3267](https://github.com/looplj/axonhub/pull/3267) | `Open` | `6924504` |
 | PR-39 | [thu-pacman/chitu](https://github.com/thu-pacman/chitu) | [#168](https://github.com/thu-pacman/chitu/issues/168) | [jackgogo360/chitu (`fix/responses-reasoning-tool-order`)](https://github.com/jackgogo360/chitu/tree/fix/responses-reasoning-tool-order) | [Compare](https://github.com/thu-pacman/chitu/compare/public-main...jackgogo360:chitu:fix/responses-reasoning-tool-order?expand=1) | [#174](https://github.com/thu-pacman/chitu/pull/174) | `Open` | `fb143e4` |
 | PR-40 | [SafeAILab/EAGLE](https://github.com/SafeAILab/EAGLE) | [#306](https://github.com/SafeAILab/EAGLE/issues/306) | [jackgogo360/EAGLE (`fix/qwen3-kv-loss-kwargs`)](https://github.com/jackgogo360/EAGLE/tree/fix/qwen3-kv-loss-kwargs) | [Compare](https://github.com/SafeAILab/EAGLE/compare/main...jackgogo360:EAGLE:fix/qwen3-kv-loss-kwargs?expand=1) | [#347](https://github.com/SafeAILab/EAGLE/pull/347) | `Open` | `f231d5c` |
-| PR-41 | [kubeai-project/kubeai](https://github.com/kubeai-project/kubeai) | [#814](https://github.com/kubeai-project/kubeai/issues/814) | [jackgogo360/kubeai (`fix/openai-realtime-websocket`)](https://github.com/jackgogo360/kubeai/tree/fix/openai-realtime-websocket) | [Compare](https://github.com/kubeai-project/kubeai/compare/main...jackgogo360:kubeai:fix/openai-realtime-websocket?expand=1) | [#817](https://github.com/kubeai-project/kubeai/pull/817) | `Open` | `dc2ca9e` |
+| PR-41 | [kubeai-project/kubeai](https://github.com/kubeai-project/kubeai) | [#814](https://github.com/kubeai-project/kubeai/issues/814) | [jackgogo360/kubeai (`fix/openai-realtime-websocket`)](https://github.com/jackgogo360/kubeai/tree/fix/openai-realtime-websocket) | [Compare](https://github.com/kubeai-project/kubeai/compare/main...jackgogo360:kubeai:fix/openai-realtime-websocket?expand=1) | [#817](https://github.com/kubeai-project/kubeai/pull/817) | `Open` | `00ab471` |
 | PR-42 | [mlc-ai/xgrammar](https://github.com/mlc-ai/xgrammar) | [#1187](https://github.com/mlc-ai/xgrammar/issues/1187) | [jackgogo360/xgrammar (`fix/float-range-scientific-notation`)](https://github.com/jackgogo360/xgrammar/tree/fix/float-range-scientific-notation) | [Compare](https://github.com/mlc-ai/xgrammar/compare/main...jackgogo360:xgrammar:fix/float-range-scientific-notation?expand=1) | [#1213](https://github.com/mlc-ai/xgrammar/pull/1213) | `Open` | `90e7911` |
 | PR-43 | [mlc-ai/xgrammar](https://github.com/mlc-ai/xgrammar) | [#1205](https://github.com/mlc-ai/xgrammar/issues/1205) | [jackgogo360/xgrammar (`fix/schema-constraints-beside-enum-const-ref`)](https://github.com/jackgogo360/xgrammar/tree/fix/schema-constraints-beside-enum-const-ref) | [Compare](https://github.com/mlc-ai/xgrammar/compare/main...jackgogo360:xgrammar:fix/schema-constraints-beside-enum-const-ref?expand=1) | [#1214](https://github.com/mlc-ai/xgrammar/pull/1214) | `Open` | `12ba159` |
 
@@ -590,7 +590,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - **Fork 仓库**：https://github.com/jackgogo360/ray
 - **分支链接**：https://github.com/jackgogo360/ray/tree/fix/serve-sync-threadpool-reuse
 - **上游 PR 链接**：https://github.com/ray-project/ray/pull/69293
-- **Commit SHA**：`c6fbfd1a92fe5590952c6273d0c393e003d535f6`
+- **Commit SHA**：`3c5dde620958f9cd11d2e5b43a5a93bec94121a3`
 
 #### 问题背景与改动
 - 将 `UserCallableWrapper` 同步方法从 `anyio.to_thread.run_sync` 切换为按副本有界复用的 `concurrent.futures.ThreadPoolExecutor`，保留上下文并在析构时关闭，避免每次请求销毁线程。
@@ -602,6 +602,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/ray-project/ray/pull/69293
+- [x] 已补签 DCO 并把 `_call_user_generator` 一并迁入可复用线程池（70 passed）
 - [ ] 关注 CI 与 Reviewer 反馈
 
 ---
@@ -612,7 +613,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - **Fork 仓库**：https://github.com/jackgogo360/ray
 - **分支链接**：https://github.com/jackgogo360/ray/tree/fix/prefix-router-no-prompt-fallback
 - **上游 PR 链接**：https://github.com/ray-project/ray/pull/69294
-- **Commit SHA**：`5fb9aabd943f70fa12bbc4d6063c8b47feee72f2`
+- **Commit SHA**：`c2dcbeaccc4af137bc2e8718b153de49ba453635`
 
 #### 问题背景与改动
 - 在 `PrefixCacheAffinityRouter._prefix_match_best_replicas` 和 `on_request_routed` 捕获缺少 `prompt`/`messages` 引发的 `ValueError`，回退至 power-of-two 路由。
@@ -623,6 +624,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/ray-project/ray/pull/69294
+- [x] 已补签 DCO 并收紧回退测试断言为 `assert chosen == r1`（29 passed）
 - [ ] 关注 CI 与 Reviewer 反馈
 
 ---
@@ -804,7 +806,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - **Fork 仓库**：https://github.com/jackgogo360/gpt-load
 - **分支链接**：https://github.com/jackgogo360/gpt-load/tree/perf/images-json-response-cpu
 - **上游 PR 链接**：https://github.com/tbphp/gpt-load/pull/1073
-- **Commit SHA**：`d38c3e2498602d01a9772f8afa4de9b8ea9dcb53`
+- **Commit SHA**：`f15cb99221f2c1f68aa68e77f5afac7944695fcb`
 
 #### 问题背景与改动
 - 在 `internal/dialect/json_scan.go` 新增零分配 RFC 8259 JSON 扫描器与 8 字节 SWAR `scanString` 快速跳过 `b64_json` 字符串；更新 model 重写、usage 解析与 `response_representation.go` 跳过 `protocol.OpenAIImages` 冗余 `bytes.Clone`。
@@ -817,6 +819,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/tbphp/gpt-load/pull/1073
+- [x] 已为递归扫描补充 `maxJSONNestingDepth=10000` 嵌套上限保护并验证通过
 - [ ] 关注 CI 与 Reviewer 反馈
 
 ---
@@ -827,7 +830,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - **Fork 仓库**：https://github.com/jackgogo360/gpt-load
 - **分支链接**：https://github.com/jackgogo360/gpt-load/tree/feat/configurable-affinity-prefix-bytes
 - **上游 PR 链接**：https://github.com/tbphp/gpt-load/pull/1074
-- **Commit SHA**：`283857d047b9c3f36f89ed82454a580fc32f22ee`
+- **Commit SHA**：`77fd9647c62756e3c373fb5ead5087acb4376bfc`
 
 #### 问题背景与改动
 - 新增运行时配置 `affinity_prompt_prefix_bytes`（默认 `4096`，范围 `1..1048576`），贯通 dialect、runtime settings、control API、HTTP/WebSocket affinity 链路与 classic/modern 双前端及三语 i18n。
@@ -839,6 +842,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/tbphp/gpt-load/pull/1074
+- [x] 已将 HTTP/WebSocket `refreshPromptAffinityPrefix` 移至自动模型改写后并新增回归测试
 - [ ] 关注 CI 与 Reviewer 反馈
 
 ---
@@ -918,7 +922,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - **Fork 仓库**：https://github.com/jackgogo360/axonhub
 - **分支链接**：https://github.com/jackgogo360/axonhub/tree/fix/responses-ws-interrupt
 - **上游 PR 链接**：https://github.com/looplj/axonhub/pull/3266
-- **Commit SHA**：`808f96fde4f3b42b949589fac66554d80d70d970`
+- **Commit SHA**：`5b00dae8125c519690dfcfad12b7c970b051f15d`
 
 #### 问题背景与改动
 - 在 `internal/server/api/responses_websocket.go` 中支持 `response.interrupt` 事件解析、lane 串行前抢占分发、取消活跃流转并快照已完成 `response.output_item.done`，返回 `response.incomplete`（`incomplete_details: {"reason": "interrupted"}`）且保持 WebSocket 连接可继续复用。
@@ -931,6 +935,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/looplj/axonhub/pull/3266
+- [x] 已要求指定 `response_id` 时精确匹配并将 turn 快照纳入 64 MiB `retainedBudget`
 - [ ] 关注 CI 与 Reviewer 反馈
 
 ---
@@ -941,7 +946,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - **Fork 仓库**：https://github.com/jackgogo360/axonhub
 - **分支链接**：https://github.com/jackgogo360/axonhub/tree/fix/round-robin-cursor
 - **上游 PR 链接**：https://github.com/looplj/axonhub/pull/3267
-- **Commit SHA**：`4490c67004f41c2a0b55729b46bd06d8336e6f63`
+- **Commit SHA**：`69245046c2a98893ca957da28d45f6d70c9a5dab`
 
 #### 问题背景与改动
 - 在 `internal/server/orchestrator/load_balancer.go` 实现按 `(model, priority)` 隔离的 `roundRobinCursorStore`、`WithStrictRoundRobinCursor()`、`TrackModelSelection` 与 `sortStrictRoundRobin`，按 `Channel.ID` 递增原子游标轮转，忽略历史计数/权重/延迟/软限流分数，仅保留健康度与硬不可用作为降级层级。
@@ -955,6 +960,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/looplj/axonhub/pull/3267
+- [x] 已实现跨编排器共享游标、`SelectAll` 原子轮转与全不健康降级层轮转并验证通过
 - [ ] 关注 CI 与 Reviewer 反馈
 
 ---
@@ -1006,7 +1012,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - **Fork 仓库**：https://github.com/jackgogo360/kubeai
 - **分支链接**：https://github.com/jackgogo360/kubeai/tree/fix/openai-realtime-websocket
 - **上游 PR 链接**：https://github.com/kubeai-project/kubeai/pull/817
-- **Commit SHA**：`dc2ca9e54e5421503c65bc0fd2c55fe80daa350c`
+- **Commit SHA**：`00ab471a2b1bc6399792a4956489f6df024acd99`
 
 #### 问题背景与改动
 - 在 `internal/openaiserver/handler.go` 注册 `/openai/v1/realtime`，在 `internal/apiutils/request.go` 新增 `RealtimePath` 与 `ParseRequestWithQuery` 解析 query 参数 `model`（支持 `model_adapter` 拆分）。
@@ -1019,6 +1025,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/kubeai-project/kubeai/pull/817
+- [x] 已将隧道测试单次 `Read` 改为 `io.ReadFull` 消除短读波动并验证通过
 - [ ] 关注 CI 与 Reviewer 反馈
 
 ---
