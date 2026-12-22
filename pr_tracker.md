@@ -6,12 +6,12 @@
 
 | ID | 上游仓库 | 关联 Issue | Fork 分支 | 一键发起 PR / Compare 链接 | 上游 PR 链接 | 当前状态 | Commit |
 |---|---|---|---|---|---|---|---|
-| PR-01 | [xorbitsai/inference](https://github.com/xorbitsai/inference) | [#6545](https://github.com/xorbitsai/inference/issues/6545) | [jackgogo360/inference (`fix/rerank-top-n-validation`)](https://github.com/jackgogo360/inference/tree/fix/rerank-top-n-validation) | [Compare](https://github.com/xorbitsai/inference/compare/main...jackgogo360:inference:fix/rerank-top-n-validation?expand=1) | [#6563](https://github.com/xorbitsai/inference/pull/6563) | `Open` | `dd4c47f` |
+| PR-01 | [xorbitsai/inference](https://github.com/xorbitsai/inference) | [#6545](https://github.com/xorbitsai/inference/issues/6545) | [jackgogo360/inference (`fix/rerank-top-n-validation`)](https://github.com/jackgogo360/inference/tree/fix/rerank-top-n-validation) | [Compare](https://github.com/xorbitsai/inference/compare/main...jackgogo360:inference:fix/rerank-top-n-validation?expand=1) | [#6563](https://github.com/xorbitsai/inference/pull/6563) | `Merged` | `dd4c47f` |
 | PR-02 | [InternLM/lmdeploy](https://github.com/InternLM/lmdeploy) | [#5349](https://github.com/InternLM/lmdeploy/issues/5349) | [jackgogo360/lmdeploy (`fix/anthropic-tool-choice-none`)](https://github.com/jackgogo360/lmdeploy/tree/fix/anthropic-tool-choice-none) | [Compare](https://github.com/InternLM/lmdeploy/compare/main...jackgogo360:lmdeploy:fix/anthropic-tool-choice-none?expand=1) | [#5375](https://github.com/InternLM/lmdeploy/pull/5375) | `Open` | `623b484` |
 | PR-03 | [EleutherAI/lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness) | [#4894](https://github.com/EleutherAI/lm-evaluation-harness/issues/4894) | [jackgogo360/lm-evaluation-harness (`fix/afrimgsm-group-metric`)](https://github.com/jackgogo360/lm-evaluation-harness/tree/fix/afrimgsm-group-metric) | [Compare](https://github.com/EleutherAI/lm-evaluation-harness/compare/main...jackgogo360:lm-evaluation-harness:fix/afrimgsm-group-metric?expand=1) | [#4895](https://github.com/EleutherAI/lm-evaluation-harness/pull/4895) | `Open` | `3f52a39` |
 | PR-04 | [MoonshotAI/kimi-code](https://github.com/MoonshotAI/kimi-code) | [#6570](https://github.com/MoonshotAI/kimi-code/issues/6570) | [jackgogo360/kimi-code (`fix/custom-registry-provider-display-name`)](https://github.com/jackgogo360/kimi-code/tree/fix/custom-registry-provider-display-name) | [Compare](https://github.com/MoonshotAI/kimi-code/compare/main...jackgogo360:kimi-code:fix/custom-registry-provider-display-name?expand=1) | [#6585](https://github.com/MoonshotAI/kimi-code/pull/6585) | `Open` | `e416ebf` |
 | PR-05 | [MoonshotAI/MoonEP](https://github.com/MoonshotAI/MoonEP) | [#19](https://github.com/MoonshotAI/MoonEP/issues/19) | [jackgogo360/MoonEP (`fix/readme-weight-contract-and-routing-seed`)](https://github.com/jackgogo360/MoonEP/tree/fix/readme-weight-contract-and-routing-seed) | [Compare](https://github.com/MoonshotAI/MoonEP/compare/master...jackgogo360:MoonEP:fix/readme-weight-contract-and-routing-seed?expand=1) | [#45](https://github.com/MoonshotAI/MoonEP/pull/45) | `Open` | `d3f1fa6` |
-| PR-06 | [modelscope/evalscope](https://github.com/modelscope/evalscope) | [#2514](https://github.com/modelscope/evalscope/issues/2514) | [jackgogo360/evalscope (`fix/perf-python311-warning-and-docs`)](https://github.com/jackgogo360/evalscope/tree/fix/perf-python311-warning-and-docs) | [Compare](https://github.com/modelscope/evalscope/compare/main...jackgogo360:evalscope:fix/perf-python311-warning-and-docs?expand=1) | [#2525](https://github.com/modelscope/evalscope/pull/2525) | `Open` | `a4de7c7` |
+| PR-06 | [modelscope/evalscope](https://github.com/modelscope/evalscope) | [#2514](https://github.com/modelscope/evalscope/issues/2514) | [jackgogo360/evalscope (`fix/perf-python311-warning-and-docs`)](https://github.com/jackgogo360/evalscope/tree/fix/perf-python311-warning-and-docs) | [Compare](https://github.com/modelscope/evalscope/compare/main...jackgogo360:evalscope:fix/perf-python311-warning-and-docs?expand=1) | [#2525](https://github.com/modelscope/evalscope/pull/2525) | `Closed` | `a4de7c7` |
 | PR-07 | [Tencent-Hunyuan/UniRL](https://github.com/Tencent-Hunyuan/UniRL) | [#709](https://github.com/Tencent-Hunyuan/UniRL/issues/709) | [jackgogo360/UniRL (`fix/reward-service-security-hardening`)](https://github.com/jackgogo360/UniRL/tree/fix/reward-service-security-hardening) | [Compare](https://github.com/Tencent-Hunyuan/UniRL/compare/main...jackgogo360:UniRL:fix/reward-service-security-hardening?expand=1) | [#723](https://github.com/Tencent-Hunyuan/UniRL/pull/723) | `Open` | `a87508e` |
 | PR-08 | [OpenBMB/PilotDeck](https://github.com/OpenBMB/PilotDeck) | [#791](https://github.com/OpenBMB/PilotDeck/issues/791) | [jackgogo360/PilotDeck (`fix/clone-progress-url-and-path-validation`)](https://github.com/jackgogo360/PilotDeck/tree/fix/clone-progress-url-and-path-validation) | [Compare](https://github.com/OpenBMB/PilotDeck/compare/main...jackgogo360:PilotDeck:fix/clone-progress-url-and-path-validation?expand=1) | [#792](https://github.com/OpenBMB/PilotDeck/pull/792) | `Open` | `b3b3035` |
 | PR-09 | [Tencent/LoopForge](https://github.com/Tencent/LoopForge) | [#2185](https://github.com/Tencent/LoopForge/issues/2185) | [jackgogo360/LoopForge (`fix/notification-redaction-credentials`)](https://github.com/jackgogo360/LoopForge/tree/fix/notification-redaction-credentials) | [Compare](https://github.com/Tencent/LoopForge/compare/main...jackgogo360:LoopForge:fix/notification-redaction-credentials?expand=1) | [#2195](https://github.com/Tencent/LoopForge/pull/2195) | `Open` | `60b05d9` |
@@ -29,9 +29,9 @@
 | PR-21 | [Tencent/WeKnora](https://github.com/Tencent/WeKnora) | [#7098](https://github.com/Tencent/WeKnora/issues/7098) | [jackgogo360/WeKnora (`fix/delegated-session-owner-auth-source`)](https://github.com/jackgogo360/WeKnora/tree/fix/delegated-session-owner-auth-source) | [Compare](https://github.com/Tencent/WeKnora/compare/main...jackgogo360:WeKnora:fix/delegated-session-owner-auth-source?expand=1) | [#7102](https://github.com/Tencent/WeKnora/pull/7102) | `Open` | `a5faaef` |
 | PR-22 | [ray-project/ray](https://github.com/ray-project/ray) | [#68998](https://github.com/ray-project/ray/issues/68998) | [jackgogo360/ray (`fix/serve-sync-threadpool-reuse`)](https://github.com/jackgogo360/ray/tree/fix/serve-sync-threadpool-reuse) | [Compare](https://github.com/ray-project/ray/compare/master...jackgogo360:ray:fix/serve-sync-threadpool-reuse?expand=1) | [#69293](https://github.com/ray-project/ray/pull/69293) | `Open` | `c6fbfd1` |
 | PR-23 | [ray-project/ray](https://github.com/ray-project/ray) | [#68424](https://github.com/ray-project/ray/issues/68424) | [jackgogo360/ray (`fix/prefix-router-no-prompt-fallback`)](https://github.com/jackgogo360/ray/tree/fix/prefix-router-no-prompt-fallback) | [Compare](https://github.com/ray-project/ray/compare/master...jackgogo360:ray:fix/prefix-router-no-prompt-fallback?expand=1) | [#69294](https://github.com/ray-project/ray/pull/69294) | `Open` | `5fb9aab` |
-| PR-24 | [jundot/omlx](https://github.com/jundot/omlx) | [#6760](https://github.com/jundot/omlx/issues/6760) | [jackgogo360/omlx (`fix/nat-pairing-reachable-addrs`)](https://github.com/jackgogo360/omlx/tree/fix/nat-pairing-reachable-addrs) | [Compare](https://github.com/jundot/omlx/compare/main...jackgogo360:omlx:fix/nat-pairing-reachable-addrs?expand=1) | [#6838](https://github.com/jundot/omlx/pull/6838) | `Open` | `1553247` |
-| PR-25 | [jundot/omlx](https://github.com/jundot/omlx) | [#6747](https://github.com/jundot/omlx/issues/6747) | [jackgogo360/omlx (`fix/model-repo-id`)](https://github.com/jackgogo360/omlx/tree/fix/model-repo-id) | [Compare](https://github.com/jundot/omlx/compare/main...jackgogo360:omlx:fix/model-repo-id?expand=1) | [#6839](https://github.com/jundot/omlx/pull/6839) | `Open` | `fea9fbd` |
-| PR-26 | [jundot/omlx](https://github.com/jundot/omlx) | [#6705](https://github.com/jundot/omlx/issues/6705) | [jackgogo360/omlx (`fix/discover-preserve-unloading-entry`)](https://github.com/jackgogo360/omlx/tree/fix/discover-preserve-unloading-entry) | [Compare](https://github.com/jundot/omlx/compare/main...jackgogo360:omlx:fix/discover-preserve-unloading-entry?expand=1) | [#6840](https://github.com/jundot/omlx/pull/6840) | `Open` | `a454e34` |
+| PR-24 | [jundot/omlx](https://github.com/jundot/omlx) | [#6760](https://github.com/jundot/omlx/issues/6760) | [jackgogo360/omlx (`fix/nat-pairing-reachable-addrs`)](https://github.com/jackgogo360/omlx/tree/fix/nat-pairing-reachable-addrs) | [Compare](https://github.com/jundot/omlx/compare/main...jackgogo360:omlx:fix/nat-pairing-reachable-addrs?expand=1) | [#6838](https://github.com/jundot/omlx/pull/6838) | `Closed (Template)` | `1553247` |
+| PR-25 | [jundot/omlx](https://github.com/jundot/omlx) | [#6747](https://github.com/jundot/omlx/issues/6747) | [jackgogo360/omlx (`fix/model-repo-id`)](https://github.com/jackgogo360/omlx/tree/fix/model-repo-id) | [Compare](https://github.com/jundot/omlx/compare/main...jackgogo360:omlx:fix/model-repo-id?expand=1) | [#6839](https://github.com/jundot/omlx/pull/6839) | `Closed (Template)` | `fea9fbd` |
+| PR-26 | [jundot/omlx](https://github.com/jundot/omlx) | [#6705](https://github.com/jundot/omlx/issues/6705) | [jackgogo360/omlx (`fix/discover-preserve-unloading-entry`)](https://github.com/jackgogo360/omlx/tree/fix/discover-preserve-unloading-entry) | [Compare](https://github.com/jundot/omlx/compare/main...jackgogo360:omlx:fix/discover-preserve-unloading-entry?expand=1) | [#6840](https://github.com/jundot/omlx/pull/6840) | `Closed (Template)` | `a454e34` |
 | PR-27 | [antirez/ds4](https://github.com/antirez/ds4) | [#1467](https://github.com/antirez/ds4/issues/1467) | [jackgogo360/ds4 (`fix/security-hardening`)](https://github.com/jackgogo360/ds4/tree/fix/security-hardening) | [Compare](https://github.com/antirez/ds4/compare/main...jackgogo360:ds4:fix/security-hardening?expand=1) | [#1483](https://github.com/antirez/ds4/pull/1483) | `Open` | `2c81ac6` |
 | PR-28 | [exo-explore/exo](https://github.com/exo-explore/exo) | [#2310](https://github.com/exo-explore/exo/issues/2310) | [jackgogo360/exo (`fix/mlx-ring-asymmetric-connection-ip`)](https://github.com/jackgogo360/exo/tree/fix/mlx-ring-asymmetric-connection-ip) | [Compare](https://github.com/exo-explore/exo/compare/main...jackgogo360:exo:fix/mlx-ring-asymmetric-connection-ip?expand=1) | [#2650](https://github.com/exo-explore/exo/pull/2650) | `Open` | `ed5dae2` |
 | PR-29 | [exo-explore/exo](https://github.com/exo-explore/exo) | [#2624](https://github.com/exo-explore/exo/issues/2624) | [jackgogo360/exo (`fix/pipeline-layer-allocation-capacity`)](https://github.com/jackgogo360/exo/tree/fix/pipeline-layer-allocation-capacity) | [Compare](https://github.com/exo-explore/exo/compare/main...jackgogo360:exo:fix/pipeline-layer-allocation-capacity?expand=1) | [#2651](https://github.com/exo-explore/exo/pull/2651) | `Open` | `c6b0afb` |
@@ -41,7 +41,7 @@
 | PR-33 | [tbphp/gpt-load](https://github.com/tbphp/gpt-load) | [#1060](https://github.com/tbphp/gpt-load/issues/1060) | [jackgogo360/gpt-load (`feat/configurable-affinity-prefix-bytes`)](https://github.com/jackgogo360/gpt-load/tree/feat/configurable-affinity-prefix-bytes) | [Compare](https://github.com/tbphp/gpt-load/compare/main...jackgogo360:gpt-load:feat/configurable-affinity-prefix-bytes?expand=1) | [#1074](https://github.com/tbphp/gpt-load/pull/1074) | `Open` | `283857d` |
 | PR-34 | [tbphp/gpt-load](https://github.com/tbphp/gpt-load) | [#1058](https://github.com/tbphp/gpt-load/issues/1058) | [jackgogo360/gpt-load (`fix/vertex-gemini-helium-reasoning`)](https://github.com/jackgogo360/gpt-load/tree/fix/vertex-gemini-helium-reasoning) | [Compare](https://github.com/tbphp/gpt-load/compare/main...jackgogo360:gpt-load:fix/vertex-gemini-helium-reasoning?expand=1) | [#1075](https://github.com/tbphp/gpt-load/pull/1075) | `Open` | `ec187df` |
 | PR-35 | [katanemo/plano](https://github.com/katanemo/plano) | [#991](https://github.com/katanemo/plano/issues/991) | [jackgogo360/plano (`fix/switch-cost-cross-model-tokens`)](https://github.com/jackgogo360/plano/tree/fix/switch-cost-cross-model-tokens) | [Compare](https://github.com/katanemo/plano/compare/main...jackgogo360:plano:fix/switch-cost-cross-model-tokens?expand=1) | [#1077](https://github.com/katanemo/plano/pull/1077) | `Open` | `d40db4c` |
-| PR-36 | [Project-HAMi/HAMi](https://github.com/Project-HAMi/HAMi) | [#3872](https://github.com/Project-HAMi/HAMi/issues/3872) | [jackgogo360/HAMi (`fix/superpod-skip-released-reservation`)](https://github.com/jackgogo360/HAMi/tree/fix/superpod-skip-released-reservation) | [Compare](https://github.com/Project-HAMi/HAMi/compare/master...jackgogo360:HAMi:fix/superpod-skip-released-reservation?expand=1) | [#3874](https://github.com/Project-HAMi/HAMi/pull/3874) | `Open` | `207d53d` |
+| PR-36 | [Project-HAMi/HAMi](https://github.com/Project-HAMi/HAMi) | [#3872](https://github.com/Project-HAMi/HAMi/issues/3872) | [jackgogo360/HAMi (`fix/superpod-skip-released-reservation`)](https://github.com/jackgogo360/HAMi/tree/fix/superpod-skip-released-reservation) | [Compare](https://github.com/Project-HAMi/HAMi/compare/master...jackgogo360:HAMi:fix/superpod-skip-released-reservation?expand=1) | [#3874](https://github.com/Project-HAMi/HAMi/pull/3874) | `Closed` | `207d53d` |
 | PR-37 | [looplj/axonhub](https://github.com/looplj/axonhub) | [#3244](https://github.com/looplj/axonhub/issues/3244) | [jackgogo360/axonhub (`fix/responses-ws-interrupt`)](https://github.com/jackgogo360/axonhub/tree/fix/responses-ws-interrupt) | [Compare](https://github.com/looplj/axonhub/compare/unstable...jackgogo360:axonhub:fix/responses-ws-interrupt?expand=1) | [#3266](https://github.com/looplj/axonhub/pull/3266) | `Open` | `808f96f` |
 | PR-38 | [looplj/axonhub](https://github.com/looplj/axonhub) | [#3241](https://github.com/looplj/axonhub/issues/3241) | [jackgogo360/axonhub (`fix/round-robin-cursor`)](https://github.com/jackgogo360/axonhub/tree/fix/round-robin-cursor) | [Compare](https://github.com/looplj/axonhub/compare/unstable...jackgogo360:axonhub:fix/round-robin-cursor?expand=1) | [#3267](https://github.com/looplj/axonhub/pull/3267) | `Open` | `4490c67` |
 | PR-39 | [thu-pacman/chitu](https://github.com/thu-pacman/chitu) | [#168](https://github.com/thu-pacman/chitu/issues/168) | [jackgogo360/chitu (`fix/responses-reasoning-tool-order`)](https://github.com/jackgogo360/chitu/tree/fix/responses-reasoning-tool-order) | [Compare](https://github.com/thu-pacman/chitu/compare/public-main...jackgogo360:chitu:fix/responses-reasoning-tool-order?expand=1) | [#174](https://github.com/thu-pacman/chitu/pull/174) | `Open` | `fb143e4` |
@@ -101,7 +101,7 @@ Fixes #6545.
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/xorbitsai/inference/pull/6563
 - [x] 已按 Maintainer `qinxuye` Review 意见改为 `Optional[StrictInt]` + `@validator` 并推送回复：https://github.com/xorbitsai/inference/pull/6563#discussion_r4996199510
-- [ ] 关注 GitHub Actions CI（`pre-commit` 与 Linux 非 GPU 测试）及 Maintainer 二次审核
+- [x] 已获 Maintainer `qinxuye` Approve 并正式合入（`2026-12-22T07:29:30Z`）
 
 ---
 
@@ -249,7 +249,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/modelscope/evalscope/pull/2525
-- [ ] 关注 CI 与 Reviewer 反馈
+- [x] 2026-12-21 被维护者 `Yunnglin` 关闭（关联 Issue `#2514` 已收口关闭）
 
 ---
 
@@ -628,7 +628,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 ---
 
 ### PR-24：`jundot/omlx` — `fix(cluster): preserve and verify NAT helper addresses during pairing`
-- **当前状态**：`Open`
+- **当前状态**：`Closed (Template)`（缺少 PR 模板顶部 `TL;DR` 与人工撰写勾选框被自动关闭；补全描述后可自动重开）
 - **关联 Issue**：[#6760 - Prefill Accelerator pairing behind NAT stores the source IP instead of a reachable address](https://github.com/jundot/omlx/issues/6760)
 - **Fork 仓库**：https://github.com/jackgogo360/omlx
 - **分支链接**：https://github.com/jackgogo360/omlx/tree/fix/nat-pairing-reachable-addrs
@@ -649,7 +649,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 ---
 
 ### PR-25：`jundot/omlx` — `feat(models): expose canonical repo_id, resolve endpoint, and models list CLI`
-- **当前状态**：`Open`
+- **当前状态**：`Closed (Template)`（缺少 PR 模板顶部 `TL;DR` 与人工撰写勾选框被自动关闭；补全描述后可自动重开）
 - **关联 Issue**：[#6747 - `Serving ID is not a stable identifier for a model — org prefix is dropped inconsistently, casing varies, and repo ID is not exposed as a field`](https://github.com/jundot/omlx/issues/6747)
 - **Fork 仓库**：https://github.com/jackgogo360/omlx
 - **分支链接**：https://github.com/jackgogo360/omlx/tree/fix/model-repo-id
@@ -671,7 +671,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 ---
 
 ### PR-26：`jundot/omlx` — `fix(pool): preserve unloading model entries across discover_models`
-- **当前状态**：`Open`
+- **当前状态**：`Closed (Template)`（缺少 PR 模板顶部 `TL;DR` 与人工撰写勾选框被自动关闭；补全描述后可自动重开）
 - **关联 Issue**：[#6705 - Race condition: model discovery replaces entries during unload settle barrier](https://github.com/jundot/omlx/issues/6705)
 - **Fork 仓库**：https://github.com/jackgogo360/omlx
 - **分支链接**：https://github.com/jackgogo360/omlx/tree/fix/discover-preserve-unloading-entry
@@ -889,7 +889,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 ---
 
 ### PR-36：`Project-HAMi/HAMi` — `fix(scheduler): skip released reservation annotations in superpod`
-- **当前状态**：`Open`
+- **当前状态**：`Closed`（2026-12-22 被维护者 `moezdil` 关闭，理由：未按 `CONTRIBUTING.md` 规范填写辅助工具声明）
 - **关联 Issue**：[#3872 - Superpod filter counts a released allocation until the cleanup patch reaches the informer](https://github.com/Project-HAMi/HAMi/issues/3872)
 - **Fork 仓库**：https://github.com/jackgogo360/HAMi
 - **分支链接**：https://github.com/jackgogo360/HAMi/tree/fix/superpod-skip-released-reservation

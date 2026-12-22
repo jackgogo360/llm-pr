@@ -14,7 +14,7 @@
       "compare_url": "https://github.com/xorbitsai/inference/compare/main...jackgogo360:inference:fix/rerank-top-n-validation?expand=1",
       "pr_number": 6563,
       "pr_url": "https://github.com/xorbitsai/inference/pull/6563",
-      "status": "open",
+      "status": "merged",
       "commit_sha": "dd4c47f3d0fe4643ab816c451b145be9a52d4a37",
       "pr_title": "fix(rerank): reject negative top_n in RerankRequest schema",
       "modified_files": [
@@ -24,7 +24,8 @@
       "verification": [
         "pytest xinference/api/tests/test_non_llm_request_validation.py -k top_n (11 passed)",
         "python -m py_compile (passed)"
-      ]
+      ],
+      "notes": "2026-12-22T07:29:30Z 获维护者 qinxuye Approve 并正式合入。"
     },
     {
       "id": "PR-02",
@@ -79,7 +80,8 @@
       "verification": [
         "pytest tests/test_group.py -q (57 passed)",
         "ruff check tests/test_group.py passed"
-      ]
+      ],
+      "notes": "CLA 检查已通过（license/cla: success），等待 CI 与评审。"
     },
     {
       "id": "PR-04",
@@ -151,7 +153,7 @@
       "compare_url": "https://github.com/modelscope/evalscope/compare/main...jackgogo360:evalscope:fix/perf-python311-warning-and-docs?expand=1",
       "pr_number": 2525,
       "pr_url": "https://github.com/modelscope/evalscope/pull/2525",
-      "status": "open",
+      "status": "closed",
       "commit_sha": "a4de7c7e14f39b512306f603cbba6d3418eba619",
       "pr_title": "fix(perf): warn on Python < 3.12 with high concurrency and recommend 3.12+ in docs",
       "modified_files": [
@@ -165,7 +167,8 @@
       "verification": [
         "pytest tests/perf/test_python_version_warning.py ... -q (58 passed)",
         "ruff check passed"
-      ]
+      ],
+      "notes": "2026-12-21 被维护者 Yunnglin 关闭（关联 Issue #2514 已收口关闭）。"
     },
     {
       "id": "PR-07",
@@ -400,7 +403,8 @@
       "verification": [
         "go test -v ./pkg/envkey/... (passed)",
         "go vet ./pkg/envkey/... & gofmt (clean)"
-      ]
+      ],
+      "notes": "CLA 检查已通过（license/cla: success），等待维护者评审。"
     },
     {
       "id": "PR-16",
@@ -425,7 +429,8 @@
       "verification": [
         "go test -v ./infra/document/parser/impl/builtin/... (passed)",
         "go vet ./infra/document/parser/impl/builtin/... & gofmt (clean)"
-      ]
+      ],
+      "notes": "CLA 检查已通过（license/cla: success），等待维护者评审。"
     },
     {
       "id": "PR-17",
@@ -450,7 +455,8 @@
       "verification": [
         "vitest unit tests (3 passed)",
         "oxfmt (clean)"
-      ]
+      ],
+      "notes": "CLA 检查与自动化评审门禁均已通过，等待维护者评审。"
     },
     {
       "id": "PR-18",
@@ -507,7 +513,7 @@
         "stores/libsql filter.test.ts (57 passed)",
         "oxlint (0 warnings / 0 errors)"
       ],
-      "notes": "上游仓库对外部贡献者禁用了 Pull Request（CONTRIBUTING.md 明确说明 disabled pull requests for outside contributors，POST /pulls 返回 HTTP 404）；修复已推送至 Fork 分支。",
+      "notes": "上游仓库对外部贡献者禁用 Pull Request；关联 Issue #33839 已于 2026-12-20 由维护者合入修复（0e18b5d）并关闭。",
       "issue_comment_url": "https://github.com/mastra-ai/mastra/issues/33839#issuecomment-7836633401"
     },
     {
@@ -537,7 +543,7 @@
         "ruff check & ruff format --check (clean)",
         "mypy (0 issues)"
       ],
-      "notes": "上游 CONTRIBUTING.md 明确规定 Pull requests are limited to repository collaborators（非协作者发起 POST /pulls 返回 HTTP 404）；修复已推送至 Fork 分支。",
+      "notes": "上游仅限协作者创建 PR；社区报告者已基于候选提交 04c31c5 完成对比验证并获维护者认可，Issue #6803 已于 2026-12-20 关闭。",
       "issue_comment_url": "https://github.com/openai/openai-agents-python/issues/6803#issuecomment-7836633654"
     },
     {
@@ -588,7 +594,8 @@
       "verification": [
         "pytest python/ray/serve/tests/unit/test_user_callable_wrapper.py (60 passed)",
         "pytest python/ray/serve/tests/unit/test_local_testing_mode.py (9 passed)"
-      ]
+      ],
+      "notes": "DCO 检查失败（需补充 Signed-off-by 签名）；另有自动化评审提出 1 条 High 级线程池一致性建议。"
     },
     {
       "id": "PR-23",
@@ -612,7 +619,8 @@
       ],
       "verification": [
         "pytest python/ray/llm/tests/serve/cpu/deployments/test_prefix_aware_request_router.py (29 passed)"
-      ]
+      ],
+      "notes": "DCO 检查失败（需补充 Signed-off-by 签名）；另有自动化评审提出 1 条 Medium 级测试断言精度建议。"
     },
     {
       "id": "PR-24",
@@ -627,7 +635,7 @@
       "compare_url": "https://github.com/jundot/omlx/compare/main...jackgogo360:omlx:fix/nat-pairing-reachable-addrs?expand=1",
       "pr_number": 6838,
       "pr_url": "https://github.com/jundot/omlx/pull/6838",
-      "status": "open",
+      "status": "closed_template_check",
       "commit_sha": "1553247b3c0ef160a74c450b4d0b141bdaf056b0",
       "pr_title": "fix(cluster): preserve and verify NAT helper addresses during pairing",
       "modified_files": [
@@ -639,7 +647,8 @@
       ],
       "verification": [
         "pytest tests/test_cluster_device_registry.py tests/test_cluster_pairing.py tests/test_cluster_discovery_routes.py (107 passed)"
-      ]
+      ],
+      "notes": "2026-12-22 被仓库模板校验 Action 自动关闭：缺少顶部 TL;DR 与模板勾选框（按模板补全描述后可自动重开，期间勿 force-push）。"
     },
     {
       "id": "PR-25",
@@ -654,7 +663,7 @@
       "compare_url": "https://github.com/jundot/omlx/compare/main...jackgogo360:omlx:fix/model-repo-id?expand=1",
       "pr_number": 6839,
       "pr_url": "https://github.com/jundot/omlx/pull/6839",
-      "status": "open",
+      "status": "closed_template_check",
       "commit_sha": "fea9fbdb3040208df4d35ce0f606d7a5aed51078",
       "pr_title": "feat(models): expose canonical repo_id, resolve endpoint, and models list CLI",
       "modified_files": [
@@ -666,7 +675,8 @@
       "verification": [
         "pytest tests/test_model_discovery.py -k 'not TestGgufDiscovery' (246 passed, 12 deselected)",
         "pytest tests/test_active_models_visibility.py (16 passed)"
-      ]
+      ],
+      "notes": "2026-12-22 被仓库模板校验 Action 自动关闭：缺少顶部 TL;DR 与模板勾选框（按模板补全描述后可自动重开，期间勿 force-push）。"
     },
     {
       "id": "PR-26",
@@ -681,7 +691,7 @@
       "compare_url": "https://github.com/jundot/omlx/compare/main...jackgogo360:omlx:fix/discover-preserve-unloading-entry?expand=1",
       "pr_number": 6840,
       "pr_url": "https://github.com/jundot/omlx/pull/6840",
-      "status": "open",
+      "status": "closed_template_check",
       "commit_sha": "a454e343b383b1a4586540382f4a1f0578bfbb96",
       "pr_title": "fix(pool): preserve unloading model entries across discover_models",
       "modified_files": [
@@ -690,7 +700,8 @@
       ],
       "verification": [
         "pytest tests/test_engine_pool.py discovery & unload subset (17 passed)"
-      ]
+      ],
+      "notes": "2026-12-22 被仓库模板校验 Action 自动关闭：缺少顶部 TL;DR 与模板勾选框（按模板补全描述后可自动重开，期间勿 force-push）。"
     },
     {
       "id": "PR-27",
@@ -851,7 +862,8 @@
         "BenchmarkExtractTopLevelJSONStringLargeB64JSON-4: 10237569 ns/op, 111 B/op, 1 allocs/op",
         "BenchmarkImagesResponseRepresentationLargeB64JSON-4: 9620141 ns/op, 2736 B/op, 36 allocs/op",
         "go vet ./... (passed)"
-      ]
+      ],
+      "notes": "自动化评审提出 1 条 Major 建议（递归 JSON 扫描需增加最大嵌套深度限制）。"
     },
     {
       "id": "PR-33",
@@ -894,7 +906,8 @@
       "verification": [
         "go test ./internal/dialect/... ./internal/state/... ./internal/control/... ./internal/gateway/... (passed)",
         "go vet ./... (passed)"
-      ]
+      ],
+      "notes": "自动化评审提出 1 条 Major 建议（自动模型改写后再刷新亲和前缀，含 WebSocket 路径）。"
     },
     {
       "id": "PR-34",
@@ -967,7 +980,7 @@
       "compare_url": "https://github.com/Project-HAMi/HAMi/compare/master...jackgogo360:HAMi:fix/superpod-skip-released-reservation?expand=1",
       "pr_number": 3874,
       "pr_url": "https://github.com/Project-HAMi/HAMi/pull/3874",
-      "status": "open",
+      "status": "closed",
       "commit_sha": "207d53d35688697f36a75aab823118190bab9929",
       "pr_title": "fix(scheduler): skip released reservation annotations in superpod",
       "modified_files": [
@@ -979,7 +992,8 @@
         "go vet ./pkg/scheduler/... (passed)",
         "go test -v -run TestSuperpodSkipsReleasedAllocationAnnotations ./pkg/scheduler (passed, 0.13s)",
         "go test ./pkg/scheduler/... (passed, pkg/scheduler 64.092s)"
-      ]
+      ],
+      "notes": "2026-12-22 被维护者 moezdil 关闭（未按 CONTRIBUTING.md 贡献规范要求披露辅助工具说明）。"
     },
     {
       "id": "PR-37",
@@ -1005,7 +1019,8 @@
         "gofmt -l ./internal/server/api/... (clean)",
         "go test -v -run 'TestResponsesWebSocketInterrupt' ./internal/server/api (passed, 0.068s)",
         "go test -run 'TestResponsesWebSocket|TestStreamDeliveryWebSocket|TestResponsesProtocol' ./internal/server/api (passed, 13.502s)"
-      ]
+      ],
+      "notes": "自动化评审（4/5）提出 1 条 P1（tryInterrupt 未确认 response_id 时误中断默认 lane）与 1 条 P2（output 快照计入 64 MiB 内存预算）建议。"
     },
     {
       "id": "PR-38",
@@ -1035,7 +1050,8 @@
         "go vet ./internal/server/orchestrator/... (passed)",
         "go test -v -run 'TestStrictRoundRobin' ./internal/server/orchestrator (passed, 0.052s)",
         "go test ./internal/server/orchestrator/... (passed, 13.226s)"
-      ]
+      ],
+      "notes": "自动化评审（2/5）提出 3 条 P1（映射模型游标键不一致、并发选择竞态、全不健康渠道未轮转）与 1 条 P2 建议。"
     },
     {
       "id": "PR-39",
@@ -1112,7 +1128,8 @@
         "gofmt -l ./internal (clean)",
         "go vet ./internal/apiutils/... ./internal/modelproxy/... ./internal/openaiserver/... (passed)",
         "go test -v ./internal/apiutils/... ./internal/modelproxy/... ./internal/openaiserver/... (passed)"
-      ]
+      ],
+      "notes": "自动化评审提出 1 条 Minor 建议（WebSocket 隧道测试读载荷应处理 short read）。"
     },
     {
       "id": "PR-42",
