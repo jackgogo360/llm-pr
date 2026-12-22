@@ -634,7 +634,7 @@
       "compare_url": "https://github.com/jundot/omlx/compare/main...jackgogo360:omlx:fix/nat-pairing-reachable-addrs?expand=1",
       "pr_number": 6838,
       "pr_url": "https://github.com/jundot/omlx/pull/6838",
-      "status": "closed_template_check",
+      "status": "open",
       "commit_sha": "1553247b3c0ef160a74c450b4d0b141bdaf056b0",
       "pr_title": "fix(cluster): preserve and verify NAT helper addresses during pairing",
       "modified_files": [
@@ -647,7 +647,7 @@
       "verification": [
         "pytest tests/test_cluster_device_registry.py tests/test_cluster_pairing.py tests/test_cluster_discovery_routes.py (107 passed)"
       ],
-      "notes": "2026-12-22 被仓库模板校验 Action 自动关闭：缺少顶部 TL;DR 与模板勾选框（按模板补全描述后可自动重开，期间勿 force-push）。"
+      "notes": "已按模板补全 TL;DR 与 Checklist，needs-tldr 标签已移除并自动重开（Open）。"
     },
     {
       "id": "PR-25",
@@ -662,7 +662,7 @@
       "compare_url": "https://github.com/jundot/omlx/compare/main...jackgogo360:omlx:fix/model-repo-id?expand=1",
       "pr_number": 6839,
       "pr_url": "https://github.com/jundot/omlx/pull/6839",
-      "status": "closed_template_check",
+      "status": "open",
       "commit_sha": "fea9fbdb3040208df4d35ce0f606d7a5aed51078",
       "pr_title": "feat(models): expose canonical repo_id, resolve endpoint, and models list CLI",
       "modified_files": [
@@ -675,7 +675,7 @@
         "pytest tests/test_model_discovery.py -k 'not TestGgufDiscovery' (246 passed, 12 deselected)",
         "pytest tests/test_active_models_visibility.py (16 passed)"
       ],
-      "notes": "2026-12-22 被仓库模板校验 Action 自动关闭：缺少顶部 TL;DR 与模板勾选框（按模板补全描述后可自动重开，期间勿 force-push）。"
+      "notes": "已按模板补全 TL;DR 与 Checklist，needs-tldr 标签已移除并自动重开（Open）。"
     },
     {
       "id": "PR-26",
@@ -690,7 +690,7 @@
       "compare_url": "https://github.com/jundot/omlx/compare/main...jackgogo360:omlx:fix/discover-preserve-unloading-entry?expand=1",
       "pr_number": 6840,
       "pr_url": "https://github.com/jundot/omlx/pull/6840",
-      "status": "closed_template_check",
+      "status": "open",
       "commit_sha": "a454e343b383b1a4586540382f4a1f0578bfbb96",
       "pr_title": "fix(pool): preserve unloading model entries across discover_models",
       "modified_files": [
@@ -700,7 +700,7 @@
       "verification": [
         "pytest tests/test_engine_pool.py discovery & unload subset (17 passed)"
       ],
-      "notes": "2026-12-22 被仓库模板校验 Action 自动关闭：缺少顶部 TL;DR 与模板勾选框（按模板补全描述后可自动重开，期间勿 force-push）。"
+      "notes": "已按模板补全 TL;DR 与 Checklist，needs-tldr 标签已移除并自动重开（Open）。"
     },
     {
       "id": "PR-27",

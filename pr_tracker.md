@@ -29,9 +29,9 @@
 | PR-21 | [Tencent/WeKnora](https://github.com/Tencent/WeKnora) | [#7098](https://github.com/Tencent/WeKnora/issues/7098) | [jackgogo360/WeKnora (`fix/delegated-session-owner-auth-source`)](https://github.com/jackgogo360/WeKnora/tree/fix/delegated-session-owner-auth-source) | [Compare](https://github.com/Tencent/WeKnora/compare/main...jackgogo360:WeKnora:fix/delegated-session-owner-auth-source?expand=1) | [#7102](https://github.com/Tencent/WeKnora/pull/7102) | `Open` | `a5faaef` |
 | PR-22 | [ray-project/ray](https://github.com/ray-project/ray) | [#68998](https://github.com/ray-project/ray/issues/68998) | [jackgogo360/ray (`fix/serve-sync-threadpool-reuse`)](https://github.com/jackgogo360/ray/tree/fix/serve-sync-threadpool-reuse) | [Compare](https://github.com/ray-project/ray/compare/master...jackgogo360:ray:fix/serve-sync-threadpool-reuse?expand=1) | [#69293](https://github.com/ray-project/ray/pull/69293) | `Open` | `3c5dde6` |
 | PR-23 | [ray-project/ray](https://github.com/ray-project/ray) | [#68424](https://github.com/ray-project/ray/issues/68424) | [jackgogo360/ray (`fix/prefix-router-no-prompt-fallback`)](https://github.com/jackgogo360/ray/tree/fix/prefix-router-no-prompt-fallback) | [Compare](https://github.com/ray-project/ray/compare/master...jackgogo360:ray:fix/prefix-router-no-prompt-fallback?expand=1) | [#69294](https://github.com/ray-project/ray/pull/69294) | `Open` | `c2dcbea` |
-| PR-24 | [jundot/omlx](https://github.com/jundot/omlx) | [#6760](https://github.com/jundot/omlx/issues/6760) | [jackgogo360/omlx (`fix/nat-pairing-reachable-addrs`)](https://github.com/jackgogo360/omlx/tree/fix/nat-pairing-reachable-addrs) | [Compare](https://github.com/jundot/omlx/compare/main...jackgogo360:omlx:fix/nat-pairing-reachable-addrs?expand=1) | [#6838](https://github.com/jundot/omlx/pull/6838) | `Closed (Template)` | `1553247` |
-| PR-25 | [jundot/omlx](https://github.com/jundot/omlx) | [#6747](https://github.com/jundot/omlx/issues/6747) | [jackgogo360/omlx (`fix/model-repo-id`)](https://github.com/jackgogo360/omlx/tree/fix/model-repo-id) | [Compare](https://github.com/jundot/omlx/compare/main...jackgogo360:omlx:fix/model-repo-id?expand=1) | [#6839](https://github.com/jundot/omlx/pull/6839) | `Closed (Template)` | `fea9fbd` |
-| PR-26 | [jundot/omlx](https://github.com/jundot/omlx) | [#6705](https://github.com/jundot/omlx/issues/6705) | [jackgogo360/omlx (`fix/discover-preserve-unloading-entry`)](https://github.com/jackgogo360/omlx/tree/fix/discover-preserve-unloading-entry) | [Compare](https://github.com/jundot/omlx/compare/main...jackgogo360:omlx:fix/discover-preserve-unloading-entry?expand=1) | [#6840](https://github.com/jundot/omlx/pull/6840) | `Closed (Template)` | `a454e34` |
+| PR-24 | [jundot/omlx](https://github.com/jundot/omlx) | [#6760](https://github.com/jundot/omlx/issues/6760) | [jackgogo360/omlx (`fix/nat-pairing-reachable-addrs`)](https://github.com/jackgogo360/omlx/tree/fix/nat-pairing-reachable-addrs) | [Compare](https://github.com/jundot/omlx/compare/main...jackgogo360:omlx:fix/nat-pairing-reachable-addrs?expand=1) | [#6838](https://github.com/jundot/omlx/pull/6838) | `Open` | `1553247` |
+| PR-25 | [jundot/omlx](https://github.com/jundot/omlx) | [#6747](https://github.com/jundot/omlx/issues/6747) | [jackgogo360/omlx (`fix/model-repo-id`)](https://github.com/jackgogo360/omlx/tree/fix/model-repo-id) | [Compare](https://github.com/jundot/omlx/compare/main...jackgogo360:omlx:fix/model-repo-id?expand=1) | [#6839](https://github.com/jundot/omlx/pull/6839) | `Open` | `fea9fbd` |
+| PR-26 | [jundot/omlx](https://github.com/jundot/omlx) | [#6705](https://github.com/jundot/omlx/issues/6705) | [jackgogo360/omlx (`fix/discover-preserve-unloading-entry`)](https://github.com/jackgogo360/omlx/tree/fix/discover-preserve-unloading-entry) | [Compare](https://github.com/jundot/omlx/compare/main...jackgogo360:omlx:fix/discover-preserve-unloading-entry?expand=1) | [#6840](https://github.com/jundot/omlx/pull/6840) | `Open` | `a454e34` |
 | PR-27 | [antirez/ds4](https://github.com/antirez/ds4) | [#1467](https://github.com/antirez/ds4/issues/1467) | [jackgogo360/ds4 (`fix/security-hardening`)](https://github.com/jackgogo360/ds4/tree/fix/security-hardening) | [Compare](https://github.com/antirez/ds4/compare/main...jackgogo360:ds4:fix/security-hardening?expand=1) | [#1483](https://github.com/antirez/ds4/pull/1483) | `Open` | `2c81ac6` |
 | PR-28 | [exo-explore/exo](https://github.com/exo-explore/exo) | [#2310](https://github.com/exo-explore/exo/issues/2310) | [jackgogo360/exo (`fix/mlx-ring-asymmetric-connection-ip`)](https://github.com/jackgogo360/exo/tree/fix/mlx-ring-asymmetric-connection-ip) | [Compare](https://github.com/exo-explore/exo/compare/main...jackgogo360:exo:fix/mlx-ring-asymmetric-connection-ip?expand=1) | [#2650](https://github.com/exo-explore/exo/pull/2650) | `Open` | `ed5dae2` |
 | PR-29 | [exo-explore/exo](https://github.com/exo-explore/exo) | [#2624](https://github.com/exo-explore/exo/issues/2624) | [jackgogo360/exo (`fix/pipeline-layer-allocation-capacity`)](https://github.com/jackgogo360/exo/tree/fix/pipeline-layer-allocation-capacity) | [Compare](https://github.com/exo-explore/exo/compare/main...jackgogo360:exo:fix/pipeline-layer-allocation-capacity?expand=1) | [#2651](https://github.com/exo-explore/exo/pull/2651) | `Open` | `c6b0afb` |
@@ -630,7 +630,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 ---
 
 ### PR-24：`jundot/omlx` — `fix(cluster): preserve and verify NAT helper addresses during pairing`
-- **当前状态**：`Closed (Template)`（缺少 PR 模板顶部 `TL;DR` 与人工撰写勾选框被自动关闭；补全描述后可自动重开）
+- **当前状态**：`Open`（已补全 `TL;DR` 与模板 Checklist，自动重开）
 - **关联 Issue**：[#6760 - Prefill Accelerator pairing behind NAT stores the source IP instead of a reachable address](https://github.com/jundot/omlx/issues/6760)
 - **Fork 仓库**：https://github.com/jackgogo360/omlx
 - **分支链接**：https://github.com/jackgogo360/omlx/tree/fix/nat-pairing-reachable-addrs
@@ -651,7 +651,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 ---
 
 ### PR-25：`jundot/omlx` — `feat(models): expose canonical repo_id, resolve endpoint, and models list CLI`
-- **当前状态**：`Closed (Template)`（缺少 PR 模板顶部 `TL;DR` 与人工撰写勾选框被自动关闭；补全描述后可自动重开）
+- **当前状态**：`Open`（已补全 `TL;DR` 与模板 Checklist，自动重开）
 - **关联 Issue**：[#6747 - `Serving ID is not a stable identifier for a model — org prefix is dropped inconsistently, casing varies, and repo ID is not exposed as a field`](https://github.com/jundot/omlx/issues/6747)
 - **Fork 仓库**：https://github.com/jackgogo360/omlx
 - **分支链接**：https://github.com/jackgogo360/omlx/tree/fix/model-repo-id
@@ -673,7 +673,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 ---
 
 ### PR-26：`jundot/omlx` — `fix(pool): preserve unloading model entries across discover_models`
-- **当前状态**：`Closed (Template)`（缺少 PR 模板顶部 `TL;DR` 与人工撰写勾选框被自动关闭；补全描述后可自动重开）
+- **当前状态**：`Open`（已补全 `TL;DR` 与模板 Checklist，自动重开）
 - **关联 Issue**：[#6705 - Race condition: model discovery replaces entries during unload settle barrier](https://github.com/jundot/omlx/issues/6705)
 - **Fork 仓库**：https://github.com/jackgogo360/omlx
 - **分支链接**：https://github.com/jackgogo360/omlx/tree/fix/discover-preserve-unloading-entry
