@@ -4,17 +4,17 @@
 
 ## 收录清单与文件说明
 
-- [projects.md](projects.md)：**177 个高价值开源项目完整分析清单**（全部验证 **Star > 1,000** 且处于非归档状态），按 6 大技术领域分类，附带 Stars、语言、协议、Open Issues/PRs、`good first issue` / `help wanted` 统计及 PR 切入建议。
-- [projects.json](projects.json)：机器可读的结构化元数据文件，供后续自动化脚本扫描 Issue、筛选标签、跟踪项目活跃度使用。
-- [projects.csv](projects.csv)：表格导出文件，方便按语言、Star 数、活跃度或 PR 评级过滤筛选。
+- [projects.md](projects.md)：**179 个活跃高价值开源项目完整分析清单**（全部验证 **Star > 1,000** 且未归档），按巡检优先级分为 **高优（29 个）** 与 **中低优（150 个）**，并按 6 大技术领域分类，附带 Stars、语言、协议、Open Issues/PRs、`good first issue` / `help wanted` 统计及 PR 切入建议（`bytedance/byteps` 已归档仅作参考）。
+- [projects.json](projects.json)：机器可读的结构化元数据文件（含 `priority_tier`: `high` / `medium_low` 字段），供自动化定时巡检、筛选标签与跟踪项目活跃度使用。
+- [projects.csv](projects.csv)：表格导出文件（含 `priority_tier` 列），方便按优先级、语言、Star 数、活跃度或 PR 评级过滤筛选。
 - [pr_tracker.md](pr_tracker.md) / [pr_tracker.json](pr_tracker.json)：**PR 跟踪档案**，记录已修复分支、Compare/PR 链接、问题背景、根因分析、测试结果与后续状态。
 - `opportunities/`：分批 Issue 筛选报告（[batch_01_top30.md](opportunities/batch_01_top30.md)、[batch_02_31_60.md](opportunities/batch_02_31_60.md)、[batch_03_61_90.md](opportunities/batch_03_61_90.md)、[batch_04_91_129.md](opportunities/batch_04_91_129.md)、[batch_05_130_139.md](opportunities/batch_05_130_139.md)、[batch_06_140_149.md](opportunities/batch_06_140_149.md)、[batch_07_150_159.md](opportunities/batch_07_150_159.md)、[batch_08_160_177.md](opportunities/batch_08_160_177.md)）。
 
-## 覆盖范围（177 个项目）
+## 覆盖范围（179 个活跃项目：高优 29 个 + 中低优 150 个）
 
 1. **推理引擎与分布式服务（65 个）**：包含 `DeepInfer`、`Mooncake`、`llm-d`、`AIBrix`、`SGLang (含 HiCache / mini-sglang)`、`vLLM` / `vllm-metal` / `production-stack`、`LMCache`、`Dynamo`、`NIXL`、`KTransformers`、`LMDeploy`、`llama.cpp`、`ik_llama.cpp`、`Ollama`、`TensorRT-LLM`、`MNN`、`exo`、`BitNet`、`Modular MAX`、`Candle`、`WebLLM`、`Triton Inference Server`、`LightLLM`、`赤兔 Chitu`、`RedKnot`、`Ray`、`KServe`、`GPUStack`、`Volcano`、`HAMi`、`KubeAI`、`DeepSpec`、`EAGLE`、`XGrammar`、`NVIDIA Model-Optimizer`、`bitsandbytes`、`GPTQModel` 等。
 2. **GPU 算子与底层系统（18 个）**：包含 DeepSeek `FlashMLA` / `DeepEP` / `DeepGEMM` / `3FS`、Moonshot `FlashKDA` / `MoonEP`、字节 `Triton-distributed`、`FlashAttention`、`FlashInfer`、`Triton`、`TileLang`、`FlagGems`、`NVIDIA CUTLASS` / `TransformerEngine`、`Apple MLX`、`Liger-Kernel`、`SageAttention`、`safetensors` 等。
-3. **训练 / RL 后训练与评测（19 个）**：包含字节 `verl` / `verl-omni` / `VeOmni`、阿里 `ms-swift` / `evalscope`、蚂蚁 `AReaL`、智谱 `slime`、书生 `xtuner`、腾讯 `UniRL`、`LLaMA-Factory`、`Unsloth`、`TRL`、`lm-evaluation-harness`、`OpenCompass` 等。
+3. **训练 / RL 后训练与评测（21 个）**：包含 `PyTorch (含 torch.distributed/DDP)`、`Colossal-AI`、字节 `verl` / `verl-omni` / `VeOmni`、阿里 `ms-swift` / `evalscope`、蚂蚁 `AReaL`、智谱 `slime`、书生 `xtuner`、腾讯 `UniRL`、`DeepSpeed`、`Megatron-LM`、`OpenRLHF`、`LLaMA-Factory`、`Unsloth`、`TRL`、`lm-evaluation-harness`、`OpenCompass` 等。
 4. **AI 编程 Agent 与 CLI（14 个）**：包含 `qwen-code`、`kimi-code`、`minimax-code`、`MiMo-Code`、`Step-Code`、腾讯 `LoopForge`、阿里 `open-code-review`、`OpenHands`、`Cline`、`Goose`、`Codex`、`Gemini CLI`、`OpenCode`、`Claude Code` 等。
 5. **Agent 框架与平台（33 个）**：包含字节 `deer-flow` / `flowgram.ai` / `coze-loop` / `coze-studio`、阿里 `Qwen-Agent` / `AgentScope` / `page-agent` / `spring-ai-alibaba` / `skill-up`、腾讯 `BrowserSkill` / `teamai-cli`、Kimi `AgentENV`、智谱 `Open-AutoGLM`、面壁 `ChatDev`、`OpenClaw`、`Hermes Agent`、`LangChain`、`LangGraph`、`LlamaIndex`、`OpenAI Agents SDK`、`Google ADK`、`PydanticAI`、`Dify` 等。
 6. **RAG / 记忆 / MCP 与网关可观测（28 个）**：包含火山 `OpenViking`、腾讯 `WeKnora`、阿里 `Higress` / `zvec`、面壁 `UltraRAG`、智源 `FlagEmbedding`、`MinerU`、`PaddleOCR`、`RAGFlow`、`FastGPT`、`LightRAG`、`Mem0`、`MCP SDK`、`LiteLLM`、`New API`、`Bifrost`、`Plano`、`AxonHub`、`Agent Router`、`GPT-Load`、`Langfuse`、`Cherry Studio` 等。

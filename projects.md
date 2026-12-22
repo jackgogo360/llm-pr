@@ -1,24 +1,33 @@
-# 大模型与 Agent 开源项目 PR 机会清单（共 177 个，Star > 1000）
+# 大模型与 Agent 开源项目 PR 机会清单（共 179 个，Star > 1000）
 
-> 数据采集时间：`2026-12-20`（通过 GitHub GraphQL API 实时核验，已过滤归档仓库，全部项目均满足 **Star > 1,000**）
+> 数据采集时间：`2026-12-22`（通过 GitHub GraphQL API 实时核验，全部活跃收录项目均满足 **Star > 1,000** 且未归档；已按巡检策略划分为 **高优 29 个** 与 **中低优 150 个**，结构化数据见 [projects.json](projects.json) / [projects.csv](projects.csv)）
 
 ## 一、统计概览
 
-- **收录项目总数**：`177` 个（最低 Star：`1,030`，最高 Star：`396,376`）
+- **收录活跃项目总数**：`179` 个（高优：`29` 个｜中低优：`150` 个；最低 Star：`1,030`，最高 Star：`396,376`）
 - **涵盖方向**：
   - **推理引擎与分布式服务**：65 个
   - **GPU 算子与底层系统**：18 个
-  - **训练/RL后训练与评测**：19 个
+  - **训练/RL后训练与评测**：21 个
   - **AI 编程 Agent 与 CLI**：14 个
   - **Agent 框架与平台**：33 个
   - **RAG/记忆/MCP与网关**：28 个
-- **主要语言分布**：`Python` (97)、`TypeScript` (25)、`Go` (20)、`C++` (15)、`Rust` (10)、`Cuda` (5)、`MLIR` (1)、`Java` (1)、`Svelte` (1)、`Mojo` (1)、`C` (1)
+- **主要语言分布**：`Python` (99)、`TypeScript` (25)、`Go` (20)、`C++` (15)、`Rust` (10)、`Cuda` (5)、`MLIR` (1)、`Java` (1)、`Svelte` (1)、`Mojo` (1)、`C` (1)
 - **PR 切入难度分级**：
-  - **A (活跃/流程规范)**：85 个
+  - **A (活跃/流程规范)**：86 个
   - **B (中等/需挑Issue)**：47 个
   - **C (Issues关闭/源码PR)**：1 个
   - **C (较安静/门槛较高)**：15 个
-  - **S (极易切入/标签丰富)**：29 个
+  - **S (极易切入/标签丰富)**：30 个
+
+### 1.1 仓库巡检优先级分级（高优 29 个 vs 中低优 150 个）
+
+- **第一类：高优仓库（`priority_tier = "high"`，共 29 个活跃仓库）**
+  - **推理与服务**：[vllm-project/vllm](https://github.com/vllm-project/vllm)、[sgl-project/sglang](https://github.com/sgl-project/sglang)、[NVIDIA/TensorRT-LLM](https://github.com/NVIDIA/TensorRT-LLM)、[vllm-project/vllm-ascend](https://github.com/vllm-project/vllm-ascend)、[ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp)、[InternLM/lmdeploy](https://github.com/InternLM/lmdeploy)、[vllm-project/vllm-omni](https://github.com/vllm-project/vllm-omni)、[kvcache-ai/Mooncake](https://github.com/kvcache-ai/Mooncake)、[ai-dynamo/dynamo](https://github.com/ai-dynamo/dynamo) (Nvidia Dynamo)、[ray-project/ray](https://github.com/ray-project/ray) (Ray Serve)、[kvcache-ai/ktransformers](https://github.com/kvcache-ai/ktransformers)、[LMCache/LMCache](https://github.com/LMCache/LMCache)、[vllm-project/aibrix](https://github.com/vllm-project/aibrix)、[deepseek-ai/DeepInfer](https://github.com/deepseek-ai/DeepInfer)（注：Issues 已关闭，巡检时侧重最新源码提交缺陷排查）
+  - **算子与编译器**：[tile-ai/tilelang](https://github.com/tile-ai/tilelang)、[triton-lang/triton](https://github.com/triton-lang/triton)、[deepseek-ai/DeepGEMM](https://github.com/deepseek-ai/DeepGEMM)、[flashinfer-ai/flashinfer](https://github.com/flashinfer-ai/flashinfer)、[deepseek-ai/DeepEP](https://github.com/deepseek-ai/DeepEP)、[deepseek-ai/FlashMLA](https://github.com/deepseek-ai/FlashMLA)、[Dao-AILab/flash-attention](https://github.com/Dao-AILab/flash-attention)、[NVIDIA/cutlass](https://github.com/NVIDIA/cutlass)、[flagos-ai/FlagGems](https://github.com/flagos-ai/FlagGems)
+  - **分布式训练与 RL**：[pytorch/pytorch](https://github.com/pytorch/pytorch)（涵盖 PyTorch 与 `torch.distributed/DDP`）、[verl-project/verl](https://github.com/verl-project/verl)、[deepspeedai/DeepSpeed](https://github.com/deepspeedai/DeepSpeed)、[NVIDIA/Megatron-LM](https://github.com/NVIDIA/Megatron-LM)、[hpcaitech/ColossalAI](https://github.com/hpcaitech/ColossalAI)、[OpenRLHF/OpenRLHF](https://github.com/OpenRLHF/OpenRLHF)
+  - **已归档参考（跳过巡检）**：`bytedance/byteps`（BytePS，3,714 Stars，已于 `2023-10` 在 GitHub 归档只读，无法接收新 PR/Issue）
+- **第二类：中低优仓库（`priority_tier = "medium_low"`，共 150 个）**：除上述 29 个高优仓库之外的其余全部收录仓库。
 
 ## 二、用户重点关注 & 优先推荐切入榜（S 级高机会项目）
 
@@ -158,7 +167,7 @@
 | 17 | [MoonshotAI/MoonEP](https://github.com/MoonshotAI/MoonEP) | Moonshot / Kimi | 1,229 | Python | MIT | 13 | 5 | 0 / 0 | ❌ | 2026-10-12 | C (较安静/门槛较高) | 动态冗余专家负载均衡的专家并行通信库 |
 | 18 | [flagos-ai/FlagGems](https://github.com/flagos-ai/FlagGems) | 智源研究院 / FlagOS | 1,200 | Python | Apache-2.0 | 722 | 1267 | 0 / 0 | ✅ | 2026-12-18 | A (活跃/流程规范) | 基于 Triton 的通用大模型算子库（适配多芯片后端） |
 
-### 3.3 训练/RL后训练与评测（19 个）
+### 3.3 训练/RL后训练与评测（21 个）
 
 | # | 项目 | 组织/阵营 | Stars | 语言 | 协议 | Open Issues | Open PRs | GFI / HW | CONTRIB | 最近推送 | PR 评级 | 简介与切入方向 |
 |---:|---|---|---:|---|---|---:|---:|---:|:---:|---|---|---|
@@ -181,6 +190,8 @@
 | 17 | [ByteDance-Seed/VeOmni](https://github.com/ByteDance-Seed/VeOmni) | 字节跳动 Seed | 2,349 | Python | Apache-2.0 | 110 | 187 | 0 / 1 | ✅ | 2026-12-17 | A (活跃/流程规范) | 以模型为中心的任意模态分布式训练框架 |
 | 18 | [verl-project/verl-omni](https://github.com/verl-project/verl-omni) | 字节跳动 / verl | 1,804 | Python | Apache-2.0 | 111 | 81 | 5 / 21 | ✅ | 2026-12-18 | S (极易切入/标签丰富) | 多模态/Diffusion RL 训练框架，GFI(5)/HW(21) 贡献机会多 |
 | 19 | [Tencent-Hunyuan/UniRL](https://github.com/Tencent-Hunyuan/UniRL) | 腾讯混元 | 1,070 | Python | NOASSERTION | 53 | 58 | 0 / 2 | ❌ | 2026-12-17 | B (中等/需挑Issue) | 统一多模态模型强化学习（RL）训练框架 |
+| 20 | [pytorch/pytorch](https://github.com/pytorch/pytorch) | Meta / PyTorch | 106,239 | Python | NOASSERTION | 15167 | 4390 | 39 / 0 | ✅ | 2026-12-22 | S (极易切入/标签丰富) | ★高优基石（含 torch.distributed/DDP）｜分布式通信/DDP/FSDP 与算子 Bug 修复机会极多，GFI(39) |
+| 21 | [hpcaitech/ColossalAI](https://github.com/hpcaitech/ColossalAI) | HPC-AI Tech | 41,420 | Python | Apache-2.0 | 293 | 97 | 0 / 0 | ✅ | 2026-12-21 | A (活跃/流程规范) | ★高优新增｜大模型分布式训练与推理并行基础设施（DP/PP/TP/Booster） |
 
 ### 3.4 AI 编程 Agent 与 CLI（14 个）
 
