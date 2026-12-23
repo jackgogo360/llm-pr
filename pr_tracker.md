@@ -1533,7 +1533,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 2026-12-23：通过 REST API（`draft=true`）成功创建上游 Draft PR：https://github.com/InternLM/lmdeploy/pull/5456（`docs/readthedocs.org:lmdeploy-zh-cn` 已通过）
-- [ ] 非 Draft 提交与取消 Draft 受令牌/接口权限限制（`markPullRequestReadyForReview` 返回 `FORBIDDEN`），如需转为 Ready 可在 GitHub 网页端点击 `Ready for review`
+- [ ] 2026-12-23 核实：无法取消 Draft 并非令牌权限问题，而是触发 `InternLM/lmdeploy` 外部作者并发非 Draft Open PR 数量上限（网页端提示 `Author has reached the open pull request limit`，当前已有 `#5375` 与 `#5452` 处于 Ready Open 状态）；需待 `#5375` 或 `#5452` 合入/关闭（或改回 Draft）腾出名额后再点击 `Ready for review`
 
 ---
 
@@ -1813,7 +1813,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - 离线 CPU 环境无 `torch`/GPU，未运行完整 `pytest tests/pytorch/kernel/test_empty_tensor_guards.py`。
 
 #### 后续跟踪事项
-- [x] 已通过 REST API（`draft=true`）提交上游 Draft PR：https://github.com/InternLM/lmdeploy/pull/5458（因 Token 权限限制默认建为 Draft，无需手动签 CLA；如需转为 Ready 可在 GitHub 网页端点击 `Ready for review`）
+- [x] 已通过 REST API（`draft=true`）提交上游 Draft PR：https://github.com/InternLM/lmdeploy/pull/5458（无需手动签 CLA；与 `#5456` 相同，因触发仓库外部作者并发非 Draft Open PR 上限且 `#5375`/`#5452` 已占满名额而保持 Draft，待名额释放后再转为 Ready）
 - [ ] 待上游 CI 运行 Triton/CUDA 单测与维护者评审
 
 ---

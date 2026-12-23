@@ -1676,7 +1676,7 @@
         "python3 -m py_compile and ast.parse passed on both modified files",
         "Isolated CPU AST harness: contiguous launches=1; non-contiguous mixes/x_fp32 raise AssertionError before kernel launch (launches=0)"
       ],
-      "notes": "2026-12-23：已通过 REST API（draft=true）创建上游 Draft PR #5456（非 Draft 与取消 Draft 仍受权限限制，docs/readthedocs.org:lmdeploy-zh-cn 已通过；如需转为 Ready 可在 GitHub 网页端点击 Ready for review）。",
+      "notes": "2026-12-23：已通过 REST API（draft=true）创建上游 Draft PR #5456（docs/readthedocs.org:lmdeploy-zh-cn 已通过）；实际受阻原因非令牌权限，而是 InternLM/lmdeploy 触发了 GitHub 仓库级外部作者并发非 Draft Open PR 上限（提示 Author has reached the open pull request limit，当前已有 #5375 与 #5452 处于 Ready Open 状态）；需待 #5375 或 #5452 合并/关闭（或改回 Draft）腾出名额后再转为 Ready。",
       "issue_comment_url": "https://github.com/InternLM/lmdeploy/issues/5417#issuecomment-7964213681"
     },
     {
@@ -2003,7 +2003,7 @@
         "Standalone AST-loaded mock verification harness of _state_select, _state_scatter, matmul_kernel_dynamic_quant, and ep_gather across empty dims and non-empty control launches passed",
         "Full pytest tests/pytorch/kernel/test_empty_tensor_guards.py not run locally (offline CPU VM lacks torch/CUDA)"
       ],
-      "notes": "已通过 REST API（draft=true）创建上游 Draft PR #5458（与 #5456 相同，非 Draft 创建受上游 Token 权限限制；如需转为 Ready 可在 GitHub 网页端点击 Ready for review），无需手动签 CLA。"
+      "notes": "已通过 REST API（draft=true）创建上游 Draft PR #5458，无需手动签 CLA；与 #5456 相同，受 InternLM/lmdeploy 外部作者并发非 Draft Open PR 上限限制（当前 #5375 与 #5452 已占满额度），需待前述 Ready PR 合并或关闭腾出名额后再转为 Ready。"
     },
     {
       "id": "PR-75",
