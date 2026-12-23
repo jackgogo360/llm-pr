@@ -81,6 +81,8 @@
 | PR-73 | [vllm-project/vllm-omni](https://github.com/vllm-project/vllm-omni) | [#12603](https://github.com/vllm-project/vllm-omni/issues/12603) | [jackgogo360/vllm-omni (`fix/omnivoice-cudagraph-ref-cycle`)](https://github.com/jackgogo360/vllm-omni/tree/fix/omnivoice-cudagraph-ref-cycle) | [Compare](https://github.com/vllm-project/vllm-omni/compare/main...jackgogo360:vllm-omni:fix/omnivoice-cudagraph-ref-cycle?expand=1) | [#12898](https://github.com/vllm-project/vllm-omni/pull/12898) | `Open` | `05744a9` |
 | PR-74 | [InternLM/lmdeploy](https://github.com/InternLM/lmdeploy) | [#5435](https://github.com/InternLM/lmdeploy/issues/5435) | [jackgogo360/lmdeploy (`fix/cuda-kernels-empty-tensor-guards`)](https://github.com/jackgogo360/lmdeploy/tree/fix/cuda-kernels-empty-tensor-guards) | [Compare](https://github.com/InternLM/lmdeploy/compare/main...jackgogo360:lmdeploy:fix/cuda-kernels-empty-tensor-guards?expand=1) | [#5458](https://github.com/InternLM/lmdeploy/pull/5458) | `Open` (`Draft`) | `9189341` |
 | PR-75 | [verl-project/verl](https://github.com/verl-project/verl) | [#9342](https://github.com/verl-project/verl/issues/9342) | [jackgogo360/verl (`fix/kl-penalty-exclude-synthetic`)](https://github.com/jackgogo360/verl/tree/fix/kl-penalty-exclude-synthetic) | [Compare](https://github.com/verl-project/verl/compare/main...jackgogo360:verl:fix/kl-penalty-exclude-synthetic?expand=1) | [#9454](https://github.com/verl-project/verl/pull/9454) | `Open` | `69d60e2` |
+| PR-76 | [vllm-project/vllm-omni](https://github.com/vllm-project/vllm-omni) | [#12603](https://github.com/vllm-project/vllm-omni/issues/12603) | [jackgogo360/vllm-omni (`fix/haru-runtime-ref-cycle`)](https://github.com/jackgogo360/vllm-omni/tree/fix/haru-runtime-ref-cycle) | [Compare](https://github.com/vllm-project/vllm-omni/compare/main...jackgogo360:vllm-omni:fix/haru-runtime-ref-cycle?expand=1) | [#12903](https://github.com/vllm-project/vllm-omni/pull/12903) | `Open` | `7329f12` |
+| PR-77 | [vllm-project/vllm-omni](https://github.com/vllm-project/vllm-omni) | [#12603](https://github.com/vllm-project/vllm-omni/issues/12603) | [jackgogo360/vllm-omni (`fix/yue2-batched-synthesis-ref-cycle`)](https://github.com/jackgogo360/vllm-omni/tree/fix/yue2-batched-synthesis-ref-cycle) | [Compare](https://github.com/vllm-project/vllm-omni/compare/main...jackgogo360:vllm-omni:fix/yue2-batched-synthesis-ref-cycle?expand=1) | [#12904](https://github.com/vllm-project/vllm-omni/pull/12904) | `Open` | `243b06f` |
 
 ---
 
@@ -1830,3 +1832,51 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/verl-project/verl/pull/9454（`license/cla` 检查已自动通过，无需手动签 CLA）
 - [ ] 待上游 CI 运行 CPU 单元测试与维护者评审
+
+---
+
+### PR-76：`vllm-project/vllm-omni` — `[Bugfix][Haru-4B] Break reference cycle in HaruRuntime`
+- **当前状态**：`Open`
+- **关联 Issue**：[#12603 - [Tracking]: Release captured CUDA graphs when audio models drop without waiting for GC](https://github.com/vllm-project/vllm-omni/issues/12603)（Step 2 `Haru-4B` 子任务）
+- **Fork 仓库**：https://github.com/jackgogo360/vllm-omni
+- **分支链接**：https://github.com/jackgogo360/vllm-omni/tree/fix/haru-runtime-ref-cycle
+- **上游 PR 链接**：https://github.com/vllm-project/vllm-omni/pull/12903
+- **Commit SHA**：`7329f128c16df9738961329596ea12895ff9bbf4`
+
+#### 问题背景与改动
+- 根因：`HaruForConditionalGeneration.__init__` 赋值 `self.runtime = HaruRuntime(self, ...)`，而 `HaruRuntime.__init__` 将 `self._model = model` 存为强引用，形成双向强引用环，导致模型销毁后 `HaruRuntime` 及关联的 `TritonCodecPool` / `MeanFlowHead` CUDA graphs 无法立即经引用计数释放。
+- `vllm_omni/model_executor/models/haru/runtime.py`：将 `HaruRuntime._model` 改为基于 `weakref.ref` 的 `@property` / `@_model.setter`（对不可弱引用测试替身保留 `TypeError` 回退），并在宿主已回收后访问时抛出 `ReferenceError`。
+- `tests/model_executor/models/haru/test_haru_runtime.py`：新增 CPU 生命周期回归测试，验证在 `gc.disable()` 下删除模型立即释放 `HaruRuntime` 及所附带图对象，且游离 `runtime` 访问 `_model` 抛出 `ReferenceError`。
+
+#### 验证结果
+- `python3 -m py_compile`、`ruff check`、`ruff format --check`、`check_spdx_header.py` 与 `check_marks.py` 均通过。
+- 提取真实 `HaruRuntime` 的 AST mock 验证通过（覆盖 `gc.disable()` 下即时释放、`ReferenceError` 及 `SimpleNamespace` 测试替身兼容）。
+- 离线 CPU 环境无 `torch`/`vllm`，未在本地运行完整 `pytest tests/model_executor/models/haru/test_haru_runtime.py`。
+
+#### 后续跟踪事项
+- [x] 已提交上游 PR：https://github.com/vllm-project/vllm-omni/pull/12903 并于 [#12603](https://github.com/vllm-project/vllm-omni/issues/12603#issuecomment-7984538153) 评论认领 **Haru-4B**
+- [x] `DCO` 检查已通过，无需手动签 CLA；待上游 CI 与维护者 `@lisawocado` 评审
+
+---
+
+### PR-77：`vllm-project/vllm-omni` — `[Bugfix][YuE2] Break reference cycle in BatchedSynthesisQueue`
+- **当前状态**：`Open`
+- **关联 Issue**：[#12603 - [Tracking]: Release captured CUDA graphs when audio models drop without waiting for GC](https://github.com/vllm-project/vllm-omni/issues/12603)（Step 2 `YuE2` 子任务）
+- **Fork 仓库**：https://github.com/jackgogo360/vllm-omni
+- **分支链接**：https://github.com/jackgogo360/vllm-omni/tree/fix/yue2-batched-synthesis-ref-cycle
+- **上游 PR 链接**：https://github.com/vllm-project/vllm-omni/pull/12904
+- **Commit SHA**：`243b06f32330f9fdd96304c8ac3098ad8a3ee658`
+
+#### 问题背景与改动
+- 根因：启用批量合成时 `Yue2ForCausalLM.__init__` 赋值 `self._synthesis = BatchedSynthesisQueue(self, ...)`，而 `BatchedSynthesisQueue.__init__` 将 `self.model = model` 存为强引用，使 `Yue2ForCausalLM` 与 `BatchedSynthesisQueue`（及 `_NARGraphPool`、`SamplerGraph`）之间形成强引用环。
+- `vllm_omni/model_executor/models/yue2/batched_synthesis.py`：将 `BatchedSynthesisQueue.model` 改为基于 `weakref.ref` 的 `@property` / `@model.setter`，保留 `model=None`（兼容现有单元测试）及不可弱引用测试替身回退，宿主回收后访问抛出 `ReferenceError`。
+- `tests/worker/test_yue2_runtime.py`：新增 CPU 生命周期回归测试，验证在 `gc.disable()` 下销毁 `Yue2ForCausalLM` 立即释放 `BatchedSynthesisQueue` 与采样/NAR 图对象，并验证 `BatchedSynthesisQueue(None, ...)` 与 `ReferenceError` 行为。
+
+#### 验证结果
+- `python3 -m py_compile`、`ruff check`、`ruff format --check`、`check_spdx_header.py` 与 `check_marks.py` 均通过。
+- 提取真实 `BatchedSynthesisQueue` 的 AST mock 验证通过（覆盖 `None` 模型、`gc.disable()` 即时释放、`ReferenceError` 及 `SimpleNamespace` 回退）。
+- 离线 CPU 环境无 `torch`/`vllm`，未在本地运行完整 `pytest tests/worker/test_yue2_runtime.py`。
+
+#### 后续跟踪事项
+- [x] 已提交上游 PR：https://github.com/vllm-project/vllm-omni/pull/12904 并于 [#12603](https://github.com/vllm-project/vllm-omni/issues/12603#issuecomment-7984562065) 评论认领 **YuE2**（至此已达 `vllm-omni` 单账号 5 个 Open PR 上限）
+- [x] `DCO` 检查已通过，无需手动签 CLA；待上游 CI 与维护者 `@lisawocado` 评审
