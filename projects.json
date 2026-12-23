@@ -5091,20 +5091,7 @@
     ],
     "notes": {
       "torch.distributed/DDP": "对应 pytorch/pytorch 主仓库中的 torch.distributed / DDP 模块",
-      "BytePS": "bytedance/byteps (3,714 stars) 已于 2023-10 在 GitHub 归档只读（archived: true），无法提交 PR/Issue，仅记录参考并在定时巡检中跳过",
       "vllm-project/aibrix": "根据 CONTRIBUTING.md 的 Issue-first policy 及维护者反馈，外部贡献者须先在 Issue 讨论复现并等待维护者贴上 triage/accepted 标签后再准备和提交 PR"
     }
-  },
-  "archived_references": [
-    {
-      "name": "BytePS",
-      "repo": "bytedance/byteps",
-      "url": "https://github.com/bytedance/byteps",
-      "stars": 3714,
-      "archived": true,
-      "pushed_at": "2023-10-03",
-      "priority_tier": "high_archived_skipped",
-      "note": "已归档只读，无法接收 PR/Issue，自动跳过巡检"
-    }
-  ]
+  }
 }

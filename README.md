@@ -4,7 +4,7 @@
 
 ## 收录清单与文件说明
 
-- [projects.md](projects.md)：**179 个活跃高价值开源项目完整分析清单**（全部验证 **Star > 1,000** 且未归档），按巡检优先级分为 **高优（29 个）** 与 **中低优（150 个）**，并按 6 大技术领域分类，附带 Stars、语言、协议、Open Issues/PRs、`good first issue` / `help wanted` 统计及 PR 切入建议（`bytedance/byteps` 已归档仅作参考）。
+- [projects.md](projects.md)：**179 个活跃高价值开源项目完整分析清单**（全部验证 **Star > 1,000** 且未归档），按巡检优先级分为 **高优（29 个）** 与 **中低优（150 个）**，并按 6 大技术领域分类，附带 Stars、语言、协议、Open Issues/PRs、`good first issue` / `help wanted` 统计及 PR 切入建议。
 - [projects.json](projects.json)：机器可读的结构化元数据文件（含 `priority_tier`: `high` / `medium_low` 字段），供自动化定时巡检、筛选标签与跟踪项目活跃度使用。
 - [projects.csv](projects.csv)：表格导出文件（含 `priority_tier` 列），方便按优先级、语言、Star 数、活跃度或 PR 评级过滤筛选。
 - [pr_tracker.md](pr_tracker.md) / [pr_tracker.json](pr_tracker.json)：**PR 跟踪档案**，记录已修复分支、Compare/PR 链接、问题背景、根因分析、测试结果与后续状态。
