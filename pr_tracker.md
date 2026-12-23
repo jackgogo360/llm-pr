@@ -446,7 +446,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已推送至 Fork 分支：`fix/exec-command-timeout-exit-code`
-- [ ] 需按上游 `CONTRIBUTING.md` 在 Issue [#402](https://github.com/stepfun-ai/Step-Code/issues/402) 沟通协作者权限或提交方式
+- [ ] 需按上游 `CONTRIBUTING.md` 在 Issue [#402](https://github.com/stepfun-ai/Step-Code/issues/402) 沟通协作者权限或提交方式（2026-12-23 巡检确认 Issue 仍为 Open，暂无维护者回复，协作者限制未变）
 
 ---
 
@@ -467,7 +467,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已推送至 Fork 分支：`fix/parallel-tool-preflight-abort`
-- [ ] 需按上游 `CONTRIBUTING.md` 在 Issue [#401](https://github.com/stepfun-ai/Step-Code/issues/401) 沟通协作者权限或提交方式
+- [ ] 需按上游 `CONTRIBUTING.md` 在 Issue [#401](https://github.com/stepfun-ai/Step-Code/issues/401) 沟通协作者权限或提交方式（2026-12-23 巡检确认 Issue 仍为 Open，暂无维护者回复，协作者限制未变）
 
 ---
 
@@ -718,7 +718,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/jundot/omlx/pull/6839
-- [ ] 关注 CI 与 Reviewer 反馈
+- [ ] 关注 CI 与 Reviewer 反馈（2026-12-23 巡检：Triage 与 3 项基础检查通过，MERGEABLE，CI 工作流待维护者批准运行）
 
 ---
 
@@ -1165,7 +1165,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/pytorch/pytorch/pull/210741
 - [x] 已完成 Linux Foundation EasyCLA 签署
-- [ ] 等待 Maintainer 审核及 `ciflow/inductor` 批准触发（2026-12-23 巡检：自动分类标记 `missing actionable issue`，并提示补充 `release notes:` 或 `topic: not user facing` 标签）
+- [ ] 等待 Maintainer 审核及 `ciflow/inductor` 批准触发（2026-12-23 巡检：已补充 `release notes: distributed (ddp)` 标签，自动分类仍标记 `missing actionable issue`）
 
 ---
 
@@ -1208,8 +1208,8 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - `ast.parse` 与 `AudioFullDuplexSessionState` 实时删除及链式插入回归场景全部通过。
 
 #### 后续跟踪事项
-- [x] 已提交上游 PR：https://github.com/vllm-project/vllm-omni/pull/12824
-- [ ] 关注 CI 与 Reviewer 反馈
+- [x] 已提交上游 PR：https://github.com/vllm-project/vllm-omni/pull/12824（`DCO` 与 ReadTheDocs 已通过，无需手动签 CLA）
+- [ ] 2026-12-23 巡检：已打上 `bug` 标签，`vllm-omni-review-bot` 已路由 `@alex-jw-brooks @linyueqian @NickCao`，并要求作者先补充简短 self-review 评论后再分配评审者
 
 ---
 
@@ -1449,7 +1449,8 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/InternLM/lmdeploy/pull/5452
-- [ ] 关注 CI（`tests/pytorch/paging/test_scheduler_ssm.py`）执行结果与 CLA 提示（当前暂未出现 CLA 拦截）
+- [x] 2026-12-23 巡检：上游 CI（`lint`、`unit-test`、`pr_ete_test`）均已通过（`SUCCESS`），暂未出现 CLA 拦截
+- [ ] 等待维护者评审合入（合并/关闭后可释放并发 Open PR 名额以解除 `#5456` / `#5458` 的 Draft 限制）
 
 ---
 
@@ -1610,7 +1611,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 #### 后续跟踪事项
 - [x] 已提交上游 PR 并跟进修复 Review 意见（`634d38d`、`32cd020c`）：https://github.com/flashinfer-ai/flashinfer/pull/11210（无需手动签 CLA；已回复并关闭全部 3 条 Review 线程，`13 passed, 1 skipped`）
 - [x] 2026-12-23：已在 `cb26c36` 补充 `TorchDistBackend.Split()` Gloo 前置检查文档与运行时校验及父组异常传播（`14 passed, 1 skipped` + `ruff` 通过），同步更新 PR 描述并回复说明 `MnnvlMemory.comm`（`mnnvl.py`）有意保留在本 PR 范围外（https://github.com/flashinfer-ai/flashinfer/pull/11210#issuecomment-7984655796）
-- [x] 2026-12-23T08:20Z `Aphelios183` 回复确认范围拆分并提交关联修复 PR `#11224`（[comment](https://github.com/flashinfer-ai/flashinfer/pull/11210#issuecomment-7985266068)）；08:09Z 自动评审新增 1 条 Minor 架构提示（`cuMemAddressReserve` 本地失败时的预留协调）
+- [x] 2026-12-23T08:20Z `Aphelios183` 回复确认范围拆分并提交关联修复 PR `#11224`（[comment](https://github.com/flashinfer-ai/flashinfer/pull/11210#issuecomment-7985266068)，已核实 `#11224` 仅修改 `mnnvl.py` 与 `test_dlpack_utils.py`，无文件重叠）；08:09Z 自动评审新增 1 条 Minor 架构提示（`cuMemAddressReserve` 本地失败时的预留协调）
 - [ ] 待 GPU CI 验证 `moe_ep` 与 `test_comm_backend.py`
 
 ---
@@ -1676,8 +1677,8 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - 离线 CPU 环境无 `torch`/`vllm`/`openai`/`fastapi`，未在本地运行完整 `pytest`。
 
 #### 后续跟踪事项
-- [x] 已通过 Method B 提交上游 PR：https://github.com/vllm-project/vllm-omni/pull/12886（DCO 已通过，无需手动签 CLA）
-- [x] 2026-12-23 巡检：自动分诊标记 `Priority: high` 并通知模块维护者
+- [x] 已通过 Method B 提交上游 PR：https://github.com/vllm-project/vllm-omni/pull/12886（`DCO` 与 ReadTheDocs 已通过，无需手动签 CLA）
+- [ ] 2026-12-23 巡检：已打上 `bug` 标签，自动分诊标记 `Priority: high` 并路由 `@alex-jw-brooks @linyueqian @NickCao`，要求作者先补充简短 self-review 评论后再分配评审者
 - [ ] 待上游 CI 运行 `test_realtime_prompt_preflight.py`
 
 ---
