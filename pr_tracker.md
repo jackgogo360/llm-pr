@@ -382,7 +382,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已推送至 Fork 分支：`fix/thinking-effort-case-dedup`
-- [ ] 上游开放外部 PR 或获得协作者权限后再发起 PR，或在 Issue [#718](https://github.com/MiniMax-AI/minimax-code/issues/718) 留言同步补丁分支
+- [ ] 2026-12-23 巡检：上游 Issue #718 在 GraphQL 与 REST API 均返回 404 Not Found（可能已删除或迁移）；仓库近期 PR 仍仅限协作者与 dependabot 创建
 
 ---
 
@@ -403,7 +403,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已推送至 Fork 分支：`fix/watch-interval-mixed-periods`
-- [ ] 上游开放外部 PR 或获得协作者权限后再发起 PR，或在 Issue [#716](https://github.com/MiniMax-AI/minimax-code/issues/716) 留言同步补丁分支
+- [ ] 2026-12-23 巡检：上游 Issue #716 在 GraphQL 与 REST API 均返回 404 Not Found（可能已删除或迁移）；仓库近期 PR 仍仅限协作者与 dependabot 创建
 
 ---
 
@@ -1114,7 +1114,8 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/flagos-ai/FlagGems/pull/12805
-- [ ] 需要签署 CLA（https://cla-assistant.io/flagos-ai/FlagGems?pullRequest=12805）
+- [x] `license/cla` 已通过（SUCCESS）
+- [ ] 2026-12-23 巡检：分支相对 base 为 `BEHIND`，当前标记 `status/no-ci-results`（暂无实质性 CI 结果，待维护者触发）
 
 ---
 
@@ -1136,7 +1137,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/pytorch/pytorch/pull/210741
 - [x] 已完成 Linux Foundation EasyCLA 签署
-- [ ] 等待 Maintainer 审核及 `actionable` / `ciflow` 放行
+- [ ] 等待 Maintainer 审核及 `ciflow/inductor` 批准触发（2026-12-23 巡检：自动分类标记 `missing actionable issue`，并提示补充 `release notes:` 或 `topic: not user facing` 标签）
 
 ---
 
@@ -1201,6 +1202,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/BerriAI/litellm/pull/60570
+- [ ] 2026-12-23 巡检：`license/cla` 为 `PENDING`（需访问 https://cla-assistant.io/BerriAI/litellm?pullRequest=60570 签署 CLA）
 - [ ] 关注 CI 与 Reviewer 反馈
 
 ---
@@ -1243,6 +1245,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已在 Issue #34231 下留言附上修复说明与 Fork 分支：https://github.com/mastra-ai/mastra/issues/34231#issuecomment-7949367543
+- [x] 2026-12-23 巡检：上游 Issue #34231 已于 `2026-12-22T21:34:42Z` 由 `abhiaiyer91` 关闭（`COMPLETED`），关联提交 `c6a2d0b`（#34285）
 
 ---
 
@@ -1263,6 +1266,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已在 Issue #34237 下留言附上修复说明与 Fork 分支：https://github.com/mastra-ai/mastra/issues/34237#issuecomment-7949367832
+- [x] 2026-12-23 巡检：上游 Issue #34237 已于 `2026-12-22T23:22:13Z` 由 `abhiaiyer91` 关闭（`COMPLETED`），关联提交 `d64f1d2`（#34259）
 
 ---
 
@@ -1284,7 +1288,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/Arize-ai/phoenix/pull/19052
 - [x] 已完成 `CLAAssistant` 评论签署（通过）
-- [ ] 关注 CI 与 Reviewer 反馈
+- [ ] 2026-12-23 巡检：已被自动评审打上 `factory-close` 标签并建议 Close（称 Issue #19042 已被他人认领）；核对时间线本 PR 创建于 `2026-12-22T11:40:07Z`，早于 `mahmoudzahran01` 在 #19042 的询问评论（`12:43:26Z`），且 #19042 无 assignee，建议留言说明时间线或由维护者裁决
 
 ---
 
@@ -1306,7 +1310,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/infiniflow/ragflow/pull/24058
-- [ ] 关注 CI 与 Reviewer 反馈
+- [ ] 2026-12-23 巡检：`ragflow_preflight` 失败于 `Check database migration` 步骤（无权限查看完整日志）；原报告者 `Jeze-T` 于 `2026-12-22T13:44:15Z` 留言提及 `@yuzhichang` 并另提独立 PR #24066（复用原生分词器）；自动评审另提 1 条 Major 建议（限制 `renderTocDrilldown` 在存在环时的深度遍历）
 
 ---
 
@@ -1328,6 +1332,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/vllm-project/vllm-ascend/pull/27786（DCO 已通过，无需手动 CLA）
+- [ ] 2026-12-23 巡检：发现 2 条高优先级未解决自动评审意见（`pool_worker.py:1003` `sorted(set(failed))` 混型/含 `None` 可能 `TypeError`；`pool_worker.py:1032` `type(store)` 检查不利于实例级 mock，建议改用 `getattr`）
 - [ ] 待维护者触发 CI 运行完整 `tests/ut/distributed/ascend_store/`
 
 ---
@@ -1349,6 +1354,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/flashinfer-ai/flashinfer/pull/11203（无需手动 CLA）
+- [ ] 2026-12-23 巡检：发现 1 条 Minor 未解决自动评审意见（`csrc/fmhaReduction.cu:322` `bmm1_scale=0` 时保持 max 与 sum 处于同一基准）
 - [ ] 待维护者触发 GPU CI（`tests/attention/`）
 
 ---
@@ -1392,7 +1398,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/pytorch/pytorch/pull/210789（`EasyCLA` 已通过，无需手动签 CLA）
-- [ ] 关注 CI 运行 `FileStoreTest.testSubSecondTimeout`
+- [ ] 2026-12-23 巡检：2 个 CI job 失败（`linux-jammy-py3.14-clang21 / test (default, 5, 10)` 与 `dynamo-cpython-test / test (dynamo_core, 1, 1)`），注解均为 runner/codeload 基础设施故障（`System.OutOfMemoryException` 与 HTTP `429`），与本改动无关；自动分类标记 `missing actionable issue`
 
 ---
 
@@ -1457,6 +1463,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/tile-ai/tilelang/pull/5401（无需手动签 CLA）
+- [ ] 2026-12-23 巡检：发现 1 条 Minor 未解决自动评审意见（`block_sparse_attn_triton.py:159` 需 clamp `key-block` 范围不超过 key 长度）
 - [ ] 待 GPU CI 执行 `examples/blocksparse_attention/test_example_blocksparse_attention.py`
 
 ---
@@ -1502,7 +1509,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 分支已推送并在 Issue #5417 留言（API 创建 PR 返回 HTTP 404）
-- [ ] 可在浏览器通过 Compare 链接尝试手动发起 PR，或等待维护者跟进
+- [ ] 2026-12-23 巡检：Issue #5417 仍 Open、无关联 PR、无新回复；确认仓库当前允许外部非协作者（`NONE`）正常创建 PR（如 #5448~#5454 及自身 PR-58 #5452），可择机重试发起 PR
 
 ---
 
@@ -1572,6 +1579,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/flashinfer-ai/flashinfer/pull/11210（无需手动签 CLA）
+- [ ] 2026-12-23 巡检：发现 2 条未解决自动评审意见（Major: `comm_backend.py:198` rendezvous 标识不应依赖本地建组历史；Minor: 保留返回子组适配器的 key order）
 - [ ] 待 CI 执行 `tests/comm/test_comm_backend.py` 的真实 Gloo 多进程验证
 
 ---
