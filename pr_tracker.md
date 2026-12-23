@@ -1584,7 +1584,8 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - 注入仅跳过顶层 CUDA/`tvm_ffi` 初始化的 `flashinfer.comm` shim 后运行 `tests/comm/test_comm_backend.py`：**13 passed, 1 skipped**（`test_mpi_backend_real_collectives` 因未装 `mpi4py` 跳过；真实 4 进程 Gloo 非对称子组测试实测通过）。
 
 #### 后续跟踪事项
-- [x] 已提交上游 PR 并跟进修复 Review 意见：https://github.com/flashinfer-ai/flashinfer/pull/11210（无需手动签 CLA；已回复并关闭全部 Review 线程）
+- [x] 已提交上游 PR 并跟进修复 Review 意见（`634d38d`）：https://github.com/flashinfer-ai/flashinfer/pull/11210（无需手动签 CLA；已回复并关闭原 Major Review 线程）
+- [ ] `634d38d` 后新增 1 条 Minor 建议（`comm_backend.py:279`：重排父组下相同 `key` 建议按父逻辑 rank 决胜），因当前环境无 `torch` 待确认是否在含 PyTorch 环境补充
 - [ ] 待 GPU CI 验证 `moe_ep` 与 `test_comm_backend.py`
 
 ---
