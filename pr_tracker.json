@@ -303,7 +303,8 @@
       ],
       "verification": [
         "pnpm --filter @mavis/shared exec vitest run test/unit/thinking-effort.test.ts (5 passed)"
-      ]
+      ],
+      "notes": "2026-12-23 巡检：上游 Issue #718 在 GraphQL 与 REST API 均返回 404 Not Found（可能已删除或迁移）；仓库近期 PR 仍仅限协作者与 dependabot 创建。"
     },
     {
       "id": "PR-12",
@@ -328,7 +329,8 @@
       ],
       "verification": [
         "pnpm --filter @mavis/shared exec vitest run test/unit/watch-interval.test.ts test/unit/thinking-effort.test.ts (12 passed)"
-      ]
+      ],
+      "notes": "2026-12-23 巡检：上游 Issue #716 在 GraphQL 与 REST API 均返回 404 Not Found（可能已删除或迁移）；仓库近期 PR 仍仅限协作者与 dependabot 创建。"
     },
     {
       "id": "PR-13",
@@ -1202,7 +1204,8 @@
       "verification": [
         "python -m py_compile & ast.parse passed",
         "PyTorch SDPA numerical parity check (atol=1e-6) passed"
-      ]
+      ],
+      "notes": "2026-12-23 巡检：license/cla 已通过（SUCCESS）；分支相对 base 为 BEHIND，当前标记 status/no-ci-results（暂无实质性 CI 结果，等待维护者触发）。"
     },
     {
       "id": "PR-45",
@@ -1226,7 +1229,8 @@
       ],
       "verification": [
         "2-rank CPU gloo repro passed across eager (compiled_autograd=False/True) and torch.compile(ddp) modes"
-      ]
+      ],
+      "notes": "2026-12-23 巡检：EasyCLA 已通过；ciflow/inductor 等待维护者批准触发；自动分类标记 missing actionable issue，并提示补充 release notes: 或 topic: not user facing 标签。"
     },
     {
       "id": "PR-46",
@@ -1301,7 +1305,8 @@
       "verification": [
         "pytest tests/unit/llms/openrouter/chat/test_openrouter_chat_transformation.py -k reasoning_effort -v (5 passed)",
         "pytest tests/unit/llms/openrouter/chat/test_openrouter_chat_transformation.py -k \"not sdk_retry\" -q (78 passed, 1 deselected)"
-      ]
+      ],
+      "notes": "2026-12-23 巡检：license/cla 状态为 PENDING（尚未签署 CLA，需通过 cla-assistant 签署）。"
     },
     {
       "id": "PR-49",
@@ -1353,7 +1358,8 @@
       "verification": [
         "vitest run src/agent/durable/__tests__/recover-active-runs.test.ts (passed across both default and durable-other-storage-version, 0 type errors)"
       ],
-      "issue_comment_url": "https://github.com/mastra-ai/mastra/issues/34231#issuecomment-7949367543"
+      "issue_comment_url": "https://github.com/mastra-ai/mastra/issues/34231#issuecomment-7949367543",
+      "notes": "上游仓库关闭外部 Fork PR；2026-12-23 巡检确认关联 Issue #34231 已于 2026-12-22T21:34:42Z 由 abhiaiyer91 关闭（COMPLETED），关联提交 c6a2d0b（#34285）。"
     },
     {
       "id": "PR-51",
@@ -1378,7 +1384,8 @@
       "verification": [
         "vitest run src/events/caching-pubsub.test.ts (113 passed, 0 type errors)"
       ],
-      "issue_comment_url": "https://github.com/mastra-ai/mastra/issues/34237#issuecomment-7949367832"
+      "issue_comment_url": "https://github.com/mastra-ai/mastra/issues/34237#issuecomment-7949367832",
+      "notes": "上游仓库关闭外部 Fork PR；2026-12-23 巡检确认关联 Issue #34237 已于 2026-12-22T23:22:13Z 由 abhiaiyer91 关闭（COMPLETED），关联提交 d64f1d2（#34259）。"
     },
     {
       "id": "PR-52",
@@ -1403,7 +1410,8 @@
       "verification": [
         "Verified cast_template_variable_types and _JSONRenderedDict.__str__ preserve non-ASCII Arabic, French, and Chinese text without \\uXXXX escaping",
         "CLAAssistant check passed via PR comment"
-      ]
+      ],
+      "notes": "2026-12-23 巡检：已被自动评审打上 factory-close 标签并建议 Close（理由称 Issue #19042 已被他人认领）；核对时间线本 PR 创建于 2026-12-22T11:40:07Z，早于 mahmoudzahran01 在 #19042 的询问评论（12:43:26Z），且 #19042 无 assignee；CLAAssistant 已通过。"
     },
     {
       "id": "PR-53",
@@ -1428,7 +1436,8 @@
       "verification": [
         "CGO_ENABLED=0 go test -v -run 'TestQueryTerms|TestRenderTocDrilldown' ./internal/agentic_rag (passed)",
         "CGO_ENABLED=0 go test ./internal/agentic_rag/... (passed, 5.141s)"
-      ]
+      ],
+      "notes": "2026-12-23 巡检：ragflow_preflight 失败于 Check database migration 步骤（无权限查看完整日志）；原 Issue 报告者 Jeze-T 已于 2026-12-22T13:44:15Z 留言提及 @yuzhichang 并另提独立 PR #24066（复用原生分词器）；自动评审另有 1 条 Major 建议（限制 renderTocDrilldown 在存在环时的深度遍历）。"
     },
     {
       "id": "PR-54",
@@ -1456,7 +1465,7 @@
         "python3 -m py_compile on all 4 modified files (passed)",
         "Isolated CPU Python 3.12 AST harness executing modified methods across valid, duplicate, exception, misaligned, bool/str, -900/-901/2, exists_for_save, offload _open_puts, and decode _prepare_single_put_session cases (all passed)"
       ],
-      "notes": "DCO 检查已通过（completed/success），无需手动签 CLA；需 CI 运行完整 tests/ut/distributed/ascend_store/。"
+      "notes": "DCO 检查已通过（completed/success），无需手动签 CLA；2026-12-23 巡检发现 2 条高优先级未解决自动评审意见（pool_worker.py:1003 sorted(set(failed)) 混型/含 None 可能 TypeError；pool_worker.py:1032 type(store) 检查不利于实例级 mock，建议改用 getattr）；需 CI 运行完整 tests/ut/distributed/ascend_store/。"
     },
     {
       "id": "PR-55",
@@ -1480,7 +1489,7 @@
       "verification": [
         "g++ -std=c++17 -O2 -Wall -Wextra -Werror -Wno-unknown-pragmas on extracted reduction loop across 7 cases (all passed)"
       ],
-      "notes": "无需手动签 CLA；无 GPU 环境，待维护者触发 GPU CI。"
+      "notes": "无需手动签 CLA；2026-12-23 巡检发现 1 条 Minor 未解决自动评审意见（csrc/fmhaReduction.cu:322 bmm1_scale=0 时保持 max 与 sum 处于同一基准）；无 GPU 环境，待维护者触发 GPU CI。"
     },
     {
       "id": "PR-56",
@@ -1532,7 +1541,7 @@
         "clang-format checked on modified lines of FileStore.cpp and FileStoreTest.cpp",
         "Standalone g++ -std=c++17 -O2 -Wall -Wextra -Werror test of wait loop: old(100ms)=1009ms new(100ms)=101ms new(250ms)=253ms new(0ms)=10ms"
       ],
-      "notes": "EasyCLA 已通过（success），无需手动签 CLA；待 CI 运行 FileStoreTest.testSubSecondTimeout。"
+      "notes": "EasyCLA 已通过（success），无需手动签 CLA；2026-12-23 巡检：2 个 CI job 失败（linux-jammy-py3.14-clang21 / test (default, 5, 10) 与 dynamo-cpython-test / test (dynamo_core, 1, 1)），注解均为 runner/codeload 基础设施故障（System.OutOfMemoryException 与 HTTP 429），与本改动无关；自动分类标记 missing actionable issue。"
     },
     {
       "id": "PR-58",
@@ -1610,7 +1619,7 @@
         "IEEE-754 Python simulation across 7 cases (chunked prefill, unaligned PAST_LEN/N_CTX/Q_LEN, BLOCK_M<BLOCK_N, leading -inf tile, all-masked rows): all NaN/OOB eliminated, max err <= 2.22e-16",
         "pre-commit.ci - pr: SUCCESS"
       ],
-      "notes": "无需手动签 CLA；无 GPU 环境，待 CI 执行 Triton/CUDA 测试。"
+      "notes": "无需手动签 CLA；pre-commit.ci - pr 已通过；2026-12-23 巡检发现 1 条 Minor 未解决自动评审意见（block_sparse_attn_triton.py:159 需 clamp key-block 范围不超过 key 长度）；无 GPU 环境，待 CI 执行 Triton/CUDA 测试。"
     },
     {
       "id": "PR-61",
@@ -1662,7 +1671,7 @@
         "python3 -m py_compile and ast.parse passed on both modified files",
         "Isolated CPU AST harness: contiguous launches=1; non-contiguous mixes/x_fp32 raise AssertionError before kernel launch (launches=0)"
       ],
-      "notes": "POST /repos/InternLM/lmdeploy/pulls 返回 HTTP 404（可能受仓库临时 PR 创建限制影响），已推送 fork 分支并在 Issue #5417 留言附带对比链接。",
+      "notes": "POST /repos/InternLM/lmdeploy/pulls 曾返回 HTTP 404，已推送 fork 分支并在 Issue #5417 留言附带对比链接。2026-12-23 巡检确认 Issue #5417 仍 Open、无关联 PR、无新回复；同时确认仓库当前允许外部非协作者（NONE）正常提交 PR（如 #5448~#5454 及自身 PR-58 #5452），可择机重试创建 PR。",
       "issue_comment_url": "https://github.com/InternLM/lmdeploy/issues/5417#issuecomment-7964213681"
     },
     {
@@ -1745,7 +1754,7 @@
         "python3 -m py_compile on both modified files (passed)",
         "Executed 9 unit tests in tests/comm/test_comm_backend.py with minimal torch.distributed import stub (9/9 passed)"
       ],
-      "notes": "对照本地 PyTorch torch/distributed/distributed_c10d.py 确认 new_subgroups_by_enumeration 要求 WORLD 全员参与、strict subgroup 应使用 new_group(my_ranks, use_local_synchronization=True)；无需手动签 CLA；待 CI 执行真实 Gloo 多进程测试。"
+      "notes": "对照本地 PyTorch torch/distributed/distributed_c10d.py 确认 new_subgroups_by_enumeration 要求 WORLD 全员参与、strict subgroup 应使用 new_group(my_ranks, use_local_synchronization=True)；无需手动签 CLA；2026-12-23 巡检发现 2 条未解决自动评审意见（Major: comm_backend.py:198 rendezvous 标识不应依赖本地建组历史；Minor: 保留返回子组适配器的 key order）；待 CI 执行真实 Gloo 多进程测试。"
     },
     {
       "id": "PR-66",
