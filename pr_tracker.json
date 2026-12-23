@@ -185,7 +185,7 @@
       "pr_number": 723,
       "pr_url": "https://github.com/Tencent-Hunyuan/UniRL/pull/723",
       "status": "open",
-      "commit_sha": "a87508ee3b8e8c847970754b70d4c6286a9389b9",
+      "commit_sha": "eb30dc56d95ee1ddc24ebde6ae5584948a2a29a9",
       "pr_title": "security(reward-service): add bearer auth, default loopback bind, sanitize errors, and restrict video_path",
       "modified_files": [
         "unirl-reward-service/reward_service/__main__.py",
@@ -203,7 +203,7 @@
         "pytest unirl-reward-service/tests/test_security_hardening.py -q (6 passed)",
         "ruff check passed (all 10 files)"
       ],
-      "notes": "2026-12-23 巡检：2/2 检查通过，无冲突但分支落后于 base（behind）。"
+      "notes": "2026-12-23：已变基至最新 upstream/main（1527818）并重跑本地单测（test_security_hardening.py 6 passed + ruff check 全过），推送提交 eb30dc56 消除 behind 状态；上游 lint 与扫描正在重跑。"
     },
     {
       "id": "PR-08",
@@ -638,7 +638,7 @@
       "compare_url": "https://github.com/jundot/omlx/compare/main...jackgogo360:omlx:fix/nat-pairing-reachable-addrs?expand=1",
       "pr_number": 6838,
       "pr_url": "https://github.com/jundot/omlx/pull/6838",
-      "status": "open",
+      "status": "closed_superseded",
       "commit_sha": "1553247b3c0ef160a74c450b4d0b141bdaf056b0",
       "pr_title": "fix(cluster): preserve and verify NAT helper addresses during pairing",
       "modified_files": [
@@ -651,7 +651,7 @@
       "verification": [
         "pytest tests/test_cluster_device_registry.py tests/test_cluster_pairing.py tests/test_cluster_discovery_routes.py (107 passed)"
       ],
-      "notes": "已按模板补全 TL;DR 与 Checklist，needs-tldr 标签已移除并自动重开（Open）。2026-12-23 巡检：出现合并冲突（mergeable=false / dirty，落后 main 136 commits），需 rebase 并解决冲突。"
+      "notes": "已按模板补全 TL;DR 与 Checklist，needs-tldr 标签已移除并重开；2026-12-23T04:39:16Z 上游 PR #6807（fix(cluster): enroll verified pairing addresses behind NAT）已合入 main 并关闭关联 Issue #6760；2026-12-23 已留言说明并关闭本 PR（Closed (Superseded by #6807)）。"
     },
     {
       "id": "PR-25",
@@ -1614,7 +1614,7 @@
       "pr_number": 5401,
       "pr_url": "https://github.com/tile-ai/tilelang/pull/5401",
       "status": "open",
-      "commit_sha": "ce0f9a0c8ceed474421da2b0a8895da1070c8d6d",
+      "commit_sha": "f4d626d0e8bdfc0eb5d888954db878544dca22f0",
       "pr_title": "[BugFix][Example] Handle PAST_LEN, Q_LEN store mask, and all-masked rows in block_sparse_attn_triton",
       "modified_files": [
         "examples/blocksparse_attention/block_sparse_attn_triton.py"
@@ -1624,7 +1624,7 @@
         "Triton 3.9.0 ASTSource compiled _fwd_kernel cleanly to cubin (ttir/ttgir/llir/ptx/cubin)",
         "PyTorch CPU tile simulation matched reference across (256,256), (128,256), (65,130), and (1,64) with non-uniform block masks"
       ],
-      "notes": "已按 Review 意见修复：1) 将 block_mask 行索引改为绝对块行 (start_m * BLOCK_M + PAST_LEN) // BLOCK_M 并支持跨块非对齐 PAST_LEN；2) k_block_end 上限按 N_CTX 截断防越界读 mask 列；3) 扩展 test_topk_sparse_attention_qlt_kl 使用非均匀行掩码并增加边界形状用例。无需手动签 CLA；2026-12-23 巡检：ce0f9a0 收到 1 条轻微（Trivial）自动评审测试建议（block_sparse_attn_triton.py:338 增加差异化掩码行与空行测试覆盖）；待 GPU CI。"
+      "notes": "已按 Review 意见修复核心逻辑（ce0f9a0）并在 f4d626d 补充 (65, 130) 差异化行掩码、尾块与全空行（tril_ 清除 (0,0) row 1）测试覆盖；CPU 掩码与参考输出无 NaN 校验及 ruff/py_compile 通过，已在 PR #5401 回复；无需手动签 CLA，待 GPU CI。"
     },
     {
       "id": "PR-61",
@@ -1749,7 +1749,7 @@
       "pr_number": 11210,
       "pr_url": "https://github.com/flashinfer-ai/flashinfer/pull/11210",
       "status": "open",
-      "commit_sha": "32cd020ce5a8c8191bd947590810b79a2214f4e9",
+      "commit_sha": "cb26c36eb4a378e21f89152d59b0d6bcb6921447",
       "pr_title": "fix(comm): use global ranks and local sync in TorchDistBackend.Split for subgroups",
       "modified_files": [
         "flashinfer/comm/comm_backend.py",
@@ -1759,7 +1759,7 @@
         "python3 -m py_compile, ruff check, and ruff format --check passed on both modified files",
         "PyTorch 2.16.0+cpu venv: pytest --noconftest -c /dev/null --rootdir=/tmp --import-mode=importlib tests/comm/test_comm_backend.py -v -> 13 passed, 1 skipped (mpi4py required), including real 4-rank Gloo multi-process equal-key tie-break on reordered parent subgroup q_sub"
       ],
-      "notes": "已按 Review 意见完成重构（634d38d）及等 key 父逻辑 rank 决胜修正（32cd020c），通过 ruff check / format 与真实 4 进程 Gloo 测试（13 passed, 1 skipped）；已回复并关闭（Resolve）全部 3 条行内 Review 线程。2026-12-23 巡检：04:08Z 自动评审对 32cd020 新增 2 条架构建议（非行内线程）：1) MnnvlMemory.comm 替换后 as_torch_strided_tensor 从当前 communicator 读取行数可能越界；2) strict-subgroup 下各 color 依赖 Gloo rendezvous，单个 color 失败可能阻塞兄弟 rank 至超时；需评估是否修复或回复说明。无需手动签 CLA。"
+      "notes": "已按 Review 意见完成重构（634d38d）、等 key 决胜修正（32cd020c）及 Gloo 前置检查与父组异常传播（cb26c36）；真实多进程 Gloo 测试（14 passed, 1 skipped without mpi4py）与 ruff check/format 全过；已同步刷新 PR 描述并回复说明 MnnvlMemory.comm（mnnvl.py）有意保留在本 PR 范围外；无需手动签 CLA，待 GPU CI。"
     },
     {
       "id": "PR-66",
