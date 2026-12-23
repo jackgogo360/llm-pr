@@ -1,6 +1,6 @@
 # PR 跟踪档案（PR Tracker）
 
-> 最后更新时间：`2026-12-22`｜维护脚本/数据：[pr_tracker.json](pr_tracker.json)
+> 最后更新时间：`2026-12-23`｜维护脚本/数据：[pr_tracker.json](pr_tracker.json)
 
 ## 一、总览表
 
@@ -71,6 +71,8 @@
 | PR-63 | [vllm-project/aibrix](https://github.com/vllm-project/aibrix) | [#3981](https://github.com/vllm-project/aibrix/issues/3981) | [jackgogo360/aibrix (`fix/vllm-request-success-total`)](https://github.com/jackgogo360/aibrix/tree/fix/vllm-request-success-total) | [Compare](https://github.com/vllm-project/aibrix/compare/main...jackgogo360:aibrix:fix/vllm-request-success-total?expand=1) | [#3982](https://github.com/vllm-project/aibrix/pull/3982) | `Draft` | `845ba80` |
 | PR-64 | [vllm-project/aibrix](https://github.com/vllm-project/aibrix) | [#3974](https://github.com/vllm-project/aibrix/issues/3974) | [jackgogo360/aibrix (`fix/downloader-track-pending-files`)](https://github.com/jackgogo360/aibrix/tree/fix/downloader-track-pending-files) | [Compare](https://github.com/vllm-project/aibrix/compare/main...jackgogo360:aibrix:fix/downloader-track-pending-files?expand=1) | [#3983](https://github.com/vllm-project/aibrix/pull/3983) | `Draft` | `de5dee6` |
 | PR-65 | [flashinfer-ai/flashinfer](https://github.com/flashinfer-ai/flashinfer) | [#11207](https://github.com/flashinfer-ai/flashinfer/issues/11207) | [jackgogo360/flashinfer (`fix/torch-dist-backend-split-subgroup`)](https://github.com/jackgogo360/flashinfer/tree/fix/torch-dist-backend-split-subgroup) | [Compare](https://github.com/flashinfer-ai/flashinfer/compare/main...jackgogo360:flashinfer:fix/torch-dist-backend-split-subgroup?expand=1) | [#11210](https://github.com/flashinfer-ai/flashinfer/pull/11210) | `Open` | `f317a12` |
+| PR-66 | [deepseek-ai/DeepGEMM](https://github.com/deepseek-ai/DeepGEMM) | [#577](https://github.com/deepseek-ai/DeepGEMM/issues/577) | [jackgogo360/DeepGEMM (`fix/sm90-tf32-hc-prenorm-num-splits`)](https://github.com/jackgogo360/DeepGEMM/tree/fix/sm90-tf32-hc-prenorm-num-splits) | [Compare](https://github.com/deepseek-ai/DeepGEMM/compare/main...jackgogo360:DeepGEMM:fix/sm90-tf32-hc-prenorm-num-splits?expand=1) | [#588](https://github.com/deepseek-ai/DeepGEMM/pull/588) | `Open` | `1238016` |
+| PR-67 | [hpcaitech/ColossalAI](https://github.com/hpcaitech/ColossalAI) | [#6651](https://github.com/hpcaitech/ColossalAI/issues/6651) | [jackgogo360/ColossalAI (`fix/moe-cumsum-syncthreads`)](https://github.com/jackgogo360/ColossalAI/tree/fix/moe-cumsum-syncthreads) | [Compare](https://github.com/hpcaitech/ColossalAI/compare/main...jackgogo360:ColossalAI:fix/moe-cumsum-syncthreads?expand=1) | [#6652](https://github.com/hpcaitech/ColossalAI/pull/6652) | `Open` | `68b0e7d` |
 
 ---
 
@@ -1571,3 +1573,46 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/flashinfer-ai/flashinfer/pull/11210（无需手动签 CLA）
 - [ ] 待 CI 执行 `tests/comm/test_comm_backend.py` 的真实 Gloo 多进程验证
+
+---
+
+### PR-66：`deepseek-ai/DeepGEMM` — `fix(hc): validate num_splits <= k / block_k in tf32_hc_prenorm_gemm`
+- **当前状态**：`Open`
+- **关联 Issue**：[#577 - [Bug] SM90 tf32_hc_prenorm_gemm can hang when num_splits > K / 64](https://github.com/deepseek-ai/DeepGEMM/issues/577)
+- **Fork 仓库**：https://github.com/jackgogo360/DeepGEMM
+- **分支链接**：https://github.com/jackgogo360/DeepGEMM/tree/fix/sm90-tf32-hc-prenorm-num-splits
+- **上游 PR 链接**：https://github.com/deepseek-ai/DeepGEMM/pull/588
+- **Commit SHA**：`12380162bbc05154e85785c76ab5c509e40c1fa0`
+
+#### 问题背景与改动
+- `deep_gemm/include/deep_gemm/impls/sm90_tf32_hc_prenorm_gemm.cuh`：补齐与 SM100 一致的编译期断言 `DG_STATIC_ASSERT(kNumSplits <= kNumKBlocks, "Too many K splits");`，防止 `num_splits > K / 64` 时出现 `num_total_stages == 0` 导致 TMA drain loop 死锁与 math warpgroup `(num_total_stages - 1)` 下溢。
+- `csrc/jit_kernels/impls/sm90_tf32_hc_prenorm_gemm.hpp`、`sm100_tf32_hc_prenorm_gemm.hpp`：新增 host 端校验 `DG_HOST_ASSERT(num_splits >= 1 and num_splits <= k / block_k);`，在 JIT 编译和启动前快速报错。
+
+#### 验证结果
+- 独立 C++20 测试（`g++ -std=c++20 -O2 -Wall -Wextra`）：**9/9 passed**（拒绝 `(64,0)/(64,2)/(128,3)`，放行 `(64,1)/(128,1/2)/(7168,16)/(7680,16)/(28672,16)` 且所有 split 均有 `stages >= 1`）。
+- 无 Hopper/Blackwell GPU 环境，未在本地执行 SM90/SM100 CUDA 运行时测试。
+
+#### 后续跟踪事项
+- [x] 已提交上游 PR：https://github.com/deepseek-ai/DeepGEMM/pull/588（无需手动签 CLA）
+- [ ] 待 SM90/SM100 GPU 环境验证
+
+---
+
+### PR-67：`hpcaitech/ColossalAI` — `fix(moe): add missing __syncthreads() between cumsum_kernel chunks`
+- **当前状态**：`Open`
+- **关联 Issue**：[#6651 - Missing __syncthreads() between iterations of cumsum_kernel (moe_cumsum) for inputs longer than 4096](https://github.com/hpcaitech/ColossalAI/issues/6651)
+- **Fork 仓库**：https://github.com/jackgogo360/ColossalAI
+- **分支链接**：https://github.com/jackgogo360/ColossalAI/tree/fix/moe-cumsum-syncthreads
+- **上游 PR 链接**：https://github.com/hpcaitech/ColossalAI/pull/6652
+- **Commit SHA**：`68b0e7d405a6b210eff9f549da26b1893b10e1ed`
+
+#### 问题背景与改动
+- `extensions/csrc/kernel/cuda/moe_kernel.cu`：在 `cumsum_kernel` 循环末尾 `last_sum += temp[0];` 之后补充 `__syncthreads();`，消除输入超过 4096 行（多 chunk）时线程 0 在下一轮覆写 `temp[0]` 与其他线程读取 `temp[0]` 之间的 WAR 数据竞争。
+
+#### 验证结果
+- 源码核验确认 `idx`、`s`、`bpack_size` 在整个 thread block 内一致，所有线程必然到达新增 barrier，无死锁风险。
+- 无 CUDA GPU 环境，未在本地运行 `tests/test_moe/test_kernel.py`。
+
+#### 后续跟踪事项
+- [x] 已提交上游 PR：https://github.com/hpcaitech/ColossalAI/pull/6652（无需手动签 CLA）
+- [ ] 待 `pre-commit.ci - pr` 完成与 GPU 环境验证

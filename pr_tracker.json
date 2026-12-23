@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22",
+  "updated_at": "2026-12-23",
   "prs": [
     {
       "id": "PR-01",
@@ -1746,6 +1746,56 @@
         "Executed 9 unit tests in tests/comm/test_comm_backend.py with minimal torch.distributed import stub (9/9 passed)"
       ],
       "notes": "对照本地 PyTorch torch/distributed/distributed_c10d.py 确认 new_subgroups_by_enumeration 要求 WORLD 全员参与、strict subgroup 应使用 new_group(my_ranks, use_local_synchronization=True)；无需手动签 CLA；待 CI 执行真实 Gloo 多进程测试。"
+    },
+    {
+      "id": "PR-66",
+      "upstream_repo": "deepseek-ai/DeepGEMM",
+      "issue_number": 577,
+      "issue_url": "https://github.com/deepseek-ai/DeepGEMM/issues/577",
+      "issue_title": "[Bug] SM90 tf32_hc_prenorm_gemm can hang when num_splits > K / 64",
+      "fork_repo": "jackgogo360/DeepGEMM",
+      "fork_url": "https://github.com/jackgogo360/DeepGEMM",
+      "branch": "fix/sm90-tf32-hc-prenorm-num-splits",
+      "branch_url": "https://github.com/jackgogo360/DeepGEMM/tree/fix/sm90-tf32-hc-prenorm-num-splits",
+      "compare_url": "https://github.com/deepseek-ai/DeepGEMM/compare/main...jackgogo360:DeepGEMM:fix/sm90-tf32-hc-prenorm-num-splits?expand=1",
+      "pr_number": 588,
+      "pr_url": "https://github.com/deepseek-ai/DeepGEMM/pull/588",
+      "status": "open",
+      "commit_sha": "12380162bbc05154e85785c76ab5c509e40c1fa0",
+      "pr_title": "fix(hc): validate num_splits <= k / block_k in tf32_hc_prenorm_gemm",
+      "modified_files": [
+        "csrc/jit_kernels/impls/sm90_tf32_hc_prenorm_gemm.hpp",
+        "csrc/jit_kernels/impls/sm100_tf32_hc_prenorm_gemm.hpp",
+        "deep_gemm/include/deep_gemm/impls/sm90_tf32_hc_prenorm_gemm.cuh"
+      ],
+      "verification": [
+        "Standalone C++20 check (g++ -std=c++20 -O2 -Wall -Wextra): rejected (K=64,num_splits=0/2), (K=128,num_splits=3); accepted (K=64,num_splits=1), (K=128,num_splits=1/2), (K=7168/7680/28672,num_splits=16) with stages>=1 (9/9 passed)"
+      ],
+      "notes": "对齐 SM100 已有 DG_STATIC_ASSERT(kNumSplits <= kNumKBlocks, \"Too many K splits\")；无需手动签 CLA；无 Hopper/Blackwell GPU，待 SM90/SM100 运行验证。"
+    },
+    {
+      "id": "PR-67",
+      "upstream_repo": "hpcaitech/ColossalAI",
+      "issue_number": 6651,
+      "issue_url": "https://github.com/hpcaitech/ColossalAI/issues/6651",
+      "issue_title": "Missing __syncthreads() between iterations of cumsum_kernel (moe_cumsum) for inputs longer than 4096",
+      "fork_repo": "jackgogo360/ColossalAI",
+      "fork_url": "https://github.com/jackgogo360/ColossalAI",
+      "branch": "fix/moe-cumsum-syncthreads",
+      "branch_url": "https://github.com/jackgogo360/ColossalAI/tree/fix/moe-cumsum-syncthreads",
+      "compare_url": "https://github.com/hpcaitech/ColossalAI/compare/main...jackgogo360:ColossalAI:fix/moe-cumsum-syncthreads?expand=1",
+      "pr_number": 6652,
+      "pr_url": "https://github.com/hpcaitech/ColossalAI/pull/6652",
+      "status": "open",
+      "commit_sha": "68b0e7d405a6b210eff9f549da26b1893b10e1ed",
+      "pr_title": "fix(moe): add missing __syncthreads() between cumsum_kernel chunks",
+      "modified_files": [
+        "extensions/csrc/kernel/cuda/moe_kernel.cu"
+      ],
+      "verification": [
+        "Code inspection confirmed WAR race on temp[0] across chunk iterations (>4096 rows) and uniform loop bounds ensuring __syncthreads() reachability"
+      ],
+      "notes": "无需手动签 CLA；无 CUDA GPU，待 pre-commit.ci 与 GPU 环境执行 tests/test_moe/test_kernel.py。"
     }
   ]
 }
