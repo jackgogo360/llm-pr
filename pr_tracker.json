@@ -2271,8 +2271,8 @@
       "compare_url": "https://github.com/vllm-project/vllm-ascend/compare/main...jackgogo360:vllm-ascend:fix/fp8-attention-validation-message?expand=1",
       "pr_number": 28015,
       "pr_url": "https://github.com/vllm-project/vllm-ascend/pull/28015",
-      "status": "open",
-      "commit_sha": "1b1a6c068a1998425b1b4542a68d82e870b5f410",
+      "status": "closed",
+      "commit_sha": "fb0db60ed141ec965be857c66e98326a01b3c739",
       "pr_title": "[BugFix][Config] Report actionable message when FP8 attention is unsupported",
       "modified_files": [
         "vllm_ascend/feature_validation.py",
@@ -2282,7 +2282,7 @@
         "python3 -m py_compile vllm_ascend/feature_validation.py tests/ut/platform/test_platform.py passed",
         "Stubbed direct execution of validate_features() verified ValueError reporting cache_dtype, indexer_kv_dtype, and HardwareCapability.FP8_ATTENTION for both ('fp8','int8') and ('auto','fp8') when unsupported, and clean pass when supported"
       ],
-      "notes": "2026-12-23 高优巡检 Top 2（零撞车 Issue，避开开放 PR #27995 修改的 DeepSeek-V4-Flash.yaml，仅修复 feature_validation.py 空消息 assert）；已通过 REST API 推送并开启 PR #28015；DCO 已通过（pass）。"
+      "notes": "2026-12-23 高优巡检 Top 2（零撞车 Issue，避开开放 PR #27995 修改的 DeepSeek-V4-Flash.yaml）；已通过 REST API 推送开启 PR #28015（DCO pass），但随后发现 Fork main 停留在 e5bdf431（早于 feature_validation.py 拆分），造成 PR 显示 +452/-100 与 CONFLICTING。尝试 merge-upstream 时因上游 main 含 .github/workflows/_collect_build_info.yaml 改动且当前 Token 缺少 workflow scope（HTTP 422）无法同步 Fork main，故已留言说明并主动关闭 PR #28015。本地分支 fix/fp8-attention-validation-message 已基于上游 b2a5e624 干净提交 fb0db60（+81/-1），待用户手动 Sync fork 或补充 workflow scope 后重新提交。"
     },
     {
       "id": "PR-85",
