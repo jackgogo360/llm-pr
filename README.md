@@ -36,3 +36,12 @@
    - **C++ / CUDA / Rust / Mojo 高性能推理方向**：`kvcache-ai/Mooncake`、`ggml-org/llama.cpp`、`ai-dynamo/dynamo`、`modular/modular`、`huggingface/candle`、`huggingface/text-embeddings-inference`、`mlc-ai/xgrammar`、`NVIDIA/cutlass`、`flashinfer-ai/flashinfer`、`ml-explore/mlx`
    - **TypeScript 全栈 / Coding Agent 方向**：`mlc-ai/web-llm`、`QwenLM/qwen-code`、`MoonshotAI/kimi-code`、`google-gemini/gemini-cli`、`cline/cline`、`CherryHQ/cherry-studio`
 2. **批量扫描精选项目中的可做 Issue**：基于 `projects.json` 筛选 S/A 级项目，拉取近期 `bug` / `good first issue` / `help wanted` / 无 Assignee 的 Issue 进行源码定位与复现。
+
+## 跟踪分支同步与 REST API 兜底脚本
+
+- **本仓库同步规范**：更新 `pr_tracker.json` / `pr_tracker.md` 时，统一使用非主分支 `chore/pr-tracker-sync` 推送并经 Pull Request（`--merge` 保留分支）合入 `main`，避免在受限环境中直接 `git push` 到 `main` 触发 `HTTP 403`。
+- **[scripts/github_api_pr.py](scripts/github_api_pr.py)**：基于 `GITHUB_PR_TOKEN` 调用 GitHub REST API 的轻量兜底工具，支持：
+  - `ensure-fork`：检查或创建 `jackgogo360` 账号下的 Fork（支持 `--all-branches`）；
+  - `push-commit`：同步 Fork 默认分支后，通过 Git Data API 将本地签名提交同步到远端特性分支；
+  - `open-pr` / `merge-pr`：在 GraphQL 或 `git push` 受限场景下通过 REST API 创建、复用或合并 PR。
+
