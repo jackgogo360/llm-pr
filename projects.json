@@ -53,7 +53,7 @@
       "pr_tier": "S (极易切入/标签丰富)",
       "topics": [],
       "description": "Cost-efficient and pluggable Infrastructure components for GenAI inference",
-      "note": "★用户点名｜K8s GenAI 推理控制面（路由/扩缩容/KV 管理），Go 为主，GFI/HW 多",
+      "note": "★用户点名｜K8s GenAI 推理控制面（路由/扩缩容/KV 管理），Go 为主，GFI/HW 多｜⚠️ CONTRIBUTING 规定外部贡献者须遵循 Issue-first policy：先在 Issue 讨论复现并等待维护者标记 triage/accepted 后再提交 PR（禁止未经讨论直接提 PR）",
       "priority_tier": "high"
     },
     {
@@ -5091,7 +5091,8 @@
     ],
     "notes": {
       "torch.distributed/DDP": "对应 pytorch/pytorch 主仓库中的 torch.distributed / DDP 模块",
-      "BytePS": "bytedance/byteps (3,714 stars) 已于 2023-10 在 GitHub 归档只读（archived: true），无法提交 PR/Issue，仅记录参考并在定时巡检中跳过"
+      "BytePS": "bytedance/byteps (3,714 stars) 已于 2023-10 在 GitHub 归档只读（archived: true），无法提交 PR/Issue，仅记录参考并在定时巡检中跳过",
+      "vllm-project/aibrix": "根据 CONTRIBUTING.md 的 Issue-first policy 及维护者反馈，外部贡献者须先在 Issue 讨论复现并等待维护者贴上 triage/accepted 标签后再准备和提交 PR"
     }
   },
   "archived_references": [

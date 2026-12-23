@@ -1400,7 +1400,7 @@
       "compare_url": "https://github.com/Arize-ai/phoenix/compare/main...jackgogo360:phoenix:fix/evaluator-input-mapping-ensure-ascii?expand=1",
       "pr_number": 19052,
       "pr_url": "https://github.com/Arize-ai/phoenix/pull/19052",
-      "status": "open",
+      "status": "closed",
       "commit_sha": "4eea751e0c2fb64666e02c73615bb355297499eb",
       "pr_title": "fix(evaluators): preserve non-ASCII text in JSON-serialized input mappings",
       "modified_files": [
@@ -1411,7 +1411,7 @@
         "Verified cast_template_variable_types and _JSONRenderedDict.__str__ preserve non-ASCII Arabic, French, and Chinese text without \\uXXXX escaping",
         "CLAAssistant check passed via PR comment"
       ],
-      "notes": "2026-12-23 巡检：已被自动评审打上 factory-close 标签并建议 Close（理由称 Issue #19042 已被他人认领）；核对时间线本 PR 创建于 2026-12-22T11:40:07Z，早于 mahmoudzahran01 在 #19042 的询问评论（12:43:26Z），且 #19042 无 assignee；CLAAssistant 已通过。"
+      "notes": "已被自动评审标记 factory-close 建议关闭（CLAAssistant 已通过），已于 2026-12-23 主动关闭。"
     },
     {
       "id": "PR-53",
@@ -1426,7 +1426,7 @@
       "compare_url": "https://github.com/infiniflow/ragflow/compare/main...jackgogo360:ragflow:fix/navigate-structure-unicode-query-terms?expand=1",
       "pr_number": 24058,
       "pr_url": "https://github.com/infiniflow/ragflow/pull/24058",
-      "status": "open",
+      "status": "closed",
       "commit_sha": "84c87f14ebbf2319547250a85036f9feca755262",
       "pr_title": "fix(agentic_rag): support Unicode and CJK query terms in navigate_structure",
       "modified_files": [
@@ -1437,7 +1437,7 @@
         "CGO_ENABLED=0 go test -v -run 'TestQueryTerms|TestRenderTocDrilldown' ./internal/agentic_rag (passed)",
         "CGO_ENABLED=0 go test ./internal/agentic_rag/... (passed, 5.141s)"
       ],
-      "notes": "2026-12-23 巡检：ragflow_preflight 失败于 Check database migration 步骤（无权限查看完整日志）；原 Issue 报告者 Jeze-T 已于 2026-12-22T13:44:15Z 留言提及 @yuzhichang 并另提独立 PR #24066（复用原生分词器）；自动评审另有 1 条 Major 建议（限制 renderTocDrilldown 在存在环时的深度遍历）。"
+      "notes": "Issue 报告人 Jeze-T 已另行提交独立 PR #24066，已于 2026-12-23 主动关闭。"
     },
     {
       "id": "PR-54",
@@ -1453,7 +1453,7 @@
       "pr_number": 27786,
       "pr_url": "https://github.com/vllm-project/vllm-ascend/pull/27786",
       "status": "open",
-      "commit_sha": "9fc5937145cfcce72d3a79e5caefbcd13ad79282",
+      "commit_sha": "6eb57671938caee107d8ff8a193347f54fe5ea74",
       "pr_title": "[BugFix][KV Pool] Fail closed on layerwise pre-PUT existence check failures",
       "modified_files": [
         "vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/layerwise/pool_worker.py",
@@ -1462,10 +1462,10 @@
         "tests/ut/distributed/ascend_store/test_mooncake_layerwise.py"
       ],
       "verification": [
-        "python3 -m py_compile on all 4 modified files (passed)",
-        "Isolated CPU Python 3.12 AST harness executing modified methods across valid, duplicate, exception, misaligned, bool/str, -900/-901/2, exists_for_save, offload _open_puts, and decode _prepare_single_put_session cases (all passed)"
+        "python3 -m py_compile on modified files and ruff check / ruff format --check passed",
+        "Isolated CPU Python 3.12 AST harness executing modified _probe_pool_missing_keys and _filter_pool_existing_keys across valid, duplicate, exception, misaligned, mixed [None, -900, 'err'], SaveAwareStore, and SimpleNamespace(exists_for_save) cases (all passed)"
       ],
-      "notes": "DCO 检查已通过（completed/success），无需手动签 CLA；2026-12-23 巡检发现 2 条高优先级未解决自动评审意见（pool_worker.py:1003 sorted(set(failed)) 混型/含 None 可能 TypeError；pool_worker.py:1032 type(store) 检查不利于实例级 mock，建议改用 getattr）；需 CI 运行完整 tests/ut/distributed/ascend_store/。"
+      "notes": "已按 Review 意见修复：1) 将 failed 状态码转为 str 再去重排序避免混合类型 TypeError；2) 改用 getattr(store, 'exists_for_save', None) 兼容实例级/SimpleNamespace mock 并补充单测。DCO 检查已通过（completed/success），无需手动签 CLA。"
     },
     {
       "id": "PR-55",
@@ -1481,15 +1481,16 @@
       "pr_number": 11203,
       "pr_url": "https://github.com/flashinfer-ai/flashinfer/pull/11203",
       "status": "open",
-      "commit_sha": "209378bb31e7d02c9182f2e733241bc2e24d195b",
+      "commit_sha": "7aba33bb72e10884c73b566ebf503c3e80730f7a",
       "pr_title": "fix(fmha): guard empty split-KV reduction and dominating attention sinks",
       "modified_files": [
         "csrc/fmhaReduction.cu"
       ],
       "verification": [
-        "g++ -std=c++17 -O2 -Wall -Wextra -Werror -Wno-unknown-pragmas on extracted reduction loop across 7 cases (all passed)"
+        "clang-format --style=file clean",
+        "g++ -std=c++17 -O2 -Wall -Wextra -Werror simulation of reduction + ComputeLSEFromMDKernel math across 5 cases (bmm1_scale=0 with sink, subnormal bmm1_scale=1e-40 with sink, empty splits with/without sink, and E4M3 quantized sink): 5/5 passed"
       ],
-      "notes": "无需手动签 CLA；2026-12-23 巡检发现 1 条 Minor 未解决自动评审意见（csrc/fmhaReduction.cu:322 bmm1_scale=0 时保持 max 与 sum 处于同一基准）；无 GPU 环境，待维护者触发 GPU CI。"
+      "notes": "已按 Review 意见修复：当 attention sink 主导时直接记录 dominatingSinkVal 到 softmaxStats，消除 bmm1_scale=0 时统计参考基准失配及极小 scale 下 sinkScaled / softmaxScaleLog2 溢出 +inf 问题。无需手动签 CLA；待 GPU CI。"
     },
     {
       "id": "PR-56",
@@ -1609,17 +1610,17 @@
       "pr_number": 5401,
       "pr_url": "https://github.com/tile-ai/tilelang/pull/5401",
       "status": "open",
-      "commit_sha": "f2dcd9bcd5b6d1509106939d9e454bdce6e5d9eb",
+      "commit_sha": "ce0f9a0c8ceed474421da2b0a8895da1070c8d6d",
       "pr_title": "[BugFix][Example] Handle PAST_LEN, Q_LEN store mask, and all-masked rows in block_sparse_attn_triton",
       "modified_files": [
         "examples/blocksparse_attention/block_sparse_attn_triton.py"
       ],
       "verification": [
-        "python3 -m py_compile and ast.parse passed",
-        "IEEE-754 Python simulation across 7 cases (chunked prefill, unaligned PAST_LEN/N_CTX/Q_LEN, BLOCK_M<BLOCK_N, leading -inf tile, all-masked rows): all NaN/OOB eliminated, max err <= 2.22e-16",
-        "pre-commit.ci - pr: SUCCESS"
+        "python3 -m py_compile and ruff check passed",
+        "Triton 3.9.0 ASTSource compiled _fwd_kernel cleanly to cubin (ttir/ttgir/llir/ptx/cubin)",
+        "PyTorch CPU tile simulation matched reference across (256,256), (128,256), (65,130), and (1,64) with non-uniform block masks"
       ],
-      "notes": "无需手动签 CLA；pre-commit.ci - pr 已通过；2026-12-23 巡检发现 1 条 Minor 未解决自动评审意见（block_sparse_attn_triton.py:159 需 clamp key-block 范围不超过 key 长度）；无 GPU 环境，待 CI 执行 Triton/CUDA 测试。"
+      "notes": "已按 Review 意见修复：1) 将 block_mask 行索引改为绝对块行 (start_m * BLOCK_M + PAST_LEN) // BLOCK_M 并支持跨块非对齐 PAST_LEN；2) k_block_end 上限按 N_CTX 截断防越界读 mask 列；3) 扩展 test_topk_sparse_attention_qlt_kl 使用非均匀行掩码并增加边界形状用例。无需手动签 CLA；待 GPU CI。"
     },
     {
       "id": "PR-61",
@@ -1671,7 +1672,7 @@
         "python3 -m py_compile and ast.parse passed on both modified files",
         "Isolated CPU AST harness: contiguous launches=1; non-contiguous mixes/x_fp32 raise AssertionError before kernel launch (launches=0)"
       ],
-      "notes": "POST /repos/InternLM/lmdeploy/pulls 曾返回 HTTP 404，已推送 fork 分支并在 Issue #5417 留言附带对比链接。2026-12-23 巡检确认 Issue #5417 仍 Open、无关联 PR、无新回复；同时确认仓库当前允许外部非协作者（NONE）正常提交 PR（如 #5448~#5454 及自身 PR-58 #5452），可择机重试创建 PR。",
+      "notes": "POST /repos/InternLM/lmdeploy/pulls 最初返回 HTTP 404；2026-12-23 重试 REST（404）与 GraphQL CreatePullRequest（FORBIDDEN: jackgogo360 does not have the correct permissions to execute CreatePullRequest）仍受阻（同期其他外部非协作者 NONE 可正常提 PR）；已推送 fork 分支并在 Issue #5417 留言附带对比链接，可由浏览器 Compare 链接手动尝试。",
       "issue_comment_url": "https://github.com/InternLM/lmdeploy/issues/5417#issuecomment-7964213681"
     },
     {
@@ -1744,17 +1745,17 @@
       "pr_number": 11210,
       "pr_url": "https://github.com/flashinfer-ai/flashinfer/pull/11210",
       "status": "open",
-      "commit_sha": "f317a124c7415df6ed19122e4f161f2cdf64ebac",
+      "commit_sha": "634d38debd0f96479590daca0ab9fde7b0bb0fa4",
       "pr_title": "fix(comm): use global ranks and local sync in TorchDistBackend.Split for subgroups",
       "modified_files": [
         "flashinfer/comm/comm_backend.py",
         "tests/comm/test_comm_backend.py"
       ],
       "verification": [
-        "python3 -m py_compile on both modified files (passed)",
-        "Executed 9 unit tests in tests/comm/test_comm_backend.py with minimal torch.distributed import stub (9/9 passed)"
+        "python3 -m py_compile, ruff check, and ruff format --check passed on both modified files",
+        "pytest --noconftest -c /dev/null --rootdir=/tmp --import-mode=importlib tests/comm/test_comm_backend.py -v (with flashinfer.comm import shim): 13 passed, 1 skipped (mpi4py required); includes real 4-rank Gloo multi-process tests for reversed key order, asymmetric prior Split history P={0,1} -> Q={0,2}, and nested strict Splits"
       ],
-      "notes": "对照本地 PyTorch torch/distributed/distributed_c10d.py 确认 new_subgroups_by_enumeration 要求 WORLD 全员参与、strict subgroup 应使用 new_group(my_ranks, use_local_synchronization=True)；无需手动签 CLA；2026-12-23 巡检发现 2 条未解决自动评审意见（Major: comm_backend.py:198 rendezvous 标识不应依赖本地建组历史；Minor: 保留返回子组适配器的 key order）；待 CI 执行真实 Gloo 多进程测试。"
+      "notes": "已按 Review 意见重构修复：1) 全量 WORLD 分支保留 _split_partition 逻辑 key 顺序（Get_rank/allgather/bcast 不受 PyTorch 排序 ranks 影响）；2) 严格子组改由父组广播 split_token + PrefixStore + ProcessGroupGloo 直接构建，避免 device_id 绑定 NCCL WORLD 隐式 ncclCommSplit 挂起及非对称 Split 历史下 len(_world.pg_names)/group_count 命名分歧死锁。无需手动签 CLA。"
     },
     {
       "id": "PR-66",

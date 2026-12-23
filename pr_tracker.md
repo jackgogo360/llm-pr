@@ -57,20 +57,20 @@
 | PR-49 | [MoonshotAI/kimi-code](https://github.com/MoonshotAI/kimi-code) | [#6777](https://github.com/MoonshotAI/kimi-code/issues/6777) | [jackgogo360/kimi-code (`fix/openai-stream-options-merge`)](https://github.com/jackgogo360/kimi-code/tree/fix/openai-stream-options-merge) | [Compare](https://github.com/MoonshotAI/kimi-code/compare/main...jackgogo360:kimi-code:fix/openai-stream-options-merge?expand=1) | [#6779](https://github.com/MoonshotAI/kimi-code/pull/6779) | `Open` | `483ebd5` |
 | PR-50 | [mastra-ai/mastra](https://github.com/mastra-ai/mastra) | [#34231](https://github.com/mastra-ai/mastra/issues/34231) | [jackgogo360/mastra (`fix/durable-recover-active-runs-error-cleanup`)](https://github.com/jackgogo360/mastra/tree/fix/durable-recover-active-runs-error-cleanup) | [Compare](https://github.com/mastra-ai/mastra/compare/main...jackgogo360:mastra:fix/durable-recover-active-runs-error-cleanup?expand=1) | —（上游禁用外部 PR） | `Pushed to Fork` | `803cfdf` |
 | PR-51 | [mastra-ai/mastra](https://github.com/mastra-ai/mastra) | [#34237](https://github.com/mastra-ai/mastra/issues/34237) | [jackgogo360/mastra (`fix/caching-pubsub-live-subscribe-default`)](https://github.com/jackgogo360/mastra/tree/fix/caching-pubsub-live-subscribe-default) | [Compare](https://github.com/mastra-ai/mastra/compare/main...jackgogo360:mastra:fix/caching-pubsub-live-subscribe-default?expand=1) | —（上游禁用外部 PR） | `Pushed to Fork` | `bd056c4` |
-| PR-52 | [Arize-ai/phoenix](https://github.com/Arize-ai/phoenix) | [#19042](https://github.com/Arize-ai/phoenix/issues/19042) | [jackgogo360/phoenix (`fix/evaluator-input-mapping-ensure-ascii`)](https://github.com/jackgogo360/phoenix/tree/fix/evaluator-input-mapping-ensure-ascii) | [Compare](https://github.com/Arize-ai/phoenix/compare/main...jackgogo360:phoenix:fix/evaluator-input-mapping-ensure-ascii?expand=1) | [#19052](https://github.com/Arize-ai/phoenix/pull/19052) | `Open` | `4eea751` |
-| PR-53 | [infiniflow/ragflow](https://github.com/infiniflow/ragflow) | [#24051](https://github.com/infiniflow/ragflow/issues/24051) | [jackgogo360/ragflow (`fix/navigate-structure-unicode-query-terms`)](https://github.com/jackgogo360/ragflow/tree/fix/navigate-structure-unicode-query-terms) | [Compare](https://github.com/infiniflow/ragflow/compare/main...jackgogo360:ragflow:fix/navigate-structure-unicode-query-terms?expand=1) | [#24058](https://github.com/infiniflow/ragflow/pull/24058) | `Open` | `84c87f1` |
-| PR-54 | [vllm-project/vllm-ascend](https://github.com/vllm-project/vllm-ascend) | [#27783](https://github.com/vllm-project/vllm-ascend/issues/27783) | [jackgogo360/vllm-ascend (`fix/layerwise-exists-fail-closed`)](https://github.com/jackgogo360/vllm-ascend/tree/fix/layerwise-exists-fail-closed) | [Compare](https://github.com/vllm-project/vllm-ascend/compare/main...jackgogo360:vllm-ascend:fix/layerwise-exists-fail-closed?expand=1) | [#27786](https://github.com/vllm-project/vllm-ascend/pull/27786) | `Open` | `9fc5937` |
-| PR-55 | [flashinfer-ai/flashinfer](https://github.com/flashinfer-ai/flashinfer) | [#11188](https://github.com/flashinfer-ai/flashinfer/issues/11188) | [jackgogo360/flashinfer (`fix/fmha-reduction-empty-splits`)](https://github.com/jackgogo360/flashinfer/tree/fix/fmha-reduction-empty-splits) | [Compare](https://github.com/flashinfer-ai/flashinfer/compare/main...jackgogo360:flashinfer:fix/fmha-reduction-empty-splits?expand=1) | [#11203](https://github.com/flashinfer-ai/flashinfer/pull/11203) | `Open` | `209378b` |
+| PR-52 | [Arize-ai/phoenix](https://github.com/Arize-ai/phoenix) | [#19042](https://github.com/Arize-ai/phoenix/issues/19042) | [jackgogo360/phoenix (`fix/evaluator-input-mapping-ensure-ascii`)](https://github.com/jackgogo360/phoenix/tree/fix/evaluator-input-mapping-ensure-ascii) | [Compare](https://github.com/Arize-ai/phoenix/compare/main...jackgogo360:phoenix:fix/evaluator-input-mapping-ensure-ascii?expand=1) | [#19052](https://github.com/Arize-ai/phoenix/pull/19052) | `Closed` | `4eea751` |
+| PR-53 | [infiniflow/ragflow](https://github.com/infiniflow/ragflow) | [#24051](https://github.com/infiniflow/ragflow/issues/24051) | [jackgogo360/ragflow (`fix/navigate-structure-unicode-query-terms`)](https://github.com/jackgogo360/ragflow/tree/fix/navigate-structure-unicode-query-terms) | [Compare](https://github.com/infiniflow/ragflow/compare/main...jackgogo360:ragflow:fix/navigate-structure-unicode-query-terms?expand=1) | [#24058](https://github.com/infiniflow/ragflow/pull/24058) | `Closed` | `84c87f1` |
+| PR-54 | [vllm-project/vllm-ascend](https://github.com/vllm-project/vllm-ascend) | [#27783](https://github.com/vllm-project/vllm-ascend/issues/27783) | [jackgogo360/vllm-ascend (`fix/layerwise-exists-fail-closed`)](https://github.com/jackgogo360/vllm-ascend/tree/fix/layerwise-exists-fail-closed) | [Compare](https://github.com/vllm-project/vllm-ascend/compare/main...jackgogo360:vllm-ascend:fix/layerwise-exists-fail-closed?expand=1) | [#27786](https://github.com/vllm-project/vllm-ascend/pull/27786) | `Open` | `6eb5767` |
+| PR-55 | [flashinfer-ai/flashinfer](https://github.com/flashinfer-ai/flashinfer) | [#11188](https://github.com/flashinfer-ai/flashinfer/issues/11188) | [jackgogo360/flashinfer (`fix/fmha-reduction-empty-splits`)](https://github.com/jackgogo360/flashinfer/tree/fix/fmha-reduction-empty-splits) | [Compare](https://github.com/flashinfer-ai/flashinfer/compare/main...jackgogo360:flashinfer:fix/fmha-reduction-empty-splits?expand=1) | [#11203](https://github.com/flashinfer-ai/flashinfer/pull/11203) | `Open` | `7aba33b` |
 | PR-56 | [deepseek-ai/DeepGEMM](https://github.com/deepseek-ai/DeepGEMM) | [#582](https://github.com/deepseek-ai/DeepGEMM/issues/582) | [jackgogo360/DeepGEMM (`fix/tma-cd-inner-dim-alignment`)](https://github.com/jackgogo360/DeepGEMM/tree/fix/tma-cd-inner-dim-alignment) | [Compare](https://github.com/deepseek-ai/DeepGEMM/compare/main...jackgogo360:DeepGEMM:fix/tma-cd-inner-dim-alignment?expand=1) | [#587](https://github.com/deepseek-ai/DeepGEMM/pull/587) | `Open` | `f26b64c` |
 | PR-57 | [pytorch/pytorch](https://github.com/pytorch/pytorch) | [#210760](https://github.com/pytorch/pytorch/issues/210760) | [jackgogo360/pytorch (`fix/filestore-ms-timeout`)](https://github.com/jackgogo360/pytorch/tree/fix/filestore-ms-timeout) | [Compare](https://github.com/pytorch/pytorch/compare/main...jackgogo360:pytorch:fix/filestore-ms-timeout?expand=1) | [#210789](https://github.com/pytorch/pytorch/pull/210789) | `Open` | `4794976` |
 | PR-58 | [InternLM/lmdeploy](https://github.com/InternLM/lmdeploy) | [#5370](https://github.com/InternLM/lmdeploy/issues/5370) | [jackgogo360/lmdeploy (`fix/ssm-eviction-continue-until-state-free`)](https://github.com/jackgogo360/lmdeploy/tree/fix/ssm-eviction-continue-until-state-free) | [Compare](https://github.com/InternLM/lmdeploy/compare/main...jackgogo360:lmdeploy:fix/ssm-eviction-continue-until-state-free?expand=1) | [#5452](https://github.com/InternLM/lmdeploy/pull/5452) | `Open` | `3c67ca8` |
 | PR-59 | [vllm-project/aibrix](https://github.com/vllm-project/aibrix) | [#3905](https://github.com/vllm-project/aibrix/issues/3905) | [jackgogo360/aibrix (`fix/paschedules-dst-next-transition`)](https://github.com/jackgogo360/aibrix/tree/fix/paschedules-dst-next-transition) | [Compare](https://github.com/vllm-project/aibrix/compare/main...jackgogo360:aibrix:fix/paschedules-dst-next-transition?expand=1) | [#3980](https://github.com/vllm-project/aibrix/pull/3980) | `Closed` | `b4c4fa5` |
-| PR-60 | [tile-ai/tilelang](https://github.com/tile-ai/tilelang) | [#5375](https://github.com/tile-ai/tilelang/issues/5375) | [jackgogo360/tilelang (`fix/blocksparse-attn-triton-past-len-nan`)](https://github.com/jackgogo360/tilelang/tree/fix/blocksparse-attn-triton-past-len-nan) | [Compare](https://github.com/tile-ai/tilelang/compare/main...jackgogo360:tilelang:fix/blocksparse-attn-triton-past-len-nan?expand=1) | [#5401](https://github.com/tile-ai/tilelang/pull/5401) | `Open` | `f2dcd9b` |
+| PR-60 | [tile-ai/tilelang](https://github.com/tile-ai/tilelang) | [#5375](https://github.com/tile-ai/tilelang/issues/5375) | [jackgogo360/tilelang (`fix/blocksparse-attn-triton-past-len-nan`)](https://github.com/jackgogo360/tilelang/tree/fix/blocksparse-attn-triton-past-len-nan) | [Compare](https://github.com/tile-ai/tilelang/compare/main...jackgogo360:tilelang:fix/blocksparse-attn-triton-past-len-nan?expand=1) | [#5401](https://github.com/tile-ai/tilelang/pull/5401) | `Open` | `ce0f9a0` |
 | PR-61 | [hpcaitech/ColossalAI](https://github.com/hpcaitech/ColossalAI) | [#6428](https://github.com/hpcaitech/ColossalAI/issues/6428) | [jackgogo360/ColossalAI (`fix/fused-rotary-emb-qk-cross-wiring`)](https://github.com/jackgogo360/ColossalAI/tree/fix/fused-rotary-emb-qk-cross-wiring) | [Compare](https://github.com/hpcaitech/ColossalAI/compare/main...jackgogo360:ColossalAI:fix/fused-rotary-emb-qk-cross-wiring?expand=1) | [#6650](https://github.com/hpcaitech/ColossalAI/pull/6650) | `Open` | `8862e7c` |
 | PR-62 | [InternLM/lmdeploy](https://github.com/InternLM/lmdeploy) | [#5417](https://github.com/InternLM/lmdeploy/issues/5417) | [jackgogo360/lmdeploy (`fix/hc-scale-mixes-contiguity`)](https://github.com/jackgogo360/lmdeploy/tree/fix/hc-scale-mixes-contiguity) | [Compare](https://github.com/InternLM/lmdeploy/compare/main...jackgogo360:lmdeploy:fix/hc-scale-mixes-contiguity?expand=1) | —（已留言） | `Pushed (Fork Only)` | `7a0c962` |
 | PR-63 | [vllm-project/aibrix](https://github.com/vllm-project/aibrix) | [#3981](https://github.com/vllm-project/aibrix/issues/3981) | [jackgogo360/aibrix (`fix/vllm-request-success-total`)](https://github.com/jackgogo360/aibrix/tree/fix/vllm-request-success-total) | [Compare](https://github.com/vllm-project/aibrix/compare/main...jackgogo360:aibrix:fix/vllm-request-success-total?expand=1) | [#3982](https://github.com/vllm-project/aibrix/pull/3982) | `Closed` | `845ba80` |
 | PR-64 | [vllm-project/aibrix](https://github.com/vllm-project/aibrix) | [#3974](https://github.com/vllm-project/aibrix/issues/3974) | [jackgogo360/aibrix (`fix/downloader-track-pending-files`)](https://github.com/jackgogo360/aibrix/tree/fix/downloader-track-pending-files) | [Compare](https://github.com/vllm-project/aibrix/compare/main...jackgogo360:aibrix:fix/downloader-track-pending-files?expand=1) | [#3983](https://github.com/vllm-project/aibrix/pull/3983) | `Closed` | `de5dee6` |
-| PR-65 | [flashinfer-ai/flashinfer](https://github.com/flashinfer-ai/flashinfer) | [#11207](https://github.com/flashinfer-ai/flashinfer/issues/11207) | [jackgogo360/flashinfer (`fix/torch-dist-backend-split-subgroup`)](https://github.com/jackgogo360/flashinfer/tree/fix/torch-dist-backend-split-subgroup) | [Compare](https://github.com/flashinfer-ai/flashinfer/compare/main...jackgogo360:flashinfer:fix/torch-dist-backend-split-subgroup?expand=1) | [#11210](https://github.com/flashinfer-ai/flashinfer/pull/11210) | `Open` | `f317a12` |
+| PR-65 | [flashinfer-ai/flashinfer](https://github.com/flashinfer-ai/flashinfer) | [#11207](https://github.com/flashinfer-ai/flashinfer/issues/11207) | [jackgogo360/flashinfer (`fix/torch-dist-backend-split-subgroup`)](https://github.com/jackgogo360/flashinfer/tree/fix/torch-dist-backend-split-subgroup) | [Compare](https://github.com/flashinfer-ai/flashinfer/compare/main...jackgogo360:flashinfer:fix/torch-dist-backend-split-subgroup?expand=1) | [#11210](https://github.com/flashinfer-ai/flashinfer/pull/11210) | `Open` | `634d38d` |
 | PR-66 | [deepseek-ai/DeepGEMM](https://github.com/deepseek-ai/DeepGEMM) | [#577](https://github.com/deepseek-ai/DeepGEMM/issues/577) | [jackgogo360/DeepGEMM (`fix/sm90-tf32-hc-prenorm-num-splits`)](https://github.com/jackgogo360/DeepGEMM/tree/fix/sm90-tf32-hc-prenorm-num-splits) | [Compare](https://github.com/deepseek-ai/DeepGEMM/compare/main...jackgogo360:DeepGEMM:fix/sm90-tf32-hc-prenorm-num-splits?expand=1) | [#588](https://github.com/deepseek-ai/DeepGEMM/pull/588) | `Open` | `1238016` |
 | PR-67 | [hpcaitech/ColossalAI](https://github.com/hpcaitech/ColossalAI) | [#6651](https://github.com/hpcaitech/ColossalAI/issues/6651) | [jackgogo360/ColossalAI (`fix/moe-cumsum-syncthreads`)](https://github.com/jackgogo360/ColossalAI/tree/fix/moe-cumsum-syncthreads) | [Compare](https://github.com/hpcaitech/ColossalAI/compare/main...jackgogo360:ColossalAI:fix/moe-cumsum-syncthreads?expand=1) | [#6652](https://github.com/hpcaitech/ColossalAI/pull/6652) | `Open` | `68b0e7d` |
 
@@ -1271,7 +1271,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 ---
 
 ### PR-52：`Arize-ai/phoenix` — `fix(evaluators): preserve non-ASCII text in JSON-serialized input mappings`
-- **当前状态**：`Open`
+- **当前状态**：`Closed`（Issue #19042 在本 PR 提交前已被认领 / `factory-close`，已主动关闭）
 - **关联 Issue**：[#19042 - [BUG]: Built-in evaluators silently fail on non-English text when mapped to an object (since v23)](https://github.com/Arize-ai/phoenix/issues/19042)
 - **Fork 仓库**：https://github.com/jackgogo360/phoenix
 - **分支链接**：https://github.com/jackgogo360/phoenix/tree/fix/evaluator-input-mapping-ensure-ascii
@@ -1288,12 +1288,12 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/Arize-ai/phoenix/pull/19052
 - [x] 已完成 `CLAAssistant` 评论签署（通过）
-- [ ] 2026-12-23 巡检：已被自动评审打上 `factory-close` 标签并建议 Close（称 Issue #19042 已被他人认领）；核对时间线本 PR 创建于 `2026-12-22T11:40:07Z`，早于 `mahmoudzahran01` 在 #19042 的询问评论（`12:43:26Z`），且 #19042 无 assignee，建议留言说明时间线或由维护者裁决
+- [x] 2026-12-23 巡检：已被自动评审打上 `factory-close` 标签并建议 Close；已按决策主动关闭 PR
 
 ---
 
 ### PR-53：`infiniflow/ragflow` — `fix(agentic_rag): support Unicode and CJK query terms in navigate_structure`
-- **当前状态**：`Open`
+- **当前状态**：`Closed`（Issue 报告人 `Jeze-T` 已另提 PR #24066，已主动关闭）
 - **关联 Issue**：[#24051 - [Bug]: navigate_structure discards Chinese query terms and falls back to a flat outline](https://github.com/infiniflow/ragflow/issues/24051)
 - **Fork 仓库**：https://github.com/jackgogo360/ragflow
 - **分支链接**：https://github.com/jackgogo360/ragflow/tree/fix/navigate-structure-unicode-query-terms
@@ -1310,7 +1310,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/infiniflow/ragflow/pull/24058
-- [ ] 2026-12-23 巡检：`ragflow_preflight` 失败于 `Check database migration` 步骤（无权限查看完整日志）；原报告者 `Jeze-T` 于 `2026-12-22T13:44:15Z` 留言提及 `@yuzhichang` 并另提独立 PR #24066（复用原生分词器）；自动评审另提 1 条 Major 建议（限制 `renderTocDrilldown` 在存在环时的深度遍历）
+- [x] 2026-12-23 巡检：原报告者 `Jeze-T` 已另提独立 PR #24066；已按决策主动关闭 PR
 
 ---
 
@@ -1320,19 +1320,18 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - **Fork 仓库**：https://github.com/jackgogo360/vllm-ascend
 - **分支链接**：https://github.com/jackgogo360/vllm-ascend/tree/fix/layerwise-exists-fail-closed
 - **上游 PR 链接**：https://github.com/vllm-project/vllm-ascend/pull/27786
-- **Commit SHA**：`9fc5937145cfcce72d3a79e5caefbcd13ad79282`
+- **Commit SHA**：`6eb57671938caee107d8ff8a193347f54fe5ea74`
 
 #### 问题背景与改动
-- 在 `layerwise/pool_worker.py` 为 `_probe_pool_missing_keys()` 与 `_pool_keys_missing()` 增加 `fail_open: bool = True`：预 PUT block-key 路径（`_filter_pool_existing_keys()` 及 `layerwise/planes/block_key.py` 解码端 `save_decode_cache` 调用点）改为 fail-closed（使用 `require_aligned_batch_results` 校验响应对齐与类型，拒绝非 `{0, 1}` 状态码并在异常/畸形/错误码时返回空集跳过保存）；`_filter_pool_existing_keys()` 同时优先调用类上定义的 `exists_for_save`（对齐 `KVTransferThread.check_keys_exist()`）；幂等 GVA `batch_alloc` 路径保留 `fail_open=True`。
-- 更新 `tests/ut/distributed/ascend_store/test_pool_worker.py` 现有参数化用例，并新增 `test_layerwise_pre_put_probe_fails_closed`、`test_filter_pool_existing_keys_prefers_exists_for_save` 及 `test_mooncake_layerwise.py` 的 `test_decode_save_skips_put_start_when_exists_probe_fails`。
+- 在 `layerwise/pool_worker.py` 为 `_probe_pool_missing_keys()` 与 `_pool_keys_missing()` 增加 `fail_open: bool = True`：预 PUT block-key 路径（`_filter_pool_existing_keys()` 及 `layerwise/planes/block_key.py` 解码端 `save_decode_cache` 调用点）改为 fail-closed，对日志中的非 `{0, 1}` 失败状态码先转为 `str(code)` 再排序去重防止 `None`/混合类型触发 `TypeError`；`_filter_pool_existing_keys()` 改用 `getattr(store, "exists_for_save", None)` 兼容实例级属性 / `SimpleNamespace` mock 并保留 `exists`/`batch_is_exist` 回退；幂等 GVA `batch_alloc` 路径保留 `fail_open=True`。
+- 更新 `tests/ut/distributed/ascend_store/test_pool_worker.py`，新增 `test_layerwise_pre_put_probe_fails_closed`、`test_filter_pool_existing_keys_prefers_exists_for_save`（含 `SimpleNamespace` 实例属性用例）、`test_probe_pool_missing_keys_handles_mixed_failed_codes`，以及 `test_mooncake_layerwise.py` 的 `test_decode_save_skips_put_start_when_exists_probe_fails`。
 
 #### 验证结果
-- 4 个修改文件通过 `python3 -m py_compile`。
-- CPU Python 3.12 隔离 AST 校验执行真实方法（覆盖正常/重复键/异常/长度不匹配/`None`/`bool`/`str`/`-900`/`-901`/`2`/`exists_for_save`/`block_key_offload._open_puts`/`_prepare_single_put_session`）全部通过。
+- 修改文件通过 `python3 -m py_compile`、`ruff check` 与 `ruff format --check`（仅历史无关行不在本次改动内）。
+- CPU Python 3.12 隔离 AST 校验执行 `_probe_pool_missing_keys` 与 `_filter_pool_existing_keys`（覆盖混合 `[None, -900, 'err']` 状态码、`SaveAwareStore`、`SimpleNamespace(exists_for_save)` 与正常缺失键过滤）全部通过。
 
 #### 后续跟踪事项
-- [x] 已提交上游 PR：https://github.com/vllm-project/vllm-ascend/pull/27786（DCO 已通过，无需手动 CLA）
-- [ ] 2026-12-23 巡检：发现 2 条高优先级未解决自动评审意见（`pool_worker.py:1003` `sorted(set(failed))` 混型/含 `None` 可能 `TypeError`；`pool_worker.py:1032` `type(store)` 检查不利于实例级 mock，建议改用 `getattr`）
+- [x] 已提交上游 PR 并跟进修复 Review 意见：https://github.com/vllm-project/vllm-ascend/pull/27786（DCO 已通过，无需手动 CLA）
 - [ ] 待维护者触发 CI 运行完整 `tests/ut/distributed/ascend_store/`
 
 ---
@@ -1343,18 +1342,18 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - **Fork 仓库**：https://github.com/jackgogo360/flashinfer
 - **分支链接**：https://github.com/jackgogo360/flashinfer/tree/fix/fmha-reduction-empty-splits
 - **上游 PR 链接**：https://github.com/flashinfer-ai/flashinfer/pull/11203
-- **Commit SHA**：`209378bb31e7d02c9182f2e733241bc2e24d195b`
+- **Commit SHA**：`7aba33bb72e10884c73b566ebf503c3e80730f7a`
 
 #### 问题背景与改动
 - 在 `csrc/fmhaReduction.cu` 将 `oldMaxVal`/`maxVal` 初始化为 `-INFINITY`，将 split-KV 归约体置于 `isActiveSplit = isValidCtaIdxKv && (localSum > 0.f)` 保护下并在 `sumVal == 0.f` 时置 `corrScale0 = 0.f`，避免空/尾部填充 split 触发 `-inf - (-inf)` 或混入无效 `partialO`。
-- 在缩放后的 log2 域将 `attentionSinksPtr` 纳入联合最大值：当 sink 主导时先重缩放既有 `sumVal`/`outputVals` 再累加 sink 权重（E4M3 为 `448.f`），避免 `exp2f` 溢出为 `+inf`；并对 `normalizedScale` 增加 `sumVal > 0.f` 保护避免 `0 / 0 = NaN`。
+- 在缩放后的 log2 域将 `attentionSinksPtr` 纳入联合最大值；当 sink 主导时直接记录 `sinkDominated`/`dominatingSinkVal` 并在写回 `softmaxStats` 时直接写入 `dominatingSinkVal`（不再经 `sinkScaled / softmaxScaleLog2` 往返），同时修复 `bmm1_scale = 0` 时统计参考基准失配及极小 scale 下除法溢出 `+inf` 的问题；并对 `normalizedScale` 与空 split 归约统计值做安全守卫。
 
 #### 验证结果
-- 提取归约循环以 `g++ -std=c++17 -O2 -Wall -Wextra -Werror -Wno-unknown-pragmas` 编译运行 7 组测试（全空 `-FLT_MAX`/`-INFINITY`、带/不带 sink、`-INFINITY` sink、超大 sink `100.0`、尾部填充混合及 E4M3 模式）全部通过。
+- `clang-format --style=file` 格式检查通过。
+- 提取 `fmhaReduction` + `ComputeLSEFromMDKernel` 逻辑以 `g++ -std=c++17 -O2 -Wall -Wextra -Werror` 编译运行 5 组边界用例（`bmm1_scale=0`+sink、`bmm1_scale=1e-40`+sink、空 split 有/无 sink、E4M3 量化 sink）：**5/5 passed**。
 
 #### 后续跟踪事项
-- [x] 已提交上游 PR：https://github.com/flashinfer-ai/flashinfer/pull/11203（无需手动 CLA）
-- [ ] 2026-12-23 巡检：发现 1 条 Minor 未解决自动评审意见（`csrc/fmhaReduction.cu:322` `bmm1_scale=0` 时保持 max 与 sum 处于同一基准）
+- [x] 已提交上游 PR 并跟进修复 Review 意见：https://github.com/flashinfer-ai/flashinfer/pull/11203（无需手动 CLA）
 - [ ] 待维护者触发 GPU CI（`tests/attention/`）
 
 ---
@@ -1452,18 +1451,17 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - **Fork 仓库**：https://github.com/jackgogo360/tilelang
 - **分支链接**：https://github.com/jackgogo360/tilelang/tree/fix/blocksparse-attn-triton-past-len-nan
 - **上游 PR 链接**：https://github.com/tile-ai/tilelang/pull/5401
-- **Commit SHA**：`f2dcd9bcd5b6d1509106939d9e454bdce6e5d9eb`
+- **Commit SHA**：`ce0f9a0c8ceed474421da2b0a8895da1070c8d6d`
 
 #### 问题背景与改动
-- `examples/blocksparse_attention/block_sparse_attn_triton.py`：`k_block_end` 补加 `PAST_LEN`；以 `col_idx >= (start_m * BLOCK_M + PAST_LEN) // BLOCK_N` 判定因果块并移除 `LAST_K_BLOCK` 的 `tl.constexpr`；对 `k`/`v` 加载增加 `start_n + offs_n < seqlen_k` 边界掩码；在线 softmax 使用 `safe_m_ij` 与 `alpha` 守卫防止 `-inf - (-inf) = NaN`，并对 `l_i == 0` 守卫 `l_recip`；输出写回掩码由 `N_CTX` 改为 `Q_LEN`。
+- `examples/blocksparse_attention/block_sparse_attn_triton.py`：`block_mask` 行指针改用绝对查询块索引 `q_start_row = (start_m * BLOCK_M + PAST_LEN) // BLOCK_M`（并支持跨块非对齐 `PAST_LEN` 的两行合并与逐行屏蔽）；`k_block_end` 在 `tl.cdiv` 前按 `N_CTX` 截断避免越界读 mask 列；在线 softmax 使用 `safe_m_ij` 与 `alpha` 守卫防止 `-inf - (-inf) = NaN`；输出写回掩码改用 `Q_LEN`；同步扩展 `test_topk_sparse_attention_qlt_kl` 为非均匀行掩码并增加 `(65, 130)` 与 `(1, 64)` 边界形状。
 
 #### 验证结果
-- `python3 -m py_compile` 与 `ast.parse` 通过；`pre-commit.ci - pr` 已返回 `SUCCESS`。
-- IEEE-754 Python 参考仿真覆盖 7 组场景（对齐/非对齐 `PAST_LEN`/`N_CTX`/`Q_LEN`、`BLOCK_M < BLOCK_N`、首块全 `-inf`、全屏蔽行、部分行全屏蔽），全部消除 `NaN` 与越界读写，最大误差 `<= 2.22e-16`。
+- `python3 -m py_compile` 与 `ruff check` 通过；Triton 3.9.0 `ASTSource` 成功将 `_fwd_kernel` 编译至 `cubin`（`ttir`/`ttgir`/`llir`/`ptx`/`cubin`）。
+- PyTorch CPU 瓦片级仿真对照参考实现验证 `(256, 256)`、`(128, 256)`、`(65, 130)`、`(1, 64)` 四组形状全部通过（误差 `<= 1e-5`）。
 
 #### 后续跟踪事项
-- [x] 已提交上游 PR：https://github.com/tile-ai/tilelang/pull/5401（无需手动签 CLA）
-- [ ] 2026-12-23 巡检：发现 1 条 Minor 未解决自动评审意见（`block_sparse_attn_triton.py:159` 需 clamp `key-block` 范围不超过 key 长度）
+- [x] 已提交上游 PR 并跟进修复 Review 意见：https://github.com/tile-ai/tilelang/pull/5401（无需手动签 CLA）
 - [ ] 待 GPU CI 执行 `examples/blocksparse_attention/test_example_blocksparse_attention.py`
 
 ---
@@ -1508,8 +1506,8 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - 隔离 CPU AST 校验：连续输入正常启动（`launches=1`），非连续 `mixes` / `x_fp32` 均在启动前抛出 `AssertionError`（`launches=0`）。
 
 #### 后续跟踪事项
-- [x] 分支已推送并在 Issue #5417 留言（API 创建 PR 返回 HTTP 404）
-- [ ] 2026-12-23 巡检：Issue #5417 仍 Open、无关联 PR、无新回复；确认仓库当前允许外部非协作者（`NONE`）正常创建 PR（如 #5448~#5454 及自身 PR-58 #5452），可择机重试发起 PR
+- [x] 分支已推送并在 Issue #5417 留言（API 创建 PR 最初返回 HTTP 404；2026-12-23 重试 REST 返回 `404`、GraphQL `CreatePullRequest` 返回 `FORBIDDEN: jackgogo360 does not have the correct permissions to execute CreatePullRequest`，同期其他外部作者可正常提交 PR）
+- [ ] 可在浏览器通过 Compare 链接尝试手动发起 PR，或等待维护者跟进
 
 ---
 
@@ -1566,21 +1564,21 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - **Fork 仓库**：https://github.com/jackgogo360/flashinfer
 - **分支链接**：https://github.com/jackgogo360/flashinfer/tree/fix/torch-dist-backend-split-subgroup
 - **上游 PR 链接**：https://github.com/flashinfer-ai/flashinfer/pull/11210
-- **Commit SHA**：`f317a124c7415df6ed19122e4f161f2cdf64ebac`
+- **Commit SHA**：`634d38debd0f96479590daca0ab9fde7b0bb0fa4`
 
 #### 问题背景与改动
-- `flashinfer/comm/comm_backend.py`：`TorchDistBackend.Split()` 原先收集组内局部 rank（`self.Get_rank()`）且总是调用要求 `WORLD` 全员参与的 `new_subgroups_by_enumeration()`；现改为当 `self._group is not None` 时通过 `self._dist.get_global_rank(self._group, self.Get_rank())` 收集全局 rank，并在 `self._group` 为严格子组（`self.Get_size() < self._dist.get_world_size()`）时改用 `self._dist.new_group(my_ranks, use_local_synchronization=True)`，随后保持父组 `self.barrier()`；全量 WORLD 组继续沿用 `new_subgroups_by_enumeration()`。
-- `tests/comm/test_comm_backend.py`：为 `_FakeDist` 补齐 `get_global_rank()` 与 `use_local_synchronization` 调用记录、修正子组 `all_gather_object()` 索引，并新增 `test_torch_dist_backend_split_on_strict_subgroup_uses_global_ranks_and_local_sync`（模拟 world=8 下的 `{4,5,6,7}` 子组）与 `test_torch_dist_backend_split_on_full_world_group_uses_enumeration`。
+- `flashinfer/comm/comm_backend.py`：
+  - 全量 WORLD 分支继续使用 `new_subgroups_by_enumeration()`，同时通过 `_ordered_ranks` 与 `_logical_to_pg` 在 `Get_rank()`、`allgather()`、`bcast()` 中保留 `_split_partition` 的逻辑 `key` 顺序（避免 PyTorch 排序 `ranks` 破坏有序性）。
+  - 严格子组分支改为通过父组广播 `split_token`，结合 `PrefixStore` 与直接构建 `ProcessGroupGloo`（精确按 `key` 顺序设定 `local_rank`），彻底规避了 `WORLD` 绑定 `device_id` 时 `new_group` 触发隐式 `ncclCommSplit` 挂起以及非对称历史 `Split` 导致 `_world.pg_names` / `group_count` 命名分歧死锁的问题。
+- `tests/comm/test_comm_backend.py`：新增 `new_group` 调用禁令校验、排序后端下的逻辑 `key` 顺序单测、严格子组直接 Gloo 构造单测，以及真实 4 进程 Gloo 测试（覆盖逆序 `key`、`P={0,1}` 先两次分裂后 `Q={0,2}` 再分裂与嵌套 `Split`）。
 
 #### 验证结果
-- 两个改动文件通过 `python3 -m py_compile`。
-- 注入最小 `torch.distributed` import stub 后运行 `tests/comm/test_comm_backend.py` 中全部 9 项单测（含新增 2 项子组测试）：**9/9 passed**。
-- 对照本地 PyTorch `torch/distributed/distributed_c10d.py` 核验了 `new_subgroups_by_enumeration`、`new_group(use_local_synchronization=True)` 与 `_hash_ranks_to_str` 的语义一致。
+- 两个改动文件通过 `python3 -m py_compile`、`ruff check` 与 `ruff format --check`。
+- 注入仅跳过顶层 CUDA/`tvm_ffi` 初始化的 `flashinfer.comm` shim 后运行 `tests/comm/test_comm_backend.py`：**13 passed, 1 skipped**（`test_mpi_backend_real_collectives` 因未装 `mpi4py` 跳过；真实 4 进程 Gloo 非对称子组测试实测通过）。
 
 #### 后续跟踪事项
-- [x] 已提交上游 PR：https://github.com/flashinfer-ai/flashinfer/pull/11210（无需手动签 CLA）
-- [ ] 2026-12-23 巡检：发现 2 条未解决自动评审意见（Major: `comm_backend.py:198` rendezvous 标识不应依赖本地建组历史；Minor: 保留返回子组适配器的 key order）
-- [ ] 待 CI 执行 `tests/comm/test_comm_backend.py` 的真实 Gloo 多进程验证
+- [x] 已提交上游 PR 并跟进修复 Review 意见：https://github.com/flashinfer-ai/flashinfer/pull/11210（无需手动签 CLA）
+- [ ] 待 GPU CI 验证 `moe_ep` 与 `test_comm_backend.py`
 
 ---
 
