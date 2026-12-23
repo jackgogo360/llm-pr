@@ -59,7 +59,7 @@
 | PR-51 | [mastra-ai/mastra](https://github.com/mastra-ai/mastra) | [#34237](https://github.com/mastra-ai/mastra/issues/34237) | [jackgogo360/mastra (`fix/caching-pubsub-live-subscribe-default`)](https://github.com/jackgogo360/mastra/tree/fix/caching-pubsub-live-subscribe-default) | [Compare](https://github.com/mastra-ai/mastra/compare/main...jackgogo360:mastra:fix/caching-pubsub-live-subscribe-default?expand=1) | —（上游禁用外部 PR） | `Closed` | `bd056c4` |
 | PR-52 | [Arize-ai/phoenix](https://github.com/Arize-ai/phoenix) | [#19042](https://github.com/Arize-ai/phoenix/issues/19042) | [jackgogo360/phoenix (`fix/evaluator-input-mapping-ensure-ascii`)](https://github.com/jackgogo360/phoenix/tree/fix/evaluator-input-mapping-ensure-ascii) | [Compare](https://github.com/Arize-ai/phoenix/compare/main...jackgogo360:phoenix:fix/evaluator-input-mapping-ensure-ascii?expand=1) | [#19052](https://github.com/Arize-ai/phoenix/pull/19052) | `Closed` | `4eea751` |
 | PR-53 | [infiniflow/ragflow](https://github.com/infiniflow/ragflow) | [#24051](https://github.com/infiniflow/ragflow/issues/24051) | [jackgogo360/ragflow (`fix/navigate-structure-unicode-query-terms`)](https://github.com/jackgogo360/ragflow/tree/fix/navigate-structure-unicode-query-terms) | [Compare](https://github.com/infiniflow/ragflow/compare/main...jackgogo360:ragflow:fix/navigate-structure-unicode-query-terms?expand=1) | [#24058](https://github.com/infiniflow/ragflow/pull/24058) | `Closed` | `84c87f1` |
-| PR-54 | [vllm-project/vllm-ascend](https://github.com/vllm-project/vllm-ascend) | [#27783](https://github.com/vllm-project/vllm-ascend/issues/27783) | [jackgogo360/vllm-ascend (`fix/layerwise-exists-fail-closed`)](https://github.com/jackgogo360/vllm-ascend/tree/fix/layerwise-exists-fail-closed) | [Compare](https://github.com/vllm-project/vllm-ascend/compare/main...jackgogo360:vllm-ascend:fix/layerwise-exists-fail-closed?expand=1) | [#27786](https://github.com/vllm-project/vllm-ascend/pull/27786) | `Open` | `6eb5767` |
+| PR-54 | [vllm-project/vllm-ascend](https://github.com/vllm-project/vllm-ascend) | [#27783](https://github.com/vllm-project/vllm-ascend/issues/27783) | [jackgogo360/vllm-ascend (`fix/layerwise-exists-fail-closed`)](https://github.com/jackgogo360/vllm-ascend/tree/fix/layerwise-exists-fail-closed) | [Compare](https://github.com/vllm-project/vllm-ascend/compare/main...jackgogo360:vllm-ascend:fix/layerwise-exists-fail-closed?expand=1) | [#27786](https://github.com/vllm-project/vllm-ascend/pull/27786) | `Open` | `83deb5a` |
 | PR-55 | [flashinfer-ai/flashinfer](https://github.com/flashinfer-ai/flashinfer) | [#11188](https://github.com/flashinfer-ai/flashinfer/issues/11188) | [jackgogo360/flashinfer (`fix/fmha-reduction-empty-splits`)](https://github.com/jackgogo360/flashinfer/tree/fix/fmha-reduction-empty-splits) | [Compare](https://github.com/flashinfer-ai/flashinfer/compare/main...jackgogo360:flashinfer:fix/fmha-reduction-empty-splits?expand=1) | [#11203](https://github.com/flashinfer-ai/flashinfer/pull/11203) | `Open` | `7aba33b` |
 | PR-56 | [deepseek-ai/DeepGEMM](https://github.com/deepseek-ai/DeepGEMM) | [#582](https://github.com/deepseek-ai/DeepGEMM/issues/582) | [jackgogo360/DeepGEMM (`fix/tma-cd-inner-dim-alignment`)](https://github.com/jackgogo360/DeepGEMM/tree/fix/tma-cd-inner-dim-alignment) | [Compare](https://github.com/deepseek-ai/DeepGEMM/compare/main...jackgogo360:DeepGEMM:fix/tma-cd-inner-dim-alignment?expand=1) | [#587](https://github.com/deepseek-ai/DeepGEMM/pull/587) | `Open` | `f26b64c` |
 | PR-57 | [pytorch/pytorch](https://github.com/pytorch/pytorch) | [#210760](https://github.com/pytorch/pytorch/issues/210760) | [jackgogo360/pytorch (`fix/filestore-ms-timeout`)](https://github.com/jackgogo360/pytorch/tree/fix/filestore-ms-timeout) | [Compare](https://github.com/pytorch/pytorch/compare/main...jackgogo360:pytorch:fix/filestore-ms-timeout?expand=1) | [#210789](https://github.com/pytorch/pytorch/pull/210789) | `Open` | `4794976` |
@@ -83,10 +83,10 @@
 | PR-75 | [verl-project/verl](https://github.com/verl-project/verl) | [#9342](https://github.com/verl-project/verl/issues/9342) | [jackgogo360/verl (`fix/kl-penalty-exclude-synthetic`)](https://github.com/jackgogo360/verl/tree/fix/kl-penalty-exclude-synthetic) | [Compare](https://github.com/verl-project/verl/compare/main...jackgogo360:verl:fix/kl-penalty-exclude-synthetic?expand=1) | [#9454](https://github.com/verl-project/verl/pull/9454) | `Open` | `69d60e2` |
 | PR-76 | [vllm-project/vllm-omni](https://github.com/vllm-project/vllm-omni) | [#12603](https://github.com/vllm-project/vllm-omni/issues/12603) | [jackgogo360/vllm-omni (`fix/haru-runtime-ref-cycle`)](https://github.com/jackgogo360/vllm-omni/tree/fix/haru-runtime-ref-cycle) | [Compare](https://github.com/vllm-project/vllm-omni/compare/main...jackgogo360:vllm-omni:fix/haru-runtime-ref-cycle?expand=1) | [#12903](https://github.com/vllm-project/vllm-omni/pull/12903) | `Open` | `7329f12` |
 | PR-77 | [vllm-project/vllm-omni](https://github.com/vllm-project/vllm-omni) | [#12603](https://github.com/vllm-project/vllm-omni/issues/12603) | [jackgogo360/vllm-omni (`fix/yue2-batched-synthesis-ref-cycle`)](https://github.com/jackgogo360/vllm-omni/tree/fix/yue2-batched-synthesis-ref-cycle) | [Compare](https://github.com/vllm-project/vllm-omni/compare/main...jackgogo360:vllm-omni:fix/yue2-batched-synthesis-ref-cycle?expand=1) | [#12904](https://github.com/vllm-project/vllm-omni/pull/12904) | `Open` | `243b06f` |
-| PR-78 | [lemonade-sdk/lemonade](https://github.com/lemonade-sdk/lemonade) | [#4563](https://github.com/lemonade-sdk/lemonade/issues/4563) | [jackgogo360/lemonade (`fix/openmoss-device-env`)](https://github.com/jackgogo360/lemonade/tree/fix/openmoss-device-env) | [Compare](https://github.com/lemonade-sdk/lemonade/compare/main...jackgogo360:lemonade:fix/openmoss-device-env?expand=1) | [#4576](https://github.com/lemonade-sdk/lemonade/pull/4576) | `Open` | `c472a53` |
-| PR-79 | [MoonshotAI/kimi-code](https://github.com/MoonshotAI/kimi-code) | [#6775](https://github.com/MoonshotAI/kimi-code/issues/6775) | [jackgogo360/kimi-code (`fix/retry-after-http-date`)](https://github.com/jackgogo360/kimi-code/tree/fix/retry-after-http-date) | [Compare](https://github.com/MoonshotAI/kimi-code/compare/main...jackgogo360:kimi-code:fix/retry-after-http-date?expand=1) | [#6869](https://github.com/MoonshotAI/kimi-code/pull/6869) | `Open` | `fb724fe` |
+| PR-78 | [lemonade-sdk/lemonade](https://github.com/lemonade-sdk/lemonade) | [#4563](https://github.com/lemonade-sdk/lemonade/issues/4563) | [jackgogo360/lemonade (`fix/openmoss-device-env`)](https://github.com/jackgogo360/lemonade/tree/fix/openmoss-device-env) | [Compare](https://github.com/lemonade-sdk/lemonade/compare/main...jackgogo360:lemonade:fix/openmoss-device-env?expand=1) | [#4576](https://github.com/lemonade-sdk/lemonade/pull/4576) | `Open` | `7f11779` |
+| PR-79 | [MoonshotAI/kimi-code](https://github.com/MoonshotAI/kimi-code) | [#6775](https://github.com/MoonshotAI/kimi-code/issues/6775) | [jackgogo360/kimi-code (`fix/retry-after-http-date`)](https://github.com/jackgogo360/kimi-code/tree/fix/retry-after-http-date) | [Compare](https://github.com/MoonshotAI/kimi-code/compare/main...jackgogo360:kimi-code:fix/retry-after-http-date?expand=1) | [#6869](https://github.com/MoonshotAI/kimi-code/pull/6869) | `Open` | `b86f218` |
 | PR-80 | [BerriAI/litellm](https://github.com/BerriAI/litellm) | [CI Run #51226523610](https://github.com/BerriAI/litellm/actions/runs/51226523610) | [jackgogo360/litellm (`fix/ci-core-dist-tokenizers-cap`)](https://github.com/jackgogo360/litellm/tree/fix/ci-core-dist-tokenizers-cap) | [Compare](https://github.com/BerriAI/litellm/compare/main...jackgogo360:litellm:fix/ci-core-dist-tokenizers-cap?expand=1) | [#60847](https://github.com/BerriAI/litellm/pull/60847) | `Open` | `ac198f2` |
-| PR-81 | [google/adk-python](https://github.com/google/adk-python) | [CI Run #51258927606](https://github.com/google/adk-python/actions/runs/51258927606) | [jackgogo360/adk-python (`fix/teams-runner-agents-sdk-v1-11`)](https://github.com/jackgogo360/adk-python/tree/fix/teams-runner-agents-sdk-v1-11) | [Compare](https://github.com/google/adk-python/compare/main...jackgogo360:adk-python:fix/teams-runner-agents-sdk-v1-11?expand=1) | [#8874](https://github.com/google/adk-python/pull/8874) | `Open` | `4e33d9b` |
+| PR-81 | [google/adk-python](https://github.com/google/adk-python) | [CI Run #51258927606](https://github.com/google/adk-python/actions/runs/51258927606) | [jackgogo360/adk-python (`fix/teams-runner-agents-sdk-v1-11`)](https://github.com/jackgogo360/adk-python/tree/fix/teams-runner-agents-sdk-v1-11) | [Compare](https://github.com/google/adk-python/compare/main...jackgogo360:adk-python:fix/teams-runner-agents-sdk-v1-11?expand=1) | [#8874](https://github.com/google/adk-python/pull/8874) | `Open` | `f379b7e` |
 | PR-82 | [huggingface/optimum](https://github.com/huggingface/optimum) | [CI Run #51205983187](https://github.com/huggingface/optimum/actions/runs/51205983187) | 本地分支 (`fix/gptq-cu128-torch-pin`) | —（待 `workflow` 权限推送） | — | `Ready Local` | `5d02b5c` |
 | PR-83 | [triton-lang/triton](https://github.com/triton-lang/triton) | [#13399](https://github.com/triton-lang/triton/issues/13399) | [jackgogo360/triton (`fix/canonicalize-complex-dtype-error`)](https://github.com/jackgogo360/triton/tree/fix/canonicalize-complex-dtype-error) | [Compare](https://github.com/triton-lang/triton/compare/main...jackgogo360:triton:fix/canonicalize-complex-dtype-error?expand=1) | [#13401](https://github.com/triton-lang/triton/pull/13401) | `Open` | `df9eea6` |
 | PR-84 | [vllm-project/vllm-ascend](https://github.com/vllm-project/vllm-ascend) | [#28012](https://github.com/vllm-project/vllm-ascend/issues/28012) | [jackgogo360/vllm-ascend (`fix/fp8-attention-validation-message`)](https://github.com/jackgogo360/vllm-ascend/tree/fix/fp8-attention-validation-message) | [Compare](https://github.com/vllm-project/vllm-ascend/compare/main...jackgogo360:vllm-ascend:fix/fp8-attention-validation-message?expand=1) | [#28015](https://github.com/vllm-project/vllm-ascend/pull/28015) | `Closed`（待 Sync fork 重提） | `fb0db60` |
@@ -1209,7 +1209,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/vllm-project/vllm-omni/pull/12824（`DCO` 与 ReadTheDocs 已通过，无需手动签 CLA）
-- [ ] 2026-12-23 巡检：已打上 `bug` 标签，`vllm-omni-review-bot` 已路由 `@alex-jw-brooks @linyueqian @NickCao`，并要求作者先补充简短 self-review 评论后再分配评审者
+- [x] 2026-12-23 12:15Z：已按 `vllm-omni-review-bot` 要求补充作者自审说明（[comment](https://github.com/vllm-project/vllm-omni/pull/12824#issuecomment-7992159262)），已打上 `bug` 标签并路由 `@alex-jw-brooks @linyueqian @NickCao`
 
 ---
 
@@ -1349,7 +1349,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - **Fork 仓库**：https://github.com/jackgogo360/vllm-ascend
 - **分支链接**：https://github.com/jackgogo360/vllm-ascend/tree/fix/layerwise-exists-fail-closed
 - **上游 PR 链接**：https://github.com/vllm-project/vllm-ascend/pull/27786
-- **Commit SHA**：`6eb57671938caee107d8ff8a193347f54fe5ea74`
+- **Commit SHA**：`83deb5a13fb0dea50ca0352a7173c52888fcce09`
 
 #### 问题背景与改动
 - 在 `layerwise/pool_worker.py` 为 `_probe_pool_missing_keys()` 与 `_pool_keys_missing()` 增加 `fail_open: bool = True`：预 PUT block-key 路径（`_filter_pool_existing_keys()` 及 `layerwise/planes/block_key.py` 解码端 `save_decode_cache` 调用点）改为 fail-closed，对日志中的非 `{0, 1}` 失败状态码先转为 `str(code)` 再排序去重防止 `None`/混合类型触发 `TypeError`；`_filter_pool_existing_keys()` 改用 `getattr(store, "exists_for_save", None)` 兼容实例级属性 / `SimpleNamespace` mock 并保留 `exists`/`batch_is_exist` 回退；幂等 GVA `batch_alloc` 路径保留 `fail_open=True`。
@@ -1361,7 +1361,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已提交上游 PR 并跟进修复此前 2 条 Review 意见：https://github.com/vllm-project/vllm-ascend/pull/27786（DCO 已通过，无需手动 CLA）
-- [ ] 2026-12-23T11:12Z 收到 `zhaochuang001` 新行内 Review（`pool_worker.py:995`，[discussion_r5031640082](https://github.com/vllm-project/vllm-ascend/pull/27786#discussion_r5031640082)）：询问批次含必需私有快照时预 PUT 探测能否区分“已提交”与“存在性未知”并对后者传播失败，待评估回复/修改
+- [x] 2026-12-23 12:04Z：已按 `zhaochuang001` 行内 Review 修复并推送 `83deb5a`（`pool_worker.py` 增加 `raise_on_error`，`block_key_offload.py` 对必需私有快照传播探测及 PUT 失败以防提前发布 `_block_key_snapshots`，并保留可选公共前缀跳过行为；补充单测并通过 CPU 隔离验证与 `ruff check`），已回复（[discussion_r5032201439](https://github.com/vllm-project/vllm-ascend/pull/27786#discussion_r5032201439)）并关闭全部 Review 线程（`DCO` 已通过）
 - [ ] 待维护者触发 CI 运行完整 `tests/ut/distributed/ascend_store/`
 
 ---
@@ -1611,7 +1611,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 #### 后续跟踪事项
 - [x] 已提交上游 PR 并跟进修复 Review 意见（`634d38d`、`32cd020c`）：https://github.com/flashinfer-ai/flashinfer/pull/11210（无需手动签 CLA；已回复并关闭全部 3 条 Review 线程，`13 passed, 1 skipped`）
 - [x] 2026-12-23：已在 `cb26c36` 补充 `TorchDistBackend.Split()` Gloo 前置检查文档与运行时校验及父组异常传播（`14 passed, 1 skipped` + `ruff` 通过），同步更新 PR 描述并回复说明 `MnnvlMemory.comm`（`mnnvl.py`）有意保留在本 PR 范围外（https://github.com/flashinfer-ai/flashinfer/pull/11210#issuecomment-7984655796）
-- [x] 2026-12-23T08:20Z `Aphelios183` 回复确认范围拆分并提交关联修复 PR `#11224`（[comment](https://github.com/flashinfer-ai/flashinfer/pull/11210#issuecomment-7985266068)，已核实 `#11224` 仅修改 `mnnvl.py` 与 `test_dlpack_utils.py`，无文件重叠）；08:09Z 自动评审新增 1 条 Minor 架构提示（`cuMemAddressReserve` 本地失败时的预留协调）
+- [x] 2026-12-23：已回复 `Aphelios183`（[comment](https://github.com/flashinfer-ai/flashinfer/pull/11210#issuecomment-7991660710)）确认与关联 PR `#11224` 无文件或范围重叠；08:09Z 自动评审 Minor 架构提示（`cuMemAddressReserve` 预留协调）属范围外
 - [ ] 待 GPU CI 验证 `moe_ep` 与 `test_comm_backend.py`
 
 ---
@@ -1678,7 +1678,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已通过 Method B 提交上游 PR：https://github.com/vllm-project/vllm-omni/pull/12886（`DCO` 与 ReadTheDocs 已通过，无需手动签 CLA）
-- [ ] 2026-12-23 巡检：已打上 `bug` 标签，自动分诊标记 `Priority: high` 并路由 `@alex-jw-brooks @linyueqian @NickCao`，要求作者先补充简短 self-review 评论后再分配评审者
+- [x] 2026-12-23 12:15Z：已按 `vllm-omni-review-bot` 要求补充作者自审说明（[comment](https://github.com/vllm-project/vllm-omni/pull/12886#issuecomment-7992159592)），已标记 `Priority: high` 并路由 `@alex-jw-brooks @linyueqian @NickCao`
 - [ ] 待上游 CI 运行 `test_realtime_prompt_preflight.py`
 
 ---
@@ -1796,7 +1796,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/vllm-project/vllm-omni/pull/12898 并于 [#12603](https://github.com/vllm-project/vllm-omni/issues/12603) 评论认领 **OmniVoice**
 - [x] `DCO` 检查已通过，无需手动签 CLA
-- [ ] 2026-12-23 巡检：`vllm-omni-review-bot` 已路由 `@tzhouam @gcanlin @fake0fan` 并标记 `Priority: high`，要求作者先补充简短 self-review 评论后再分配评审者（外部自动评审额度已耗尽）
+- [x] 2026-12-23 11:58Z：已补充作者自审说明（[comment](https://github.com/vllm-project/vllm-omni/pull/12898#issuecomment-7991659892)），`Priority: high`，路由 `@tzhouam @gcanlin @fake0fan`
 
 ---
 
@@ -1872,7 +1872,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/vllm-project/vllm-omni/pull/12903 并于 [#12603](https://github.com/vllm-project/vllm-omni/issues/12603#issuecomment-7984538153) 评论认领 **Haru-4B**
 - [x] `DCO` 检查已通过，无需手动签 CLA
-- [ ] 2026-12-23 巡检：`vllm-omni-review-bot` 已路由 `@tzhouam @gcanlin @fake0fan` 并标记 `Priority: high`，要求作者先补充简短 self-review 评论后再分配评审者（外部自动评审额度已耗尽）
+- [x] 2026-12-23 11:58Z：已补充作者自审说明（[comment](https://github.com/vllm-project/vllm-omni/pull/12903#issuecomment-7991660142)），`Priority: high`，路由 `@tzhouam @gcanlin @fake0fan`
 
 ---
 
@@ -1897,7 +1897,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/vllm-project/vllm-omni/pull/12904 并于 [#12603](https://github.com/vllm-project/vllm-omni/issues/12603#issuecomment-7984562065) 评论认领 **YuE2**（至此已达 `vllm-omni` 单账号 5 个 Open PR 上限）
 - [x] `DCO` 检查已通过，无需手动签 CLA
-- [ ] 2026-12-23 巡检：`vllm-omni-review-bot` 已路由 `@tzhouam @gcanlin @fake0fan` 并标记 `Priority: high`，要求作者先补充简短 self-review 评论后再分配评审者（外部自动评审额度已耗尽）
+- [x] 2026-12-23 11:58Z：已补充作者自审说明（[comment](https://github.com/vllm-project/vllm-omni/pull/12904#issuecomment-7991660428)），`Priority: high`，路由 `@tzhouam @gcanlin @fake0fan`
 
 ---
 
@@ -1907,7 +1907,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - **Fork 仓库**：https://github.com/jackgogo360/lemonade
 - **分支链接**：https://github.com/jackgogo360/lemonade/tree/fix/openmoss-device-env
 - **上游 PR 链接**：https://github.com/lemonade-sdk/lemonade/pull/4576
-- **Commit SHA**：`c472a53f1e3724338a0b87f55b419f96d151c832`
+- **Commit SHA**：`7f11779a19ad838ce01e9927f5d0c9a944b786b2`
 
 #### 问题背景与改动
 - 根因：`WrappedServer::start_server` 会在 `descriptor_->common_gpu_visibility` 为真时调用 `BackendUtils::apply_accelerator_device_env_vars` 写入设备可见性环境变量；但 `OpenMossServer::render_reference_sample` 直接通过 `server_command(voicegen_path_)` 拉起临时语音设计 `NativeProcess`，绕过了 `start_server`，导致 `openmoss_device`（如 `vulkan1` 对应的 `GGML_VK_VISIBLE_DEVICES=1`）丢失。
@@ -1921,7 +1921,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已通过 REST API 推送 Fork 并提交上游 PR：https://github.com/lemonade-sdk/lemonade/pull/4576
-- [ ] 2026-12-23T08:01Z 自动评审新增 1 条 Major 行内意见（`test/cpp/test_openmoss_device_env.cpp:82`，[discussion_r5029499498](https://github.com/lemonade-sdk/lemonade/pull/4576#discussion_r5029499498)）：回退测试不应仅省略 `openmoss_backend`（`RecipeOptions::get_option` 会先返回探测默认后端），待修复
+- [x] 2026-12-23 12:14Z：已按 Major 行内意见修复并推送 `7f11779`（新增 `WrappedServer::resolve_common_gpu_visibility_backend` 虚方法并在 `TestOpenMossServer` 覆写以脱离宿主默认后端探测，本地编译运行 `test_openmoss_device_env` 6/6 通过），已回复（[discussion_r5032317896](https://github.com/lemonade-sdk/lemonade/pull/4576#discussion_r5032317896)）并关闭 Review 线程
 - [ ] 待上游 CI 与维护者评审
 
 ---
@@ -1932,7 +1932,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - **Fork 仓库**：https://github.com/jackgogo360/kimi-code
 - **分支链接**：https://github.com/jackgogo360/kimi-code/tree/fix/retry-after-http-date
 - **上游 PR 链接**：https://github.com/MoonshotAI/kimi-code/pull/6869
-- **Commit SHA**：`fb724fe75bbb1536eb7cb2a4456e83be906e80a2`
+- **Commit SHA**：`b86f2182f0d0f1d834aff9f3bcc5a174534cb830`
 
 #### 问题背景与改动
 - 根因：`parseRetryAfterHeader` 仅按整秒解析响应头，`HTTP-date`（IMF-fixdate / RFC 850 / asctime）与小数秒 `Retry-After` 被忽略导致过早重试。
@@ -1946,7 +1946,8 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已通过 REST API 提交上游 PR：https://github.com/MoonshotAI/kimi-code/pull/6869
-- [ ] 2026-12-23 11:42Z 巡检：REST API 确认存在合并冲突（`mergeable=false`, `dirty`，落后 `main` 192 个提交），需变基解冲突；`changeset-bot` 提醒确认是否补充 changeset
+- [x] 2026-12-23 12:02Z：已变基至最新 `upstream/main`（`c6f98305`）解决 `retry.test.ts` 冲突，补充 `.changeset/retry-after-http-date.md` 并强推 `b86f2182`，`mergeable` 已恢复为 `true`
+- [ ] 待上游 CI 与维护者评审
 
 ---
 
@@ -1980,7 +1981,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - **Fork 仓库**：https://github.com/jackgogo360/adk-python
 - **分支链接**：https://github.com/jackgogo360/adk-python/tree/fix/teams-runner-agents-sdk-v1-11
 - **上游 PR 链接**：https://github.com/google/adk-python/pull/8874
-- **Commit SHA**：`4e33d9b4a0a194dbde41657ab0b00bc9ba1f1b9f`
+- **Commit SHA**：`f379b7e3c5dfcb0563644ec6bd2bb5106ec2017a`
 
 #### 问题背景与改动
 - 根因：`microsoft-agents-hosting-core==1.11.0` 新增 `_validate_proactive_identity`，匿名身份调用 `continue_conversation_with_claims` 会直接抛出 `ValueError`，同时 `RestChannelServiceClientFactory.create_user_token_client` 拒绝空 token，导致 `test_teams_runner.py` 后台异步等待超时。
@@ -1994,7 +1995,8 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 #### 后续跟踪事项
 - [x] 已改用同时绑定 Google CLA 与 GitHub 账号的个人邮箱重签并强推 Fork，提交上游 PR：https://github.com/google/adk-python/pull/8874
 - [x] `cla/google` 与 `header-check` 已通过（`SUCCESS`）
-- [ ] 2026-12-23 11:42Z 巡检：`mergeStateStatus=BEHIND`（ahead 1 / behind 1，无冲突），待上游完整 CI 与维护者评审
+- [x] 2026-12-23 12:00Z：已变基至最新 `upstream/main`（`636c3bc77`）并强推 `f379b7e3` 消除 `BEHIND` 状态，`cla/google`、`header-check` 与 `check-changes` 均已通过
+- [ ] 待上游完整 CI 与维护者评审
 
 ---
 
