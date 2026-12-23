@@ -89,7 +89,7 @@
 | PR-81 | [google/adk-python](https://github.com/google/adk-python) | [CI Run #51258927606](https://github.com/google/adk-python/actions/runs/51258927606) | [jackgogo360/adk-python (`fix/teams-runner-agents-sdk-v1-11`)](https://github.com/jackgogo360/adk-python/tree/fix/teams-runner-agents-sdk-v1-11) | [Compare](https://github.com/google/adk-python/compare/main...jackgogo360:adk-python:fix/teams-runner-agents-sdk-v1-11?expand=1) | [#8874](https://github.com/google/adk-python/pull/8874) | `Open` | `4e33d9b` |
 | PR-82 | [huggingface/optimum](https://github.com/huggingface/optimum) | [CI Run #51205983187](https://github.com/huggingface/optimum/actions/runs/51205983187) | 本地分支 (`fix/gptq-cu128-torch-pin`) | —（待 `workflow` 权限推送） | — | `Ready Local` | `5d02b5c` |
 | PR-83 | [triton-lang/triton](https://github.com/triton-lang/triton) | [#13399](https://github.com/triton-lang/triton/issues/13399) | [jackgogo360/triton (`fix/canonicalize-complex-dtype-error`)](https://github.com/jackgogo360/triton/tree/fix/canonicalize-complex-dtype-error) | [Compare](https://github.com/triton-lang/triton/compare/main...jackgogo360:triton:fix/canonicalize-complex-dtype-error?expand=1) | [#13401](https://github.com/triton-lang/triton/pull/13401) | `Open` | `df9eea6` |
-| PR-84 | [vllm-project/vllm-ascend](https://github.com/vllm-project/vllm-ascend) | [#28012](https://github.com/vllm-project/vllm-ascend/issues/28012) | [jackgogo360/vllm-ascend (`fix/fp8-attention-validation-message`)](https://github.com/jackgogo360/vllm-ascend/tree/fix/fp8-attention-validation-message) | [Compare](https://github.com/vllm-project/vllm-ascend/compare/main...jackgogo360:vllm-ascend:fix/fp8-attention-validation-message?expand=1) | [#28015](https://github.com/vllm-project/vllm-ascend/pull/28015) | `Open` | `1b1a6c0` |
+| PR-84 | [vllm-project/vllm-ascend](https://github.com/vllm-project/vllm-ascend) | [#28012](https://github.com/vllm-project/vllm-ascend/issues/28012) | [jackgogo360/vllm-ascend (`fix/fp8-attention-validation-message`)](https://github.com/jackgogo360/vllm-ascend/tree/fix/fp8-attention-validation-message) | [Compare](https://github.com/vllm-project/vllm-ascend/compare/main...jackgogo360:vllm-ascend:fix/fp8-attention-validation-message?expand=1) | [#28015](https://github.com/vllm-project/vllm-ascend/pull/28015) | `Closed`（待 Sync fork 重提） | `fb0db60` |
 | PR-85 | [deepseek-ai/DeepInfer](https://github.com/deepseek-ai/DeepInfer) | [Discussion #416](https://github.com/deepseek-ai/DeepInfer/discussions/416) | [jackgogo360/DeepInfer (`fix/kv-cache-1g-startup-log`)](https://github.com/jackgogo360/DeepInfer/tree/fix/kv-cache-1g-startup-log) | [Compare](https://github.com/deepseek-ai/DeepInfer/compare/main...jackgogo360:DeepInfer:fix/kv-cache-1g-startup-log?expand=1) | [#427](https://github.com/deepseek-ai/DeepInfer/pull/427) | `Open` | `8e21c6f` |
 ---
 
@@ -2027,11 +2027,11 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 ---
 
 ### PR-84：`vllm-project/vllm-ascend` — `[BugFix][Config] Report actionable message when FP8 attention is unsupported`
-- **当前状态**：`Open`（`DCO` 已通过）
+- **当前状态**：`Closed`（因 Fork `main` 落后于 `feature_validation.py` 拆分且 `merge-upstream` 需 `workflow` scope，已主动关闭冲突 PR `#28015`；本地分支 `fix/fp8-attention-validation-message` @ `fb0db60` 已基于 `b2a5e624` 干净就绪，待 Sync fork 后重提）
 - **关联 Issue**：[#28012](https://github.com/vllm-project/vllm-ascend/issues/28012)
 - **Fork 分支**：[jackgogo360/vllm-ascend (`fix/fp8-attention-validation-message`)](https://github.com/jackgogo360/vllm-ascend/tree/fix/fp8-attention-validation-message)
 - **上游 PR**：https://github.com/vllm-project/vllm-ascend/pull/28015
-- **Commit SHA**：`1b1a6c068a1998425b1b4542a68d82e870b5f410`
+- **Local Commit SHA**：`fb0db60ed141ec965be857c66e98326a01b3c739`
 
 #### 问题背景与改动
 - 根因：`vllm_ascend/feature_validation.py:297` 使用无消息的 `assert get_current_hardware_profile().supports(HardwareCapability.FP8_ATTENTION)`，经 pydantic 校验失败时仅报告 `Assertion failed, `。
