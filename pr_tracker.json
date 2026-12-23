@@ -2191,20 +2191,20 @@
       "branch": "fix/teams-runner-agents-sdk-v1-11",
       "branch_url": "https://github.com/jackgogo360/adk-python/tree/fix/teams-runner-agents-sdk-v1-11",
       "compare_url": "https://github.com/google/adk-python/compare/main...jackgogo360:adk-python:fix/teams-runner-agents-sdk-v1-11?expand=1",
-      "pr_number": null,
-      "pr_url": null,
-      "status": "pushed_fork_only",
-      "commit_sha": "8b37eb1c43b992a4a31fc3ce4382434a0f734b2e",
+      "pr_number": 8874,
+      "pr_url": "https://github.com/google/adk-python/pull/8874",
+      "status": "open",
+      "commit_sha": "4e33d9b4a0a194dbde41657ab0b00bc9ba1f1b9f",
       "pr_title": "fix(teams): support microsoft-agents-hosting-core>=1.11 proactive identity validation",
       "modified_files": [
         "src/google/adk/integrations/teams/_teams_runner.py",
         "tests/unittests/integrations/teams/test_teams_runner.py"
       ],
       "verification": [
-        "pytest tests/unittests/integrations/teams/ -v: 13 passed (5.85s)",
+        "pytest tests/unittests/integrations/teams/ -v: 13 passed (4.60s)",
         "isort, pyink, and ruff check passed"
       ],
-      "notes": "2026-12-23 中低优巡检 Top 3（对应 main CI 失败运行 51258927606）；已验证并推送至 Fork，因 google/adk-python 要求提交邮箱同时绑定 Google CLA 与 GitHub（当前 noreply 邮箱未绑定 cla/google），暂未创建上游 PR；待改用已签 CLA 的邮箱重签或完成 Google CLA 绑定后可通过 Compare 链接发起 PR。"
+      "notes": "2026-12-23 中低优巡检 Top 3（对应 main CI 失败运行 51258927606）；已改用绑定 Google CLA 与 GitHub 账号的个人邮箱重签并强推 Fork，已开启上游 PR #8874；cla/google 与 header-check 检查已通过（SUCCESS）。"
     },
     {
       "id": "PR-82",

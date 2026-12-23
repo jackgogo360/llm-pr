@@ -86,7 +86,7 @@
 | PR-78 | [lemonade-sdk/lemonade](https://github.com/lemonade-sdk/lemonade) | [#4563](https://github.com/lemonade-sdk/lemonade/issues/4563) | [jackgogo360/lemonade (`fix/openmoss-device-env`)](https://github.com/jackgogo360/lemonade/tree/fix/openmoss-device-env) | [Compare](https://github.com/lemonade-sdk/lemonade/compare/main...jackgogo360:lemonade:fix/openmoss-device-env?expand=1) | [#4576](https://github.com/lemonade-sdk/lemonade/pull/4576) | `Open` | `c472a53` |
 | PR-79 | [MoonshotAI/kimi-code](https://github.com/MoonshotAI/kimi-code) | [#6775](https://github.com/MoonshotAI/kimi-code/issues/6775) | [jackgogo360/kimi-code (`fix/retry-after-http-date`)](https://github.com/jackgogo360/kimi-code/tree/fix/retry-after-http-date) | [Compare](https://github.com/MoonshotAI/kimi-code/compare/main...jackgogo360:kimi-code:fix/retry-after-http-date?expand=1) | [#6869](https://github.com/MoonshotAI/kimi-code/pull/6869) | `Open` | `fb724fe` |
 | PR-80 | [BerriAI/litellm](https://github.com/BerriAI/litellm) | [CI Run #51226523610](https://github.com/BerriAI/litellm/actions/runs/51226523610) | [jackgogo360/litellm (`fix/ci-core-dist-tokenizers-cap`)](https://github.com/jackgogo360/litellm/tree/fix/ci-core-dist-tokenizers-cap) | [Compare](https://github.com/BerriAI/litellm/compare/main...jackgogo360:litellm:fix/ci-core-dist-tokenizers-cap?expand=1) | [#60847](https://github.com/BerriAI/litellm/pull/60847) | `Open` | `ac198f2` |
-| PR-81 | [google/adk-python](https://github.com/google/adk-python) | [CI Run #51258927606](https://github.com/google/adk-python/actions/runs/51258927606) | [jackgogo360/adk-python (`fix/teams-runner-agents-sdk-v1-11`)](https://github.com/jackgogo360/adk-python/tree/fix/teams-runner-agents-sdk-v1-11) | [Compare](https://github.com/google/adk-python/compare/main...jackgogo360:adk-python:fix/teams-runner-agents-sdk-v1-11?expand=1) | —（待 CLA 绑定） | `Pushed to Fork` | `8b37eb1` |
+| PR-81 | [google/adk-python](https://github.com/google/adk-python) | [CI Run #51258927606](https://github.com/google/adk-python/actions/runs/51258927606) | [jackgogo360/adk-python (`fix/teams-runner-agents-sdk-v1-11`)](https://github.com/jackgogo360/adk-python/tree/fix/teams-runner-agents-sdk-v1-11) | [Compare](https://github.com/google/adk-python/compare/main...jackgogo360:adk-python:fix/teams-runner-agents-sdk-v1-11?expand=1) | [#8874](https://github.com/google/adk-python/pull/8874) | `Open` | `4e33d9b` |
 | PR-82 | [huggingface/optimum](https://github.com/huggingface/optimum) | [CI Run #51205983187](https://github.com/huggingface/optimum/actions/runs/51205983187) | 本地分支 (`fix/gptq-cu128-torch-pin`) | —（待 `workflow` 权限推送） | — | `Ready Local` | `5d02b5c` |
 ---
 
@@ -1963,12 +1963,12 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 ---
 
 ### PR-81：`google/adk-python` — `fix(teams): support microsoft-agents-hosting-core>=1.11 proactive identity validation`
-- **当前状态**：`Pushed to Fork`（`cla/google` 要求提交邮箱同时绑定 Google CLA 与 GitHub 账号；当前 `273587865+jackgogo360@users.noreply.github.com` 未绑定 Google CLA，暂未提交上游 PR）
+- **当前状态**：`Open`
 - **关联 CI 回归**：[Continuous Integration #51258927606](https://github.com/google/adk-python/actions/runs/51258927606)
 - **Fork 仓库**：https://github.com/jackgogo360/adk-python
 - **分支链接**：https://github.com/jackgogo360/adk-python/tree/fix/teams-runner-agents-sdk-v1-11
-- **Compare 链接**：https://github.com/google/adk-python/compare/main...jackgogo360:adk-python:fix/teams-runner-agents-sdk-v1-11?expand=1
-- **Commit SHA**：`8b37eb1c43b992a4a31fc3ce4382434a0f734b2e`
+- **上游 PR 链接**：https://github.com/google/adk-python/pull/8874
+- **Commit SHA**：`4e33d9b4a0a194dbde41657ab0b00bc9ba1f1b9f`
 
 #### 问题背景与改动
 - 根因：`microsoft-agents-hosting-core==1.11.0` 新增 `_validate_proactive_identity`，匿名身份调用 `continue_conversation_with_claims` 会直接抛出 `ValueError`，同时 `RestChannelServiceClientFactory.create_user_token_client` 拒绝空 token，导致 `test_teams_runner.py` 后台异步等待超时。
@@ -1976,12 +1976,13 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - `tests/unittests/integrations/teams/test_teams_runner.py`：补充 RS256 JWT 签发校验与 `_TestTokenProvider`，保留 `401` 鉴权拦截测试并新增匿名允许场景单测。
 
 #### 验证结果
-- `/tmp/adk-venv/bin/pytest tests/unittests/integrations/teams/ -v`：**13 passed**（耗时 5.85s）。
+- `/tmp/adk-venv/bin/pytest tests/unittests/integrations/teams/ -v`：**13 passed**（耗时 4.60s）。
 - `isort`、`pyink`、`ruff check` 全部通过。
 
 #### 后续跟踪事项
-- [x] 已完成本地验证并推送至 Fork 分支
-- [ ] 待在 GitHub / Google CLA 中绑定同一邮箱（或以已签 CLA 的邮箱重签提交）后通过 Compare 链接创建上游 PR
+- [x] 已改用同时绑定 Google CLA 与 GitHub 账号的个人邮箱重签并强推 Fork，提交上游 PR：https://github.com/google/adk-python/pull/8874
+- [x] `cla/google` 与 `header-check` 已通过（`SUCCESS`）
+- [ ] 待上游完整 CI 与维护者评审
 
 ---
 
