@@ -1757,7 +1757,7 @@
         "python3 -m py_compile, ruff check, and ruff format --check passed on both modified files",
         "pytest --noconftest -c /dev/null --rootdir=/tmp --import-mode=importlib tests/comm/test_comm_backend.py -v (with flashinfer.comm import shim): 13 passed, 1 skipped (mpi4py required); includes real 4-rank Gloo multi-process tests for reversed key order, asymmetric prior Split history P={0,1} -> Q={0,2}, and nested strict Splits"
       ],
-      "notes": "已按 Review 意见重构修复：1) 全量 WORLD 分支保留 _split_partition 逻辑 key 顺序（Get_rank/allgather/bcast 不受 PyTorch 排序 ranks 影响）；2) 严格子组改由父组广播 split_token + PrefixStore + ProcessGroupGloo 直接构建，避免 device_id 绑定 NCCL WORLD 隐式 ncclCommSplit 挂起及非对称 Split 历史下 len(_world.pg_names)/group_count 命名分歧死锁。无需手动签 CLA。 2026-12-23：已回复并关闭（Resolve）全部 Review 线程。"
+      "notes": "已按 Review 意见重构修复（634d38d），已回复并关闭（Resolve）原 Major 线程；634d38d 后新增 1 条 Minor Review 线程（comm_backend.py:279，重排父组下相同 key 建议按父逻辑 rank 决胜），因当前环境无 torch，待在 PyTorch 环境中验证后再决定是否补充。无需手动签 CLA。"
     },
     {
       "id": "PR-66",
