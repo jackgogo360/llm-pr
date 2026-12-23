@@ -1890,6 +1890,61 @@
         "Full cargo test -p mooncake-store-client --lib not run locally (offline VM lacks crates.io access)"
       ],
       "notes": "含 Signed-off-by DCO，无需手动签 CLA；待 CI 运行 Rust 单元测试。"
+    },
+    {
+      "id": "PR-71",
+      "upstream_repo": "vllm-project/aibrix",
+      "issue_number": 3919,
+      "issue_url": "https://github.com/vllm-project/aibrix/issues/3919",
+      "issue_title": "[Bug] Scaling out a paused StormService mid-rollout creates more RoleSets than spec.replicas",
+      "fork_repo": "jackgogo360/aibrix",
+      "fork_url": "https://github.com/jackgogo360/aibrix",
+      "branch": "fix/stormservice-paused-scale-out",
+      "branch_url": "https://github.com/jackgogo360/aibrix/tree/fix/stormservice-paused-scale-out",
+      "compare_url": "https://github.com/vllm-project/aibrix/compare/main...jackgogo360:aibrix:fix/stormservice-paused-scale-out?expand=1",
+      "pr_number": 3987,
+      "pr_url": "https://github.com/vllm-project/aibrix/pull/3987",
+      "status": "open",
+      "commit_sha": "5d44a8d68b453fa75cb22778e33df71a91657938",
+      "pr_title": "[Bug] Use live revision counts when scaling out a paused StormService",
+      "modified_files": [
+        "pkg/controller/stormservice/sync.go",
+        "pkg/controller/stormservice/sync_test.go"
+      ],
+      "verification": [
+        "gofmt -l pkg/controller/stormservice/sync.go pkg/controller/stormservice/sync_test.go (clean)",
+        "Standalone Go verification of calculateReplicas across the 3 issue cases and exhaustive invariants (0<=c,u<=12, c+u<target<=30) passed",
+        "go test ./pkg/controller/stormservice/... and live K8s/GPU cluster tests not run locally (offline VM lacks proxy.golang.org and cluster)"
+      ],
+      "notes": "关联 Issue #3919 已获维护者标记 triage/accepted（符合 Issue-first 策略）；DCO 与 ReadTheDocs 检查已通过，无需手动签 CLA。"
+    },
+    {
+      "id": "PR-72",
+      "upstream_repo": "vllm-project/vllm",
+      "issue_number": 77087,
+      "issue_url": "https://github.com/vllm-project/vllm/issues/77087",
+      "issue_title": "[Bug]: allow_partial_updates leaves non-Linear Step5 MegaMoE experts in checkpoint layout (silent weight corruption)",
+      "fork_repo": "jackgogo360/vllm",
+      "fork_url": "https://github.com/jackgogo360/vllm",
+      "branch": "fix/direct-reload-partial-mega-moe",
+      "branch_url": "https://github.com/jackgogo360/vllm/tree/fix/direct-reload-partial-mega-moe",
+      "compare_url": "https://github.com/vllm-project/vllm/compare/main...jackgogo360:vllm:fix/direct-reload-partial-mega-moe?expand=1",
+      "pr_number": 77120,
+      "pr_url": "https://github.com/vllm-project/vllm/pull/77120",
+      "status": "open",
+      "commit_sha": "daf8ebab9a00765905b1e5c2f89cdf37e8366197",
+      "pr_title": "[Bugfix][Model Loader] Keep direct QuantizeMethodBase layers intact on partial reload",
+      "modified_files": [
+        "vllm/model_executor/model_loader/reload/direct.py",
+        "tests/model_executor/model_loader/test_direct_reload.py"
+      ],
+      "verification": [
+        "python3 -m py_compile passed on both modified files",
+        "ruff check and ruff format --check passed (All checks passed!, 2 files already formatted)",
+        "Extracted _keep_left_out verified with lightweight mock Module/Param harness (whole omission preserved; partial omission raises NotImplementedError; parent without own params not skipped)",
+        "Full pytest tests/model_executor/model_loader/test_direct_reload.py not run locally (offline CPU VM lacks torch/SM100)"
+      ],
+      "notes": "因 git push 返回 403，已通过 Method B（REST API push-commit & open-pr）提交；DCO 已通过，无需手动签 CLA。"
     }
   ]
 }

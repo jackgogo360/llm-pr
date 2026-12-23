@@ -76,6 +76,8 @@
 | PR-68 | [vllm-project/vllm-omni](https://github.com/vllm-project/vllm-omni) | [#12880](https://github.com/vllm-project/vllm-omni/issues/12880) | [jackgogo360/vllm-omni (`fix/realtime-cancel-during-closing`)](https://github.com/jackgogo360/vllm-omni/tree/fix/realtime-cancel-during-closing) | [Compare](https://github.com/vllm-project/vllm-omni/compare/main...jackgogo360:vllm-omni:fix/realtime-cancel-during-closing?expand=1) | [#12886](https://github.com/vllm-project/vllm-omni/pull/12886) | `Open` | `7b15098` |
 | PR-69 | [ai-dynamo/dynamo](https://github.com/ai-dynamo/dynamo) | [#21397](https://github.com/ai-dynamo/dynamo/issues/21397) | [jackgogo360/dynamo (`fix/migration-exhausted-worker-overload`)](https://github.com/jackgogo360/dynamo/tree/fix/migration-exhausted-worker-overload) | [Compare](https://github.com/ai-dynamo/dynamo/compare/main...jackgogo360:dynamo:fix/migration-exhausted-worker-overload?expand=1) | [#21402](https://github.com/ai-dynamo/dynamo/pull/21402) | `Open` | `a5c9ee5` |
 | PR-70 | [kvcache-ai/Mooncake](https://github.com/kvcache-ai/Mooncake) | [#6825](https://github.com/kvcache-ai/Mooncake/issues/6825) | [jackgogo360/Mooncake (`fix/store-rs-migration-execution-id-epoch`)](https://github.com/jackgogo360/Mooncake/tree/fix/store-rs-migration-execution-id-epoch) | [Compare](https://github.com/kvcache-ai/Mooncake/compare/main...jackgogo360:Mooncake:fix/store-rs-migration-execution-id-epoch?expand=1) | [#6826](https://github.com/kvcache-ai/Mooncake/pull/6826) | `Open` | `6ecc4fb` |
+| PR-71 | [vllm-project/aibrix](https://github.com/vllm-project/aibrix) | [#3919](https://github.com/vllm-project/aibrix/issues/3919) | [jackgogo360/aibrix (`fix/stormservice-paused-scale-out`)](https://github.com/jackgogo360/aibrix/tree/fix/stormservice-paused-scale-out) | [Compare](https://github.com/vllm-project/aibrix/compare/main...jackgogo360:aibrix:fix/stormservice-paused-scale-out?expand=1) | [#3987](https://github.com/vllm-project/aibrix/pull/3987) | `Open` | `5d44a8d` |
+| PR-72 | [vllm-project/vllm](https://github.com/vllm-project/vllm) | [#77087](https://github.com/vllm-project/vllm/issues/77087) | [jackgogo360/vllm (`fix/direct-reload-partial-mega-moe`)](https://github.com/jackgogo360/vllm/tree/fix/direct-reload-partial-mega-moe) | [Compare](https://github.com/vllm-project/vllm/compare/main...jackgogo360:vllm:fix/direct-reload-partial-mega-moe?expand=1) | [#77120](https://github.com/vllm-project/vllm/pull/77120) | `Open` | `daf8eba` |
 
 ---
 
@@ -1699,3 +1701,49 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/kvcache-ai/Mooncake/pull/6826（含 Signed-off-by DCO，无需手动签 CLA）
 - [ ] 待上游 CI 运行 Rust 单元测试
+---
+
+### PR-71：`vllm-project/aibrix` — `[Bug] Use live revision counts when scaling out a paused StormService`
+- **当前状态**：`Open`
+- **关联 Issue**：[#3919 - [Bug] Scaling out a paused StormService mid-rollout creates more RoleSets than spec.replicas](https://github.com/vllm-project/aibrix/issues/3919)（已标记 `triage/accepted`）
+- **Fork 仓库**：https://github.com/jackgogo360/aibrix
+- **分支链接**：https://github.com/jackgogo360/aibrix/tree/fix/stormservice-paused-scale-out
+- **上游 PR 链接**：https://github.com/vllm-project/aibrix/pull/3987
+- **Commit SHA**：`5d44a8d68b453fa75cb22778e33df71a91657938`
+
+#### 问题背景与改动
+- 根因：`StormServiceReconciler.scaling()` 分支 1.2（双版本且 `Paused=true` 扩容）用 `stormService.Status.CurrentReplicas` / `Status.UpdatedReplicas` 传给 `calculateReplicas()`，但下方创建数量却用活跃列表 `len(currentRevisionSets)` / `len(updatedRevisionSets)` 相减。`updateStatus()` 仅在 `isAllRoleUpdated(rs)` 时计入 `Status.UpdatedReplicas`，导致正在启动中的新版本 RoleSet 被忽略并造成扩容总量超出 `spec.replicas`。
+- `pkg/controller/stormservice/sync.go`：分支 1.2 改为传入实时活跃数量 `int32(len(currentRevisionSets)), int32(len(updatedRevisionSets))`（与下方减法及分支 2.2.2 保持一致）。
+- `pkg/controller/stormservice/sync_test.go`：新增 `TestScalingPausedMidRolloutUsesLiveRevisionCounts` 覆盖基线（3+1→8）、启动中（`Status.UpdatedReplicas=0`，3+1→5 / 3+1→8）及二次 reconcile 幂等性。
+
+#### 验证结果
+- `gofmt -l` 无差异；独立 Go 脚本验证全部 3 组场景及 `0<=c,u<=12, c+u<target<=30` 全量不变量通过。
+- 离线环境无 `proxy.golang.org` 与 K8s/GPU 集群，未在本地执行 `go test ./pkg/controller/stormservice/...` 与真机回归。
+
+#### 后续跟踪事项
+- [x] 已提交上游 PR：https://github.com/vllm-project/aibrix/pull/3987（DCO 与 ReadTheDocs 检查已通过，无需手动签 CLA）
+- [ ] 待上游 CI 运行 Go 单测与维护者评审
+
+---
+
+### PR-72：`vllm-project/vllm` — `[Bugfix][Model Loader] Keep direct QuantizeMethodBase layers intact on partial reload`
+- **当前状态**：`Open`
+- **关联 Issue**：[#77087 - [Bug]: allow_partial_updates leaves non-Linear Step5 MegaMoE experts in checkpoint layout (silent weight corruption)](https://github.com/vllm-project/vllm/issues/77087)
+- **Fork 仓库**：https://github.com/jackgogo360/vllm
+- **分支链接**：https://github.com/jackgogo360/vllm/tree/fix/direct-reload-partial-mega-moe
+- **上游 PR 链接**：https://github.com/vllm-project/vllm/pull/77120
+- **Commit SHA**：`daf8ebab9a00765905b1e5c2f89cdf37e8366197`
+
+#### 问题背景与改动
+- 根因：`finish_direct_reload(..., allow_partial=True)` 中的 `_keep_left_out()` 仅匹配 `(LinearMethodBase, FusedMoEMethodBase)`，而 `finish_direct_reload()`（清理 `_already_called_process_weights_after_loading`）和 `process_weights_after_loading()` 均按 `QuantizeMethodBase` 分发。直接继承 `QuantizeMethodBase` 的 `Step5MegaMoEExperts._MegaMoEMethod` 在部分更新省略 `routed_experts` 时被 `begin_direct_reload()` 切回 checkpoint layout 后未被 `_keep_left_out()` 恢复与跳过，且 `prepare_weights()` 因 `self.ready=True` 直接返回，静默保留 checkpoint layout 权重。
+- `vllm/model_executor/model_loader/reload/direct.py`：将 `_keep_left_out()` 判断条件改为 `isinstance(method, QuantizeMethodBase)`，移除未使用的 `LinearMethodBase` / `FusedMoEMethodBase` 局部导入，并同步更新模块与函数 docstring。
+- `tests/model_executor/model_loader/test_direct_reload.py`：新增 `TestUnsent.test_partial_update_skips_direct_quant_method_left_out_whole`，覆盖全量省略保留 runtime layout 与 `runs == 1`，以及部分参数省略抛出 `NotImplementedError`。
+
+#### 验证结果
+- `python3 -m py_compile`、`ruff check` 与 `ruff format --check` 均通过。
+- 提取真实 `_keep_left_out` 函数的轻量 mock 验证通过（全量省略恢复并 skip、部分省略报错、无自有参数的父模块不 skip）。
+- 离线 CPU 环境无 `torch`/SM100，未在本地运行完整 `pytest tests/model_executor/model_loader/test_direct_reload.py`。
+
+#### 后续跟踪事项
+- [x] 因 `git push` 返回 403，已通过 Method B（REST API）提交上游 PR：https://github.com/vllm-project/vllm/pull/77120（DCO 已通过，无需手动签 CLA）
+- [ ] 待上游 CI 运行完整 `test_direct_reload.py` 与维护者评审
