@@ -41,7 +41,7 @@
       "pr_number": 5375,
       "pr_url": "https://github.com/InternLM/lmdeploy/pull/5375",
       "status": "open",
-      "commit_sha": "623b484d19f3cd5758d0c97d8c0bd8adf3acadf7",
+      "commit_sha": "623b484d19f3cd5758d0c97d860bd8adf3acadf7",
       "pr_title": "fix(anthropic): support tool_choice='none' in /v1/messages",
       "modified_files": [
         "lmdeploy/serve/anthropic/protocol.py",
@@ -203,7 +203,7 @@
         "pytest unirl-reward-service/tests/test_security_hardening.py -q (6 passed)",
         "ruff check passed (all 10 files)"
       ],
-      "notes": "2026-12-23：已变基至最新 upstream/main（1527818）并重跑本地单测（test_security_hardening.py 6 passed + ruff check 全过），推送提交 eb30dc56 消除 behind 状态；上游 lint 与扫描正在重跑。"
+      "notes": "2026-12-23：已变基至最新 upstream/main（1527818）并重跑本地单测（test_security_hardening.py 6 passed + ruff check 全过），推送提交 eb30dc56 消除 behind 状态；11:42Z 巡检确认重跑 CI 已全部通过（2/2 SUCCESS）。"
     },
     {
       "id": "PR-08",
@@ -1469,7 +1469,7 @@
         "python3 -m py_compile on modified files and ruff check / ruff format --check passed",
         "Isolated CPU Python 3.12 AST harness executing modified _probe_pool_missing_keys and _filter_pool_existing_keys across valid, duplicate, exception, misaligned, mixed [None, -900, 'err'], SaveAwareStore, and SimpleNamespace(exists_for_save) cases (all passed)"
       ],
-      "notes": "已按 Review 意见修复：1) 将 failed 状态码转为 str 再去重排序避免混合类型 TypeError；2) 改用 getattr(store, 'exists_for_save', None) 兼容实例级/SimpleNamespace mock 并补充单测。DCO 检查已通过（completed/success），无需手动签 CLA。 2026-12-23：已回复并关闭（Resolve）全部 Review 线程。"
+      "notes": "已按此前 Review 意见修复：1) 将 failed 状态码转为 str 再去重排序避免混合类型 TypeError；2) 改用 getattr(store, 'exists_for_save', None) 兼容实例级/SimpleNamespace mock 并补充单测。DCO 检查已通过（completed/success），无需手动签 CLA。 2026-12-23：已回复并关闭此前 2 条 Review 线程；11:12Z 收到 zhaochuang001 新行内 Review（pool_worker.py:995，#discussion_r5031640082），询问批次含必需私有快照时预 PUT 探测能否区分“已提交”与“存在性未知”并对后者传播失败以防错误写入 _block_key_snapshots（待处理，1 条未解决线程）。"
     },
     {
       "id": "PR-55",
@@ -1759,7 +1759,7 @@
         "python3 -m py_compile, ruff check, and ruff format --check passed on both modified files",
         "PyTorch 2.16.0+cpu venv: pytest --noconftest -c /dev/null --rootdir=/tmp --import-mode=importlib tests/comm/test_comm_backend.py -v -> 13 passed, 1 skipped (mpi4py required), including real 4-rank Gloo multi-process equal-key tie-break on reordered parent subgroup q_sub"
       ],
-      "notes": "已按 Review 意见完成重构（634d38d）、等 key 决胜修正（32cd020c）及 Gloo 前置检查与父组异常传播（cb26c36）；真实多进程 Gloo 测试（14 passed, 1 skipped without mpi4py）与 ruff check/format 全过；已同步刷新 PR 描述并回复说明 MnnvlMemory.comm（mnnvl.py）有意保留在本 PR 范围外；无需手动签 CLA，待 GPU CI。"
+      "notes": "已按 Review 意见完成重构（634d38d）、等 key 决胜修正（32cd020c）及 Gloo 前置检查与父组异常传播（cb26c36）；真实多进程 Gloo 测试（14 passed, 1 skipped without mpi4py）与 ruff check/format 全过；已同步刷新 PR 描述并回复说明 MnnvlMemory.comm（mnnvl.py）有意保留在本 PR 范围外；无需手动签 CLA，待 GPU CI。 2026-12-23T08:20Z Aphelios183 回复感谢拆分范围并提交关联修复 PR #11224（#issuecomment-7985266068）；08:09Z 自动评审新增 1 条 Minor 架构提示（cuMemAddressReserve 本地失败时可在句柄交换前协调预留就绪状态）。"
     },
     {
       "id": "PR-66",
@@ -1945,7 +1945,7 @@
         "Extracted _keep_left_out verified with lightweight mock Module/Param harness (whole omission preserved; partial omission raises NotImplementedError; parent without own params not skipped)",
         "Full pytest tests/model_executor/model_loader/test_direct_reload.py not run locally (offline CPU VM lacks torch/SM100)"
       ],
-      "notes": "因 git push 返回 403，已通过 Method B（REST API push-commit & open-pr）提交；2026-12-23 巡检：DCO、Summary、Meta Internal-Only Changes Check 已通过，reminder-comment 与 update-description 排队中。"
+      "notes": "因 git push 返回 403，已通过 Method B（REST API push-commit & open-pr）提交；2026-12-23 11:42Z 巡检：8 项初始检查已全部 SUCCESS（含 DCO、Summary、Meta Internal-Only Changes Check），欢迎机器人已留言（08:48Z），等待维护者评审与触发完整 CI。"
     },
     {
       "id": "PR-73",
@@ -1973,7 +1973,7 @@
         "Standalone AST-loaded mock lifecycle verification of _OmniVoiceCUDAGraphForward (gc.disable() + weakref.ref checks across warmup/lazy captures and ReferenceError on dead owner) passed",
         "Full pytest tests/model_executor/models/omnivoice/test_cuda_graph_lifecycle.py not run locally (offline CPU VM lacks torch/CUDA)"
       ],
-      "notes": "认领并完成 #12603 Step 2 的 OmniVoice 子任务（已于 #12603 评论关联 #12898）；DCO 检查已通过，无需手动签 CLA。",
+      "notes": "认领并完成 #12603 Step 2 的 OmniVoice 子任务（已于 #12603 评论关联 #12898）；DCO 检查已通过，无需手动签 CLA。 2026-12-23 巡检：vllm-omni-review-bot 已路由模块负责人（@tzhouam @gcanlin @fake0fan）并标记 Priority: high，同时要求作者补充简短自审（self-review）评论后再分配评审者；外部自动评审机器人额度已耗尽。",
       "issue_comment_url": "https://github.com/vllm-project/vllm-omni/issues/12603"
     },
     {
@@ -2031,7 +2031,7 @@
         "Standalone AST-loaded numeric verification of apply_kl_penalty + AdaptiveKLController with padding in {0, 6, 30} (kl=0.11, coef=1.01) and all-padding batch (kl=0.0, coef=1.0) passed",
         "Full pytest tests/trainer/ppo/test_apply_kl_penalty_on_cpu.py not run locally (offline VM lacks torch/numpy/tensordict)"
       ],
-      "notes": "替代此前巡检推荐的 vllm#77084 Phase 1.1（该项刚由上游 #77099 合入而主动避让）；license/cla 检查已自动通过，无需手动签 CLA。"
+      "notes": "替代此前巡检推荐的 vllm#77084 Phase 1.1（该项刚由上游 #77099 合入而主动避让）；license/cla 检查已自动通过，无需手动签 CLA。 2026-12-23T07:41Z 自动评审汇总显示 4 项预合并检查通过、无可执行问题。"
     },
     {
       "id": "PR-76",
@@ -2059,7 +2059,7 @@
         "Standalone AST-loaded mock verification of HaruRuntime (gc.disable() + weakref.ref immediate release, ReferenceError on dead owner, and SimpleNamespace test stub fallback) passed",
         "Full pytest tests/model_executor/models/haru/test_haru_runtime.py not run locally (offline CPU VM lacks torch/vllm)"
       ],
-      "notes": "认领并完成 #12603 Step 2 的 Haru-4B 子任务（已于 #12603#issuecomment-7984538153 关联 #12903）；DCO 检查已通过，无需手动签 CLA。",
+      "notes": "认领并完成 #12603 Step 2 的 Haru-4B 子任务（已于 #12603#issuecomment-7984538153 关联 #12903）；DCO 检查已通过，无需手动签 CLA。 2026-12-23 巡检：vllm-omni-review-bot 已路由模块负责人（@tzhouam @gcanlin @fake0fan）并标记 Priority: high，同时要求作者补充简短自审（self-review）评论后再分配评审者；外部自动评审机器人额度已耗尽。",
       "issue_comment_url": "https://github.com/vllm-project/vllm-omni/issues/12603#issuecomment-7984538153"
     },
     {
@@ -2088,7 +2088,7 @@
         "Standalone AST-loaded mock verification of BatchedSynthesisQueue (None support, gc.disable() + weakref.ref release check, ReferenceError on dead owner, and SimpleNamespace fallback) passed",
         "Full pytest tests/worker/test_yue2_runtime.py not run locally (offline CPU VM lacks torch/vllm)"
       ],
-      "notes": "认领并完成 #12603 Step 2 的 YuE2 子任务（已于 #12603#issuecomment-7984562065 关联 #12904，达到 vllm-omni 单账号 5 个 Open PR 上限故未继续开启 PersonaPlex/VoxCPM2）；DCO 检查已通过，无需手动签 CLA。",
+      "notes": "认领并完成 #12603 Step 2 的 YuE2 子任务（已于 #12603#issuecomment-7984562065 关联 #12904，达到 vllm-omni 单账号 5 个 Open PR 上限故未继续开启 PersonaPlex/VoxCPM2）；DCO 检查已通过，无需手动签 CLA。 2026-12-23 巡检：vllm-omni-review-bot 已路由模块负责人（@tzhouam @gcanlin @fake0fan）并标记 Priority: high，同时要求作者补充简短自审（self-review）评论后再分配评审者；外部自动评审机器人额度已耗尽。",
       "issue_comment_url": "https://github.com/vllm-project/vllm-omni/issues/12603#issuecomment-7984562065"
     },
     {
@@ -2120,7 +2120,7 @@
         "ctest --test-dir /tmp/lemonade-build -R \"OpenMossDeviceEnvTest|GpuEnv|SdcppBackendTest\" --output-on-failure: 3/3 passed (BackendUtilsGpuEnvTest 0.01s, SdcppBackendTest 28.57s, OpenMossDeviceEnvTest 0.03s)",
         "/tmp/lemonade-build/test_openmoss_device_env passed all 6 assertions"
       ],
-      "notes": "2026-12-23 中低优巡检 Top 1；已通过 REST API 推送 Fork 并开启上游 PR #4576，遵守 docs/dev/ai-content-policy.md。"
+      "notes": "2026-12-23 中低优巡检 Top 1；已通过 REST API 推送 Fork 并开启上游 PR #4576，遵守 docs/dev/ai-content-policy.md。 2026-12-23T08:01Z 自动评审提交 1 条 Major 行内意见（test/cpp/test_openmoss_device_env.cpp:82，#discussion_r5029499498）：回退测试不应仅省略 openmoss_backend（RecipeOptions::get_option 会先返回探测到的默认后端，CUDA 默认宿主会抛异常，Vulkan 默认宿主未真正测到 active_backend_ 回退），待处理。"
     },
     {
       "id": "PR-79",
@@ -2151,7 +2151,7 @@
         "Full packages/core vitest: 56 test files, 852 passed, 2 skipped",
         "tsc --noEmit passed for packages/core and packages/agent-core-v2; oxlint --type-aware on all 6 files and husky lint-staged checks passed"
       ],
-      "notes": "2026-12-23 中低优巡检 Top 2；已通过 REST API 推送并开启上游 PR #6869；完整 agent-core-v2 vitest 与 monorepo ratchet 校验受未安装 desktop/vscode 应用依赖影响未全量通过。"
+      "notes": "2026-12-23 中低优巡检 Top 2；已通过 REST API 推送并开启上游 PR #6869；完整 agent-core-v2 vitest 与 monorepo ratchet 校验受未安装 desktop/vscode 应用依赖影响未全量通过。 2026-12-23 11:42Z 巡检：REST API 显示存在合并冲突（mergeable=false, dirty，落后 main 192 个提交），且 changeset-bot 提醒确认是否需要补充 changeset。"
     },
     {
       "id": "PR-80",
@@ -2204,7 +2204,7 @@
         "pytest tests/unittests/integrations/teams/ -v: 13 passed (4.60s)",
         "isort, pyink, and ruff check passed"
       ],
-      "notes": "2026-12-23 中低优巡检 Top 3（对应 main CI 失败运行 51258927606）；已改用绑定 Google CLA 与 GitHub 账号的个人邮箱重签并强推 Fork，已开启上游 PR #8874；cla/google 与 header-check 检查已通过（SUCCESS）。"
+      "notes": "2026-12-23 中低优巡检 Top 3（对应 main CI 失败运行 51258927606）；已改用绑定 Google CLA 与 GitHub 账号的个人邮箱重签并强推 Fork，已开启上游 PR #8874；cla/google 与 header-check 检查已通过（SUCCESS）。 2026-12-23 11:42Z 巡检：mergeStateStatus=BEHIND（ahead 1 / behind 1，无冲突）。"
     },
     {
       "id": "PR-82",

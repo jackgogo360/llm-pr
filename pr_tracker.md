@@ -154,7 +154,7 @@ Fixes #6545.
 - **分支链接**：https://github.com/jackgogo360/lmdeploy/tree/fix/anthropic-tool-choice-none
 - **上游 PR 链接**：https://github.com/InternLM/lmdeploy/pull/5375
 - **提交 PR 链接**：https://github.com/InternLM/lmdeploy/compare/main...jackgogo360:lmdeploy:fix/anthropic-tool-choice-none?expand=1
-- **Commit SHA**：`623b484d19f3cd5758d0c97d8c0bd8adf3acadf7`
+- **Commit SHA**：`623b484d19f3cd5758d0c97d860bd8adf3acadf7`
 
 #### 问题背景、根因与范围控制
 - Anthropic `/v1/messages` 接口合法参数包含 `tool_choice={"type": "none"}`（以及字符串 `'none'`），表示本次请求禁用工具调用。
@@ -314,7 +314,8 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/Tencent-Hunyuan/UniRL/pull/723
 - [x] 2026-12-23：已变基至最新 `upstream/main`（`eb30dc56`），重跑 `test_security_hardening.py`（6 passed）与 `ruff check` 全过，消除 `behind` 状态
-- [ ] 关注重跑中的 `lint` / 扫描 CI 与 Reviewer 反馈
+- [x] 2026-12-23 巡检确认重跑 CI 已全部通过（2/2 `SUCCESS`）
+- [ ] 等待 Reviewer 评审
 
 ---
 
@@ -1359,7 +1360,8 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - CPU Python 3.12 隔离 AST 校验执行 `_probe_pool_missing_keys` 与 `_filter_pool_existing_keys`（覆盖混合 `[None, -900, 'err']` 状态码、`SaveAwareStore`、`SimpleNamespace(exists_for_save)` 与正常缺失键过滤）全部通过。
 
 #### 后续跟踪事项
-- [x] 已提交上游 PR 并跟进修复 Review 意见：https://github.com/vllm-project/vllm-ascend/pull/27786（DCO 已通过，无需手动 CLA；已回复并关闭全部 2 条 Review 线程）
+- [x] 已提交上游 PR 并跟进修复此前 2 条 Review 意见：https://github.com/vllm-project/vllm-ascend/pull/27786（DCO 已通过，无需手动 CLA）
+- [ ] 2026-12-23T11:12Z 收到 `zhaochuang001` 新行内 Review（`pool_worker.py:995`，[discussion_r5031640082](https://github.com/vllm-project/vllm-ascend/pull/27786#discussion_r5031640082)）：询问批次含必需私有快照时预 PUT 探测能否区分“已提交”与“存在性未知”并对后者传播失败，待评估回复/修改
 - [ ] 待维护者触发 CI 运行完整 `tests/ut/distributed/ascend_store/`
 
 ---
@@ -1608,6 +1610,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 #### 后续跟踪事项
 - [x] 已提交上游 PR 并跟进修复 Review 意见（`634d38d`、`32cd020c`）：https://github.com/flashinfer-ai/flashinfer/pull/11210（无需手动签 CLA；已回复并关闭全部 3 条 Review 线程，`13 passed, 1 skipped`）
 - [x] 2026-12-23：已在 `cb26c36` 补充 `TorchDistBackend.Split()` Gloo 前置检查文档与运行时校验及父组异常传播（`14 passed, 1 skipped` + `ruff` 通过），同步更新 PR 描述并回复说明 `MnnvlMemory.comm`（`mnnvl.py`）有意保留在本 PR 范围外（https://github.com/flashinfer-ai/flashinfer/pull/11210#issuecomment-7984655796）
+- [x] 2026-12-23T08:20Z `Aphelios183` 回复确认范围拆分并提交关联修复 PR `#11224`（[comment](https://github.com/flashinfer-ai/flashinfer/pull/11210#issuecomment-7985266068)）；08:09Z 自动评审新增 1 条 Minor 架构提示（`cuMemAddressReserve` 本地失败时的预留协调）
 - [ ] 待 GPU CI 验证 `moe_ep` 与 `test_comm_backend.py`
 
 ---
@@ -1767,7 +1770,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 因 `git push` 返回 403，已通过 Method B（REST API）提交上游 PR：https://github.com/vllm-project/vllm/pull/77120（DCO 已通过，无需手动签 CLA）
-- [ ] 2026-12-23 巡检：`DCO`、`Summary`、`Meta Internal-Only Changes Check` 已通过，`reminder-comment` 与 `update-description` 排队中；待上游 CI 运行完整 `test_direct_reload.py` 与维护者评审
+- [ ] 2026-12-23 11:42Z 巡检：8 项初始检查已全部 `SUCCESS`（含 `DCO`、`Summary`、`Meta Internal-Only Changes Check`），欢迎机器人已留言；待上游维护者评审与触发完整 `test_direct_reload.py` CI
 
 ---
 
@@ -1791,7 +1794,8 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/vllm-project/vllm-omni/pull/12898 并于 [#12603](https://github.com/vllm-project/vllm-omni/issues/12603) 评论认领 **OmniVoice**
-- [x] `DCO` 检查已通过，无需手动签 CLA；待上游 CI 与维护者 `@lisawocado` 评审
+- [x] `DCO` 检查已通过，无需手动签 CLA
+- [ ] 2026-12-23 巡检：`vllm-omni-review-bot` 已路由 `@tzhouam @gcanlin @fake0fan` 并标记 `Priority: high`，要求作者先补充简短 self-review 评论后再分配评审者（外部自动评审额度已耗尽）
 
 ---
 
@@ -1841,6 +1845,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/verl-project/verl/pull/9454（`license/cla` 检查已自动通过，无需手动签 CLA）
+- [x] 2026-12-23T07:41Z 自动评审汇总显示 4 项预合并检查通过、无可执行问题
 - [ ] 待上游 CI 运行 CPU 单元测试与维护者评审
 
 ---
@@ -1865,7 +1870,8 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/vllm-project/vllm-omni/pull/12903 并于 [#12603](https://github.com/vllm-project/vllm-omni/issues/12603#issuecomment-7984538153) 评论认领 **Haru-4B**
-- [x] `DCO` 检查已通过，无需手动签 CLA；待上游 CI 与维护者 `@lisawocado` 评审
+- [x] `DCO` 检查已通过，无需手动签 CLA
+- [ ] 2026-12-23 巡检：`vllm-omni-review-bot` 已路由 `@tzhouam @gcanlin @fake0fan` 并标记 `Priority: high`，要求作者先补充简短 self-review 评论后再分配评审者（外部自动评审额度已耗尽）
 
 ---
 
@@ -1889,7 +1895,8 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/vllm-project/vllm-omni/pull/12904 并于 [#12603](https://github.com/vllm-project/vllm-omni/issues/12603#issuecomment-7984562065) 评论认领 **YuE2**（至此已达 `vllm-omni` 单账号 5 个 Open PR 上限）
-- [x] `DCO` 检查已通过，无需手动签 CLA；待上游 CI 与维护者 `@lisawocado` 评审
+- [x] `DCO` 检查已通过，无需手动签 CLA
+- [ ] 2026-12-23 巡检：`vllm-omni-review-bot` 已路由 `@tzhouam @gcanlin @fake0fan` 并标记 `Priority: high`，要求作者先补充简短 self-review 评论后再分配评审者（外部自动评审额度已耗尽）
 
 ---
 
@@ -1913,6 +1920,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已通过 REST API 推送 Fork 并提交上游 PR：https://github.com/lemonade-sdk/lemonade/pull/4576
+- [ ] 2026-12-23T08:01Z 自动评审新增 1 条 Major 行内意见（`test/cpp/test_openmoss_device_env.cpp:82`，[discussion_r5029499498](https://github.com/lemonade-sdk/lemonade/pull/4576#discussion_r5029499498)）：回退测试不应仅省略 `openmoss_backend`（`RecipeOptions::get_option` 会先返回探测默认后端），待修复
 - [ ] 待上游 CI 与维护者评审
 
 ---
@@ -1937,7 +1945,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已通过 REST API 提交上游 PR：https://github.com/MoonshotAI/kimi-code/pull/6869
-- [ ] 待上游 CI 与维护者评审
+- [ ] 2026-12-23 11:42Z 巡检：REST API 确认存在合并冲突（`mergeable=false`, `dirty`，落后 `main` 192 个提交），需变基解冲突；`changeset-bot` 提醒确认是否补充 changeset
 
 ---
 
@@ -1985,7 +1993,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 #### 后续跟踪事项
 - [x] 已改用同时绑定 Google CLA 与 GitHub 账号的个人邮箱重签并强推 Fork，提交上游 PR：https://github.com/google/adk-python/pull/8874
 - [x] `cla/google` 与 `header-check` 已通过（`SUCCESS`）
-- [ ] 待上游完整 CI 与维护者评审
+- [ ] 2026-12-23 11:42Z 巡检：`mergeStateStatus=BEHIND`（ahead 1 / behind 1，无冲突），待上游完整 CI 与维护者评审
 
 ---
 
