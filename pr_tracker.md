@@ -31,7 +31,7 @@
 | PR-23 | [ray-project/ray](https://github.com/ray-project/ray) | [#68424](https://github.com/ray-project/ray/issues/68424) | [jackgogo360/ray (`fix/prefix-router-no-prompt-fallback`)](https://github.com/jackgogo360/ray/tree/fix/prefix-router-no-prompt-fallback) | [Compare](https://github.com/ray-project/ray/compare/master...jackgogo360:ray:fix/prefix-router-no-prompt-fallback?expand=1) | [#69294](https://github.com/ray-project/ray/pull/69294) | `Open` | `c2dcbea` |
 | PR-24 | [jundot/omlx](https://github.com/jundot/omlx) | [#6760](https://github.com/jundot/omlx/issues/6760) | [jackgogo360/omlx (`fix/nat-pairing-reachable-addrs`)](https://github.com/jackgogo360/omlx/tree/fix/nat-pairing-reachable-addrs) | [Compare](https://github.com/jundot/omlx/compare/main...jackgogo360:omlx:fix/nat-pairing-reachable-addrs?expand=1) | [#6838](https://github.com/jundot/omlx/pull/6838) | `Open` | `1553247` |
 | PR-25 | [jundot/omlx](https://github.com/jundot/omlx) | [#6747](https://github.com/jundot/omlx/issues/6747) | [jackgogo360/omlx (`fix/model-repo-id`)](https://github.com/jackgogo360/omlx/tree/fix/model-repo-id) | [Compare](https://github.com/jundot/omlx/compare/main...jackgogo360:omlx:fix/model-repo-id?expand=1) | [#6839](https://github.com/jundot/omlx/pull/6839) | `Open` | `fea9fbd` |
-| PR-26 | [jundot/omlx](https://github.com/jundot/omlx) | [#6705](https://github.com/jundot/omlx/issues/6705) | [jackgogo360/omlx (`fix/discover-preserve-unloading-entry`)](https://github.com/jackgogo360/omlx/tree/fix/discover-preserve-unloading-entry) | [Compare](https://github.com/jundot/omlx/compare/main...jackgogo360:omlx:fix/discover-preserve-unloading-entry?expand=1) | [#6840](https://github.com/jundot/omlx/pull/6840) | `Open` | `a454e34` |
+| PR-26 | [jundot/omlx](https://github.com/jundot/omlx) | [#6705](https://github.com/jundot/omlx/issues/6705) | [jackgogo360/omlx (`fix/discover-preserve-unloading-entry`)](https://github.com/jackgogo360/omlx/tree/fix/discover-preserve-unloading-entry) | [Compare](https://github.com/jundot/omlx/compare/main...jackgogo360:omlx:fix/discover-preserve-unloading-entry?expand=1) | [#6840](https://github.com/jundot/omlx/pull/6840) | `Merged` | `08e0f6b` |
 | PR-27 | [antirez/ds4](https://github.com/antirez/ds4) | [#1467](https://github.com/antirez/ds4/issues/1467) | [jackgogo360/ds4 (`fix/security-hardening`)](https://github.com/jackgogo360/ds4/tree/fix/security-hardening) | [Compare](https://github.com/antirez/ds4/compare/main...jackgogo360:ds4:fix/security-hardening?expand=1) | [#1483](https://github.com/antirez/ds4/pull/1483) | `Open` | `2c81ac6` |
 | PR-28 | [exo-explore/exo](https://github.com/exo-explore/exo) | [#2310](https://github.com/exo-explore/exo/issues/2310) | [jackgogo360/exo (`fix/mlx-ring-asymmetric-connection-ip`)](https://github.com/jackgogo360/exo/tree/fix/mlx-ring-asymmetric-connection-ip) | [Compare](https://github.com/exo-explore/exo/compare/main...jackgogo360:exo:fix/mlx-ring-asymmetric-connection-ip?expand=1) | [#2650](https://github.com/exo-explore/exo/pull/2650) | `Open` | `ed5dae2` |
 | PR-29 | [exo-explore/exo](https://github.com/exo-explore/exo) | [#2624](https://github.com/exo-explore/exo/issues/2624) | [jackgogo360/exo (`fix/pipeline-layer-allocation-capacity`)](https://github.com/jackgogo360/exo/tree/fix/pipeline-layer-allocation-capacity) | [Compare](https://github.com/exo-explore/exo/compare/main...jackgogo360:exo:fix/pipeline-layer-allocation-capacity?expand=1) | [#2651](https://github.com/exo-explore/exo/pull/2651) | `Open` | `c6b0afb` |
@@ -51,7 +51,7 @@
 | PR-43 | [mlc-ai/xgrammar](https://github.com/mlc-ai/xgrammar) | [#1205](https://github.com/mlc-ai/xgrammar/issues/1205) | [jackgogo360/xgrammar (`fix/schema-constraints-beside-enum-const-ref`)](https://github.com/jackgogo360/xgrammar/tree/fix/schema-constraints-beside-enum-const-ref) | [Compare](https://github.com/mlc-ai/xgrammar/compare/main...jackgogo360:xgrammar:fix/schema-constraints-beside-enum-const-ref?expand=1) | [#1214](https://github.com/mlc-ai/xgrammar/pull/1214) | `Open` | `12ba159` |
 | PR-44 | [flagos-ai/FlagGems](https://github.com/flagos-ai/FlagGems) | [#12783](https://github.com/flagos-ai/FlagGems/issues/12783) | [jackgogo360/FlagGems (`fix/ascend-sdpa-attn-mask`)](https://github.com/jackgogo360/FlagGems/tree/fix/ascend-sdpa-attn-mask) | [Compare](https://github.com/flagos-ai/FlagGems/compare/master...jackgogo360:FlagGems:fix/ascend-sdpa-attn-mask?expand=1) | [#12805](https://github.com/flagos-ai/FlagGems/pull/12805) | `Open` | `cab67af` |
 | PR-45 | [pytorch/pytorch](https://github.com/pytorch/pytorch) | [#210542](https://github.com/pytorch/pytorch/issues/210542) | [jackgogo360/pytorch (`fix/ddp-python-reducer-sync-buffers`)](https://github.com/jackgogo360/pytorch/tree/fix/ddp-python-reducer-sync-buffers) | [Compare](https://github.com/pytorch/pytorch/compare/main...jackgogo360:pytorch:fix/ddp-python-reducer-sync-buffers?expand=1) | [#210741](https://github.com/pytorch/pytorch/pull/210741) | `Open` | `f664248` |
-| PR-46 | [verl-project/verl](https://github.com/verl-project/verl) | [#9420](https://github.com/verl-project/verl/issues/9420) | [jackgogo360/verl (`fix/delta-sharded-retry-reseed`)](https://github.com/jackgogo360/verl/tree/fix/delta-sharded-retry-reseed) | [Compare](https://github.com/verl-project/verl/compare/main...jackgogo360:verl:fix/delta-sharded-retry-reseed?expand=1) | [#9430](https://github.com/verl-project/verl/pull/9430) | `Open` | `95c478a` |
+| PR-46 | [verl-project/verl](https://github.com/verl-project/verl) | [#9420](https://github.com/verl-project/verl/issues/9420) | [jackgogo360/verl (`fix/delta-sharded-retry-reseed`)](https://github.com/jackgogo360/verl/tree/fix/delta-sharded-retry-reseed) | [Compare](https://github.com/verl-project/verl/compare/main...jackgogo360:verl:fix/delta-sharded-retry-reseed?expand=1) | [#9430](https://github.com/verl-project/verl/pull/9430) | `Closed` | `95c478a` |
 | PR-47 | [vllm-project/vllm-omni](https://github.com/vllm-project/vllm-omni) | [#12821](https://github.com/vllm-project/vllm-omni/issues/12821) | [jackgogo360/vllm-omni (`fix/realtime-tool-call-deleted-prev-item`)](https://github.com/jackgogo360/vllm-omni/tree/fix/realtime-tool-call-deleted-prev-item) | [Compare](https://github.com/vllm-project/vllm-omni/compare/main...jackgogo360:vllm-omni:fix/realtime-tool-call-deleted-prev-item?expand=1) | [#12824](https://github.com/vllm-project/vllm-omni/pull/12824) | `Open` | `30365ea` |
 | PR-48 | [BerriAI/litellm](https://github.com/BerriAI/litellm) | [#60564](https://github.com/BerriAI/litellm/issues/60564) | [jackgogo360/litellm (`fix/openrouter-reasoning-effort-max`)](https://github.com/jackgogo360/litellm/tree/fix/openrouter-reasoning-effort-max) | [Compare](https://github.com/BerriAI/litellm/compare/main...jackgogo360:litellm:fix/openrouter-reasoning-effort-max?expand=1) | [#60570](https://github.com/BerriAI/litellm/pull/60570) | `Open` | `92bb165` |
 | PR-49 | [MoonshotAI/kimi-code](https://github.com/MoonshotAI/kimi-code) | [#6777](https://github.com/MoonshotAI/kimi-code/issues/6777) | [jackgogo360/kimi-code (`fix/openai-stream-options-merge`)](https://github.com/jackgogo360/kimi-code/tree/fix/openai-stream-options-merge) | [Compare](https://github.com/MoonshotAI/kimi-code/compare/main...jackgogo360:kimi-code:fix/openai-stream-options-merge?expand=1) | [#6779](https://github.com/MoonshotAI/kimi-code/pull/6779) | `Open` | `483ebd5` |
@@ -74,9 +74,9 @@
 | PR-66 | [deepseek-ai/DeepGEMM](https://github.com/deepseek-ai/DeepGEMM) | [#577](https://github.com/deepseek-ai/DeepGEMM/issues/577) | [jackgogo360/DeepGEMM (`fix/sm90-tf32-hc-prenorm-num-splits`)](https://github.com/jackgogo360/DeepGEMM/tree/fix/sm90-tf32-hc-prenorm-num-splits) | [Compare](https://github.com/deepseek-ai/DeepGEMM/compare/main...jackgogo360:DeepGEMM:fix/sm90-tf32-hc-prenorm-num-splits?expand=1) | [#588](https://github.com/deepseek-ai/DeepGEMM/pull/588) | `Open` | `1238016` |
 | PR-67 | [hpcaitech/ColossalAI](https://github.com/hpcaitech/ColossalAI) | [#6651](https://github.com/hpcaitech/ColossalAI/issues/6651) | [jackgogo360/ColossalAI (`fix/moe-cumsum-syncthreads`)](https://github.com/jackgogo360/ColossalAI/tree/fix/moe-cumsum-syncthreads) | [Compare](https://github.com/hpcaitech/ColossalAI/compare/main...jackgogo360:ColossalAI:fix/moe-cumsum-syncthreads?expand=1) | [#6652](https://github.com/hpcaitech/ColossalAI/pull/6652) | `Open` | `68b0e7d` |
 | PR-68 | [vllm-project/vllm-omni](https://github.com/vllm-project/vllm-omni) | [#12880](https://github.com/vllm-project/vllm-omni/issues/12880) | [jackgogo360/vllm-omni (`fix/realtime-cancel-during-closing`)](https://github.com/jackgogo360/vllm-omni/tree/fix/realtime-cancel-during-closing) | [Compare](https://github.com/vllm-project/vllm-omni/compare/main...jackgogo360:vllm-omni:fix/realtime-cancel-during-closing?expand=1) | [#12886](https://github.com/vllm-project/vllm-omni/pull/12886) | `Open` | `7b15098` |
-| PR-69 | [ai-dynamo/dynamo](https://github.com/ai-dynamo/dynamo) | [#21397](https://github.com/ai-dynamo/dynamo/issues/21397) | [jackgogo360/dynamo (`fix/migration-exhausted-worker-overload`)](https://github.com/jackgogo360/dynamo/tree/fix/migration-exhausted-worker-overload) | [Compare](https://github.com/ai-dynamo/dynamo/compare/main...jackgogo360:dynamo:fix/migration-exhausted-worker-overload?expand=1) | [#21402](https://github.com/ai-dynamo/dynamo/pull/21402) | `Open` | `a5c9ee5` |
+| PR-69 | [ai-dynamo/dynamo](https://github.com/ai-dynamo/dynamo) | [#21397](https://github.com/ai-dynamo/dynamo/issues/21397) | [jackgogo360/dynamo (`fix/migration-exhausted-worker-overload`)](https://github.com/jackgogo360/dynamo/tree/fix/migration-exhausted-worker-overload) | [Compare](https://github.com/ai-dynamo/dynamo/compare/main...jackgogo360:dynamo:fix/migration-exhausted-worker-overload?expand=1) | [#21402](https://github.com/ai-dynamo/dynamo/pull/21402) | `Open` | `dbf783f` |
 | PR-70 | [kvcache-ai/Mooncake](https://github.com/kvcache-ai/Mooncake) | [#6825](https://github.com/kvcache-ai/Mooncake/issues/6825) | [jackgogo360/Mooncake (`fix/store-rs-migration-execution-id-epoch`)](https://github.com/jackgogo360/Mooncake/tree/fix/store-rs-migration-execution-id-epoch) | [Compare](https://github.com/kvcache-ai/Mooncake/compare/main...jackgogo360:Mooncake:fix/store-rs-migration-execution-id-epoch?expand=1) | [#6826](https://github.com/kvcache-ai/Mooncake/pull/6826) | `Open` | `6ecc4fb` |
-| PR-71 | [vllm-project/aibrix](https://github.com/vllm-project/aibrix) | [#3919](https://github.com/vllm-project/aibrix/issues/3919) | [jackgogo360/aibrix (`fix/stormservice-paused-scale-out`)](https://github.com/jackgogo360/aibrix/tree/fix/stormservice-paused-scale-out) | [Compare](https://github.com/vllm-project/aibrix/compare/main...jackgogo360:aibrix:fix/stormservice-paused-scale-out?expand=1) | [#3987](https://github.com/vllm-project/aibrix/pull/3987) | `Open` | `5d44a8d` |
+| PR-71 | [vllm-project/aibrix](https://github.com/vllm-project/aibrix) | [#3919](https://github.com/vllm-project/aibrix/issues/3919) | [jackgogo360/aibrix (`fix/stormservice-paused-scale-out`)](https://github.com/jackgogo360/aibrix/tree/fix/stormservice-paused-scale-out) | [Compare](https://github.com/vllm-project/aibrix/compare/main...jackgogo360:aibrix:fix/stormservice-paused-scale-out?expand=1) | [#3987](https://github.com/vllm-project/aibrix/pull/3987) | `Closed` | `5d44a8d` |
 | PR-72 | [vllm-project/vllm](https://github.com/vllm-project/vllm) | [#77087](https://github.com/vllm-project/vllm/issues/77087) | [jackgogo360/vllm (`fix/direct-reload-partial-mega-moe`)](https://github.com/jackgogo360/vllm/tree/fix/direct-reload-partial-mega-moe) | [Compare](https://github.com/vllm-project/vllm/compare/main...jackgogo360:vllm:fix/direct-reload-partial-mega-moe?expand=1) | [#77120](https://github.com/vllm-project/vllm/pull/77120) | `Open` | `daf8eba` |
 
 ---
@@ -301,7 +301,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/Tencent-Hunyuan/UniRL/pull/723
-- [ ] 关注 CI 与 Reviewer 反馈
+- [ ] 关注 CI 与 Reviewer 反馈（2026-12-23 巡检：无冲突，但分支落后于 base，`mergeable_state=behind`）
 
 ---
 
@@ -568,6 +568,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 #### 后续跟踪事项
 - [x] 代码已修复验证并推送至 Fork 分支
 - [x] 已在 Issue #33839 下留言附上修复说明与 Fork 分支：https://github.com/mastra-ai/mastra/issues/33839#issuecomment-7836633401
+- [x] 上游 Issue #33839 已于 2026-12-20 由维护者合入 [#33958](https://github.com/mastra-ai/mastra/pull/33958) 并关闭
 
 ---
 
@@ -591,6 +592,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 #### 后续跟踪事项
 - [x] 代码已修复验证并推送至 Fork 分支
 - [x] 已在 Issue #6803 下留言附上修复说明与 Fork 分支：https://github.com/openai/openai-agents-python/issues/6803#issuecomment-7836633654
+- [x] 上游 Issue #6803 已于 2026-12-20 由维护者合入 [#6831](https://github.com/openai/openai-agents-python/pull/6831) 并关闭
 
 ---
 
@@ -680,7 +682,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/jundot/omlx/pull/6838
-- [ ] 关注 CI 与 Reviewer 反馈
+- [ ] **合并冲突**：2026-12-23 巡检发现 `mergeable=false` / `dirty`（落后 `main` 136 commits），需 rebase 至最新 `main` 并解决冲突
 
 ---
 
@@ -707,12 +709,12 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 ---
 
 ### PR-26：`jundot/omlx` — `fix(pool): preserve unloading model entries across discover_models`
-- **当前状态**：`Open`（已补全 `TL;DR` 与模板 Checklist，自动重开）
+- **当前状态**：`Merged`（2026-12-23T04:38:32Z 由维护者 `jundot` Approve 并合入）
 - **关联 Issue**：[#6705 - Race condition: model discovery replaces entries during unload settle barrier](https://github.com/jundot/omlx/issues/6705)
 - **Fork 仓库**：https://github.com/jackgogo360/omlx
 - **分支链接**：https://github.com/jackgogo360/omlx/tree/fix/discover-preserve-unloading-entry
 - **上游 PR 链接**：https://github.com/jundot/omlx/pull/6840
-- **Commit SHA**：`a454e343b383b1a4586540382f4a1f0578bfbb96`
+- **Commit SHA**：`08e0f6b03cdd89c009e6266aef3261efb5572a88`（merge commit `35e2cd0`；原提交 `a454e34`，维护者顶部精简注释与测试准备）
 
 #### 问题背景与改动
 - 在 `EnginePool.discover_models` 的条目复用与过期清理条件中加入 `model_id in self._unloading_models`，避免卸载 settle barrier 期间被覆盖或删掉条目。
@@ -723,7 +725,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/jundot/omlx/pull/6840
-- [ ] 关注 CI 与 Reviewer 反馈
+- [x] 已获维护者 `jundot` Approve 并于 2026-12-23T04:38:32Z 正式合入，关联 Issue #6705 已关闭
 
 ---
 
@@ -1126,7 +1128,8 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - [x] 已提交上游 PR：https://github.com/flagos-ai/FlagGems/pull/12805
 - [x] `license/cla` 已通过（SUCCESS）
 - [x] 2026-12-23：已变基至最新 `upstream/master`（`cab67af`），通过本地静态校验与 `black`/`ruff`，`license/cla` 已通过
-- [ ] 待每日 `pr-patrol` 或维护者批准运行 CI
+- [x] 2026-12-23T06:29Z：13/13 检查通过，bot 已标记 `status/needs-review`（移除 `status/no-ci-results`）
+- [ ] 等待 Code Owner 评审
 
 ---
 
@@ -1153,7 +1156,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 ---
 
 ### PR-46：`verl-project/verl` — `[ckpt] fix: invalidate delta baseline before retrying dirty weight update`
-- **当前状态**：`Open`
+- **当前状态**：`Closed`（2026-12-23T05:08:36Z 由维护者 `wuxibin89` 未合并关闭）
 - **关联 Issue**：[#9420 - [ckpt] delta_sharded can mark a retry as committed and resume generation with stale weights after a failed apply](https://github.com/verl-project/verl/issues/9420)
 - **Fork 仓库**：https://github.com/jackgogo360/verl
 - **分支链接**：https://github.com/jackgogo360/verl/tree/fix/delta-sharded-retry-reseed
@@ -1170,8 +1173,8 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/verl-project/verl/pull/9430
-- [x] 2026-12-23：已安装本地 `torch` CPU 环境完成多 flush/reseed 失败、`invalidate_delta_baseline` 异常及 `VLLMWeightTransferCheckpointEngine` 补充与回归验证（本地提交 `18ddb73`，`ruff` 与 `84 passed` 全过）；因 Fork 推送权限受限（HTTP 403），待推送 `fix/delta-sharded-retry-reseed` 至 Fork 并更新 PR 描述
-- [ ] 关注 CI 与 Reviewer 反馈
+- [x] 2026-12-23：已安装本地 `torch` CPU 环境完成回归验证（本地提交 `18ddb73`，未推送）
+- [x] 2026-12-23T05:08Z：维护者 `wuxibin89` 以 `update_weights` 应 fail-fast 而非重试为由关闭关联 Issue #9420 及本 PR（无需再推送本地提交 `18ddb73`）
 
 ---
 
@@ -1474,7 +1477,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已提交上游 PR 并跟进修复 Review 意见：https://github.com/tile-ai/tilelang/pull/5401（无需手动签 CLA）
-- [ ] 待 GPU CI 执行 `examples/blocksparse_attention/test_example_blocksparse_attention.py`
+- [ ] 2026-12-23 巡检：`ce0f9a0` 收到 1 条轻微（Trivial）自动评审建议（`examples/blocksparse_attention/block_sparse_attn_triton.py:338` 补充差异化掩码行与空行测试覆盖）；待 GPU CI 执行 `examples/blocksparse_attention/test_example_blocksparse_attention.py`
 
 ---
 
@@ -1590,7 +1593,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已提交上游 PR 并跟进修复 Review 意见（`634d38d`、`32cd020c`）：https://github.com/flashinfer-ai/flashinfer/pull/11210（无需手动签 CLA；已回复并关闭全部 3 条 Review 线程，`13 passed, 1 skipped`）
-- [ ] 待 GPU CI 验证 `moe_ep` 与 `test_comm_backend.py`
+- [ ] 2026-12-23 巡检：04:08Z 自动评审对 `32cd020` 新增 2 条架构建议（非行内线程：`MnnvlMemory.comm` 替换后 `as_torch_strided_tensor` 视图行数越界风险；`strict-subgroup` Gloo rendezvous 失败传播），需评估处理或回复；待 GPU CI 验证 `moe_ep` 与 `test_comm_backend.py`
 
 ---
 
@@ -1656,17 +1659,18 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已通过 Method B 提交上游 PR：https://github.com/vllm-project/vllm-omni/pull/12886（DCO 已通过，无需手动签 CLA）
+- [x] 2026-12-23 巡检：自动分诊标记 `Priority: high` 并通知模块维护者
 - [ ] 待上游 CI 运行 `test_realtime_prompt_preflight.py`
 
 ---
 
 ### PR-69：`ai-dynamo/dynamo` — `fix(router): preserve wire-decoded worker overload in exhausted_error`
-- **当前状态**：`Open`
+- **当前状态**：`Open`（`dynamo-review-agent[bot]` 已 Approve）
 - **关联 Issue**：[#21397 - [BUG]: KV router returns HTTP 503, not 529, when each worker refuses a request at the backend admission gate and --migration-limit is above 0](https://github.com/ai-dynamo/dynamo/issues/21397)
 - **Fork 仓库**：https://github.com/jackgogo360/dynamo
 - **分支链接**：https://github.com/jackgogo360/dynamo/tree/fix/migration-exhausted-worker-overload
 - **上游 PR 链接**：https://github.com/ai-dynamo/dynamo/pull/21402
-- **Commit SHA**：`a5c9ee5aa824fe964c040d41001a26ac2650d14f`
+- **Commit SHA**：`dbf783fc3283e2c58cf16839d3fda4a9c797677d`（`a5c9ee5` 后新增 rustfmt 提交）
 
 #### 问题背景与改动
 - 根因：整机过载 `ErrorClass::WorkerOverloaded` 经线协议序列化后 `error_type="ResourceExhausted"`、`class="CapacityExhausted"`、`reason="capacity.worker_overloaded"`（不含 `dp_rank`）；反序列化仅在存在 `dp_rank` 时恢复 `WorkerRankOverloaded`，整机过载解码为 `ResourceExhausted`。`MigrationState::exhausted_error()` 原本调用 `match_error_chain(..., &[WorkerOverloaded], &[ResourceExhausted])`，把整机过载误排除了并回退返回 `Unavailable`（HTTP 503）。
@@ -1678,7 +1682,8 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/ai-dynamo/dynamo/pull/21402（DCO 已通过，无需手动签 CLA）
-- [ ] 待维护者 `/ok to test` 触发完整 CI
+- [x] 2026-12-23T05:00Z：获 `dynamo-review-agent[bot]` Approve，37/37 检查（含 DCO）通过
+- [ ] 待维护者批准运行完整 NVIDIA CI 并完成人工评审
 
 ---
 
@@ -1700,11 +1705,12 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/kvcache-ai/Mooncake/pull/6826（含 Signed-off-by DCO，无需手动签 CLA）
-- [ ] 待上游 CI 运行 Rust 单元测试
+- [x] 2026-12-23T06:31Z：获维护者 `zxpdemonio` Approve 并触发 `/ci`
+- [x] 2026-12-23T06:55Z：`store_rs` Heavy CI 通过（run 51266665233，`mergeStateStatus=CLEAN`），等待合并
 ---
 
 ### PR-71：`vllm-project/aibrix` — `[Bug] Use live revision counts when scaling out a paused StormService`
-- **当前状态**：`Open`
+- **当前状态**：`Closed`（2026-12-23T07:16:56Z 由维护者 `googs1025` 未合并关闭）
 - **关联 Issue**：[#3919 - [Bug] Scaling out a paused StormService mid-rollout creates more RoleSets than spec.replicas](https://github.com/vllm-project/aibrix/issues/3919)（已标记 `triage/accepted`）
 - **Fork 仓库**：https://github.com/jackgogo360/aibrix
 - **分支链接**：https://github.com/jackgogo360/aibrix/tree/fix/stormservice-paused-scale-out
@@ -1722,7 +1728,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/vllm-project/aibrix/pull/3987（DCO 与 ReadTheDocs 检查已通过，无需手动签 CLA）
-- [ ] 待上游 CI 运行 Go 单测与维护者评审
+- [x] 2026-12-23T07:16Z：维护者 `googs1025` 以未在真实集群验证为由关闭（`No testing on an actual cluster; closing.`）；关联 Issue #3919 仍为 Open，维护者在 #3919 列出了 3 组期望在真实 Kubernetes 集群（建议含 GPU）验证的扩容测试场景
 
 ---
 
@@ -1746,4 +1752,4 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 因 `git push` 返回 403，已通过 Method B（REST API）提交上游 PR：https://github.com/vllm-project/vllm/pull/77120（DCO 已通过，无需手动签 CLA）
-- [ ] 待上游 CI 运行完整 `test_direct_reload.py` 与维护者评审
+- [ ] 2026-12-23 巡检：`DCO`、`Summary`、`Meta Internal-Only Changes Check` 已通过，`reminder-comment` 与 `update-description` 排队中；待上游 CI 运行完整 `test_direct_reload.py` 与维护者评审
