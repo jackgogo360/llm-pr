@@ -73,6 +73,9 @@
 | PR-65 | [flashinfer-ai/flashinfer](https://github.com/flashinfer-ai/flashinfer) | [#11207](https://github.com/flashinfer-ai/flashinfer/issues/11207) | [jackgogo360/flashinfer (`fix/torch-dist-backend-split-subgroup`)](https://github.com/jackgogo360/flashinfer/tree/fix/torch-dist-backend-split-subgroup) | [Compare](https://github.com/flashinfer-ai/flashinfer/compare/main...jackgogo360:flashinfer:fix/torch-dist-backend-split-subgroup?expand=1) | [#11210](https://github.com/flashinfer-ai/flashinfer/pull/11210) | `Open` | `32cd020c` |
 | PR-66 | [deepseek-ai/DeepGEMM](https://github.com/deepseek-ai/DeepGEMM) | [#577](https://github.com/deepseek-ai/DeepGEMM/issues/577) | [jackgogo360/DeepGEMM (`fix/sm90-tf32-hc-prenorm-num-splits`)](https://github.com/jackgogo360/DeepGEMM/tree/fix/sm90-tf32-hc-prenorm-num-splits) | [Compare](https://github.com/deepseek-ai/DeepGEMM/compare/main...jackgogo360:DeepGEMM:fix/sm90-tf32-hc-prenorm-num-splits?expand=1) | [#588](https://github.com/deepseek-ai/DeepGEMM/pull/588) | `Open` | `1238016` |
 | PR-67 | [hpcaitech/ColossalAI](https://github.com/hpcaitech/ColossalAI) | [#6651](https://github.com/hpcaitech/ColossalAI/issues/6651) | [jackgogo360/ColossalAI (`fix/moe-cumsum-syncthreads`)](https://github.com/jackgogo360/ColossalAI/tree/fix/moe-cumsum-syncthreads) | [Compare](https://github.com/hpcaitech/ColossalAI/compare/main...jackgogo360:ColossalAI:fix/moe-cumsum-syncthreads?expand=1) | [#6652](https://github.com/hpcaitech/ColossalAI/pull/6652) | `Open` | `68b0e7d` |
+| PR-68 | [vllm-project/vllm-omni](https://github.com/vllm-project/vllm-omni) | [#12880](https://github.com/vllm-project/vllm-omni/issues/12880) | [jackgogo360/vllm-omni (`fix/realtime-cancel-during-closing`)](https://github.com/jackgogo360/vllm-omni/tree/fix/realtime-cancel-during-closing) | [Compare](https://github.com/vllm-project/vllm-omni/compare/main...jackgogo360:vllm-omni:fix/realtime-cancel-during-closing?expand=1) | [#12886](https://github.com/vllm-project/vllm-omni/pull/12886) | `Open` | `7b15098` |
+| PR-69 | [ai-dynamo/dynamo](https://github.com/ai-dynamo/dynamo) | [#21397](https://github.com/ai-dynamo/dynamo/issues/21397) | [jackgogo360/dynamo (`fix/migration-exhausted-worker-overload`)](https://github.com/jackgogo360/dynamo/tree/fix/migration-exhausted-worker-overload) | [Compare](https://github.com/ai-dynamo/dynamo/compare/main...jackgogo360:dynamo:fix/migration-exhausted-worker-overload?expand=1) | [#21402](https://github.com/ai-dynamo/dynamo/pull/21402) | `Open` | `a5c9ee5` |
+| PR-70 | [kvcache-ai/Mooncake](https://github.com/kvcache-ai/Mooncake) | [#6825](https://github.com/kvcache-ai/Mooncake/issues/6825) | [jackgogo360/Mooncake (`fix/store-rs-migration-execution-id-epoch`)](https://github.com/jackgogo360/Mooncake/tree/fix/store-rs-migration-execution-id-epoch) | [Compare](https://github.com/kvcache-ai/Mooncake/compare/main...jackgogo360:Mooncake:fix/store-rs-migration-execution-id-epoch?expand=1) | [#6826](https://github.com/kvcache-ai/Mooncake/pull/6826) | `Open` | `6ecc4fb` |
 
 ---
 
@@ -1629,3 +1632,70 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/hpcaitech/ColossalAI/pull/6652（无需手动签 CLA）
 - [ ] 待 `pre-commit.ci - pr` 完成与 GPU 环境验证
+
+---
+
+### PR-68：`vllm-project/vllm-omni` — `[Bugfix][Realtime] Avoid cancelling response task during closing events`
+- **当前状态**：`Open`
+- **关联 Issue**：[#12880 - [Bug]: Realtime: cancelling just as a response finishes removes it from the conversation, although the client already has the full text](https://github.com/vllm-project/vllm-omni/issues/12880)
+- **Fork 仓库**：https://github.com/jackgogo360/vllm-omni
+- **分支链接**：https://github.com/jackgogo360/vllm-omni/tree/fix/realtime-cancel-during-closing
+- **上游 PR 链接**：https://github.com/vllm-project/vllm-omni/pull/12886
+- **Commit SHA**：`7b15098487bce1693914f320a4e802eaed821f23`
+
+#### 问题背景与改动
+- `vllm_omni/entrypoints/openai/realtime/session.py`：在 `ActiveResponse` 新增 `closing: bool = False`。
+- `vllm_omni/entrypoints/openai/realtime/connection.py`：在 `_run_response_inner` 完成生成器关闭与 cancel 标志检查后置 `active.closing = True`；在 `_cancel_active_response` 中若连接仍存活且已进入 `closing` 阶段，则跳过 `engine.abort()` 与 task cancel 并等待收尾事件发送完毕（使用 `getattr` 兼容测试中的 `SimpleNamespace`），避免 `CancelledError` 跳入 `_finish_cancelled_response` 误删会话 item；断连清理仍保持取消语义。
+- `tests/entrypoints/openai_api/test_realtime_prompt_preflight.py`：新增 `test_cancel_during_closing_events_preserves_item` 与 `test_cancel_during_closing_events_cancels_when_disconnected` 回归测试。
+
+#### 验证结果
+- `python3 -m py_compile` 通过；提取真实 `_cancel_active_response` 方法的独立 `asyncio` 测试 4/4 场景通过。
+- 离线 CPU 环境无 `torch`/`vllm`/`openai`/`fastapi`，未在本地运行完整 `pytest`。
+
+#### 后续跟踪事项
+- [x] 已通过 Method B 提交上游 PR：https://github.com/vllm-project/vllm-omni/pull/12886（DCO 已通过，无需手动签 CLA）
+- [ ] 待上游 CI 运行 `test_realtime_prompt_preflight.py`
+
+---
+
+### PR-69：`ai-dynamo/dynamo` — `fix(router): preserve wire-decoded worker overload in exhausted_error`
+- **当前状态**：`Open`
+- **关联 Issue**：[#21397 - [BUG]: KV router returns HTTP 503, not 529, when each worker refuses a request at the backend admission gate and --migration-limit is above 0](https://github.com/ai-dynamo/dynamo/issues/21397)
+- **Fork 仓库**：https://github.com/jackgogo360/dynamo
+- **分支链接**：https://github.com/jackgogo360/dynamo/tree/fix/migration-exhausted-worker-overload
+- **上游 PR 链接**：https://github.com/ai-dynamo/dynamo/pull/21402
+- **Commit SHA**：`a5c9ee5aa824fe964c040d41001a26ac2650d14f`
+
+#### 问题背景与改动
+- 根因：整机过载 `ErrorClass::WorkerOverloaded` 经线协议序列化后 `error_type="ResourceExhausted"`、`class="CapacityExhausted"`、`reason="capacity.worker_overloaded"`（不含 `dp_rank`）；反序列化仅在存在 `dp_rank` 时恢复 `WorkerRankOverloaded`，整机过载解码为 `ResourceExhausted`。`MigrationState::exhausted_error()` 原本调用 `match_error_chain(..., &[WorkerOverloaded], &[ResourceExhausted])`，把整机过载误排除了并回退返回 `Unavailable`（HTTP 503）。
+- `lib/frontend/protocols/src/request_state/migration.rs`：新增与 `fault_detection.rs` 对齐的 `is_worker_overloaded` 语义链判断（匹配 `CapacityExhausted` 且 `reason == "capacity.worker_overloaded"`，同时排除其他 `ResourceExhausted` 如 `capacity.pool_exhausted`），移除未使用的 `match_error_chain` 导入，并补充 3 个单元测试覆盖 wire round-trip 整机/rank 过载与池耗尽/断连边界。
+
+#### 验证结果
+- 独立 `rustc --edition=2024 --test` 逻辑验证通过；已核对 `serde_json` 依赖与 `edition = "2024"`。
+- 离线环境无法访问 `crates.io` 与 toolchain `1.96.1`，未运行完整 `cargo test -p dynamo-frontend-protocols`。
+
+#### 后续跟踪事项
+- [x] 已提交上游 PR：https://github.com/ai-dynamo/dynamo/pull/21402（DCO 已通过，无需手动签 CLA）
+- [ ] 待维护者 `/ok to test` 触发完整 CI
+
+---
+
+### PR-70：`kvcache-ai/Mooncake` — `[Bugfix][Store-RS] Include client epoch in migration execution ids`
+- **当前状态**：`Open`
+- **关联 Issue**：[#6825 - [Bug][Store]: Store-RS migration execution ids repeat across epochs, so the admin can mark an older running task Succeeded](https://github.com/kvcache-ai/Mooncake/issues/6825)
+- **Fork 仓库**：https://github.com/jackgogo360/Mooncake
+- **分支链接**：https://github.com/jackgogo360/Mooncake/tree/fix/store-rs-migration-execution-id-epoch
+- **上游 PR 链接**：https://github.com/kvcache-ai/Mooncake/pull/6826
+- **Commit SHA**：`6ecc4fb6af9cf7dfc670aeb0522a72374b225258`
+
+#### 问题背景与改动
+- `mooncake-store-rs/crates/mooncake-store-client/src/client/state_adapters.rs`：`LocalMigrationAdapter` 保存 `executor_epoch: u64`（取自 `context.base_lease.runtime.epoch.0`，与 `build_helper_writer` 一致），将执行 ID 从 `<stable_id>-<sequence>` 改为 `<stable_id>-e<epoch>-<sequence>`，防止滚动升级时同 `stable_id` 不同 epoch 撞号导致新 epoch 误报旧任务 `Succeeded`。
+- `mooncake-store-rs/crates/mooncake-store-client/src/client/tests/route_migration_tests.rs`：更新既有单测预期 ID 为 `closed-executor-e1-1`，并新增 `local_migration_adapter_scopes_execution_ids_by_epoch` 验证跨 epoch 隔离与 `NotFound` 返回。
+
+#### 验证结果
+- 已审计 `mooncake-store-rs/` 内全部 `LocalMigrationAdapter` 构造点与硬编码 ID 断言；独立 `rustc --test` 验证通过。
+- 离线环境无法访问 `crates.io`，未运行完整 `cargo test -p mooncake-store-client --lib`。
+
+#### 后续跟踪事项
+- [x] 已提交上游 PR：https://github.com/kvcache-ai/Mooncake/pull/6826（含 Signed-off-by DCO，无需手动签 CLA）
+- [ ] 待上游 CI 运行 Rust 单元测试
