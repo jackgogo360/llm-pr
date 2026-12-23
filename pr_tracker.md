@@ -83,7 +83,11 @@
 | PR-75 | [verl-project/verl](https://github.com/verl-project/verl) | [#9342](https://github.com/verl-project/verl/issues/9342) | [jackgogo360/verl (`fix/kl-penalty-exclude-synthetic`)](https://github.com/jackgogo360/verl/tree/fix/kl-penalty-exclude-synthetic) | [Compare](https://github.com/verl-project/verl/compare/main...jackgogo360:verl:fix/kl-penalty-exclude-synthetic?expand=1) | [#9454](https://github.com/verl-project/verl/pull/9454) | `Open` | `69d60e2` |
 | PR-76 | [vllm-project/vllm-omni](https://github.com/vllm-project/vllm-omni) | [#12603](https://github.com/vllm-project/vllm-omni/issues/12603) | [jackgogo360/vllm-omni (`fix/haru-runtime-ref-cycle`)](https://github.com/jackgogo360/vllm-omni/tree/fix/haru-runtime-ref-cycle) | [Compare](https://github.com/vllm-project/vllm-omni/compare/main...jackgogo360:vllm-omni:fix/haru-runtime-ref-cycle?expand=1) | [#12903](https://github.com/vllm-project/vllm-omni/pull/12903) | `Open` | `7329f12` |
 | PR-77 | [vllm-project/vllm-omni](https://github.com/vllm-project/vllm-omni) | [#12603](https://github.com/vllm-project/vllm-omni/issues/12603) | [jackgogo360/vllm-omni (`fix/yue2-batched-synthesis-ref-cycle`)](https://github.com/jackgogo360/vllm-omni/tree/fix/yue2-batched-synthesis-ref-cycle) | [Compare](https://github.com/vllm-project/vllm-omni/compare/main...jackgogo360:vllm-omni:fix/yue2-batched-synthesis-ref-cycle?expand=1) | [#12904](https://github.com/vllm-project/vllm-omni/pull/12904) | `Open` | `243b06f` |
-
+| PR-78 | [lemonade-sdk/lemonade](https://github.com/lemonade-sdk/lemonade) | [#4563](https://github.com/lemonade-sdk/lemonade/issues/4563) | [jackgogo360/lemonade (`fix/openmoss-device-env`)](https://github.com/jackgogo360/lemonade/tree/fix/openmoss-device-env) | [Compare](https://github.com/lemonade-sdk/lemonade/compare/main...jackgogo360:lemonade:fix/openmoss-device-env?expand=1) | [#4576](https://github.com/lemonade-sdk/lemonade/pull/4576) | `Open` | `c472a53` |
+| PR-79 | [MoonshotAI/kimi-code](https://github.com/MoonshotAI/kimi-code) | [#6775](https://github.com/MoonshotAI/kimi-code/issues/6775) | [jackgogo360/kimi-code (`fix/retry-after-http-date`)](https://github.com/jackgogo360/kimi-code/tree/fix/retry-after-http-date) | [Compare](https://github.com/MoonshotAI/kimi-code/compare/main...jackgogo360:kimi-code:fix/retry-after-http-date?expand=1) | [#6869](https://github.com/MoonshotAI/kimi-code/pull/6869) | `Open` | `fb724fe` |
+| PR-80 | [BerriAI/litellm](https://github.com/BerriAI/litellm) | [CI Run #51226523610](https://github.com/BerriAI/litellm/actions/runs/51226523610) | [jackgogo360/litellm (`fix/ci-core-dist-tokenizers-cap`)](https://github.com/jackgogo360/litellm/tree/fix/ci-core-dist-tokenizers-cap) | [Compare](https://github.com/BerriAI/litellm/compare/main...jackgogo360:litellm:fix/ci-core-dist-tokenizers-cap?expand=1) | [#60847](https://github.com/BerriAI/litellm/pull/60847) | `Open` | `ac198f2` |
+| PR-81 | [google/adk-python](https://github.com/google/adk-python) | [CI Run #51258927606](https://github.com/google/adk-python/actions/runs/51258927606) | [jackgogo360/adk-python (`fix/teams-runner-agents-sdk-v1-11`)](https://github.com/jackgogo360/adk-python/tree/fix/teams-runner-agents-sdk-v1-11) | [Compare](https://github.com/google/adk-python/compare/main...jackgogo360:adk-python:fix/teams-runner-agents-sdk-v1-11?expand=1) | —（待 CLA 绑定） | `Pushed to Fork` | `8b37eb1` |
+| PR-82 | [huggingface/optimum](https://github.com/huggingface/optimum) | [CI Run #51205983187](https://github.com/huggingface/optimum/actions/runs/51205983187) | 本地分支 (`fix/gptq-cu128-torch-pin`) | —（待 `workflow` 权限推送） | — | `Ready Local` | `5d02b5c` |
 ---
 
 ## 二、PR 详细信息与上下文
@@ -1880,3 +1884,118 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/vllm-project/vllm-omni/pull/12904 并于 [#12603](https://github.com/vllm-project/vllm-omni/issues/12603#issuecomment-7984562065) 评论认领 **YuE2**（至此已达 `vllm-omni` 单账号 5 个 Open PR 上限）
 - [x] `DCO` 检查已通过，无需手动签 CLA；待上游 CI 与维护者 `@lisawocado` 评审
+
+---
+
+### PR-78：`lemonade-sdk/lemonade` — `fix(openmoss): apply openmoss_device visibility env to voice design`
+- **当前状态**：`Open`
+- **关联 Issue**：[#4563 - OpenMOSS voice design ignores `openmoss_device`: the voice-design process starts without GPU selection](https://github.com/lemonade-sdk/lemonade/issues/4563)
+- **Fork 仓库**：https://github.com/jackgogo360/lemonade
+- **分支链接**：https://github.com/jackgogo360/lemonade/tree/fix/openmoss-device-env
+- **上游 PR 链接**：https://github.com/lemonade-sdk/lemonade/pull/4576
+- **Commit SHA**：`c472a53f1e3724338a0b87f55b419f96d151c832`
+
+#### 问题背景与改动
+- 根因：`WrappedServer::start_server` 会在 `descriptor_->common_gpu_visibility` 为真时调用 `BackendUtils::apply_accelerator_device_env_vars` 写入设备可见性环境变量；但 `OpenMossServer::render_reference_sample` 直接通过 `server_command(voicegen_path_)` 拉起临时语音设计 `NativeProcess`，绕过了 `start_server`，导致 `openmoss_device`（如 `vulkan1` 对应的 `GGML_VK_VISIBLE_DEVICES=1`）丢失。
+- `src/cpp/include/lemon/wrapped_server.h`、`src/cpp/server/wrapped_server.cpp`：从 `start_server` 抽出 `apply_common_gpu_visibility(ServerCommand&) const`，并在 `<recipe>_backend` 选项为空时回退使用 `active_backend_`。
+- `src/cpp/include/lemon/backends/openmoss/openmoss_server.h`、`src/cpp/server/backends/openmoss/openmoss_server.cpp`：在 `load`/`unload` 维护 `set_active_backend(...)`，并将语音设计进程命令构造抽取为 `build_voice_design_command()` 并调用 `apply_common_gpu_visibility`。
+- `CMakeLists.txt`、`test/cpp/test_openmoss_device_env.cpp`：新增并注册 C++ 单元测试 `OpenMossDeviceEnvTest`（覆盖 `vulkan1`/`Vulkan0`、`active_backend_` 回退、`auto` 与多卡选择器拒绝）。
+
+#### 验证结果
+- `cmake --build /tmp/lemonade-build --target test_openmoss_device_env test_backend_utils_gpu_env test_sdcpp_backend -j4` 编译通过。
+- `ctest --test-dir /tmp/lemonade-build -R "OpenMossDeviceEnvTest|GpuEnv|SdcppBackendTest" --output-on-failure`：**3/3 passed**（`BackendUtilsGpuEnvTest`、`SdcppBackendTest`、`OpenMossDeviceEnvTest`）；`test_openmoss_device_env` 全部 6 项断言通过。
+
+#### 后续跟踪事项
+- [x] 已通过 REST API 推送 Fork 并提交上游 PR：https://github.com/lemonade-sdk/lemonade/pull/4576
+- [ ] 待上游 CI 与维护者评审
+
+---
+
+### PR-79：`MoonshotAI/kimi-code` — `fix(core): support HTTP-date and fractional Retry-After headers`
+- **当前状态**：`Open`
+- **关联 Issue**：[#6775 - [Bug] HTTP-date Retry-After headers are ignored, causing premature retries and unnecessary requests on HTTP 429 and 503 responses](https://github.com/MoonshotAI/kimi-code/issues/6775)
+- **Fork 仓库**：https://github.com/jackgogo360/kimi-code
+- **分支链接**：https://github.com/jackgogo360/kimi-code/tree/fix/retry-after-http-date
+- **上游 PR 链接**：https://github.com/MoonshotAI/kimi-code/pull/6869
+- **Commit SHA**：`fb724fe75bbb1536eb7cb2a4456e83be906e80a2`
+
+#### 问题背景与改动
+- 根因：`parseRetryAfterHeader` 仅按整秒解析响应头，`HTTP-date`（IMF-fixdate / RFC 850 / asctime）与小数秒 `Retry-After` 被忽略导致过早重试。
+- `packages/core/src/llm/protocol/kit/http.ts`、`packages/agent-core-v2/src/features/tower/wakeBackoff.ts`：完整支持数值秒与 RFC 9110 `HTTP-date` 解析并向上传递退避等待时间。
+- `packages/core/test/llm/errors.test.ts`、`packages/core/test/llm/lifecycle/retry.test.ts`、`packages/agent-core-v2/test/features/providerCatalog/catalog/errors.test.ts`、`packages/agent-core-v2/test/features/tower/wakeBackoff.test.ts`：补充 HTTP-date、小数秒及 `wakeBackoff` 单测。
+
+#### 验证结果
+- 针对性 vitest：`packages/core`（`errors.test.ts` + `retry.test.ts`）**89 passed**；`packages/agent-core-v2`（`errors.test.ts` + `wakeBackoff.test.ts`）**93 passed**。
+- `packages/core` 全量 vitest：**56 test files, 852 passed, 2 skipped**。
+- `tsc --noEmit`（`core` / `agent-core-v2`）、`oxlint --type-aware` 与 `lint-staged` 检查均通过（monorepo `desktop`/`vscode` 应用级 stdio MCP 依赖未安装，未计作阻断）。
+
+#### 后续跟踪事项
+- [x] 已通过 REST API 提交上游 PR：https://github.com/MoonshotAI/kimi-code/pull/6869
+- [ ] 待上游 CI 与维护者评审
+
+---
+
+### PR-80：`BerriAI/litellm` — `ci(core): cap tokenizers below 1.0 in core-distribution dependency test`
+- **当前状态**：`Open`
+- **关联 CI 回归**：[LiteLLM MCP Dependency Resolution #51226523610](https://github.com/BerriAI/litellm/actions/runs/51226523610)
+- **Fork 仓库**：https://github.com/jackgogo360/litellm
+- **分支链接**：https://github.com/jackgogo360/litellm/tree/fix/ci-core-dist-tokenizers-cap
+- **上游 PR 链接**：https://github.com/BerriAI/litellm/pull/60847
+- **Commit SHA**：`ac198f2b0f6d70a56ee0e9c054ed1be83d32c0b7`
+
+#### 问题背景与改动
+- 根因：上游定时工作流 `test-mcp-dependency-resolution.yml` 安装无上限 `tokenizers>=0.21.0`，`tokenizers==1.0.0` 发布后破坏核心分发测试导入路径。
+- `.github/workflows/test-mcp-dependency-resolution.yml`：将依赖约束收紧为 `'tokenizers>=0.21.0,<1.0'`。
+- `tests/unit/test_build_core_distribution.py`：新增工作流约束一致性单测 `test_core_distribution_workflow_aligns_tokenizers_constraint`。
+
+#### 验证结果
+- `pytest -c /dev/null --noconftest tests/unit/test_build_core_distribution.py -v`：**2 passed**。
+- `pytest -c /dev/null tests/base_sdk_tests/test_core_distribution.py`：**12 passed, 6 skipped**。
+- `ruff check`、`ruff format --check` 通过；实测 `uv pip install boto3 'tokenizers>=0.21.0,<1.0' huggingface-hub` 解析安装 `tokenizers==0.23.3` 且 `tokenizers.Tokenizer.encode` 正常可用（Rust `litellm_core` 完整 `cargo` 编译超时 10 分钟未本地完结）。
+
+#### 后续跟踪事项
+- [x] 已直接 `git push` 并提交上游 PR：https://github.com/BerriAI/litellm/pull/60847（`license/cla` 与 `Veria AI - PR Review` 已自动 `SUCCESS`）
+- [ ] 待上游完整 CI 与维护者评审
+
+---
+
+### PR-81：`google/adk-python` — `fix(teams): support microsoft-agents-hosting-core>=1.11 proactive identity validation`
+- **当前状态**：`Pushed to Fork`（`cla/google` 要求提交邮箱同时绑定 Google CLA 与 GitHub 账号；当前 `273587865+jackgogo360@users.noreply.github.com` 未绑定 Google CLA，暂未提交上游 PR）
+- **关联 CI 回归**：[Continuous Integration #51258927606](https://github.com/google/adk-python/actions/runs/51258927606)
+- **Fork 仓库**：https://github.com/jackgogo360/adk-python
+- **分支链接**：https://github.com/jackgogo360/adk-python/tree/fix/teams-runner-agents-sdk-v1-11
+- **Compare 链接**：https://github.com/google/adk-python/compare/main...jackgogo360:adk-python:fix/teams-runner-agents-sdk-v1-11?expand=1
+- **Commit SHA**：`8b37eb1c43b992a4a31fc3ce4382434a0f734b2e`
+
+#### 问题背景与改动
+- 根因：`microsoft-agents-hosting-core==1.11.0` 新增 `_validate_proactive_identity`，匿名身份调用 `continue_conversation_with_claims` 会直接抛出 `ValueError`，同时 `RestChannelServiceClientFactory.create_user_token_client` 拒绝空 token，导致 `test_teams_runner.py` 后台异步等待超时。
+- `src/google/adk/integrations/teams/_teams_runner.py`：当 `context.identity.allow_anonymous` 为真时在 `self._session_locks` 保护下内联同步执行 ADK 回合并回包，保留官方 Playground 的 `ANONYMOUS_ALLOWED=True` 能力。
+- `tests/unittests/integrations/teams/test_teams_runner.py`：补充 RS256 JWT 签发校验与 `_TestTokenProvider`，保留 `401` 鉴权拦截测试并新增匿名允许场景单测。
+
+#### 验证结果
+- `/tmp/adk-venv/bin/pytest tests/unittests/integrations/teams/ -v`：**13 passed**（耗时 5.85s）。
+- `isort`、`pyink`、`ruff check` 全部通过。
+
+#### 后续跟踪事项
+- [x] 已完成本地验证并推送至 Fork 分支
+- [ ] 待在 GitHub / Google CLA 中绑定同一邮箱（或以已签 CLA 的邮箱重签提交）后通过 Compare 链接创建上游 PR
+
+---
+
+### PR-82：`huggingface/optimum` — `ci(gptq): cap gptqmodel below 7.7.0 to preserve cu128 torch/torchvision match`
+- **当前状态**：`Ready Local`（已提交至本地分支 `fix/gptq-cu128-torch-pin` 且已建 Fork `jackgogo360/optimum`；因当前 Token 仅含 `public_repo` scope、缺少修改 `.github/workflows/*` 所需的 `workflow` scope，且 GitHub App 尚未对该新建 Fork 授权直接 `git push`，暂留本地等待推送）
+- **关联 CI 回归**：[GPTQ / Python - Test #51205983187](https://github.com/huggingface/optimum/actions/runs/51205983187)
+- **Fork 仓库**：https://github.com/jackgogo360/optimum（本地分支 `fix/gptq-cu128-torch-pin`）
+- **Local Commit SHA**：`5d02b5c808ff2b54d916a3d8b9a17dbb6c4dcd7d`
+
+#### 问题背景与改动
+- 根因：`.github/workflows/test_gptq.yml` 先从 CUDA 12.8 源安装 `torch==2.11.0+cu128` 与 `torchvision==0.26.0+cu128`，随后执行 `uv pip install "gptqmodel>=7.0.0"` 拉取了要求 `torch>=2.13.0` 的 `gptqmodel==7.12.2`，导致 `torch` 被静默替换为 PyPI `2.13.0` 而 `torchvision` 仍为 `+cu128`，导入时触发 `RuntimeError: operator torchvision::nms does not exist`。
+- `.github/workflows/test_gptq.yml`：收紧为 `"gptqmodel>=7.0.0,<7.7.0"`，将解析锁定到兼容 `torch>=2.8.0` 的 `gptqmodel==7.6.0`。
+
+#### 验证结果
+- Python 3.10 干净环境下 `uv pip install --dry-run` 验证 `gptqmodel==7.6.0` 不替换现有 `torch`/`torchvision`/`torchaudio`。
+- `pytest --collect-only tests/gptq` 成功收集全部 31 项测试；`pytest tests/gptq -k GPTQUtilsTest -v`：**6 passed, 25 deselected**。
+
+#### 后续跟踪事项
+- [x] 已完成本地修复验证并签发提交，PR 正文已备于本地 scratch 文件
+- [ ] 待使用包含 `workflow` scope 的 Token 或已授权 Fork 的凭据推送 `fix/gptq-cu128-torch-pin` 后提交上游 PR

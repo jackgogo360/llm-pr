@@ -2090,6 +2090,147 @@
       ],
       "notes": "认领并完成 #12603 Step 2 的 YuE2 子任务（已于 #12603#issuecomment-7984562065 关联 #12904，达到 vllm-omni 单账号 5 个 Open PR 上限故未继续开启 PersonaPlex/VoxCPM2）；DCO 检查已通过，无需手动签 CLA。",
       "issue_comment_url": "https://github.com/vllm-project/vllm-omni/issues/12603#issuecomment-7984562065"
+    },
+    {
+      "id": "PR-78",
+      "upstream_repo": "lemonade-sdk/lemonade",
+      "issue_number": 4563,
+      "issue_url": "https://github.com/lemonade-sdk/lemonade/issues/4563",
+      "issue_title": "OpenMOSS voice design ignores `openmoss_device`: the voice-design process starts without GPU selection",
+      "fork_repo": "jackgogo360/lemonade",
+      "fork_url": "https://github.com/jackgogo360/lemonade",
+      "branch": "fix/openmoss-device-env",
+      "branch_url": "https://github.com/jackgogo360/lemonade/tree/fix/openmoss-device-env",
+      "compare_url": "https://github.com/lemonade-sdk/lemonade/compare/main...jackgogo360:lemonade:fix/openmoss-device-env?expand=1",
+      "pr_number": 4576,
+      "pr_url": "https://github.com/lemonade-sdk/lemonade/pull/4576",
+      "status": "open",
+      "commit_sha": "c472a53f1e3724338a0b87f55b419f96d151c832",
+      "pr_title": "fix(openmoss): apply openmoss_device visibility env to voice design",
+      "modified_files": [
+        "CMakeLists.txt",
+        "src/cpp/include/lemon/wrapped_server.h",
+        "src/cpp/server/wrapped_server.cpp",
+        "src/cpp/include/lemon/backends/openmoss/openmoss_server.h",
+        "src/cpp/server/backends/openmoss/openmoss_server.cpp",
+        "test/cpp/test_openmoss_device_env.cpp"
+      ],
+      "verification": [
+        "cmake --build /tmp/lemonade-build --target test_openmoss_device_env test_backend_utils_gpu_env test_sdcpp_backend -j4 passed",
+        "ctest --test-dir /tmp/lemonade-build -R \"OpenMossDeviceEnvTest|GpuEnv|SdcppBackendTest\" --output-on-failure: 3/3 passed (BackendUtilsGpuEnvTest 0.01s, SdcppBackendTest 28.57s, OpenMossDeviceEnvTest 0.03s)",
+        "/tmp/lemonade-build/test_openmoss_device_env passed all 6 assertions"
+      ],
+      "notes": "2026-12-23 中低优巡检 Top 1；已通过 REST API 推送 Fork 并开启上游 PR #4576，遵守 docs/dev/ai-content-policy.md。"
+    },
+    {
+      "id": "PR-79",
+      "upstream_repo": "MoonshotAI/kimi-code",
+      "issue_number": 6775,
+      "issue_url": "https://github.com/MoonshotAI/kimi-code/issues/6775",
+      "issue_title": "[Bug] HTTP-date Retry-After headers are ignored, causing premature retries and unnecessary requests on HTTP 429 and 503 responses",
+      "fork_repo": "jackgogo360/kimi-code",
+      "fork_url": "https://github.com/jackgogo360/kimi-code",
+      "branch": "fix/retry-after-http-date",
+      "branch_url": "https://github.com/jackgogo360/kimi-code/tree/fix/retry-after-http-date",
+      "compare_url": "https://github.com/MoonshotAI/kimi-code/compare/main...jackgogo360:kimi-code:fix/retry-after-http-date?expand=1",
+      "pr_number": 6869,
+      "pr_url": "https://github.com/MoonshotAI/kimi-code/pull/6869",
+      "status": "open",
+      "commit_sha": "fb724fe75bbb1536eb7cb2a4456e83be906e80a2",
+      "pr_title": "fix(core): support HTTP-date and fractional Retry-After headers",
+      "modified_files": [
+        "packages/agent-core-v2/src/features/tower/wakeBackoff.ts",
+        "packages/core/src/llm/protocol/kit/http.ts",
+        "packages/core/test/llm/errors.test.ts",
+        "packages/core/test/llm/lifecycle/retry.test.ts",
+        "packages/agent-core-v2/test/features/providerCatalog/catalog/errors.test.ts",
+        "packages/agent-core-v2/test/features/tower/wakeBackoff.test.ts"
+      ],
+      "verification": [
+        "Targeted vitest: packages/core errors.test.ts + retry.test.ts (89 passed); packages/agent-core-v2 errors.test.ts + wakeBackoff.test.ts (93 passed)",
+        "Full packages/core vitest: 56 test files, 852 passed, 2 skipped",
+        "tsc --noEmit passed for packages/core and packages/agent-core-v2; oxlint --type-aware on all 6 files and husky lint-staged checks passed"
+      ],
+      "notes": "2026-12-23 中低优巡检 Top 2；已通过 REST API 推送并开启上游 PR #6869；完整 agent-core-v2 vitest 与 monorepo ratchet 校验受未安装 desktop/vscode 应用依赖影响未全量通过。"
+    },
+    {
+      "id": "PR-80",
+      "upstream_repo": "BerriAI/litellm",
+      "issue_number": null,
+      "issue_url": "https://github.com/BerriAI/litellm/actions/runs/51226523610",
+      "issue_title": "[CI Regression] test-mcp-dependency-resolution.yml fails after tokenizers==1.0.0 release",
+      "fork_repo": "jackgogo360/litellm",
+      "fork_url": "https://github.com/jackgogo360/litellm",
+      "branch": "fix/ci-core-dist-tokenizers-cap",
+      "branch_url": "https://github.com/jackgogo360/litellm/tree/fix/ci-core-dist-tokenizers-cap",
+      "compare_url": "https://github.com/BerriAI/litellm/compare/main...jackgogo360:litellm:fix/ci-core-dist-tokenizers-cap?expand=1",
+      "pr_number": 60847,
+      "pr_url": "https://github.com/BerriAI/litellm/pull/60847",
+      "status": "open",
+      "commit_sha": "ac198f2b0f6d70a56ee0e9c054ed1be83d32c0b7",
+      "pr_title": "ci(core): cap tokenizers below 1.0 in core-distribution dependency test",
+      "modified_files": [
+        ".github/workflows/test-mcp-dependency-resolution.yml",
+        "tests/unit/test_build_core_distribution.py"
+      ],
+      "verification": [
+        "pytest -c /dev/null --noconftest tests/unit/test_build_core_distribution.py -v: 2 passed",
+        "pytest -c /dev/null tests/base_sdk_tests/test_core_distribution.py: 12 passed, 6 skipped",
+        "ruff check and ruff format --check passed; uv pip install boto3 'tokenizers>=0.21.0,<1.0' huggingface-hub installs tokenizers==0.23.3 with Tokenizer.encode present"
+      ],
+      "notes": "2026-12-23 中低优巡检 Top 4（对应定时 CI 失败运行 51226523610）；已直接 git push 并提交上游 PR #60847，license/cla 与 Veria AI - PR Review 均已 SUCCESS；Rust litellm_core wheel 完整 cargo 编译在离线 VM 10 分钟超时。"
+    },
+    {
+      "id": "PR-81",
+      "upstream_repo": "google/adk-python",
+      "issue_number": null,
+      "issue_url": "https://github.com/google/adk-python/actions/runs/51258927606",
+      "issue_title": "[CI Regression] test_teams_runner.py fails with TimeoutError on microsoft-agents-hosting-core==1.11.0",
+      "fork_repo": "jackgogo360/adk-python",
+      "fork_url": "https://github.com/jackgogo360/adk-python",
+      "branch": "fix/teams-runner-agents-sdk-v1-11",
+      "branch_url": "https://github.com/jackgogo360/adk-python/tree/fix/teams-runner-agents-sdk-v1-11",
+      "compare_url": "https://github.com/google/adk-python/compare/main...jackgogo360:adk-python:fix/teams-runner-agents-sdk-v1-11?expand=1",
+      "pr_number": null,
+      "pr_url": null,
+      "status": "pushed_fork_only",
+      "commit_sha": "8b37eb1c43b992a4a31fc3ce4382434a0f734b2e",
+      "pr_title": "fix(teams): support microsoft-agents-hosting-core>=1.11 proactive identity validation",
+      "modified_files": [
+        "src/google/adk/integrations/teams/_teams_runner.py",
+        "tests/unittests/integrations/teams/test_teams_runner.py"
+      ],
+      "verification": [
+        "pytest tests/unittests/integrations/teams/ -v: 13 passed (5.85s)",
+        "isort, pyink, and ruff check passed"
+      ],
+      "notes": "2026-12-23 中低优巡检 Top 3（对应 main CI 失败运行 51258927606）；已验证并推送至 Fork，因 google/adk-python 要求提交邮箱同时绑定 Google CLA 与 GitHub（当前 noreply 邮箱未绑定 cla/google），暂未创建上游 PR；待改用已签 CLA 的邮箱重签或完成 Google CLA 绑定后可通过 Compare 链接发起 PR。"
+    },
+    {
+      "id": "PR-82",
+      "upstream_repo": "huggingface/optimum",
+      "issue_number": null,
+      "issue_url": "https://github.com/huggingface/optimum/actions/runs/51205983187",
+      "issue_title": "[CI Regression] test_gptq.yml fails collection with operator torchvision::nms does not exist (torch==2.13.0 vs torchvision==0.26.0+cu128)",
+      "fork_repo": "jackgogo360/optimum",
+      "fork_url": "https://github.com/jackgogo360/optimum",
+      "branch": "fix/gptq-cu128-torch-pin",
+      "branch_url": null,
+      "compare_url": null,
+      "pr_number": null,
+      "pr_url": null,
+      "status": "ready_local",
+      "commit_sha": "5d02b5c808ff2b54d916a3d8b9a17dbb6c4dcd7d",
+      "pr_title": "ci(gptq): cap gptqmodel below 7.7.0 to preserve cu128 torch/torchvision match",
+      "modified_files": [
+        ".github/workflows/test_gptq.yml"
+      ],
+      "verification": [
+        "uv pip install --dry-run on Python 3.10 confirms gptqmodel>=7.0.0,<7.7.0 resolves gptqmodel==7.6.0 and keeps torch/torchvision/torchaudio untouched",
+        "pytest --collect-only tests/gptq collected 31 tests cleanly without torchvision::nms ImportError",
+        "pytest tests/gptq -k GPTQUtilsTest -v: 6 passed, 25 deselected"
+      ],
+      "notes": "2026-12-23 中低优巡检 Top 5（对应 nightly CI 失败运行 51205983187）；本地分支 fix/gptq-cu128-torch-pin 已签发提交 5d02b5c8 且已建 Fork，因当前 Token 仅含 public_repo scope（缺少修改 .github/workflows/* 所需的 workflow scope）且 GitHub App 尚未对该新建 Fork 授权直接 git push，暂待补齐 workflow 权限后推送并发起 PR。"
     }
   ]
 }
