@@ -42,9 +42,9 @@
 | PR-34 | [tbphp/gpt-load](https://github.com/tbphp/gpt-load) | [#1058](https://github.com/tbphp/gpt-load/issues/1058) | [jackgogo360/gpt-load (`fix/vertex-gemini-helium-reasoning`)](https://github.com/jackgogo360/gpt-load/tree/fix/vertex-gemini-helium-reasoning) | [Compare](https://github.com/tbphp/gpt-load/compare/main...jackgogo360:gpt-load:fix/vertex-gemini-helium-reasoning?expand=1) | [#1075](https://github.com/tbphp/gpt-load/pull/1075) | `Open` | `ec187df` |
 | PR-35 | [katanemo/plano](https://github.com/katanemo/plano) | [#991](https://github.com/katanemo/plano/issues/991) | [jackgogo360/plano (`fix/switch-cost-cross-model-tokens`)](https://github.com/jackgogo360/plano/tree/fix/switch-cost-cross-model-tokens) | [Compare](https://github.com/katanemo/plano/compare/main...jackgogo360:plano:fix/switch-cost-cross-model-tokens?expand=1) | [#1077](https://github.com/katanemo/plano/pull/1077) | `Open` | `d40db4c` |
 | PR-36 | [Project-HAMi/HAMi](https://github.com/Project-HAMi/HAMi) | [#3872](https://github.com/Project-HAMi/HAMi/issues/3872) | [jackgogo360/HAMi (`fix/superpod-skip-released-reservation`)](https://github.com/jackgogo360/HAMi/tree/fix/superpod-skip-released-reservation) | [Compare](https://github.com/Project-HAMi/HAMi/compare/master...jackgogo360:HAMi:fix/superpod-skip-released-reservation?expand=1) | [#3874](https://github.com/Project-HAMi/HAMi/pull/3874) | `Closed` | `207d53d` |
-| PR-37 | [looplj/axonhub](https://github.com/looplj/axonhub) | [#3244](https://github.com/looplj/axonhub/issues/3244) | [jackgogo360/axonhub (`fix/responses-ws-interrupt`)](https://github.com/jackgogo360/axonhub/tree/fix/responses-ws-interrupt) | [Compare](https://github.com/looplj/axonhub/compare/unstable...jackgogo360:axonhub:fix/responses-ws-interrupt?expand=1) | [#3266](https://github.com/looplj/axonhub/pull/3266) | `Open` | `3cee859` |
-| PR-38 | [looplj/axonhub](https://github.com/looplj/axonhub) | [#3241](https://github.com/looplj/axonhub/issues/3241) | [jackgogo360/axonhub (`fix/round-robin-cursor`)](https://github.com/jackgogo360/axonhub/tree/fix/round-robin-cursor) | [Compare](https://github.com/looplj/axonhub/compare/unstable...jackgogo360:axonhub:fix/round-robin-cursor?expand=1) | [#3267](https://github.com/looplj/axonhub/pull/3267) | `Open` | `6924504` |
-| PR-39 | [thu-pacman/chitu](https://github.com/thu-pacman/chitu) | [#168](https://github.com/thu-pacman/chitu/issues/168) | [jackgogo360/chitu (`fix/responses-reasoning-tool-order`)](https://github.com/jackgogo360/chitu/tree/fix/responses-reasoning-tool-order) | [Compare](https://github.com/thu-pacman/chitu/compare/public-main...jackgogo360:chitu:fix/responses-reasoning-tool-order?expand=1) | [#174](https://github.com/thu-pacman/chitu/pull/174) | `Open` | `fb143e4` |
+| PR-37 | [looplj/axonhub](https://github.com/looplj/axonhub) | [#3244](https://github.com/looplj/axonhub/issues/3244) | [jackgogo360/axonhub (`fix/responses-ws-interrupt`)](https://github.com/jackgogo360/axonhub/tree/fix/responses-ws-interrupt) | [Compare](https://github.com/looplj/axonhub/compare/unstable...jackgogo360:axonhub:fix/responses-ws-interrupt?expand=1) | [#3266](https://github.com/looplj/axonhub/pull/3266) | `Merged` | `3cee859` |
+| PR-38 | [looplj/axonhub](https://github.com/looplj/axonhub) | [#3241](https://github.com/looplj/axonhub/issues/3241) | [jackgogo360/axonhub (`fix/round-robin-cursor`)](https://github.com/jackgogo360/axonhub/tree/fix/round-robin-cursor) | [Compare](https://github.com/looplj/axonhub/compare/unstable...jackgogo360:axonhub:fix/round-robin-cursor?expand=1) | [#3267](https://github.com/looplj/axonhub/pull/3267) | `Merged` | `6924504` |
+| PR-39 | [thu-pacman/chitu](https://github.com/thu-pacman/chitu) | [#168](https://github.com/thu-pacman/chitu/issues/168) | [jackgogo360/chitu (`fix/responses-reasoning-tool-order`)](https://github.com/jackgogo360/chitu/tree/fix/responses-reasoning-tool-order) | [Compare](https://github.com/thu-pacman/chitu/compare/public-main...jackgogo360:chitu:fix/responses-reasoning-tool-order?expand=1) | [#174](https://github.com/thu-pacman/chitu/pull/174) | `Merged` | `fb143e4` |
 | PR-40 | [SafeAILab/EAGLE](https://github.com/SafeAILab/EAGLE) | [#306](https://github.com/SafeAILab/EAGLE/issues/306) | [jackgogo360/EAGLE (`fix/qwen3-kv-loss-kwargs`)](https://github.com/jackgogo360/EAGLE/tree/fix/qwen3-kv-loss-kwargs) | [Compare](https://github.com/SafeAILab/EAGLE/compare/main...jackgogo360:EAGLE:fix/qwen3-kv-loss-kwargs?expand=1) | [#347](https://github.com/SafeAILab/EAGLE/pull/347) | `Open` | `f231d5c` |
 | PR-41 | [kubeai-project/kubeai](https://github.com/kubeai-project/kubeai) | [#814](https://github.com/kubeai-project/kubeai/issues/814) | [jackgogo360/kubeai (`fix/openai-realtime-websocket`)](https://github.com/jackgogo360/kubeai/tree/fix/openai-realtime-websocket) | [Compare](https://github.com/kubeai-project/kubeai/compare/main...jackgogo360:kubeai:fix/openai-realtime-websocket?expand=1) | [#817](https://github.com/kubeai-project/kubeai/pull/817) | `Open` | `ce85f5f` |
 | PR-42 | [mlc-ai/xgrammar](https://github.com/mlc-ai/xgrammar) | [#1187](https://github.com/mlc-ai/xgrammar/issues/1187) | [jackgogo360/xgrammar (`fix/float-range-scientific-notation`)](https://github.com/jackgogo360/xgrammar/tree/fix/float-range-scientific-notation) | [Compare](https://github.com/mlc-ai/xgrammar/compare/main...jackgogo360:xgrammar:fix/float-range-scientific-notation?expand=1) | [#1213](https://github.com/mlc-ai/xgrammar/pull/1213) | `Open` | `90e7911` |
@@ -64,12 +64,12 @@
 | PR-56 | [deepseek-ai/DeepGEMM](https://github.com/deepseek-ai/DeepGEMM) | [#582](https://github.com/deepseek-ai/DeepGEMM/issues/582) | [jackgogo360/DeepGEMM (`fix/tma-cd-inner-dim-alignment`)](https://github.com/jackgogo360/DeepGEMM/tree/fix/tma-cd-inner-dim-alignment) | [Compare](https://github.com/deepseek-ai/DeepGEMM/compare/main...jackgogo360:DeepGEMM:fix/tma-cd-inner-dim-alignment?expand=1) | [#587](https://github.com/deepseek-ai/DeepGEMM/pull/587) | `Open` | `f26b64c` |
 | PR-57 | [pytorch/pytorch](https://github.com/pytorch/pytorch) | [#210760](https://github.com/pytorch/pytorch/issues/210760) | [jackgogo360/pytorch (`fix/filestore-ms-timeout`)](https://github.com/jackgogo360/pytorch/tree/fix/filestore-ms-timeout) | [Compare](https://github.com/pytorch/pytorch/compare/main...jackgogo360:pytorch:fix/filestore-ms-timeout?expand=1) | [#210789](https://github.com/pytorch/pytorch/pull/210789) | `Open` | `4794976` |
 | PR-58 | [InternLM/lmdeploy](https://github.com/InternLM/lmdeploy) | [#5370](https://github.com/InternLM/lmdeploy/issues/5370) | [jackgogo360/lmdeploy (`fix/ssm-eviction-continue-until-state-free`)](https://github.com/jackgogo360/lmdeploy/tree/fix/ssm-eviction-continue-until-state-free) | [Compare](https://github.com/InternLM/lmdeploy/compare/main...jackgogo360:lmdeploy:fix/ssm-eviction-continue-until-state-free?expand=1) | [#5452](https://github.com/InternLM/lmdeploy/pull/5452) | `Open` | `3c67ca8` |
-| PR-59 | [vllm-project/aibrix](https://github.com/vllm-project/aibrix) | [#3905](https://github.com/vllm-project/aibrix/issues/3905) | [jackgogo360/aibrix (`fix/paschedules-dst-next-transition`)](https://github.com/jackgogo360/aibrix/tree/fix/paschedules-dst-next-transition) | [Compare](https://github.com/vllm-project/aibrix/compare/main...jackgogo360:aibrix:fix/paschedules-dst-next-transition?expand=1) | [#3980](https://github.com/vllm-project/aibrix/pull/3980) | `Draft` | `b4c4fa5` |
+| PR-59 | [vllm-project/aibrix](https://github.com/vllm-project/aibrix) | [#3905](https://github.com/vllm-project/aibrix/issues/3905) | [jackgogo360/aibrix (`fix/paschedules-dst-next-transition`)](https://github.com/jackgogo360/aibrix/tree/fix/paschedules-dst-next-transition) | [Compare](https://github.com/vllm-project/aibrix/compare/main...jackgogo360:aibrix:fix/paschedules-dst-next-transition?expand=1) | [#3980](https://github.com/vllm-project/aibrix/pull/3980) | `Closed` | `b4c4fa5` |
 | PR-60 | [tile-ai/tilelang](https://github.com/tile-ai/tilelang) | [#5375](https://github.com/tile-ai/tilelang/issues/5375) | [jackgogo360/tilelang (`fix/blocksparse-attn-triton-past-len-nan`)](https://github.com/jackgogo360/tilelang/tree/fix/blocksparse-attn-triton-past-len-nan) | [Compare](https://github.com/tile-ai/tilelang/compare/main...jackgogo360:tilelang:fix/blocksparse-attn-triton-past-len-nan?expand=1) | [#5401](https://github.com/tile-ai/tilelang/pull/5401) | `Open` | `f2dcd9b` |
 | PR-61 | [hpcaitech/ColossalAI](https://github.com/hpcaitech/ColossalAI) | [#6428](https://github.com/hpcaitech/ColossalAI/issues/6428) | [jackgogo360/ColossalAI (`fix/fused-rotary-emb-qk-cross-wiring`)](https://github.com/jackgogo360/ColossalAI/tree/fix/fused-rotary-emb-qk-cross-wiring) | [Compare](https://github.com/hpcaitech/ColossalAI/compare/main...jackgogo360:ColossalAI:fix/fused-rotary-emb-qk-cross-wiring?expand=1) | [#6650](https://github.com/hpcaitech/ColossalAI/pull/6650) | `Open` | `8862e7c` |
 | PR-62 | [InternLM/lmdeploy](https://github.com/InternLM/lmdeploy) | [#5417](https://github.com/InternLM/lmdeploy/issues/5417) | [jackgogo360/lmdeploy (`fix/hc-scale-mixes-contiguity`)](https://github.com/jackgogo360/lmdeploy/tree/fix/hc-scale-mixes-contiguity) | [Compare](https://github.com/InternLM/lmdeploy/compare/main...jackgogo360:lmdeploy:fix/hc-scale-mixes-contiguity?expand=1) | —（已留言） | `Pushed (Fork Only)` | `7a0c962` |
-| PR-63 | [vllm-project/aibrix](https://github.com/vllm-project/aibrix) | [#3981](https://github.com/vllm-project/aibrix/issues/3981) | [jackgogo360/aibrix (`fix/vllm-request-success-total`)](https://github.com/jackgogo360/aibrix/tree/fix/vllm-request-success-total) | [Compare](https://github.com/vllm-project/aibrix/compare/main...jackgogo360:aibrix:fix/vllm-request-success-total?expand=1) | [#3982](https://github.com/vllm-project/aibrix/pull/3982) | `Draft` | `845ba80` |
-| PR-64 | [vllm-project/aibrix](https://github.com/vllm-project/aibrix) | [#3974](https://github.com/vllm-project/aibrix/issues/3974) | [jackgogo360/aibrix (`fix/downloader-track-pending-files`)](https://github.com/jackgogo360/aibrix/tree/fix/downloader-track-pending-files) | [Compare](https://github.com/vllm-project/aibrix/compare/main...jackgogo360:aibrix:fix/downloader-track-pending-files?expand=1) | [#3983](https://github.com/vllm-project/aibrix/pull/3983) | `Draft` | `de5dee6` |
+| PR-63 | [vllm-project/aibrix](https://github.com/vllm-project/aibrix) | [#3981](https://github.com/vllm-project/aibrix/issues/3981) | [jackgogo360/aibrix (`fix/vllm-request-success-total`)](https://github.com/jackgogo360/aibrix/tree/fix/vllm-request-success-total) | [Compare](https://github.com/vllm-project/aibrix/compare/main...jackgogo360:aibrix:fix/vllm-request-success-total?expand=1) | [#3982](https://github.com/vllm-project/aibrix/pull/3982) | `Closed` | `845ba80` |
+| PR-64 | [vllm-project/aibrix](https://github.com/vllm-project/aibrix) | [#3974](https://github.com/vllm-project/aibrix/issues/3974) | [jackgogo360/aibrix (`fix/downloader-track-pending-files`)](https://github.com/jackgogo360/aibrix/tree/fix/downloader-track-pending-files) | [Compare](https://github.com/vllm-project/aibrix/compare/main...jackgogo360:aibrix:fix/downloader-track-pending-files?expand=1) | [#3983](https://github.com/vllm-project/aibrix/pull/3983) | `Closed` | `de5dee6` |
 | PR-65 | [flashinfer-ai/flashinfer](https://github.com/flashinfer-ai/flashinfer) | [#11207](https://github.com/flashinfer-ai/flashinfer/issues/11207) | [jackgogo360/flashinfer (`fix/torch-dist-backend-split-subgroup`)](https://github.com/jackgogo360/flashinfer/tree/fix/torch-dist-backend-split-subgroup) | [Compare](https://github.com/flashinfer-ai/flashinfer/compare/main...jackgogo360:flashinfer:fix/torch-dist-backend-split-subgroup?expand=1) | [#11210](https://github.com/flashinfer-ai/flashinfer/pull/11210) | `Open` | `f317a12` |
 | PR-66 | [deepseek-ai/DeepGEMM](https://github.com/deepseek-ai/DeepGEMM) | [#577](https://github.com/deepseek-ai/DeepGEMM/issues/577) | [jackgogo360/DeepGEMM (`fix/sm90-tf32-hc-prenorm-num-splits`)](https://github.com/jackgogo360/DeepGEMM/tree/fix/sm90-tf32-hc-prenorm-num-splits) | [Compare](https://github.com/deepseek-ai/DeepGEMM/compare/main...jackgogo360:DeepGEMM:fix/sm90-tf32-hc-prenorm-num-splits?expand=1) | [#588](https://github.com/deepseek-ai/DeepGEMM/pull/588) | `Open` | `1238016` |
 | PR-67 | [hpcaitech/ColossalAI](https://github.com/hpcaitech/ColossalAI) | [#6651](https://github.com/hpcaitech/ColossalAI/issues/6651) | [jackgogo360/ColossalAI (`fix/moe-cumsum-syncthreads`)](https://github.com/jackgogo360/ColossalAI/tree/fix/moe-cumsum-syncthreads) | [Compare](https://github.com/hpcaitech/ColossalAI/compare/main...jackgogo360:ColossalAI:fix/moe-cumsum-syncthreads?expand=1) | [#6652](https://github.com/hpcaitech/ColossalAI/pull/6652) | `Open` | `68b0e7d` |
@@ -941,7 +941,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 ---
 
 ### PR-37：`looplj/axonhub` — `fix(api): support response.interrupt on Responses WebSocket`
-- **当前状态**：`Open`
+- **当前状态**：`Merged`
 - **关联 Issue**：[#3244 - [Bug/错误]: Responses WebSocket 不支持 response.interrupt，导致 400 错误](https://github.com/looplj/axonhub/issues/3244)
 - **Fork 仓库**：https://github.com/jackgogo360/axonhub
 - **分支链接**：https://github.com/jackgogo360/axonhub/tree/fix/responses-ws-interrupt
@@ -965,7 +965,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 ---
 
 ### PR-38：`looplj/axonhub` — `fix(orchestrator): enforce strict per-model-priority cursor rotation for round-robin`
-- **当前状态**：`Open`
+- **当前状态**：`Merged`
 - **关联 Issue**：[#3241 - [Bug/错误]: 负载均衡「轮询」策略不是真轮询：低频请求永远命中第一条渠道，长期请求量无法平均](https://github.com/looplj/axonhub/issues/3241)
 - **Fork 仓库**：https://github.com/jackgogo360/axonhub
 - **分支链接**：https://github.com/jackgogo360/axonhub/tree/fix/round-robin-cursor
@@ -990,7 +990,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 ---
 
 ### PR-39：`thu-pacman/chitu` — `fix(serve): ignore reasoning items before flushing pending tool calls in responses API`
-- **当前状态**：`Open`
+- **当前状态**：`Merged`
 - **关联 Issue**：[#168 - [Bug]: [InferHunt] /v1/responses flushes pending tool calls before ignoring reasoning items, splitting a single assistant turn into two](https://github.com/thu-pacman/chitu/issues/168)
 - **Fork 仓库**：https://github.com/jackgogo360/chitu
 - **分支链接**：https://github.com/jackgogo360/chitu/tree/fix/responses-reasoning-tool-order
@@ -1419,7 +1419,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 ---
 
 ### PR-59：`vllm-project/aibrix` — `[Bug] Handle DST gaps and repeated hours in NextTransition`
-- **当前状态**：`Draft`
+- **当前状态**：`Closed`（维护者 `googs1025` 关闭：项目不接受未经事先讨论直接提交的 PR）
 - **关联 Issue**：[#3905 - [Bug] PodAutoscaler NextTransition skips schedule changes during DST gaps and repeated hours](https://github.com/vllm-project/aibrix/issues/3905)
 - **Fork 仓库**：https://github.com/jackgogo360/aibrix
 - **分支链接**：https://github.com/jackgogo360/aibrix/tree/fix/paschedules-dst-next-transition
@@ -1507,7 +1507,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 ---
 
 ### PR-63：`vllm-project/aibrix` — `[Bug] Read vllm:request_success_total and sum finished_reason series`
-- **当前状态**：`Draft`
+- **当前状态**：`Closed`（维护者 `googs1025` 关闭：项目不接受未经事先讨论直接提交的 PR）
 - **关联 Issue**：[#3981 - AIBrix cannot read vLLM’s request_success_total counter](https://github.com/vllm-project/aibrix/issues/3981)
 - **Fork 仓库**：https://github.com/jackgogo360/aibrix
 - **分支链接**：https://github.com/jackgogo360/aibrix/tree/fix/vllm-request-success-total
@@ -1531,7 +1531,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 ---
 
 ### PR-64：`vllm-project/aibrix` — `[Bug] Track planned multi-file downloads before per-file transfers`
-- **当前状态**：`Draft`
+- **当前状态**：`Closed`（维护者 `googs1025` 关闭：项目不接受未经事先讨论直接提交的 PR）
 - **关联 Issue**：[#3974 - An interrupted multi-file model download is reported as downloaded and never resumes](https://github.com/vllm-project/aibrix/issues/3974)
 - **Fork 仓库**：https://github.com/jackgogo360/aibrix
 - **分支链接**：https://github.com/jackgogo360/aibrix/tree/fix/downloader-track-pending-files

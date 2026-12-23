@@ -1008,7 +1008,7 @@
       "compare_url": "https://github.com/looplj/axonhub/compare/unstable...jackgogo360:axonhub:fix/responses-ws-interrupt?expand=1",
       "pr_number": 3266,
       "pr_url": "https://github.com/looplj/axonhub/pull/3266",
-      "status": "open",
+      "status": "merged",
       "commit_sha": "3cee859653fa9504c1c1baa26ba77ceb3442f423",
       "pr_title": "fix(api): support response.interrupt on Responses WebSocket",
       "modified_files": [
@@ -1033,7 +1033,7 @@
       "compare_url": "https://github.com/looplj/axonhub/compare/unstable...jackgogo360:axonhub:fix/round-robin-cursor?expand=1",
       "pr_number": 3267,
       "pr_url": "https://github.com/looplj/axonhub/pull/3267",
-      "status": "open",
+      "status": "merged",
       "commit_sha": "69245046c2a98893ca957da28d45f6d70c9a5dab",
       "pr_title": "fix(orchestrator): enforce strict per-model-priority cursor rotation for round-robin",
       "modified_files": [
@@ -1064,7 +1064,7 @@
       "compare_url": "https://github.com/thu-pacman/chitu/compare/public-main...jackgogo360:chitu:fix/responses-reasoning-tool-order?expand=1",
       "pr_number": 174,
       "pr_url": "https://github.com/thu-pacman/chitu/pull/174",
-      "status": "open",
+      "status": "merged",
       "commit_sha": "fb143e4d4df2ac9188a119482e035377a7e1f5f9",
       "pr_title": "fix(serve): ignore reasoning items before flushing pending tool calls in responses API",
       "modified_files": [
@@ -1573,7 +1573,7 @@
       "compare_url": "https://github.com/vllm-project/aibrix/compare/main...jackgogo360:aibrix:fix/paschedules-dst-next-transition?expand=1",
       "pr_number": 3980,
       "pr_url": "https://github.com/vllm-project/aibrix/pull/3980",
-      "status": "draft",
+      "status": "closed",
       "commit_sha": "b4c4fa561459f83b39447820528c1523774d2ff2",
       "pr_title": "[Bug] Handle DST gaps and repeated hours in NextTransition",
       "modified_files": [
@@ -1678,7 +1678,7 @@
       "compare_url": "https://github.com/vllm-project/aibrix/compare/main...jackgogo360:aibrix:fix/vllm-request-success-total?expand=1",
       "pr_number": 3982,
       "pr_url": "https://github.com/vllm-project/aibrix/pull/3982",
-      "status": "draft",
+      "status": "closed",
       "commit_sha": "845ba801ca7f67d9f66d706dde8666ea6171471b",
       "pr_title": "[Bug] Read vllm:request_success_total and sum finished_reason series",
       "modified_files": [
@@ -1707,7 +1707,7 @@
       "compare_url": "https://github.com/vllm-project/aibrix/compare/main...jackgogo360:aibrix:fix/downloader-track-pending-files?expand=1",
       "pr_number": 3983,
       "pr_url": "https://github.com/vllm-project/aibrix/pull/3983",
-      "status": "draft",
+      "status": "closed",
       "commit_sha": "de5dee6ff390b8a6475d851cd9510e5a0ff61580",
       "pr_title": "[Bug] Track planned multi-file downloads before per-file transfers",
       "modified_files": [
