@@ -1255,9 +1255,10 @@
         "tests/checkpoint_engine/test_d2h_checkpoint_engine.py"
       ],
       "verification": [
-        "Isolated CPU regression test test_delta_sharded_retry_after_failed_commit_reseeds_densely passed"
+        "Isolated CPU regression test test_delta_sharded_retry_after_failed_commit_reseeds_densely passed",
+        "Local PyTorch 2.16.0+cpu venv (local commit 18ddb73): ruff check, ruff format --check, and 84 passed across 7 checkpoint_engine CPU suites (including partial multi-flush apply/reseed retry, invalidate dispatch error, and vllm_sparse_nccl invalidation)"
       ],
-      "notes": "2026-12-23：license/cla 与自动化预检查均已通过（pass）；Linked Issues check 存在 1 项 Warning（建议补充多 flush 部分失败重试、reseed 失败重试与异常保持状态回归测试，以及确认 VLLMWeightTransferCheckpointEngine 增量基线失效处理）；因当前环境无 torch，暂未做未验证代码修改。"
+      "notes": "2026-12-23：license/cla 与自动化预检查均已通过（pass）；针对 Linked Issues check Warning 已在本地分支 fix/delta-sharded-retry-reseed 提交 18ddb73（补充多 flush/reseed 失败/派发异常回归测试及 VLLMWeightTransferCheckpointEngine 增量失效与 _weights_dirty 跟踪，84 passed + ruff 全过）；当前环境向 jackgogo360/verl 推送受限（HTTP 403），待本地分支推送到 Fork 并同步更新 PR 描述。"
     },
     {
       "id": "PR-47",
@@ -1747,7 +1748,7 @@
       "pr_number": 11210,
       "pr_url": "https://github.com/flashinfer-ai/flashinfer/pull/11210",
       "status": "open",
-      "commit_sha": "634d38debd0f96479590daca0ab9fde7b0bb0fa4",
+      "commit_sha": "32cd020ce5a8c8191bd947590810b79a2214f4e9",
       "pr_title": "fix(comm): use global ranks and local sync in TorchDistBackend.Split for subgroups",
       "modified_files": [
         "flashinfer/comm/comm_backend.py",
@@ -1755,9 +1756,9 @@
       ],
       "verification": [
         "python3 -m py_compile, ruff check, and ruff format --check passed on both modified files",
-        "pytest --noconftest -c /dev/null --rootdir=/tmp --import-mode=importlib tests/comm/test_comm_backend.py -v (with flashinfer.comm import shim): 13 passed, 1 skipped (mpi4py required); includes real 4-rank Gloo multi-process tests for reversed key order, asymmetric prior Split history P={0,1} -> Q={0,2}, and nested strict Splits"
+        "PyTorch 2.16.0+cpu venv: pytest --noconftest -c /dev/null --rootdir=/tmp --import-mode=importlib tests/comm/test_comm_backend.py -v -> 13 passed, 1 skipped (mpi4py required), including real 4-rank Gloo multi-process equal-key tie-break on reordered parent subgroup q_sub"
       ],
-      "notes": "已按 Review 意见重构修复（634d38d），已回复并关闭（Resolve）原 Major 线程；634d38d 后新增 1 条 Minor Review 线程（comm_backend.py:279，重排父组下相同 key 建议按父逻辑 rank 决胜），因当前环境无 torch，待在 PyTorch 环境中验证后再决定是否补充。无需手动签 CLA。"
+      "notes": "已按 Review 意见完成重构（634d38d）及等 key 父逻辑 rank 决胜修正（32cd020c），通过 ruff check / format 与真实 4 进程 Gloo 测试（13 passed, 1 skipped）；已回复并关闭（Resolve）全部 3 条 Review 线程。无需手动签 CLA。"
     },
     {
       "id": "PR-66",
