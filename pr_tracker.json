@@ -202,7 +202,8 @@
       "verification": [
         "pytest unirl-reward-service/tests/test_security_hardening.py -q (6 passed)",
         "ruff check passed (all 10 files)"
-      ]
+      ],
+      "notes": "2026-12-23 巡检：2/2 检查通过，无冲突但分支落后于 base（behind）。"
     },
     {
       "id": "PR-08",
@@ -516,7 +517,7 @@
         "stores/libsql filter.test.ts (57 passed)",
         "oxlint (0 warnings / 0 errors)"
       ],
-      "notes": "上游仓库对外部贡献者禁用 Pull Request；关联 Issue #33839 已于 2026-12-20 由维护者合入修复（0e18b5d）并关闭。",
+      "notes": "上游仓库对外部贡献者禁用 Pull Request；关联 Issue #33839 已于 2026-12-20 由维护者合入 #33958（0e18b5d）并关闭。",
       "issue_comment_url": "https://github.com/mastra-ai/mastra/issues/33839#issuecomment-7836633401"
     },
     {
@@ -546,7 +547,7 @@
         "ruff check & ruff format --check (clean)",
         "mypy (0 issues)"
       ],
-      "notes": "上游仅限协作者创建 PR；社区报告者已基于候选提交 04c31c5 完成对比验证并获维护者认可，Issue #6803 已于 2026-12-20 关闭。",
+      "notes": "上游仅限协作者创建 PR；社区报告者已基于候选提交 04c31c5 完成对比验证并获维护者认可，Issue #6803 已于 2026-12-20 由维护者合入 #6831 并关闭。",
       "issue_comment_url": "https://github.com/openai/openai-agents-python/issues/6803#issuecomment-7836633654"
     },
     {
@@ -650,7 +651,7 @@
       "verification": [
         "pytest tests/test_cluster_device_registry.py tests/test_cluster_pairing.py tests/test_cluster_discovery_routes.py (107 passed)"
       ],
-      "notes": "已按模板补全 TL;DR 与 Checklist，needs-tldr 标签已移除并自动重开（Open）。"
+      "notes": "已按模板补全 TL;DR 与 Checklist，needs-tldr 标签已移除并自动重开（Open）。2026-12-23 巡检：出现合并冲突（mergeable=false / dirty，落后 main 136 commits），需 rebase 并解决冲突。"
     },
     {
       "id": "PR-25",
@@ -693,8 +694,8 @@
       "compare_url": "https://github.com/jundot/omlx/compare/main...jackgogo360:omlx:fix/discover-preserve-unloading-entry?expand=1",
       "pr_number": 6840,
       "pr_url": "https://github.com/jundot/omlx/pull/6840",
-      "status": "open",
-      "commit_sha": "a454e343b383b1a4586540382f4a1f0578bfbb96",
+      "status": "merged",
+      "commit_sha": "08e0f6b03cdd89c009e6266aef3261efb5572a88",
       "pr_title": "fix(pool): preserve unloading model entries across discover_models",
       "modified_files": [
         "omlx/engine_pool.py",
@@ -703,7 +704,7 @@
       "verification": [
         "pytest tests/test_engine_pool.py discovery & unload subset (17 passed)"
       ],
-      "notes": "已按模板补全 TL;DR 与 Checklist，needs-tldr 标签已移除并自动重开（Open）。"
+      "notes": "已按模板补全 TL;DR 与 Checklist，needs-tldr 标签已移除并自动重开；2026-12-23T04:38:32Z 获维护者 jundot Approve（维护者在顶部精简了注释与测试准备）并正式合入（merge commit 35e2cd0），关联 Issue #6705 已关闭。"
     },
     {
       "id": "PR-27",
@@ -1206,7 +1207,7 @@
         "python -m py_compile & ast.parse passed",
         "PyTorch SDPA numerical parity check (atol=1e-6) passed"
       ],
-      "notes": "2026-12-23：已变基至最新 upstream/master（cab67af），通过 check_no_torch_fallback / check_backend_imports / check_fullwidth_punct / black / ruff 本地校验；license/cla 已通过，待每日 pr-patrol 或维护者批准运行 CI。"
+      "notes": "2026-12-23：已变基至最新 upstream/master（cab67af），通过 check_no_torch_fallback / check_backend_imports / check_fullwidth_punct / black / ruff 本地校验；license/cla 与全部 13 项检查已通过，bot 已切换标签为 status/needs-review（移除 status/no-ci-results），等待 Code Owner 评审。"
     },
     {
       "id": "PR-45",
@@ -1246,7 +1247,7 @@
       "compare_url": "https://github.com/verl-project/verl/compare/main...jackgogo360:verl:fix/delta-sharded-retry-reseed?expand=1",
       "pr_number": 9430,
       "pr_url": "https://github.com/verl-project/verl/pull/9430",
-      "status": "open",
+      "status": "closed",
       "commit_sha": "95c478abdaa338db2805206fa8665c3ef8264e5f",
       "pr_title": "[ckpt] fix: invalidate delta baseline before retrying dirty weight update",
       "modified_files": [
@@ -1258,7 +1259,7 @@
         "Isolated CPU regression test test_delta_sharded_retry_after_failed_commit_reseeds_densely passed",
         "Local PyTorch 2.16.0+cpu venv (local commit 18ddb73): ruff check, ruff format --check, and 84 passed across 7 checkpoint_engine CPU suites (including partial multi-flush apply/reseed retry, invalidate dispatch error, and vllm_sparse_nccl invalidation)"
       ],
-      "notes": "2026-12-23：license/cla 与自动化预检查均已通过（pass）；针对 Linked Issues check Warning 已在本地分支 fix/delta-sharded-retry-reseed 提交 18ddb73（补充多 flush/reseed 失败/派发异常回归测试及 VLLMWeightTransferCheckpointEngine 增量失效与 _weights_dirty 跟踪，84 passed + ruff 全过）；当前环境向 jackgogo360/verl 推送受限（HTTP 403），待本地分支推送到 Fork 并同步更新 PR 描述。"
+      "notes": "2026-12-23T05:08:36Z 被维护者 wuxibin89 关闭（未合并）；关联 Issue #9420 于 2026-12-23T05:08:28Z 以 completed 关闭，维护者说明 update_weights 应 fail-fast 终止整个任务而非重试（不再需要推送本地提交 18ddb73）。"
     },
     {
       "id": "PR-47",
@@ -1623,7 +1624,7 @@
         "Triton 3.9.0 ASTSource compiled _fwd_kernel cleanly to cubin (ttir/ttgir/llir/ptx/cubin)",
         "PyTorch CPU tile simulation matched reference across (256,256), (128,256), (65,130), and (1,64) with non-uniform block masks"
       ],
-      "notes": "已按 Review 意见修复：1) 将 block_mask 行索引改为绝对块行 (start_m * BLOCK_M + PAST_LEN) // BLOCK_M 并支持跨块非对齐 PAST_LEN；2) k_block_end 上限按 N_CTX 截断防越界读 mask 列；3) 扩展 test_topk_sparse_attention_qlt_kl 使用非均匀行掩码并增加边界形状用例。无需手动签 CLA；待 GPU CI。"
+      "notes": "已按 Review 意见修复：1) 将 block_mask 行索引改为绝对块行 (start_m * BLOCK_M + PAST_LEN) // BLOCK_M 并支持跨块非对齐 PAST_LEN；2) k_block_end 上限按 N_CTX 截断防越界读 mask 列；3) 扩展 test_topk_sparse_attention_qlt_kl 使用非均匀行掩码并增加边界形状用例。无需手动签 CLA；2026-12-23 巡检：ce0f9a0 收到 1 条轻微（Trivial）自动评审测试建议（block_sparse_attn_triton.py:338 增加差异化掩码行与空行测试覆盖）；待 GPU CI。"
     },
     {
       "id": "PR-61",
@@ -1758,7 +1759,7 @@
         "python3 -m py_compile, ruff check, and ruff format --check passed on both modified files",
         "PyTorch 2.16.0+cpu venv: pytest --noconftest -c /dev/null --rootdir=/tmp --import-mode=importlib tests/comm/test_comm_backend.py -v -> 13 passed, 1 skipped (mpi4py required), including real 4-rank Gloo multi-process equal-key tie-break on reordered parent subgroup q_sub"
       ],
-      "notes": "已按 Review 意见完成重构（634d38d）及等 key 父逻辑 rank 决胜修正（32cd020c），通过 ruff check / format 与真实 4 进程 Gloo 测试（13 passed, 1 skipped）；已回复并关闭（Resolve）全部 3 条 Review 线程。无需手动签 CLA。"
+      "notes": "已按 Review 意见完成重构（634d38d）及等 key 父逻辑 rank 决胜修正（32cd020c），通过 ruff check / format 与真实 4 进程 Gloo 测试（13 passed, 1 skipped）；已回复并关闭（Resolve）全部 3 条行内 Review 线程。2026-12-23 巡检：04:08Z 自动评审对 32cd020 新增 2 条架构建议（非行内线程）：1) MnnvlMemory.comm 替换后 as_torch_strided_tensor 从当前 communicator 读取行数可能越界；2) strict-subgroup 下各 color 依赖 Gloo rendezvous，单个 color 失败可能阻塞兄弟 rank 至超时；需评估是否修复或回复说明。无需手动签 CLA。"
     },
     {
       "id": "PR-66",
@@ -1836,7 +1837,7 @@
         "Standalone asyncio harness extracting _cancel_active_response passed 4/4 scenarios (connected+closing waits without abort/cancel; disconnected+closing aborts/cancels; SimpleNamespace mock without .closing backward compat; transition to closing during engine.abort skips cancel)",
         "Full pytest suite not run locally (offline CPU VM lacks torch/vllm/openai/fastapi)"
       ],
-      "notes": "通过 Method B（REST API push-commit & open-pr）提交；DCO 已通过，无需手动签 CLA。"
+      "notes": "通过 Method B（REST API push-commit & open-pr）提交；DCO 已通过，无需手动签 CLA。2026-12-23 巡检：自动分诊标记 Priority: high 并已通知模块维护者。"
     },
     {
       "id": "PR-69",
@@ -1852,7 +1853,7 @@
       "pr_number": 21402,
       "pr_url": "https://github.com/ai-dynamo/dynamo/pull/21402",
       "status": "open",
-      "commit_sha": "a5c9ee5aa824fe964c040d41001a26ac2650d14f",
+      "commit_sha": "dbf783fc3283e2c58cf16839d3fda4a9c797677d",
       "pr_title": "fix(router): preserve wire-decoded worker overload in exhausted_error",
       "modified_files": [
         "lib/frontend/protocols/src/request_state/migration.rs"
@@ -1862,7 +1863,7 @@
         "Verified serde_json dep, edition=2024, and ErrorClass::ResourceExhausted default reason capacity.pool_exhausted",
         "Full cargo test -p dynamo-frontend-protocols not run locally (offline VM lacks crates.io & toolchain 1.96.1)"
       ],
-      "notes": "DCO 已通过，无需手动签 CLA；待维护者 /ok to test 触发完整 NVIDIA CI。"
+      "notes": "2026-12-23 巡检：HEAD 更新为 dbf783f（rustfmt 格式化）；已获 dynamo-review-agent[bot] Approve（05:00Z），37/37 检查（含 DCO）通过；待维护者批准运行完整 NVIDIA CI 与人工评审。"
     },
     {
       "id": "PR-70",
@@ -1889,7 +1890,7 @@
         "Standalone rustc --test harness verified epoch-scoped ID uniqueness and NotFound isolation passed",
         "Full cargo test -p mooncake-store-client --lib not run locally (offline VM lacks crates.io access)"
       ],
-      "notes": "含 Signed-off-by DCO，无需手动签 CLA；待 CI 运行 Rust 单元测试。"
+      "notes": "含 Signed-off-by DCO，无需手动签 CLA；2026-12-23 巡检：已获维护者 zxpdemonio Approve（06:31Z）并触发 /ci，store_rs Heavy CI 已于 06:55Z 通过（run 51266665233），mergeStateStatus=CLEAN，等待合并。"
     },
     {
       "id": "PR-71",
@@ -1904,7 +1905,7 @@
       "compare_url": "https://github.com/vllm-project/aibrix/compare/main...jackgogo360:aibrix:fix/stormservice-paused-scale-out?expand=1",
       "pr_number": 3987,
       "pr_url": "https://github.com/vllm-project/aibrix/pull/3987",
-      "status": "open",
+      "status": "closed",
       "commit_sha": "5d44a8d68b453fa75cb22778e33df71a91657938",
       "pr_title": "[Bug] Use live revision counts when scaling out a paused StormService",
       "modified_files": [
@@ -1916,7 +1917,7 @@
         "Standalone Go verification of calculateReplicas across the 3 issue cases and exhaustive invariants (0<=c,u<=12, c+u<target<=30) passed",
         "go test ./pkg/controller/stormservice/... and live K8s/GPU cluster tests not run locally (offline VM lacks proxy.golang.org and cluster)"
       ],
-      "notes": "关联 Issue #3919 已获维护者标记 triage/accepted（符合 Issue-first 策略）；DCO 与 ReadTheDocs 检查已通过，无需手动签 CLA。"
+      "notes": "2026-12-23T07:16:56Z 被维护者 googs1025 关闭（未合并），原因：\"No testing on an actual cluster; closing.\"；关联 Issue #3919 仍保持 Open，维护者在 #3919（04:37Z）列出了期望在真实 Kubernetes 集群（建议含 GPU）验证的 3 组扩容测试场景。"
     },
     {
       "id": "PR-72",
@@ -1944,7 +1945,7 @@
         "Extracted _keep_left_out verified with lightweight mock Module/Param harness (whole omission preserved; partial omission raises NotImplementedError; parent without own params not skipped)",
         "Full pytest tests/model_executor/model_loader/test_direct_reload.py not run locally (offline CPU VM lacks torch/SM100)"
       ],
-      "notes": "因 git push 返回 403，已通过 Method B（REST API push-commit & open-pr）提交；DCO 已通过，无需手动签 CLA。"
+      "notes": "因 git push 返回 403，已通过 Method B（REST API push-commit & open-pr）提交；2026-12-23 巡检：DCO、Summary、Meta Internal-Only Changes Check 已通过，reminder-comment 与 update-description 排队中。"
     }
   ]
 }
