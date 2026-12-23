@@ -12,7 +12,7 @@
 | PR-04 | [MoonshotAI/kimi-code](https://github.com/MoonshotAI/kimi-code) | [#6570](https://github.com/MoonshotAI/kimi-code/issues/6570) | [jackgogo360/kimi-code (`fix/custom-registry-provider-display-name`)](https://github.com/jackgogo360/kimi-code/tree/fix/custom-registry-provider-display-name) | [Compare](https://github.com/MoonshotAI/kimi-code/compare/main...jackgogo360:kimi-code:fix/custom-registry-provider-display-name?expand=1) | [#6585](https://github.com/MoonshotAI/kimi-code/pull/6585) | `Open` | `e416ebf` |
 | PR-05 | [MoonshotAI/MoonEP](https://github.com/MoonshotAI/MoonEP) | [#19](https://github.com/MoonshotAI/MoonEP/issues/19) | [jackgogo360/MoonEP (`fix/readme-weight-contract-and-routing-seed`)](https://github.com/jackgogo360/MoonEP/tree/fix/readme-weight-contract-and-routing-seed) | [Compare](https://github.com/MoonshotAI/MoonEP/compare/master...jackgogo360:MoonEP:fix/readme-weight-contract-and-routing-seed?expand=1) | [#45](https://github.com/MoonshotAI/MoonEP/pull/45) | `Open` | `d3f1fa6` |
 | PR-06 | [modelscope/evalscope](https://github.com/modelscope/evalscope) | [#2514](https://github.com/modelscope/evalscope/issues/2514) | [jackgogo360/evalscope (`fix/perf-python311-warning-and-docs`)](https://github.com/jackgogo360/evalscope/tree/fix/perf-python311-warning-and-docs) | [Compare](https://github.com/modelscope/evalscope/compare/main...jackgogo360:evalscope:fix/perf-python311-warning-and-docs?expand=1) | [#2525](https://github.com/modelscope/evalscope/pull/2525) | `Closed` | `a4de7c7` |
-| PR-07 | [Tencent-Hunyuan/UniRL](https://github.com/Tencent-Hunyuan/UniRL) | [#709](https://github.com/Tencent-Hunyuan/UniRL/issues/709) | [jackgogo360/UniRL (`fix/reward-service-security-hardening`)](https://github.com/jackgogo360/UniRL/tree/fix/reward-service-security-hardening) | [Compare](https://github.com/Tencent-Hunyuan/UniRL/compare/main...jackgogo360:UniRL:fix/reward-service-security-hardening?expand=1) | [#723](https://github.com/Tencent-Hunyuan/UniRL/pull/723) | `Open` | `a87508e` |
+| PR-07 | [Tencent-Hunyuan/UniRL](https://github.com/Tencent-Hunyuan/UniRL) | [#709](https://github.com/Tencent-Hunyuan/UniRL/issues/709) | [jackgogo360/UniRL (`fix/reward-service-security-hardening`)](https://github.com/jackgogo360/UniRL/tree/fix/reward-service-security-hardening) | [Compare](https://github.com/Tencent-Hunyuan/UniRL/compare/main...jackgogo360:UniRL:fix/reward-service-security-hardening?expand=1) | [#723](https://github.com/Tencent-Hunyuan/UniRL/pull/723) | `Open` | `eb30dc5` |
 | PR-08 | [OpenBMB/PilotDeck](https://github.com/OpenBMB/PilotDeck) | [#791](https://github.com/OpenBMB/PilotDeck/issues/791) | [jackgogo360/PilotDeck (`fix/clone-progress-url-and-path-validation`)](https://github.com/jackgogo360/PilotDeck/tree/fix/clone-progress-url-and-path-validation) | [Compare](https://github.com/OpenBMB/PilotDeck/compare/main...jackgogo360:PilotDeck:fix/clone-progress-url-and-path-validation?expand=1) | [#792](https://github.com/OpenBMB/PilotDeck/pull/792) | `Open` | `b3b3035` |
 | PR-09 | [Tencent/LoopForge](https://github.com/Tencent/LoopForge) | [#2185](https://github.com/Tencent/LoopForge/issues/2185) | [jackgogo360/LoopForge (`fix/notification-redaction-credentials`)](https://github.com/jackgogo360/LoopForge/tree/fix/notification-redaction-credentials) | [Compare](https://github.com/Tencent/LoopForge/compare/main...jackgogo360:LoopForge:fix/notification-redaction-credentials?expand=1) | [#2195](https://github.com/Tencent/LoopForge/pull/2195) | `Open` | `60b05d9` |
 | PR-10 | [XiaomiMiMo/MiMo-Code](https://github.com/XiaomiMiMo/MiMo-Code) | [#2852](https://github.com/XiaomiMiMo/MiMo-Code/issues/2852) | [jackgogo360/MiMo-Code (`fix/otlp-headers-parsing`)](https://github.com/jackgogo360/MiMo-Code/tree/fix/otlp-headers-parsing) | [Compare](https://github.com/XiaomiMiMo/MiMo-Code/compare/main...jackgogo360:MiMo-Code:fix/otlp-headers-parsing?expand=1) | [#2921](https://github.com/XiaomiMiMo/MiMo-Code/pull/2921) | `Open` | `a542385` |
@@ -29,7 +29,7 @@
 | PR-21 | [Tencent/WeKnora](https://github.com/Tencent/WeKnora) | [#7098](https://github.com/Tencent/WeKnora/issues/7098) | [jackgogo360/WeKnora (`fix/delegated-session-owner-auth-source`)](https://github.com/jackgogo360/WeKnora/tree/fix/delegated-session-owner-auth-source) | [Compare](https://github.com/Tencent/WeKnora/compare/main...jackgogo360:WeKnora:fix/delegated-session-owner-auth-source?expand=1) | [#7102](https://github.com/Tencent/WeKnora/pull/7102) | `Open` | `a5faaef` |
 | PR-22 | [ray-project/ray](https://github.com/ray-project/ray) | [#68998](https://github.com/ray-project/ray/issues/68998) | [jackgogo360/ray (`fix/serve-sync-threadpool-reuse`)](https://github.com/jackgogo360/ray/tree/fix/serve-sync-threadpool-reuse) | [Compare](https://github.com/ray-project/ray/compare/master...jackgogo360:ray:fix/serve-sync-threadpool-reuse?expand=1) | [#69293](https://github.com/ray-project/ray/pull/69293) | `Open` | `3c5dde6` |
 | PR-23 | [ray-project/ray](https://github.com/ray-project/ray) | [#68424](https://github.com/ray-project/ray/issues/68424) | [jackgogo360/ray (`fix/prefix-router-no-prompt-fallback`)](https://github.com/jackgogo360/ray/tree/fix/prefix-router-no-prompt-fallback) | [Compare](https://github.com/ray-project/ray/compare/master...jackgogo360:ray:fix/prefix-router-no-prompt-fallback?expand=1) | [#69294](https://github.com/ray-project/ray/pull/69294) | `Open` | `c2dcbea` |
-| PR-24 | [jundot/omlx](https://github.com/jundot/omlx) | [#6760](https://github.com/jundot/omlx/issues/6760) | [jackgogo360/omlx (`fix/nat-pairing-reachable-addrs`)](https://github.com/jackgogo360/omlx/tree/fix/nat-pairing-reachable-addrs) | [Compare](https://github.com/jundot/omlx/compare/main...jackgogo360:omlx:fix/nat-pairing-reachable-addrs?expand=1) | [#6838](https://github.com/jundot/omlx/pull/6838) | `Open` | `1553247` |
+| PR-24 | [jundot/omlx](https://github.com/jundot/omlx) | [#6760](https://github.com/jundot/omlx/issues/6760) | [jackgogo360/omlx (`fix/nat-pairing-reachable-addrs`)](https://github.com/jackgogo360/omlx/tree/fix/nat-pairing-reachable-addrs) | [Compare](https://github.com/jundot/omlx/compare/main...jackgogo360:omlx:fix/nat-pairing-reachable-addrs?expand=1) | [#6838](https://github.com/jundot/omlx/pull/6838) | `Closed (Superseded by #6807)` | `1553247` |
 | PR-25 | [jundot/omlx](https://github.com/jundot/omlx) | [#6747](https://github.com/jundot/omlx/issues/6747) | [jackgogo360/omlx (`fix/model-repo-id`)](https://github.com/jackgogo360/omlx/tree/fix/model-repo-id) | [Compare](https://github.com/jundot/omlx/compare/main...jackgogo360:omlx:fix/model-repo-id?expand=1) | [#6839](https://github.com/jundot/omlx/pull/6839) | `Open` | `fea9fbd` |
 | PR-26 | [jundot/omlx](https://github.com/jundot/omlx) | [#6705](https://github.com/jundot/omlx/issues/6705) | [jackgogo360/omlx (`fix/discover-preserve-unloading-entry`)](https://github.com/jackgogo360/omlx/tree/fix/discover-preserve-unloading-entry) | [Compare](https://github.com/jundot/omlx/compare/main...jackgogo360:omlx:fix/discover-preserve-unloading-entry?expand=1) | [#6840](https://github.com/jundot/omlx/pull/6840) | `Merged` | `08e0f6b` |
 | PR-27 | [antirez/ds4](https://github.com/antirez/ds4) | [#1467](https://github.com/antirez/ds4/issues/1467) | [jackgogo360/ds4 (`fix/security-hardening`)](https://github.com/jackgogo360/ds4/tree/fix/security-hardening) | [Compare](https://github.com/antirez/ds4/compare/main...jackgogo360:ds4:fix/security-hardening?expand=1) | [#1483](https://github.com/antirez/ds4/pull/1483) | `Open` | `2c81ac6` |
@@ -65,12 +65,12 @@
 | PR-57 | [pytorch/pytorch](https://github.com/pytorch/pytorch) | [#210760](https://github.com/pytorch/pytorch/issues/210760) | [jackgogo360/pytorch (`fix/filestore-ms-timeout`)](https://github.com/jackgogo360/pytorch/tree/fix/filestore-ms-timeout) | [Compare](https://github.com/pytorch/pytorch/compare/main...jackgogo360:pytorch:fix/filestore-ms-timeout?expand=1) | [#210789](https://github.com/pytorch/pytorch/pull/210789) | `Open` | `4794976` |
 | PR-58 | [InternLM/lmdeploy](https://github.com/InternLM/lmdeploy) | [#5370](https://github.com/InternLM/lmdeploy/issues/5370) | [jackgogo360/lmdeploy (`fix/ssm-eviction-continue-until-state-free`)](https://github.com/jackgogo360/lmdeploy/tree/fix/ssm-eviction-continue-until-state-free) | [Compare](https://github.com/InternLM/lmdeploy/compare/main...jackgogo360:lmdeploy:fix/ssm-eviction-continue-until-state-free?expand=1) | [#5452](https://github.com/InternLM/lmdeploy/pull/5452) | `Open` | `3c67ca8` |
 | PR-59 | [vllm-project/aibrix](https://github.com/vllm-project/aibrix) | [#3905](https://github.com/vllm-project/aibrix/issues/3905) | [jackgogo360/aibrix (`fix/paschedules-dst-next-transition`)](https://github.com/jackgogo360/aibrix/tree/fix/paschedules-dst-next-transition) | [Compare](https://github.com/vllm-project/aibrix/compare/main...jackgogo360:aibrix:fix/paschedules-dst-next-transition?expand=1) | [#3980](https://github.com/vllm-project/aibrix/pull/3980) | `Closed` | `b4c4fa5` |
-| PR-60 | [tile-ai/tilelang](https://github.com/tile-ai/tilelang) | [#5375](https://github.com/tile-ai/tilelang/issues/5375) | [jackgogo360/tilelang (`fix/blocksparse-attn-triton-past-len-nan`)](https://github.com/jackgogo360/tilelang/tree/fix/blocksparse-attn-triton-past-len-nan) | [Compare](https://github.com/tile-ai/tilelang/compare/main...jackgogo360:tilelang:fix/blocksparse-attn-triton-past-len-nan?expand=1) | [#5401](https://github.com/tile-ai/tilelang/pull/5401) | `Open` | `ce0f9a0` |
+| PR-60 | [tile-ai/tilelang](https://github.com/tile-ai/tilelang) | [#5375](https://github.com/tile-ai/tilelang/issues/5375) | [jackgogo360/tilelang (`fix/blocksparse-attn-triton-past-len-nan`)](https://github.com/jackgogo360/tilelang/tree/fix/blocksparse-attn-triton-past-len-nan) | [Compare](https://github.com/tile-ai/tilelang/compare/main...jackgogo360:tilelang:fix/blocksparse-attn-triton-past-len-nan?expand=1) | [#5401](https://github.com/tile-ai/tilelang/pull/5401) | `Open` | `f4d626d` |
 | PR-61 | [hpcaitech/ColossalAI](https://github.com/hpcaitech/ColossalAI) | [#6428](https://github.com/hpcaitech/ColossalAI/issues/6428) | [jackgogo360/ColossalAI (`fix/fused-rotary-emb-qk-cross-wiring`)](https://github.com/jackgogo360/ColossalAI/tree/fix/fused-rotary-emb-qk-cross-wiring) | [Compare](https://github.com/hpcaitech/ColossalAI/compare/main...jackgogo360:ColossalAI:fix/fused-rotary-emb-qk-cross-wiring?expand=1) | [#6650](https://github.com/hpcaitech/ColossalAI/pull/6650) | `Open` | `8862e7c` |
 | PR-62 | [InternLM/lmdeploy](https://github.com/InternLM/lmdeploy) | [#5417](https://github.com/InternLM/lmdeploy/issues/5417) | [jackgogo360/lmdeploy (`fix/hc-scale-mixes-contiguity`)](https://github.com/jackgogo360/lmdeploy/tree/fix/hc-scale-mixes-contiguity) | [Compare](https://github.com/InternLM/lmdeploy/compare/main...jackgogo360:lmdeploy:fix/hc-scale-mixes-contiguity?expand=1) | [#5456](https://github.com/InternLM/lmdeploy/pull/5456) | `Open` | `7a0c962` |
 | PR-63 | [vllm-project/aibrix](https://github.com/vllm-project/aibrix) | [#3981](https://github.com/vllm-project/aibrix/issues/3981) | [jackgogo360/aibrix (`fix/vllm-request-success-total`)](https://github.com/jackgogo360/aibrix/tree/fix/vllm-request-success-total) | [Compare](https://github.com/vllm-project/aibrix/compare/main...jackgogo360:aibrix:fix/vllm-request-success-total?expand=1) | [#3982](https://github.com/vllm-project/aibrix/pull/3982) | `Closed` | `845ba80` |
 | PR-64 | [vllm-project/aibrix](https://github.com/vllm-project/aibrix) | [#3974](https://github.com/vllm-project/aibrix/issues/3974) | [jackgogo360/aibrix (`fix/downloader-track-pending-files`)](https://github.com/jackgogo360/aibrix/tree/fix/downloader-track-pending-files) | [Compare](https://github.com/vllm-project/aibrix/compare/main...jackgogo360:aibrix:fix/downloader-track-pending-files?expand=1) | [#3983](https://github.com/vllm-project/aibrix/pull/3983) | `Closed` | `de5dee6` |
-| PR-65 | [flashinfer-ai/flashinfer](https://github.com/flashinfer-ai/flashinfer) | [#11207](https://github.com/flashinfer-ai/flashinfer/issues/11207) | [jackgogo360/flashinfer (`fix/torch-dist-backend-split-subgroup`)](https://github.com/jackgogo360/flashinfer/tree/fix/torch-dist-backend-split-subgroup) | [Compare](https://github.com/flashinfer-ai/flashinfer/compare/main...jackgogo360:flashinfer:fix/torch-dist-backend-split-subgroup?expand=1) | [#11210](https://github.com/flashinfer-ai/flashinfer/pull/11210) | `Open` | `32cd020c` |
+| PR-65 | [flashinfer-ai/flashinfer](https://github.com/flashinfer-ai/flashinfer) | [#11207](https://github.com/flashinfer-ai/flashinfer/issues/11207) | [jackgogo360/flashinfer (`fix/torch-dist-backend-split-subgroup`)](https://github.com/jackgogo360/flashinfer/tree/fix/torch-dist-backend-split-subgroup) | [Compare](https://github.com/flashinfer-ai/flashinfer/compare/main...jackgogo360:flashinfer:fix/torch-dist-backend-split-subgroup?expand=1) | [#11210](https://github.com/flashinfer-ai/flashinfer/pull/11210) | `Open` | `cb26c36` |
 | PR-66 | [deepseek-ai/DeepGEMM](https://github.com/deepseek-ai/DeepGEMM) | [#577](https://github.com/deepseek-ai/DeepGEMM/issues/577) | [jackgogo360/DeepGEMM (`fix/sm90-tf32-hc-prenorm-num-splits`)](https://github.com/jackgogo360/DeepGEMM/tree/fix/sm90-tf32-hc-prenorm-num-splits) | [Compare](https://github.com/deepseek-ai/DeepGEMM/compare/main...jackgogo360:DeepGEMM:fix/sm90-tf32-hc-prenorm-num-splits?expand=1) | [#588](https://github.com/deepseek-ai/DeepGEMM/pull/588) | `Open` | `1238016` |
 | PR-67 | [hpcaitech/ColossalAI](https://github.com/hpcaitech/ColossalAI) | [#6651](https://github.com/hpcaitech/ColossalAI/issues/6651) | [jackgogo360/ColossalAI (`fix/moe-cumsum-syncthreads`)](https://github.com/jackgogo360/ColossalAI/tree/fix/moe-cumsum-syncthreads) | [Compare](https://github.com/hpcaitech/ColossalAI/compare/main...jackgogo360:ColossalAI:fix/moe-cumsum-syncthreads?expand=1) | [#6652](https://github.com/hpcaitech/ColossalAI/pull/6652) | `Open` | `68b0e7d` |
 | PR-68 | [vllm-project/vllm-omni](https://github.com/vllm-project/vllm-omni) | [#12880](https://github.com/vllm-project/vllm-omni/issues/12880) | [jackgogo360/vllm-omni (`fix/realtime-cancel-during-closing`)](https://github.com/jackgogo360/vllm-omni/tree/fix/realtime-cancel-during-closing) | [Compare](https://github.com/vllm-project/vllm-omni/compare/main...jackgogo360:vllm-omni:fix/realtime-cancel-during-closing?expand=1) | [#12886](https://github.com/vllm-project/vllm-omni/pull/12886) | `Open` | `7b15098` |
@@ -299,7 +299,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - **Fork 仓库**：https://github.com/jackgogo360/UniRL
 - **分支链接**：https://github.com/jackgogo360/UniRL/tree/fix/reward-service-security-hardening
 - **上游 PR 链接**：https://github.com/Tencent-Hunyuan/UniRL/pull/723
-- **Commit SHA**：`a87508ee3b8e8c847970754b70d4c6286a9389b9`
+- **Commit SHA**：`eb30dc56d95ee1ddc24ebde6ae5584948a2a29a9`（基于最新 `upstream/main` `1527818` 变基）
 
 #### 问题背景与改动
 - `ServerCfg.host` 与 `load_config` 默认绑定收紧为 `127.0.0.1`，禁止无显式 Token 时绑定非回环地址；在 `server.py` 与 `direct_server.py` 所有路由强制校验 Bearer Token（`hmac.compare_digest`），并联动 `ManagedScorerProcessBackend`、`RemoteRewardBackend` 与 `RewardClient`；脱敏 HTTP 与 score 错误详情，并用白名单与统一错误收敛 `video_path` 探测面；新增 `unirl-reward-service/tests/test_security_hardening.py`。
@@ -310,7 +310,8 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/Tencent-Hunyuan/UniRL/pull/723
-- [ ] 关注 CI 与 Reviewer 反馈（2026-12-23 巡检：无冲突，但分支落后于 base，`mergeable_state=behind`）
+- [x] 2026-12-23：已变基至最新 `upstream/main`（`eb30dc56`），重跑 `test_security_hardening.py`（6 passed）与 `ruff check` 全过，消除 `behind` 状态
+- [ ] 关注重跑中的 `lint` / 扫描 CI 与 Reviewer 反馈
 
 ---
 
@@ -675,7 +676,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 ---
 
 ### PR-24：`jundot/omlx` — `fix(cluster): preserve and verify NAT helper addresses during pairing`
-- **当前状态**：`Open`（已补全 `TL;DR` 与模板 Checklist，自动重开）
+- **当前状态**：`Closed (Superseded by #6807)`
 - **关联 Issue**：[#6760 - Prefill Accelerator pairing behind NAT stores the source IP instead of a reachable address](https://github.com/jundot/omlx/issues/6760)
 - **Fork 仓库**：https://github.com/jackgogo360/omlx
 - **分支链接**：https://github.com/jackgogo360/omlx/tree/fix/nat-pairing-reachable-addrs
@@ -691,7 +692,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/jundot/omlx/pull/6838
-- [ ] **合并冲突**：2026-12-23 巡检发现 `mergeable=false` / `dirty`（落后 `main` 136 commits），需 rebase 至最新 `main` 并解决冲突
+- [x] 2026-12-23：排查冲突原因为上游 PR [#6807](https://github.com/jundot/omlx/pull/6807) 已于 `2026-12-23T04:39Z` 合入并关闭关联 Issue #6760；已留言说明并关闭本 PR（https://github.com/jundot/omlx/pull/6838#issuecomment-7984563242）
 
 ---
 
@@ -1475,7 +1476,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - **Fork 仓库**：https://github.com/jackgogo360/tilelang
 - **分支链接**：https://github.com/jackgogo360/tilelang/tree/fix/blocksparse-attn-triton-past-len-nan
 - **上游 PR 链接**：https://github.com/tile-ai/tilelang/pull/5401
-- **Commit SHA**：`ce0f9a0c8ceed474421da2b0a8895da1070c8d6d`
+- **Commit SHA**：`f4d626d0e8bdfc0eb5d888954db878544dca22f0`
 
 #### 问题背景与改动
 - `examples/blocksparse_attention/block_sparse_attn_triton.py`：`block_mask` 行指针改用绝对查询块索引 `q_start_row = (start_m * BLOCK_M + PAST_LEN) // BLOCK_M`（并支持跨块非对齐 `PAST_LEN` 的两行合并与逐行屏蔽）；`k_block_end` 在 `tl.cdiv` 前按 `N_CTX` 截断避免越界读 mask 列；在线 softmax 使用 `safe_m_ij` 与 `alpha` 守卫防止 `-inf - (-inf) = NaN`；输出写回掩码改用 `Q_LEN`；同步扩展 `test_topk_sparse_attention_qlt_kl` 为非均匀行掩码并增加 `(65, 130)` 与 `(1, 64)` 边界形状。
@@ -1486,7 +1487,8 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已提交上游 PR 并跟进修复 Review 意见：https://github.com/tile-ai/tilelang/pull/5401（无需手动签 CLA）
-- [ ] 2026-12-23 巡检：`ce0f9a0` 收到 1 条轻微（Trivial）自动评审建议（`examples/blocksparse_attention/block_sparse_attn_triton.py:338` 补充差异化掩码行与空行测试覆盖）；待 GPU CI 执行 `examples/blocksparse_attention/test_example_blocksparse_attention.py`
+- [x] 2026-12-23：已在 `f4d626d` 更新 `(65, 130)` 测试用例（row 1 选 col 1、row 2 选 col 2、`(0,0)` row 1 选 col 2 经 `tril_()` 置空），验证 CPU 掩码与参考输出无 NaN 及 `ruff check` / `py_compile` 通过，并在 PR 下回复（https://github.com/tile-ai/tilelang/pull/5401#issuecomment-7984656061）
+- [ ] 待 GPU CI 执行 `examples/blocksparse_attention/test_example_blocksparse_attention.py`
 
 ---
 
@@ -1588,7 +1590,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - **Fork 仓库**：https://github.com/jackgogo360/flashinfer
 - **分支链接**：https://github.com/jackgogo360/flashinfer/tree/fix/torch-dist-backend-split-subgroup
 - **上游 PR 链接**：https://github.com/flashinfer-ai/flashinfer/pull/11210
-- **Commit SHA**：`32cd020ce5a8c8191bd947590810b79a2214f4e9`
+- **Commit SHA**：`cb26c36eb4a378e21f89152d59b0d6bcb6921447`
 
 #### 问题背景与改动
 - `flashinfer/comm/comm_backend.py`：
@@ -1598,11 +1600,12 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 验证结果
 - 两个改动文件通过 `python3 -m py_compile`、`ruff check` 与 `ruff format --check`。
-- 注入仅跳过顶层 CUDA/`tvm_ffi` 初始化的 `flashinfer.comm` shim 后运行 `tests/comm/test_comm_backend.py`：**13 passed, 1 skipped**（`test_mpi_backend_real_collectives` 因未装 `mpi4py` 跳过；真实 4 进程 Gloo 非对称子组测试实测通过）。
+- 注入仅跳过顶层 CUDA/`tvm_ffi` 初始化的 `flashinfer.comm` shim 后运行 `tests/comm/test_comm_backend.py`：**14 passed, 1 skipped**（`test_mpi_backend_real_collectives` 因未装 `mpi4py` 跳过；含真实 2/4 进程 Gloo 非对称子组测试及 Gloo 前置检查与异常传播测试）。
 
 #### 后续跟踪事项
 - [x] 已提交上游 PR 并跟进修复 Review 意见（`634d38d`、`32cd020c`）：https://github.com/flashinfer-ai/flashinfer/pull/11210（无需手动签 CLA；已回复并关闭全部 3 条 Review 线程，`13 passed, 1 skipped`）
-- [ ] 2026-12-23 巡检：04:08Z 自动评审对 `32cd020` 新增 2 条架构建议（非行内线程：`MnnvlMemory.comm` 替换后 `as_torch_strided_tensor` 视图行数越界风险；`strict-subgroup` Gloo rendezvous 失败传播），需评估处理或回复；待 GPU CI 验证 `moe_ep` 与 `test_comm_backend.py`
+- [x] 2026-12-23：已在 `cb26c36` 补充 `TorchDistBackend.Split()` Gloo 前置检查文档与运行时校验及父组异常传播（`14 passed, 1 skipped` + `ruff` 通过），同步更新 PR 描述并回复说明 `MnnvlMemory.comm`（`mnnvl.py`）有意保留在本 PR 范围外（https://github.com/flashinfer-ai/flashinfer/pull/11210#issuecomment-7984655796）
+- [ ] 待 GPU CI 验证 `moe_ep` 与 `test_comm_backend.py`
 
 ---
 
