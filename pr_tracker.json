@@ -357,7 +357,8 @@
       ],
       "verification": [
         "pnpm --filter @step-harness/coding-agent exec vitest run test/exec-command-timeout.test.ts test/exec-command-env.test.ts (6 passed)"
-      ]
+      ],
+      "notes": "2026-12-23 巡检确认：上游 Issue #402 仍为 Open（暂无维护者回复），CONTRIBUTING.md 与近期 PR 仍限制仅协作者提交。"
     },
     {
       "id": "PR-14",
@@ -382,7 +383,8 @@
       ],
       "verification": [
         "pnpm --filter @step-harness/agent-core exec vitest run test/agent-loop.test.ts (42 passed)"
-      ]
+      ],
+      "notes": "2026-12-23 巡检确认：上游 Issue #401 仍为 Open（暂无维护者回复），CONTRIBUTING.md 与近期 PR 仍限制仅协作者提交。"
     },
     {
       "id": "PR-15",
@@ -679,7 +681,7 @@
         "pytest tests/test_model_discovery.py -k 'not TestGgufDiscovery' (246 passed, 12 deselected)",
         "pytest tests/test_active_models_visibility.py (16 passed)"
       ],
-      "notes": "已按模板补全 TL;DR 与 Checklist，needs-tldr 标签已移除并自动重开（Open）。"
+      "notes": "已按模板补全 TL;DR 与 Checklist，needs-tldr 标签已移除并自动重开（Open）。2026-12-23 巡检：Triage 与 3 项基础检查已通过（MERGEABLE），CI 工作流等待维护者批准触发（action_required）。"
     },
     {
       "id": "PR-26",
@@ -1232,7 +1234,7 @@
       "verification": [
         "2-rank CPU gloo repro passed across eager (compiled_autograd=False/True) and torch.compile(ddp) modes"
       ],
-      "notes": "2026-12-23 巡检：EasyCLA 已通过；ciflow/inductor 等待维护者批准触发；自动分类标记 missing actionable issue，并提示补充 release notes: 或 topic: not user facing 标签。"
+      "notes": "2026-12-23 巡检：EasyCLA 已通过，已补充 release notes: distributed (ddp) 标签（04:45Z）；ciflow/inductor 与 CI 工作流等待维护者批准触发，自动分类仍标记 missing actionable issue。"
     },
     {
       "id": "PR-46",
@@ -1284,7 +1286,8 @@
       "verification": [
         "ast.parse passed",
         "AudioFullDuplexSessionState deletion/chaining scenarios passed"
-      ]
+      ],
+      "notes": "DCO 与 ReadTheDocs 已通过，无需手动签 CLA；2026-12-23 巡检：已打上 bug 标签（08:39Z），vllm-omni-review-bot 已路由模块负责人（@alex-jw-brooks @linyueqian @NickCao），同时要求作者先补充简短自审（self-review）评论后再分配评审者。"
     },
     {
       "id": "PR-48",
@@ -1572,7 +1575,7 @@
         "python3 -m py_compile and ruff check passed on both modified files",
         "Isolated Python 3.12 harness: baseline [2,1]->(False,[1]), patched [2,1]->(True,[1,2]), baseline [2,2,2]->(False,[1]), patched [2,2,2]->(False,[1,2,3])"
       ],
-      "notes": "无需手动签 CLA（注：如维护者首次要求 OpenMMLab CLA，需以提示为准）；待 CI 运行含 torch 的 tests/pytorch/paging/test_scheduler_ssm.py。"
+      "notes": "无需手动签 CLA（注：如维护者首次要求 OpenMMLab CLA，需以提示为准）；2026-12-23 巡检：上游 3 项 CI（lint、unit-test / unit_test、pr_ete_test / pr_functions_test）均已通过（SUCCESS），MERGEABLE，等待维护者评审。"
     },
     {
       "id": "PR-59",
@@ -1759,7 +1762,7 @@
         "python3 -m py_compile, ruff check, and ruff format --check passed on both modified files",
         "PyTorch 2.16.0+cpu venv: pytest --noconftest -c /dev/null --rootdir=/tmp --import-mode=importlib tests/comm/test_comm_backend.py -v -> 13 passed, 1 skipped (mpi4py required), including real 4-rank Gloo multi-process equal-key tie-break on reordered parent subgroup q_sub"
       ],
-      "notes": "已按 Review 意见完成重构（634d38d）、等 key 决胜修正（32cd020c）及 Gloo 前置检查与父组异常传播（cb26c36）；真实多进程 Gloo 测试（14 passed, 1 skipped without mpi4py）与 ruff check/format 全过；已同步刷新 PR 描述并回复说明 MnnvlMemory.comm（mnnvl.py）有意保留在本 PR 范围外；无需手动签 CLA，待 GPU CI。 2026-12-23T08:20Z Aphelios183 回复感谢拆分范围并提交关联修复 PR #11224（#issuecomment-7985266068）；08:09Z 自动评审新增 1 条 Minor 架构提示（cuMemAddressReserve 本地失败时可在句柄交换前协调预留就绪状态）。"
+      "notes": "已按 Review 意见完成重构（634d38d）、等 key 决胜修正（32cd020c）及 Gloo 前置检查与父组异常传播（cb26c36）；真实多进程 Gloo 测试（14 passed, 1 skipped without mpi4py）与 ruff check/format 全过；已同步刷新 PR 描述并回复说明 MnnvlMemory.comm（mnnvl.py）有意保留在本 PR 范围外；无需手动签 CLA，待 GPU CI。 2026-12-23T08:20Z Aphelios183 回复感谢拆分范围并提交关联修复 PR #11224（#issuecomment-7985266068，已核实 #11224 仅修改 mnnvl.py 与 test_dlpack_utils.py，与本 PR 无文件重叠）；08:09Z 自动评审新增 1 条 Minor 架构提示（cuMemAddressReserve 本地失败时可在句柄交换前协调预留就绪状态）。"
     },
     {
       "id": "PR-66",
@@ -1837,7 +1840,7 @@
         "Standalone asyncio harness extracting _cancel_active_response passed 4/4 scenarios (connected+closing waits without abort/cancel; disconnected+closing aborts/cancels; SimpleNamespace mock without .closing backward compat; transition to closing during engine.abort skips cancel)",
         "Full pytest suite not run locally (offline CPU VM lacks torch/vllm/openai/fastapi)"
       ],
-      "notes": "通过 Method B（REST API push-commit & open-pr）提交；DCO 已通过，无需手动签 CLA。2026-12-23 巡检：自动分诊标记 Priority: high 并已通知模块维护者。"
+      "notes": "通过 Method B（REST API push-commit & open-pr）提交；DCO 与 ReadTheDocs 已通过，无需手动签 CLA。2026-12-23 巡检：已打上 bug 标签（08:42Z），自动分诊标记 Priority: high 并由 vllm-omni-review-bot 路由模块负责人（@alex-jw-brooks @linyueqian @NickCao），同时要求作者先补充简短自审（self-review）评论后再分配评审者。"
     },
     {
       "id": "PR-69",
