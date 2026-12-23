@@ -78,6 +78,9 @@
 | PR-70 | [kvcache-ai/Mooncake](https://github.com/kvcache-ai/Mooncake) | [#6825](https://github.com/kvcache-ai/Mooncake/issues/6825) | [jackgogo360/Mooncake (`fix/store-rs-migration-execution-id-epoch`)](https://github.com/jackgogo360/Mooncake/tree/fix/store-rs-migration-execution-id-epoch) | [Compare](https://github.com/kvcache-ai/Mooncake/compare/main...jackgogo360:Mooncake:fix/store-rs-migration-execution-id-epoch?expand=1) | [#6826](https://github.com/kvcache-ai/Mooncake/pull/6826) | `Open` | `6ecc4fb` |
 | PR-71 | [vllm-project/aibrix](https://github.com/vllm-project/aibrix) | [#3919](https://github.com/vllm-project/aibrix/issues/3919) | [jackgogo360/aibrix (`fix/stormservice-paused-scale-out`)](https://github.com/jackgogo360/aibrix/tree/fix/stormservice-paused-scale-out) | [Compare](https://github.com/vllm-project/aibrix/compare/main...jackgogo360:aibrix:fix/stormservice-paused-scale-out?expand=1) | [#3987](https://github.com/vllm-project/aibrix/pull/3987) | `Closed` | `5d44a8d` |
 | PR-72 | [vllm-project/vllm](https://github.com/vllm-project/vllm) | [#77087](https://github.com/vllm-project/vllm/issues/77087) | [jackgogo360/vllm (`fix/direct-reload-partial-mega-moe`)](https://github.com/jackgogo360/vllm/tree/fix/direct-reload-partial-mega-moe) | [Compare](https://github.com/vllm-project/vllm/compare/main...jackgogo360:vllm:fix/direct-reload-partial-mega-moe?expand=1) | [#77120](https://github.com/vllm-project/vllm/pull/77120) | `Open` | `daf8eba` |
+| PR-73 | [vllm-project/vllm-omni](https://github.com/vllm-project/vllm-omni) | [#12603](https://github.com/vllm-project/vllm-omni/issues/12603) | [jackgogo360/vllm-omni (`fix/omnivoice-cudagraph-ref-cycle`)](https://github.com/jackgogo360/vllm-omni/tree/fix/omnivoice-cudagraph-ref-cycle) | [Compare](https://github.com/vllm-project/vllm-omni/compare/main...jackgogo360:vllm-omni:fix/omnivoice-cudagraph-ref-cycle?expand=1) | [#12898](https://github.com/vllm-project/vllm-omni/pull/12898) | `Open` | `05744a9` |
+| PR-74 | [InternLM/lmdeploy](https://github.com/InternLM/lmdeploy) | [#5435](https://github.com/InternLM/lmdeploy/issues/5435) | [jackgogo360/lmdeploy (`fix/cuda-kernels-empty-tensor-guards`)](https://github.com/jackgogo360/lmdeploy/tree/fix/cuda-kernels-empty-tensor-guards) | [Compare](https://github.com/InternLM/lmdeploy/compare/main...jackgogo360:lmdeploy:fix/cuda-kernels-empty-tensor-guards?expand=1) | [#5458](https://github.com/InternLM/lmdeploy/pull/5458) | `Open` (`Draft`) | `9189341` |
+| PR-75 | [verl-project/verl](https://github.com/verl-project/verl) | [#9342](https://github.com/verl-project/verl/issues/9342) | [jackgogo360/verl (`fix/kl-penalty-exclude-synthetic`)](https://github.com/jackgogo360/verl/tree/fix/kl-penalty-exclude-synthetic) | [Compare](https://github.com/verl-project/verl/compare/main...jackgogo360:verl:fix/kl-penalty-exclude-synthetic?expand=1) | [#9454](https://github.com/verl-project/verl/pull/9454) | `Open` | `69d60e2` |
 
 ---
 
@@ -1753,3 +1756,77 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 #### 后续跟踪事项
 - [x] 因 `git push` 返回 403，已通过 Method B（REST API）提交上游 PR：https://github.com/vllm-project/vllm/pull/77120（DCO 已通过，无需手动签 CLA）
 - [ ] 2026-12-23 巡检：`DCO`、`Summary`、`Meta Internal-Only Changes Check` 已通过，`reminder-comment` 与 `update-description` 排队中；待上游 CI 运行完整 `test_direct_reload.py` 与维护者评审
+
+---
+
+### PR-73：`vllm-project/vllm-omni` — `[Bugfix][OmniVoice] Break reference cycle in CUDA graph forward wrapper`
+- **当前状态**：`Open`
+- **关联 Issue**：[#12603 - [Tracking]: Release captured CUDA graphs when audio models drop without waiting for GC](https://github.com/vllm-project/vllm-omni/issues/12603)（Step 2 `OmniVoice` 子任务）
+- **Fork 仓库**：https://github.com/jackgogo360/vllm-omni
+- **分支链接**：https://github.com/jackgogo360/vllm-omni/tree/fix/omnivoice-cudagraph-ref-cycle
+- **上游 PR 链接**：https://github.com/vllm-project/vllm-omni/pull/12898
+- **Commit SHA**：`05744a9bd219506a02ceda7634605342059f576c`
+
+#### 问题背景与改动
+- 根因：`OmniVoiceGenerator.__init__` 强持有 `self._cuda_graph_fwd = _OmniVoiceCUDAGraphForward(self, ...)`，而 `_OmniVoiceCUDAGraphForward.__init__` 又将 `self._gen = generator` 存为强引用，形成双向强引用环，使 `OmniVoiceGenerator` 释放后其捕获的 CUDA graphs 与池分配无法通过引用计数立即回收（需等待周期性 GC）。
+- `vllm_omni/model_executor/models/omnivoice/omnivoice_generator.py`：将 `_OmniVoiceCUDAGraphForward._gen` 改为 `weakref.proxy(generator)` 打破循环引用。
+- `tests/model_executor/models/omnivoice/test_cuda_graph_lifecycle.py`：新增 CPU 生命周期单测，验证在 `gc.disable()` 下删除 `OmniVoiceGenerator` 可立即释放 `_cuda_graph_fwd` 与静/动态捕获图，以及宿主已回收后访问代理抛出 `ReferenceError`。
+
+#### 验证结果
+- `python3 -m py_compile`、`ruff check`、`ruff format --check`、`check_spdx_header.py` 与 `check_marks.py` 均通过。
+- 提取 `_OmniVoiceCUDAGraphForward` 的独立 mock 生命周期验证（`gc.disable()` + `weakref.ref` 检查）通过。
+- 离线 CPU 环境缺少 `torch`/GPU，未在本地运行完整 `pytest tests/model_executor/models/omnivoice/test_cuda_graph_lifecycle.py` 与真实 CUDA Graph 捕获测试。
+
+#### 后续跟踪事项
+- [x] 已提交上游 PR：https://github.com/vllm-project/vllm-omni/pull/12898 并于 [#12603](https://github.com/vllm-project/vllm-omni/issues/12603) 评论认领 **OmniVoice**
+- [x] `DCO` 检查已通过，无需手动签 CLA；待上游 CI 与维护者 `@lisawocado` 评审
+
+---
+
+### PR-74：`InternLM/lmdeploy` — `[Fix] Guard empty tensors in gated_delta_rule, w8a8, and ep_gather`
+- **当前状态**：`Open`（`Draft`）
+- **关联 Issue**：[#5435 - Missing empty tensor guards in gated_delta_rule, w8a8, and ep_gather kernel wrappers](https://github.com/InternLM/lmdeploy/issues/5435)
+- **Fork 仓库**：https://github.com/jackgogo360/lmdeploy
+- **分支链接**：https://github.com/jackgogo360/lmdeploy/tree/fix/cuda-kernels-empty-tensor-guards
+- **上游 PR 链接**：https://github.com/InternLM/lmdeploy/pull/5458
+- **Commit SHA**：`91893411f3d827b1481b3e04dd0ac13c0e435ae6`
+
+#### 问题背景与改动
+- 根因：`lmdeploy` 四个 CUDA/Triton kernel wrapper 在空张量或零维输入时未做边界保护直接发射核函数，会触发零网格发射、越界/非法内存访问或 `ZeroDivisionError`。
+- `lmdeploy/pytorch/backends/cuda/gated_delta_rule.py`：`_state_select` 在 `B == 0` 或 `inner_size == 0` 时返回空张量，在 `state.numel() == 0` 时返回全零张量；`_state_scatter` 在 `B == 0`、`inner_size == 0`、`state.numel() == 0` 或 `src.numel() == 0` 时先于 dtype 转换直接返回。
+- `lmdeploy/pytorch/kernels/cuda/w8a8_triton_kernels.py`：`matmul_kernel_dynamic_quant` 改用 `math.prod(a.shape[:-1])` 计算 `M`（避免 `K == 0` 时除零），在 `M == 0` 或 `N == 0` 时直接返回空输出，在 `K == 0` 时返回零张量叠加可选 `residual`/`bias`。
+- `lmdeploy/pytorch/kernels/cuda/moe/ep.py`：`ep_gather` 在 `num_tokens == 0` 或 `hidden_size == 0` 时直接返回，在输入/索引/权重任一为空且 `output_tensor` 非空时先 `output_tensor.zero_()` 再返回。
+- `tests/pytorch/kernel/test_empty_tensor_guards.py`：补充退化维度禁用核发射单测及 CUDA 冒烟用例。
+
+#### 验证结果
+- `python3 -m py_compile` 与 `ruff check`（4 个文件）均通过。
+- 提取四个真实 wrapper 函数的 AST mock 测试通过（覆盖所有空维度早退路径及非空控制路径）。
+- 离线 CPU 环境无 `torch`/GPU，未运行完整 `pytest tests/pytorch/kernel/test_empty_tensor_guards.py`。
+
+#### 后续跟踪事项
+- [x] 已通过 REST API（`draft=true`）提交上游 Draft PR：https://github.com/InternLM/lmdeploy/pull/5458（因 Token 权限限制默认建为 Draft，无需手动签 CLA；如需转为 Ready 可在 GitHub 网页端点击 `Ready for review`）
+- [ ] 待上游 CI 运行 Triton/CUDA 单测与维护者评审
+
+---
+
+### PR-75：`verl-project/verl` — `[trainer, algo] fix: exclude zero-mask padding rows from reward KL update`
+- **当前状态**：`Open`
+- **关联 Issue**：[#9342 - [Bug][trainer, algo] Synthetic padding can reverse the adaptive reward KL update in V1](https://github.com/verl-project/verl/issues/9342)
+- **Fork 仓库**：https://github.com/jackgogo360/verl
+- **分支链接**：https://github.com/jackgogo360/verl/tree/fix/kl-penalty-exclude-synthetic
+- **上游 PR 链接**：https://github.com/verl-project/verl/pull/9454
+- **Commit SHA**：`69d60e208062e6330c31eaa464b4e1c11d05375b`
+
+#### 问题背景与改动
+- 根因：`apply_kl_penalty()` 先按序列计算 `masked_mean(kld, mask=response_mask, axis=-1)`，随后直接对整批求均值并把完整 `batch_size` 传入 `kl_ctrl.update(current_kl=current_kl, n_steps=batch_size)`。V1 synthetic padding 样本的 `response_mask` 全为 0，在均值计算中被当成 KL=0 拉低 `current_kl` 并虚增 `n_steps`，导致 `AdaptiveKLController` 更新失真甚至反向缩减 KL 系数。（注：此前巡检候选 `vllm#77084` Phase 1.1 已于本轮实施前由上游 `#77099` 合入，故主动避让改取 `#9342`。）
+- `verl/trainer/ppo/trainer_utils.py`：以 `valid_seq_mask = response_mask.sum(dim=-1) > 0` 过滤有效样本；仅当存在有效样本时在 `valid_seq_mask` 上计算 `current_kl` 并以实际有效样本数 `num_valid_seqs` 调用 `kl_ctrl.update()`；全 padding 批次返回 `0.0` 且不更新控制器。
+- `tests/trainer/ppo/test_apply_kl_penalty_on_cpu.py`：新增 CPU 回归单测覆盖 `padding in [0, 6, 30]` 与全 padding 批次。
+
+#### 验证结果
+- `python3 -m py_compile`、`ruff check`、`ruff format --check` 与 `verl` sanity 检查（`validate_structure.py`、`check_license.py`、`check_docstrings.py`、`check_device_api_usage.py`、`check_import_boundaries.py`）全部通过。
+- 提取真实 `apply_kl_penalty` 与 `AdaptiveKLController` 的纯 Python 数值验证通过（10 条真实样本搭配 `padding=0/6/30` 均稳定输出 `kl=0.11`、`coef=1.01`，全 padding 保持 `kl=0.0`、`coef=1.0`）。
+- 离线环境无 `torch`/`numpy`/`tensordict`，未在本地执行完整 `pytest tests/trainer/ppo/test_apply_kl_penalty_on_cpu.py`。
+
+#### 后续跟踪事项
+- [x] 已提交上游 PR：https://github.com/verl-project/verl/pull/9454（`license/cla` 检查已自动通过，无需手动签 CLA）
+- [ ] 待上游 CI 运行 CPU 单元测试与维护者评审

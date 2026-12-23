@@ -1946,6 +1946,92 @@
         "Full pytest tests/model_executor/model_loader/test_direct_reload.py not run locally (offline CPU VM lacks torch/SM100)"
       ],
       "notes": "因 git push 返回 403，已通过 Method B（REST API push-commit & open-pr）提交；2026-12-23 巡检：DCO、Summary、Meta Internal-Only Changes Check 已通过，reminder-comment 与 update-description 排队中。"
+    },
+    {
+      "id": "PR-73",
+      "upstream_repo": "vllm-project/vllm-omni",
+      "issue_number": 12603,
+      "issue_url": "https://github.com/vllm-project/vllm-omni/issues/12603",
+      "issue_title": "[Tracking]: Release captured CUDA graphs when audio models drop without waiting for GC",
+      "fork_repo": "jackgogo360/vllm-omni",
+      "fork_url": "https://github.com/jackgogo360/vllm-omni",
+      "branch": "fix/omnivoice-cudagraph-ref-cycle",
+      "branch_url": "https://github.com/jackgogo360/vllm-omni/tree/fix/omnivoice-cudagraph-ref-cycle",
+      "compare_url": "https://github.com/vllm-project/vllm-omni/compare/main...jackgogo360:vllm-omni:fix/omnivoice-cudagraph-ref-cycle?expand=1",
+      "pr_number": 12898,
+      "pr_url": "https://github.com/vllm-project/vllm-omni/pull/12898",
+      "status": "open",
+      "commit_sha": "05744a9bd219506a02ceda7634605342059f576c",
+      "pr_title": "[Bugfix][OmniVoice] Break reference cycle in CUDA graph forward wrapper",
+      "modified_files": [
+        "vllm_omni/model_executor/models/omnivoice/omnivoice_generator.py",
+        "tests/model_executor/models/omnivoice/test_cuda_graph_lifecycle.py"
+      ],
+      "verification": [
+        "python3 -m py_compile, ruff check, ruff format --check passed on both files",
+        "tools/pre_commit/check_spdx_header.py and check_marks.py passed",
+        "Standalone AST-loaded mock lifecycle verification of _OmniVoiceCUDAGraphForward (gc.disable() + weakref.ref checks across warmup/lazy captures and ReferenceError on dead owner) passed",
+        "Full pytest tests/model_executor/models/omnivoice/test_cuda_graph_lifecycle.py not run locally (offline CPU VM lacks torch/CUDA)"
+      ],
+      "notes": "认领并完成 #12603 Step 2 的 OmniVoice 子任务（已于 #12603 评论关联 #12898）；DCO 检查已通过，无需手动签 CLA。",
+      "issue_comment_url": "https://github.com/vllm-project/vllm-omni/issues/12603"
+    },
+    {
+      "id": "PR-74",
+      "upstream_repo": "InternLM/lmdeploy",
+      "issue_number": 5435,
+      "issue_url": "https://github.com/InternLM/lmdeploy/issues/5435",
+      "issue_title": "Missing empty tensor guards in gated_delta_rule, w8a8, and ep_gather kernel wrappers",
+      "fork_repo": "jackgogo360/lmdeploy",
+      "fork_url": "https://github.com/jackgogo360/lmdeploy",
+      "branch": "fix/cuda-kernels-empty-tensor-guards",
+      "branch_url": "https://github.com/jackgogo360/lmdeploy/tree/fix/cuda-kernels-empty-tensor-guards",
+      "compare_url": "https://github.com/InternLM/lmdeploy/compare/main...jackgogo360:lmdeploy:fix/cuda-kernels-empty-tensor-guards?expand=1",
+      "pr_number": 5458,
+      "pr_url": "https://github.com/InternLM/lmdeploy/pull/5458",
+      "status": "open",
+      "commit_sha": "91893411f3d827b1481b3e04dd0ac13c0e435ae6",
+      "pr_title": "[Fix] Guard empty tensors in gated_delta_rule, w8a8, and ep_gather",
+      "modified_files": [
+        "lmdeploy/pytorch/backends/cuda/gated_delta_rule.py",
+        "lmdeploy/pytorch/kernels/cuda/w8a8_triton_kernels.py",
+        "lmdeploy/pytorch/kernels/cuda/moe/ep.py",
+        "tests/pytorch/kernel/test_empty_tensor_guards.py"
+      ],
+      "verification": [
+        "python3 -m py_compile and ruff check passed on all 4 files",
+        "Standalone AST-loaded mock verification harness of _state_select, _state_scatter, matmul_kernel_dynamic_quant, and ep_gather across empty dims and non-empty control launches passed",
+        "Full pytest tests/pytorch/kernel/test_empty_tensor_guards.py not run locally (offline CPU VM lacks torch/CUDA)"
+      ],
+      "notes": "已通过 REST API（draft=true）创建上游 Draft PR #5458（与 #5456 相同，非 Draft 创建受上游 Token 权限限制；如需转为 Ready 可在 GitHub 网页端点击 Ready for review），无需手动签 CLA。"
+    },
+    {
+      "id": "PR-75",
+      "upstream_repo": "verl-project/verl",
+      "issue_number": 9342,
+      "issue_url": "https://github.com/verl-project/verl/issues/9342",
+      "issue_title": "[Bug][trainer, algo] Synthetic padding can reverse the adaptive reward KL update in V1",
+      "fork_repo": "jackgogo360/verl",
+      "fork_url": "https://github.com/jackgogo360/verl",
+      "branch": "fix/kl-penalty-exclude-synthetic",
+      "branch_url": "https://github.com/jackgogo360/verl/tree/fix/kl-penalty-exclude-synthetic",
+      "compare_url": "https://github.com/verl-project/verl/compare/main...jackgogo360:verl:fix/kl-penalty-exclude-synthetic?expand=1",
+      "pr_number": 9454,
+      "pr_url": "https://github.com/verl-project/verl/pull/9454",
+      "status": "open",
+      "commit_sha": "69d60e208062e6330c31eaa464b4e1c11d05375b",
+      "pr_title": "[trainer, algo] fix: exclude zero-mask padding rows from reward KL update",
+      "modified_files": [
+        "verl/trainer/ppo/trainer_utils.py",
+        "tests/trainer/ppo/test_apply_kl_penalty_on_cpu.py"
+      ],
+      "verification": [
+        "python3 -m py_compile, ruff check, and ruff format --check passed on both files",
+        "verl sanity scripts (validate_structure.py, check_license.py, check_docstrings.py, check_device_api_usage.py, check_import_boundaries.py) passed",
+        "Standalone AST-loaded numeric verification of apply_kl_penalty + AdaptiveKLController with padding in {0, 6, 30} (kl=0.11, coef=1.01) and all-padding batch (kl=0.0, coef=1.0) passed",
+        "Full pytest tests/trainer/ppo/test_apply_kl_penalty_on_cpu.py not run locally (offline VM lacks torch/numpy/tensordict)"
+      ],
+      "notes": "替代此前巡检推荐的 vllm#77084 Phase 1.1（该项刚由上游 #77099 合入而主动避让）；license/cla 检查已自动通过，无需手动签 CLA。"
     }
   ]
 }
