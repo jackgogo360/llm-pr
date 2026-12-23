@@ -1,7 +1,7 @@
 {
   "generated_at": "2026-12-22",
   "min_stars": 1000,
-  "total_count": 179,
+  "total_count": 180,
   "projects": [
     {
       "rank": 1,
@@ -4566,8 +4566,8 @@
       "pr_tier": "A (活跃/流程规范)",
       "topics": [],
       "description": "Simple, safe way to store and distribute tensors",
-      "note": "安全零拷贝高速模型权重存储与加载格式（Rust/Python）",
-      "priority_tier": "medium_low"
+      "note": "★高优新增｜安全零拷贝高速模型权重存储与加载格式（Rust/Python）",
+      "priority_tier": "high"
     },
     {
       "rank": 164,
@@ -5053,10 +5053,33 @@
       "description": "Making large AI models cheaper, faster and more accessible",
       "note": "★高优新增｜大模型分布式训练与推理并行基础设施（DP/PP/TP/Booster）",
       "priority_tier": "high"
+    },
+    {
+      "rank": 180,
+      "repo": "pytorch/helion",
+      "url": "https://github.com/pytorch/helion",
+      "category": "GPU 算子与底层系统",
+      "org_group": "Meta / PyTorch",
+      "stars": 1020,
+      "forks": 214,
+      "language": "Python",
+      "license": "BSD-3-Clause",
+      "pushed_at": "2026-12-23",
+      "has_issues_enabled": true,
+      "open_issues": 109,
+      "open_prs": 305,
+      "good_first_issues": 0,
+      "help_wanted_issues": 0,
+      "has_contributing_md": true,
+      "pr_tier": "A (活跃/流程规范)",
+      "topics": [],
+      "description": "A Python-embedded DSL that makes it easy to write fast, scalable ML kernels with minimal boilerplate.",
+      "note": "PyTorch 生态面向 ML Kernel 的 Python DSL（编译至 Triton；贡献须签 Meta CLA: https://code.facebook.com/cla）",
+      "priority_tier": "medium_low"
     }
   ],
   "priority_summary": {
-    "high_count": 29,
+    "high_count": 30,
     "medium_low_count": 150,
     "high_repos": [
       "ai-dynamo/dynamo",
@@ -5080,6 +5103,7 @@
       "OpenRLHF/OpenRLHF",
       "pytorch/pytorch",
       "ray-project/ray",
+      "safetensors/safetensors",
       "sgl-project/sglang",
       "tile-ai/tilelang",
       "triton-lang/triton",
