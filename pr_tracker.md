@@ -16,8 +16,8 @@
 | PR-08 | [OpenBMB/PilotDeck](https://github.com/OpenBMB/PilotDeck) | [#791](https://github.com/OpenBMB/PilotDeck/issues/791) | [jackgogo360/PilotDeck (`fix/clone-progress-url-and-path-validation`)](https://github.com/jackgogo360/PilotDeck/tree/fix/clone-progress-url-and-path-validation) | [Compare](https://github.com/OpenBMB/PilotDeck/compare/main...jackgogo360:PilotDeck:fix/clone-progress-url-and-path-validation?expand=1) | [#792](https://github.com/OpenBMB/PilotDeck/pull/792) | `Open` | `b3b3035` |
 | PR-09 | [Tencent/LoopForge](https://github.com/Tencent/LoopForge) | [#2185](https://github.com/Tencent/LoopForge/issues/2185) | [jackgogo360/LoopForge (`fix/notification-redaction-credentials`)](https://github.com/jackgogo360/LoopForge/tree/fix/notification-redaction-credentials) | [Compare](https://github.com/Tencent/LoopForge/compare/main...jackgogo360:LoopForge:fix/notification-redaction-credentials?expand=1) | [#2195](https://github.com/Tencent/LoopForge/pull/2195) | `Open` | `60b05d9` |
 | PR-10 | [XiaomiMiMo/MiMo-Code](https://github.com/XiaomiMiMo/MiMo-Code) | [#2852](https://github.com/XiaomiMiMo/MiMo-Code/issues/2852) | [jackgogo360/MiMo-Code (`fix/otlp-headers-parsing`)](https://github.com/jackgogo360/MiMo-Code/tree/fix/otlp-headers-parsing) | [Compare](https://github.com/XiaomiMiMo/MiMo-Code/compare/main...jackgogo360:MiMo-Code:fix/otlp-headers-parsing?expand=1) | [#2921](https://github.com/XiaomiMiMo/MiMo-Code/pull/2921) | `Open` | `a542385` |
-| PR-11 | [MiniMax-AI/minimax-code](https://github.com/MiniMax-AI/minimax-code) | [#718](https://github.com/MiniMax-AI/minimax-code/issues/718) | [jackgogo360/minimax-code (`fix/thinking-effort-case-dedup`)](https://github.com/jackgogo360/minimax-code/tree/fix/thinking-effort-case-dedup) | [Compare](https://github.com/MiniMax-AI/minimax-code/compare/main...jackgogo360:minimax-code:fix/thinking-effort-case-dedup?expand=1) | —（仅限协作者提交 PR） | `Pushed to Fork` | `80401da` |
-| PR-12 | [MiniMax-AI/minimax-code](https://github.com/MiniMax-AI/minimax-code) | [#716](https://github.com/MiniMax-AI/minimax-code/issues/716) | [jackgogo360/minimax-code (`fix/watch-interval-mixed-periods`)](https://github.com/jackgogo360/minimax-code/tree/fix/watch-interval-mixed-periods) | [Compare](https://github.com/MiniMax-AI/minimax-code/compare/main...jackgogo360:minimax-code:fix/watch-interval-mixed-periods?expand=1) | —（仅限协作者提交 PR） | `Pushed to Fork` | `2d4b455` |
+| PR-11 | [MiniMax-AI/minimax-code](https://github.com/MiniMax-AI/minimax-code) | [#718](https://github.com/MiniMax-AI/minimax-code/issues/718) | [jackgogo360/minimax-code (`fix/thinking-effort-case-dedup`)](https://github.com/jackgogo360/minimax-code/tree/fix/thinking-effort-case-dedup) | [Compare](https://github.com/MiniMax-AI/minimax-code/compare/main...jackgogo360:minimax-code:fix/thinking-effort-case-dedup?expand=1) | —（仅限协作者提交 PR） | `Closed` | `80401da` |
+| PR-12 | [MiniMax-AI/minimax-code](https://github.com/MiniMax-AI/minimax-code) | [#716](https://github.com/MiniMax-AI/minimax-code/issues/716) | [jackgogo360/minimax-code (`fix/watch-interval-mixed-periods`)](https://github.com/jackgogo360/minimax-code/tree/fix/watch-interval-mixed-periods) | [Compare](https://github.com/MiniMax-AI/minimax-code/compare/main...jackgogo360:minimax-code:fix/watch-interval-mixed-periods?expand=1) | —（仅限协作者提交 PR） | `Closed` | `2d4b455` |
 | PR-13 | [stepfun-ai/Step-Code](https://github.com/stepfun-ai/Step-Code) | [#402](https://github.com/stepfun-ai/Step-Code/issues/402) | [jackgogo360/Step-Code (`fix/exec-command-timeout-exit-code`)](https://github.com/jackgogo360/Step-Code/tree/fix/exec-command-timeout-exit-code) | [Compare](https://github.com/stepfun-ai/Step-Code/compare/main...jackgogo360:Step-Code:fix/exec-command-timeout-exit-code?expand=1) | —（仅限协作者提交 PR） | `Pushed to Fork` | `d5b6e73` |
 | PR-14 | [stepfun-ai/Step-Code](https://github.com/stepfun-ai/Step-Code) | [#401](https://github.com/stepfun-ai/Step-Code/issues/401) | [jackgogo360/Step-Code (`fix/parallel-tool-preflight-abort`)](https://github.com/jackgogo360/Step-Code/tree/fix/parallel-tool-preflight-abort) | [Compare](https://github.com/stepfun-ai/Step-Code/compare/main...jackgogo360:Step-Code:fix/parallel-tool-preflight-abort?expand=1) | —（仅限协作者提交 PR） | `Pushed to Fork` | `1a4170d` |
 | PR-15 | [coze-dev/coze-studio](https://github.com/coze-dev/coze-studio) | [#2795](https://github.com/coze-dev/coze-studio/issues/2795) | [jackgogo360/coze-studio (`fix/envkey-get-i64d-bit-size`)](https://github.com/jackgogo360/coze-studio/tree/fix/envkey-get-i64d-bit-size) | [Compare](https://github.com/coze-dev/coze-studio/compare/main...jackgogo360:coze-studio:fix/envkey-get-i64d-bit-size?expand=1) | [#2797](https://github.com/coze-dev/coze-studio/pull/2797) | `Open` | `0487c75` |
@@ -49,14 +49,14 @@
 | PR-41 | [kubeai-project/kubeai](https://github.com/kubeai-project/kubeai) | [#814](https://github.com/kubeai-project/kubeai/issues/814) | [jackgogo360/kubeai (`fix/openai-realtime-websocket`)](https://github.com/jackgogo360/kubeai/tree/fix/openai-realtime-websocket) | [Compare](https://github.com/kubeai-project/kubeai/compare/main...jackgogo360:kubeai:fix/openai-realtime-websocket?expand=1) | [#817](https://github.com/kubeai-project/kubeai/pull/817) | `Open` | `ce85f5f` |
 | PR-42 | [mlc-ai/xgrammar](https://github.com/mlc-ai/xgrammar) | [#1187](https://github.com/mlc-ai/xgrammar/issues/1187) | [jackgogo360/xgrammar (`fix/float-range-scientific-notation`)](https://github.com/jackgogo360/xgrammar/tree/fix/float-range-scientific-notation) | [Compare](https://github.com/mlc-ai/xgrammar/compare/main...jackgogo360:xgrammar:fix/float-range-scientific-notation?expand=1) | [#1213](https://github.com/mlc-ai/xgrammar/pull/1213) | `Open` | `90e7911` |
 | PR-43 | [mlc-ai/xgrammar](https://github.com/mlc-ai/xgrammar) | [#1205](https://github.com/mlc-ai/xgrammar/issues/1205) | [jackgogo360/xgrammar (`fix/schema-constraints-beside-enum-const-ref`)](https://github.com/jackgogo360/xgrammar/tree/fix/schema-constraints-beside-enum-const-ref) | [Compare](https://github.com/mlc-ai/xgrammar/compare/main...jackgogo360:xgrammar:fix/schema-constraints-beside-enum-const-ref?expand=1) | [#1214](https://github.com/mlc-ai/xgrammar/pull/1214) | `Open` | `12ba159` |
-| PR-44 | [flagos-ai/FlagGems](https://github.com/flagos-ai/FlagGems) | [#12783](https://github.com/flagos-ai/FlagGems/issues/12783) | [jackgogo360/FlagGems (`fix/ascend-sdpa-attn-mask`)](https://github.com/jackgogo360/FlagGems/tree/fix/ascend-sdpa-attn-mask) | [Compare](https://github.com/flagos-ai/FlagGems/compare/master...jackgogo360:FlagGems:fix/ascend-sdpa-attn-mask?expand=1) | [#12805](https://github.com/flagos-ai/FlagGems/pull/12805) | `Open` | `c1bf4cb` |
+| PR-44 | [flagos-ai/FlagGems](https://github.com/flagos-ai/FlagGems) | [#12783](https://github.com/flagos-ai/FlagGems/issues/12783) | [jackgogo360/FlagGems (`fix/ascend-sdpa-attn-mask`)](https://github.com/jackgogo360/FlagGems/tree/fix/ascend-sdpa-attn-mask) | [Compare](https://github.com/flagos-ai/FlagGems/compare/master...jackgogo360:FlagGems:fix/ascend-sdpa-attn-mask?expand=1) | [#12805](https://github.com/flagos-ai/FlagGems/pull/12805) | `Open` | `cab67af` |
 | PR-45 | [pytorch/pytorch](https://github.com/pytorch/pytorch) | [#210542](https://github.com/pytorch/pytorch/issues/210542) | [jackgogo360/pytorch (`fix/ddp-python-reducer-sync-buffers`)](https://github.com/jackgogo360/pytorch/tree/fix/ddp-python-reducer-sync-buffers) | [Compare](https://github.com/pytorch/pytorch/compare/main...jackgogo360:pytorch:fix/ddp-python-reducer-sync-buffers?expand=1) | [#210741](https://github.com/pytorch/pytorch/pull/210741) | `Open` | `f664248` |
 | PR-46 | [verl-project/verl](https://github.com/verl-project/verl) | [#9420](https://github.com/verl-project/verl/issues/9420) | [jackgogo360/verl (`fix/delta-sharded-retry-reseed`)](https://github.com/jackgogo360/verl/tree/fix/delta-sharded-retry-reseed) | [Compare](https://github.com/verl-project/verl/compare/main...jackgogo360:verl:fix/delta-sharded-retry-reseed?expand=1) | [#9430](https://github.com/verl-project/verl/pull/9430) | `Open` | `95c478a` |
 | PR-47 | [vllm-project/vllm-omni](https://github.com/vllm-project/vllm-omni) | [#12821](https://github.com/vllm-project/vllm-omni/issues/12821) | [jackgogo360/vllm-omni (`fix/realtime-tool-call-deleted-prev-item`)](https://github.com/jackgogo360/vllm-omni/tree/fix/realtime-tool-call-deleted-prev-item) | [Compare](https://github.com/vllm-project/vllm-omni/compare/main...jackgogo360:vllm-omni:fix/realtime-tool-call-deleted-prev-item?expand=1) | [#12824](https://github.com/vllm-project/vllm-omni/pull/12824) | `Open` | `30365ea` |
 | PR-48 | [BerriAI/litellm](https://github.com/BerriAI/litellm) | [#60564](https://github.com/BerriAI/litellm/issues/60564) | [jackgogo360/litellm (`fix/openrouter-reasoning-effort-max`)](https://github.com/jackgogo360/litellm/tree/fix/openrouter-reasoning-effort-max) | [Compare](https://github.com/BerriAI/litellm/compare/main...jackgogo360:litellm:fix/openrouter-reasoning-effort-max?expand=1) | [#60570](https://github.com/BerriAI/litellm/pull/60570) | `Open` | `92bb165` |
 | PR-49 | [MoonshotAI/kimi-code](https://github.com/MoonshotAI/kimi-code) | [#6777](https://github.com/MoonshotAI/kimi-code/issues/6777) | [jackgogo360/kimi-code (`fix/openai-stream-options-merge`)](https://github.com/jackgogo360/kimi-code/tree/fix/openai-stream-options-merge) | [Compare](https://github.com/MoonshotAI/kimi-code/compare/main...jackgogo360:kimi-code:fix/openai-stream-options-merge?expand=1) | [#6779](https://github.com/MoonshotAI/kimi-code/pull/6779) | `Open` | `483ebd5` |
-| PR-50 | [mastra-ai/mastra](https://github.com/mastra-ai/mastra) | [#34231](https://github.com/mastra-ai/mastra/issues/34231) | [jackgogo360/mastra (`fix/durable-recover-active-runs-error-cleanup`)](https://github.com/jackgogo360/mastra/tree/fix/durable-recover-active-runs-error-cleanup) | [Compare](https://github.com/mastra-ai/mastra/compare/main...jackgogo360:mastra:fix/durable-recover-active-runs-error-cleanup?expand=1) | —（上游禁用外部 PR） | `Pushed to Fork` | `803cfdf` |
-| PR-51 | [mastra-ai/mastra](https://github.com/mastra-ai/mastra) | [#34237](https://github.com/mastra-ai/mastra/issues/34237) | [jackgogo360/mastra (`fix/caching-pubsub-live-subscribe-default`)](https://github.com/jackgogo360/mastra/tree/fix/caching-pubsub-live-subscribe-default) | [Compare](https://github.com/mastra-ai/mastra/compare/main...jackgogo360:mastra:fix/caching-pubsub-live-subscribe-default?expand=1) | —（上游禁用外部 PR） | `Pushed to Fork` | `bd056c4` |
+| PR-50 | [mastra-ai/mastra](https://github.com/mastra-ai/mastra) | [#34231](https://github.com/mastra-ai/mastra/issues/34231) | [jackgogo360/mastra (`fix/durable-recover-active-runs-error-cleanup`)](https://github.com/jackgogo360/mastra/tree/fix/durable-recover-active-runs-error-cleanup) | [Compare](https://github.com/mastra-ai/mastra/compare/main...jackgogo360:mastra:fix/durable-recover-active-runs-error-cleanup?expand=1) | —（上游禁用外部 PR） | `Closed` | `803cfdf` |
+| PR-51 | [mastra-ai/mastra](https://github.com/mastra-ai/mastra) | [#34237](https://github.com/mastra-ai/mastra/issues/34237) | [jackgogo360/mastra (`fix/caching-pubsub-live-subscribe-default`)](https://github.com/jackgogo360/mastra/tree/fix/caching-pubsub-live-subscribe-default) | [Compare](https://github.com/mastra-ai/mastra/compare/main...jackgogo360:mastra:fix/caching-pubsub-live-subscribe-default?expand=1) | —（上游禁用外部 PR） | `Closed` | `bd056c4` |
 | PR-52 | [Arize-ai/phoenix](https://github.com/Arize-ai/phoenix) | [#19042](https://github.com/Arize-ai/phoenix/issues/19042) | [jackgogo360/phoenix (`fix/evaluator-input-mapping-ensure-ascii`)](https://github.com/jackgogo360/phoenix/tree/fix/evaluator-input-mapping-ensure-ascii) | [Compare](https://github.com/Arize-ai/phoenix/compare/main...jackgogo360:phoenix:fix/evaluator-input-mapping-ensure-ascii?expand=1) | [#19052](https://github.com/Arize-ai/phoenix/pull/19052) | `Closed` | `4eea751` |
 | PR-53 | [infiniflow/ragflow](https://github.com/infiniflow/ragflow) | [#24051](https://github.com/infiniflow/ragflow/issues/24051) | [jackgogo360/ragflow (`fix/navigate-structure-unicode-query-terms`)](https://github.com/jackgogo360/ragflow/tree/fix/navigate-structure-unicode-query-terms) | [Compare](https://github.com/infiniflow/ragflow/compare/main...jackgogo360:ragflow:fix/navigate-structure-unicode-query-terms?expand=1) | [#24058](https://github.com/infiniflow/ragflow/pull/24058) | `Closed` | `84c87f1` |
 | PR-54 | [vllm-project/vllm-ascend](https://github.com/vllm-project/vllm-ascend) | [#27783](https://github.com/vllm-project/vllm-ascend/issues/27783) | [jackgogo360/vllm-ascend (`fix/layerwise-exists-fail-closed`)](https://github.com/jackgogo360/vllm-ascend/tree/fix/layerwise-exists-fail-closed) | [Compare](https://github.com/vllm-project/vllm-ascend/compare/main...jackgogo360:vllm-ascend:fix/layerwise-exists-fail-closed?expand=1) | [#27786](https://github.com/vllm-project/vllm-ascend/pull/27786) | `Open` | `6eb5767` |
@@ -67,7 +67,7 @@
 | PR-59 | [vllm-project/aibrix](https://github.com/vllm-project/aibrix) | [#3905](https://github.com/vllm-project/aibrix/issues/3905) | [jackgogo360/aibrix (`fix/paschedules-dst-next-transition`)](https://github.com/jackgogo360/aibrix/tree/fix/paschedules-dst-next-transition) | [Compare](https://github.com/vllm-project/aibrix/compare/main...jackgogo360:aibrix:fix/paschedules-dst-next-transition?expand=1) | [#3980](https://github.com/vllm-project/aibrix/pull/3980) | `Closed` | `b4c4fa5` |
 | PR-60 | [tile-ai/tilelang](https://github.com/tile-ai/tilelang) | [#5375](https://github.com/tile-ai/tilelang/issues/5375) | [jackgogo360/tilelang (`fix/blocksparse-attn-triton-past-len-nan`)](https://github.com/jackgogo360/tilelang/tree/fix/blocksparse-attn-triton-past-len-nan) | [Compare](https://github.com/tile-ai/tilelang/compare/main...jackgogo360:tilelang:fix/blocksparse-attn-triton-past-len-nan?expand=1) | [#5401](https://github.com/tile-ai/tilelang/pull/5401) | `Open` | `ce0f9a0` |
 | PR-61 | [hpcaitech/ColossalAI](https://github.com/hpcaitech/ColossalAI) | [#6428](https://github.com/hpcaitech/ColossalAI/issues/6428) | [jackgogo360/ColossalAI (`fix/fused-rotary-emb-qk-cross-wiring`)](https://github.com/jackgogo360/ColossalAI/tree/fix/fused-rotary-emb-qk-cross-wiring) | [Compare](https://github.com/hpcaitech/ColossalAI/compare/main...jackgogo360:ColossalAI:fix/fused-rotary-emb-qk-cross-wiring?expand=1) | [#6650](https://github.com/hpcaitech/ColossalAI/pull/6650) | `Open` | `8862e7c` |
-| PR-62 | [InternLM/lmdeploy](https://github.com/InternLM/lmdeploy) | [#5417](https://github.com/InternLM/lmdeploy/issues/5417) | [jackgogo360/lmdeploy (`fix/hc-scale-mixes-contiguity`)](https://github.com/jackgogo360/lmdeploy/tree/fix/hc-scale-mixes-contiguity) | [Compare](https://github.com/InternLM/lmdeploy/compare/main...jackgogo360:lmdeploy:fix/hc-scale-mixes-contiguity?expand=1) | —（已留言） | `Pushed (Fork Only)` | `7a0c962` |
+| PR-62 | [InternLM/lmdeploy](https://github.com/InternLM/lmdeploy) | [#5417](https://github.com/InternLM/lmdeploy/issues/5417) | [jackgogo360/lmdeploy (`fix/hc-scale-mixes-contiguity`)](https://github.com/jackgogo360/lmdeploy/tree/fix/hc-scale-mixes-contiguity) | [Compare](https://github.com/InternLM/lmdeploy/compare/main...jackgogo360:lmdeploy:fix/hc-scale-mixes-contiguity?expand=1) | [#5456](https://github.com/InternLM/lmdeploy/pull/5456) | `Open` | `7a0c962` |
 | PR-63 | [vllm-project/aibrix](https://github.com/vllm-project/aibrix) | [#3981](https://github.com/vllm-project/aibrix/issues/3981) | [jackgogo360/aibrix (`fix/vllm-request-success-total`)](https://github.com/jackgogo360/aibrix/tree/fix/vllm-request-success-total) | [Compare](https://github.com/vllm-project/aibrix/compare/main...jackgogo360:aibrix:fix/vllm-request-success-total?expand=1) | [#3982](https://github.com/vllm-project/aibrix/pull/3982) | `Closed` | `845ba80` |
 | PR-64 | [vllm-project/aibrix](https://github.com/vllm-project/aibrix) | [#3974](https://github.com/vllm-project/aibrix/issues/3974) | [jackgogo360/aibrix (`fix/downloader-track-pending-files`)](https://github.com/jackgogo360/aibrix/tree/fix/downloader-track-pending-files) | [Compare](https://github.com/vllm-project/aibrix/compare/main...jackgogo360:aibrix:fix/downloader-track-pending-files?expand=1) | [#3983](https://github.com/vllm-project/aibrix/pull/3983) | `Closed` | `de5dee6` |
 | PR-65 | [flashinfer-ai/flashinfer](https://github.com/flashinfer-ai/flashinfer) | [#11207](https://github.com/flashinfer-ai/flashinfer/issues/11207) | [jackgogo360/flashinfer (`fix/torch-dist-backend-split-subgroup`)](https://github.com/jackgogo360/flashinfer/tree/fix/torch-dist-backend-split-subgroup) | [Compare](https://github.com/flashinfer-ai/flashinfer/compare/main...jackgogo360:flashinfer:fix/torch-dist-backend-split-subgroup?expand=1) | [#11210](https://github.com/flashinfer-ai/flashinfer/pull/11210) | `Open` | `634d38d` |
@@ -230,6 +230,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/MoonshotAI/kimi-code/pull/6585
 - [x] 已按 Review 建议修复显式清空保留与 `ModelCatalogChanged` 触发逻辑并推送更新
+- [x] 2026-12-23：已回复并关闭（Resolve）`e416ebf` 对应的 2 条 Review 线程
 - [ ] 关注 CI 与 Maintainer 审核
 
 ---
@@ -367,6 +368,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 ### PR-11：`MiniMax-AI/minimax-code` — `normalizeThinkingEffortList` 忽略大小写去重
 
+- **当前状态**：`Closed`（上游 Issue #718 已删除或迁移，仓库仅限协作者提 PR，归档关闭）
 - **上游仓库**：https://github.com/MiniMax-AI/minimax-code
 - **关联 Issue**：[#718 - [Bug]: Thinking effort normalization keeps case variants of the same level as duplicates](https://github.com/MiniMax-AI/minimax-code/issues/718)
 - **Fork 仓库**：https://github.com/jackgogo360/minimax-code
@@ -382,12 +384,13 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已推送至 Fork 分支：`fix/thinking-effort-case-dedup`
-- [ ] 2026-12-23 巡检：上游 Issue #718 在 GraphQL 与 REST API 均返回 404 Not Found（可能已删除或迁移）；仓库近期 PR 仍仅限协作者与 dependabot 创建
+- [x] 2026-12-23 巡检：上游 Issue #718 在 GraphQL 与 REST API 均返回 404 Not Found（可能已删除或迁移）；仓库近期 PR 仍仅限协作者与 dependabot 创建，已标记归档关闭
 
 ---
 
 ### PR-12：`MiniMax-AI/minimax-code` — `secondsToCronExpr` 拒绝无法准确表达的混合周期
 
+- **当前状态**：`Closed`（上游 Issue #716 已删除或迁移，仓库仅限协作者提 PR，归档关闭）
 - **上游仓库**：https://github.com/MiniMax-AI/minimax-code
 - **关联 Issue**：[#716 - [Bug]: Watch interval 1h30m is silently converted to an hourly cron schedule](https://github.com/MiniMax-AI/minimax-code/issues/716)
 - **Fork 仓库**：https://github.com/jackgogo360/minimax-code
@@ -403,7 +406,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已推送至 Fork 分支：`fix/watch-interval-mixed-periods`
-- [ ] 2026-12-23 巡检：上游 Issue #716 在 GraphQL 与 REST API 均返回 404 Not Found（可能已删除或迁移）；仓库近期 PR 仍仅限协作者与 dependabot 创建
+- [x] 2026-12-23 巡检：上游 Issue #716 在 GraphQL 与 REST API 均返回 404 Not Found（可能已删除或迁移）；仓库近期 PR 仍仅限协作者与 dependabot 创建，已标记归档关闭
 
 ---
 
@@ -627,6 +630,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/ray-project/ray/pull/69293
 - [x] 已补签 DCO 并把 `_call_user_generator` 一并迁入可复用线程池（70 passed）
+- [x] 2026-12-23：已回复说明 `_call_generator_sync` 已复用线程池并保留 `anyio` limiter，并关闭（Resolve）Review 线程
 - [ ] 关注 CI 与 Reviewer 反馈
 
 ---
@@ -649,6 +653,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/ray-project/ray/pull/69294
 - [x] 已补签 DCO 并收紧回退测试断言为 `assert chosen == r1`（29 passed）
+- [x] 2026-12-23：已回复并关闭（Resolve）`c2dcbea` 对应的 Review 线程
 - [ ] 关注 CI 与 Reviewer 反馈
 
 ---
@@ -1103,7 +1108,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - **Fork 仓库**：https://github.com/jackgogo360/FlagGems
 - **分支链接**：https://github.com/jackgogo360/FlagGems/tree/fix/ascend-sdpa-attn-mask
 - **上游 PR 链接**：https://github.com/flagos-ai/FlagGems/pull/12805
-- **Commit SHA**：`c1bf4cb798f044085faba4ab74d14fb7eeb0fe33`
+- **Commit SHA**：`cab67af604a02f5d5d16c86a419350dd3ceaf1fd`
 
 #### 问题背景与改动
 - 在 `src/flag_gems/runtime/backend/_ascend/ops/attention.py` 的 `_attn_fwd_inner` 与 `_attn_fwd_d256_inner` 非因果分支补充 `attn_mask * LOG2E`，并加入 `safe_m_ij = tl.where(m_ij != -float("inf"), m_ij, 0.0)` 防止全掩码行产生 `NaN`。
@@ -1115,7 +1120,8 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/flagos-ai/FlagGems/pull/12805
 - [x] `license/cla` 已通过（SUCCESS）
-- [ ] 2026-12-23 巡检：分支相对 base 为 `BEHIND`，当前标记 `status/no-ci-results`（暂无实质性 CI 结果，待维护者触发）
+- [x] 2026-12-23：已变基至最新 `upstream/master`（`cab67af`），通过本地静态校验与 `black`/`ruff`，`license/cla` 已通过
+- [ ] 待每日 `pr-patrol` 或维护者批准运行 CI
 
 ---
 
@@ -1159,6 +1165,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/verl-project/verl/pull/9430
+- [x] 2026-12-23 巡检：`license/cla` 与自动化预检查已通过；`Linked Issues check` 存在 1 项 Warning（建议补充多 flush 部分失败重试、reseed 失败重试回归测试及确认 `VLLMWeightTransferCheckpointEngine` 增量基线失效处理），因当前环境无 `torch` 待确认是否补充
 - [ ] 关注 CI 与 Reviewer 反馈
 
 ---
@@ -1202,7 +1209,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/BerriAI/litellm/pull/60570
-- [ ] 2026-12-23 巡检：`license/cla` 为 `PENDING`（需访问 https://cla-assistant.io/BerriAI/litellm?pullRequest=60570 签署 CLA）
+- [x] 2026-12-23：已完成 CLA 签署，`license/cla` 状态已转为 `success`
 - [ ] 关注 CI 与 Reviewer 反馈
 
 ---
@@ -1229,7 +1236,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 ---
 
 ### PR-50：`mastra-ai/mastra` — `fix(core): defer recoverActiveRuns cleanup until terminal error delivery`
-- **当前状态**：`Pushed to Fork`（上游仓库关闭外部 Fork PR）
+- **当前状态**：`Closed`（上游已通过 #34285 修复并关闭 Issue #34231，归档关闭）
 - **关联 Issue**：[#34231 - [BUG] DurableAgent.recoverActiveRuns drops the failure terminal on the thread stream when the recovered run's workflow fails](https://github.com/mastra-ai/mastra/issues/34231)
 - **Fork 仓库**：https://github.com/jackgogo360/mastra
 - **分支链接**：https://github.com/jackgogo360/mastra/tree/fix/durable-recover-active-runs-error-cleanup
@@ -1250,7 +1257,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 ---
 
 ### PR-51：`mastra-ai/mastra` — `fix(core): default CachingPubSub.subscribe startFrom to latest`
-- **当前状态**：`Pushed to Fork`（上游仓库关闭外部 Fork PR）
+- **当前状态**：`Closed`（上游已通过 #34259 修复并关闭 Issue #34237，归档关闭）
 - **关联 Issue**：[#34237 - [BUG] CachingPubSub.subscribe() replays historical Redis Streams events despite its documented live-only behavior](https://github.com/mastra-ai/mastra/issues/34237)
 - **Fork 仓库**：https://github.com/jackgogo360/mastra
 - **分支链接**：https://github.com/jackgogo360/mastra/tree/fix/caching-pubsub-live-subscribe-default
@@ -1331,7 +1338,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - CPU Python 3.12 隔离 AST 校验执行 `_probe_pool_missing_keys` 与 `_filter_pool_existing_keys`（覆盖混合 `[None, -900, 'err']` 状态码、`SaveAwareStore`、`SimpleNamespace(exists_for_save)` 与正常缺失键过滤）全部通过。
 
 #### 后续跟踪事项
-- [x] 已提交上游 PR 并跟进修复 Review 意见：https://github.com/vllm-project/vllm-ascend/pull/27786（DCO 已通过，无需手动 CLA）
+- [x] 已提交上游 PR 并跟进修复 Review 意见：https://github.com/vllm-project/vllm-ascend/pull/27786（DCO 已通过，无需手动 CLA；已回复并关闭全部 2 条 Review 线程）
 - [ ] 待维护者触发 CI 运行完整 `tests/ut/distributed/ascend_store/`
 
 ---
@@ -1353,7 +1360,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - 提取 `fmhaReduction` + `ComputeLSEFromMDKernel` 逻辑以 `g++ -std=c++17 -O2 -Wall -Wextra -Werror` 编译运行 5 组边界用例（`bmm1_scale=0`+sink、`bmm1_scale=1e-40`+sink、空 split 有/无 sink、E4M3 量化 sink）：**5/5 passed**。
 
 #### 后续跟踪事项
-- [x] 已提交上游 PR 并跟进修复 Review 意见：https://github.com/flashinfer-ai/flashinfer/pull/11203（无需手动 CLA）
+- [x] 已提交上游 PR 并跟进修复 Review 意见：https://github.com/flashinfer-ai/flashinfer/pull/11203（无需手动 CLA；已回复并关闭 Review 线程）
 - [ ] 待维护者触发 GPU CI（`tests/attention/`）
 
 ---
@@ -1489,11 +1496,11 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 ---
 
 ### PR-62：`InternLM/lmdeploy` — `[Fix] Assert contiguity in hc_scale_mixes before flat-offset kernel launch`
-- **当前状态**：`Pushed (Fork Only)`
+- **当前状态**：`Open (Draft)`
 - **关联 Issue**：[#5417 - `hc_scale_mixes` silently computes wrong results for non-contiguous `mixes` / `x_fp32`](https://github.com/InternLM/lmdeploy/issues/5417)
 - **Fork 仓库**：https://github.com/jackgogo360/lmdeploy
 - **分支链接**：https://github.com/jackgogo360/lmdeploy/tree/fix/hc-scale-mixes-contiguity
-- **提交 PR 链接**：https://github.com/InternLM/lmdeploy/compare/main...jackgogo360:lmdeploy:fix/hc-scale-mixes-contiguity?expand=1
+- **上游 PR 链接**：https://github.com/InternLM/lmdeploy/pull/5456（Draft）
 - **Issue 留言**：https://github.com/InternLM/lmdeploy/issues/5417#issuecomment-7964213681
 - **Commit SHA**：`7a0c962db07aac30190d2addc6589c8056bef726`
 
@@ -1506,8 +1513,8 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - 隔离 CPU AST 校验：连续输入正常启动（`launches=1`），非连续 `mixes` / `x_fp32` 均在启动前抛出 `AssertionError`（`launches=0`）。
 
 #### 后续跟踪事项
-- [x] 分支已推送并在 Issue #5417 留言（API 创建 PR 最初返回 HTTP 404；2026-12-23 重试 REST 返回 `404`、GraphQL `CreatePullRequest` 返回 `FORBIDDEN: jackgogo360 does not have the correct permissions to execute CreatePullRequest`，同期其他外部作者可正常提交 PR）
-- [ ] 可在浏览器通过 Compare 链接尝试手动发起 PR，或等待维护者跟进
+- [x] 2026-12-23：通过 REST API（`draft=true`）成功创建上游 Draft PR：https://github.com/InternLM/lmdeploy/pull/5456（`docs/readthedocs.org:lmdeploy-zh-cn` 已通过）
+- [ ] 非 Draft 提交与取消 Draft 受令牌/接口权限限制（`markPullRequestReadyForReview` 返回 `FORBIDDEN`），如需转为 Ready 可在 GitHub 网页端点击 `Ready for review`
 
 ---
 
@@ -1577,7 +1584,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - 注入仅跳过顶层 CUDA/`tvm_ffi` 初始化的 `flashinfer.comm` shim 后运行 `tests/comm/test_comm_backend.py`：**13 passed, 1 skipped**（`test_mpi_backend_real_collectives` 因未装 `mpi4py` 跳过；真实 4 进程 Gloo 非对称子组测试实测通过）。
 
 #### 后续跟踪事项
-- [x] 已提交上游 PR 并跟进修复 Review 意见：https://github.com/flashinfer-ai/flashinfer/pull/11210（无需手动签 CLA）
+- [x] 已提交上游 PR 并跟进修复 Review 意见：https://github.com/flashinfer-ai/flashinfer/pull/11210（无需手动签 CLA；已回复并关闭全部 Review 线程）
 - [ ] 待 GPU CI 验证 `moe_ep` 与 `test_comm_backend.py`
 
 ---

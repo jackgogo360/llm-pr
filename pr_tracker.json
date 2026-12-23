@@ -113,7 +113,8 @@
         "vitest run --root packages/account (24 files / 463 passed, 1 skipped)",
         "tsc -p packages/account/tsconfig.json --noEmit (clean)",
         "oxlint (0 warnings, 0 errors)"
-      ]
+      ],
+      "notes": "2026-12-23：已回复并关闭（Resolve）e416ebf 对应的 2 条 Review 线程。"
     },
     {
       "id": "PR-05",
@@ -293,7 +294,7 @@
       "compare_url": "https://github.com/MiniMax-AI/minimax-code/compare/main...jackgogo360:minimax-code:fix/thinking-effort-case-dedup?expand=1",
       "pr_number": null,
       "pr_url": null,
-      "status": "pushed_fork_only",
+      "status": "closed",
       "note": "Upstream repo only accepts pull requests from repository collaborators (CONTRIBUTING.md).",
       "commit_sha": "80401da68b403ec2881c95e7ae0eff1ac0f1c474",
       "pr_title": "fix(shared): deduplicate thinking effort options case-insensitively",
@@ -304,7 +305,7 @@
       "verification": [
         "pnpm --filter @mavis/shared exec vitest run test/unit/thinking-effort.test.ts (5 passed)"
       ],
-      "notes": "2026-12-23 巡检：上游 Issue #718 在 GraphQL 与 REST API 均返回 404 Not Found（可能已删除或迁移）；仓库近期 PR 仍仅限协作者与 dependabot 创建。"
+      "notes": "2026-12-23：上游 Issue #718 在 GraphQL 与 REST API 均返回 404 Not Found（已删除或迁移），仓库仅限协作者提 PR，标记归档关闭。"
     },
     {
       "id": "PR-12",
@@ -319,7 +320,7 @@
       "compare_url": "https://github.com/MiniMax-AI/minimax-code/compare/main...jackgogo360:minimax-code:fix/watch-interval-mixed-periods?expand=1",
       "pr_number": null,
       "pr_url": null,
-      "status": "pushed_fork_only",
+      "status": "closed",
       "note": "Upstream repo only accepts pull requests from repository collaborators (CONTRIBUTING.md).",
       "commit_sha": "2d4b4558293f3ca79a6757e92a36224cd359d322",
       "pr_title": "fix(shared): reject unrepresentable watch intervals in secondsToCronExpr",
@@ -330,7 +331,7 @@
       "verification": [
         "pnpm --filter @mavis/shared exec vitest run test/unit/watch-interval.test.ts test/unit/thinking-effort.test.ts (12 passed)"
       ],
-      "notes": "2026-12-23 巡检：上游 Issue #716 在 GraphQL 与 REST API 均返回 404 Not Found（可能已删除或迁移）；仓库近期 PR 仍仅限协作者与 dependabot 创建。"
+      "notes": "2026-12-23：上游 Issue #716 在 GraphQL 与 REST API 均返回 404 Not Found（已删除或迁移），仓库仅限协作者提 PR，标记归档关闭。"
     },
     {
       "id": "PR-13",
@@ -596,7 +597,7 @@
       "verification": [
         "pytest python/ray/serve/tests/unit/test_user_callable_wrapper.py python/ray/serve/tests/unit/test_local_testing_mode.py (70 passed in 1.99s)"
       ],
-      "notes": "已补签 DCO（DCO: completed/success）并将同步生成器 _call_user_generator 一并迁入可复用 _sync_method_threadpool（同时保留 anyio limiter 对齐以兼容现有 FastAPI/test_thread_limit_set_to_max_ongoing_requests 契约）。"
+      "notes": "已补签 DCO（DCO: completed/success）并将同步生成器 _call_user_generator 一并迁入可复用 _sync_method_threadpool（同时保留 anyio limiter 对齐以兼容现有 FastAPI/test_thread_limit_set_to_max_ongoing_requests 契约）。 2026-12-23：已回复说明并关闭（Resolve）Review 线程。"
     },
     {
       "id": "PR-23",
@@ -621,7 +622,7 @@
       "verification": [
         "pytest python/ray/llm/tests/serve/cpu/deployments/test_prefix_aware_request_router.py (29 passed in 36.61s)"
       ],
-      "notes": "已补签 DCO（DCO: completed/success）并按评审意见将回退单测断言收紧为 assert chosen == r1。"
+      "notes": "已补签 DCO（DCO: completed/success）并按评审意见将回退单测断言收紧为 assert chosen == r1。 2026-12-23：已回复并关闭（Resolve）Review 线程。"
     },
     {
       "id": "PR-24",
@@ -1196,7 +1197,7 @@
       "pr_number": 12805,
       "pr_url": "https://github.com/flagos-ai/FlagGems/pull/12805",
       "status": "open",
-      "commit_sha": "c1bf4cb798f044085faba4ab74d14fb7eeb0fe33",
+      "commit_sha": "cab67af604a02f5d5d16c86a419350dd3ceaf1fd",
       "pr_title": "[BugFix][Ascend] Scale non-causal attn_mask by LOG2E and fix bool mask polarity",
       "modified_files": [
         "src/flag_gems/runtime/backend/_ascend/ops/attention.py"
@@ -1205,7 +1206,7 @@
         "python -m py_compile & ast.parse passed",
         "PyTorch SDPA numerical parity check (atol=1e-6) passed"
       ],
-      "notes": "2026-12-23 巡检：license/cla 已通过（SUCCESS）；分支相对 base 为 BEHIND，当前标记 status/no-ci-results（暂无实质性 CI 结果，等待维护者触发）。"
+      "notes": "2026-12-23：已变基至最新 upstream/master（cab67af），通过 check_no_torch_fallback / check_backend_imports / check_fullwidth_punct / black / ruff 本地校验；license/cla 已通过，待每日 pr-patrol 或维护者批准运行 CI。"
     },
     {
       "id": "PR-45",
@@ -1255,7 +1256,8 @@
       ],
       "verification": [
         "Isolated CPU regression test test_delta_sharded_retry_after_failed_commit_reseeds_densely passed"
-      ]
+      ],
+      "notes": "2026-12-23：license/cla 与自动化预检查均已通过（pass）；Linked Issues check 存在 1 项 Warning（建议补充多 flush 部分失败重试、reseed 失败重试与异常保持状态回归测试，以及确认 VLLMWeightTransferCheckpointEngine 增量基线失效处理）；因当前环境无 torch，暂未做未验证代码修改。"
     },
     {
       "id": "PR-47",
@@ -1306,7 +1308,7 @@
         "pytest tests/unit/llms/openrouter/chat/test_openrouter_chat_transformation.py -k reasoning_effort -v (5 passed)",
         "pytest tests/unit/llms/openrouter/chat/test_openrouter_chat_transformation.py -k \"not sdk_retry\" -q (78 passed, 1 deselected)"
       ],
-      "notes": "2026-12-23 巡检：license/cla 状态为 PENDING（尚未签署 CLA，需通过 cla-assistant 签署）。"
+      "notes": "2026-12-23：已完成 CLA 签署，license/cla 状态已转为 success，等待 CI 与评审。"
     },
     {
       "id": "PR-49",
@@ -1348,7 +1350,7 @@
       "compare_url": "https://github.com/mastra-ai/mastra/compare/main...jackgogo360:mastra:fix/durable-recover-active-runs-error-cleanup?expand=1",
       "pr_number": null,
       "pr_url": null,
-      "status": "pushed_to_fork",
+      "status": "closed",
       "commit_sha": "803cfdf5510b1bd3f9948ff081abc54f656fdb46",
       "pr_title": "fix(core): defer recoverActiveRuns cleanup until terminal error delivery",
       "modified_files": [
@@ -1359,7 +1361,7 @@
         "vitest run src/agent/durable/__tests__/recover-active-runs.test.ts (passed across both default and durable-other-storage-version, 0 type errors)"
       ],
       "issue_comment_url": "https://github.com/mastra-ai/mastra/issues/34231#issuecomment-7949367543",
-      "notes": "上游仓库关闭外部 Fork PR；2026-12-23 巡检确认关联 Issue #34231 已于 2026-12-22T21:34:42Z 由 abhiaiyer91 关闭（COMPLETED），关联提交 c6a2d0b（#34285）。"
+      "notes": "上游仓库关闭外部 Fork PR；2026-12-23 巡检确认关联 Issue #34231 已于 2026-12-22T21:34:42Z 由 abhiaiyer91 关闭（COMPLETED），关联提交 c6a2d0b（#34285）；标记归档关闭。"
     },
     {
       "id": "PR-51",
@@ -1374,7 +1376,7 @@
       "compare_url": "https://github.com/mastra-ai/mastra/compare/main...jackgogo360:mastra:fix/caching-pubsub-live-subscribe-default?expand=1",
       "pr_number": null,
       "pr_url": null,
-      "status": "pushed_to_fork",
+      "status": "closed",
       "commit_sha": "bd056c41898e541bd3c8679f0881a85e74dbe6d4",
       "pr_title": "fix(core): default CachingPubSub.subscribe startFrom to latest",
       "modified_files": [
@@ -1385,7 +1387,7 @@
         "vitest run src/events/caching-pubsub.test.ts (113 passed, 0 type errors)"
       ],
       "issue_comment_url": "https://github.com/mastra-ai/mastra/issues/34237#issuecomment-7949367832",
-      "notes": "上游仓库关闭外部 Fork PR；2026-12-23 巡检确认关联 Issue #34237 已于 2026-12-22T23:22:13Z 由 abhiaiyer91 关闭（COMPLETED），关联提交 d64f1d2（#34259）。"
+      "notes": "上游仓库关闭外部 Fork PR；2026-12-23 巡检确认关联 Issue #34237 已于 2026-12-22T23:22:13Z 由 abhiaiyer91 关闭（COMPLETED），关联提交 d64f1d2（#34259）；标记归档关闭。"
     },
     {
       "id": "PR-52",
@@ -1465,7 +1467,7 @@
         "python3 -m py_compile on modified files and ruff check / ruff format --check passed",
         "Isolated CPU Python 3.12 AST harness executing modified _probe_pool_missing_keys and _filter_pool_existing_keys across valid, duplicate, exception, misaligned, mixed [None, -900, 'err'], SaveAwareStore, and SimpleNamespace(exists_for_save) cases (all passed)"
       ],
-      "notes": "已按 Review 意见修复：1) 将 failed 状态码转为 str 再去重排序避免混合类型 TypeError；2) 改用 getattr(store, 'exists_for_save', None) 兼容实例级/SimpleNamespace mock 并补充单测。DCO 检查已通过（completed/success），无需手动签 CLA。"
+      "notes": "已按 Review 意见修复：1) 将 failed 状态码转为 str 再去重排序避免混合类型 TypeError；2) 改用 getattr(store, 'exists_for_save', None) 兼容实例级/SimpleNamespace mock 并补充单测。DCO 检查已通过（completed/success），无需手动签 CLA。 2026-12-23：已回复并关闭（Resolve）全部 Review 线程。"
     },
     {
       "id": "PR-55",
@@ -1490,7 +1492,7 @@
         "clang-format --style=file clean",
         "g++ -std=c++17 -O2 -Wall -Wextra -Werror simulation of reduction + ComputeLSEFromMDKernel math across 5 cases (bmm1_scale=0 with sink, subnormal bmm1_scale=1e-40 with sink, empty splits with/without sink, and E4M3 quantized sink): 5/5 passed"
       ],
-      "notes": "已按 Review 意见修复：当 attention sink 主导时直接记录 dominatingSinkVal 到 softmaxStats，消除 bmm1_scale=0 时统计参考基准失配及极小 scale 下 sinkScaled / softmaxScaleLog2 溢出 +inf 问题。无需手动签 CLA；待 GPU CI。"
+      "notes": "已按 Review 意见修复：当 attention sink 主导时直接记录 dominatingSinkVal 到 softmaxStats，消除 bmm1_scale=0 时统计参考基准失配及极小 scale 下 sinkScaled / softmaxScaleLog2 溢出 +inf 问题。无需手动签 CLA；待 GPU CI。 2026-12-23：已回复并关闭（Resolve）Review 线程。"
     },
     {
       "id": "PR-56",
@@ -1659,9 +1661,9 @@
       "branch": "fix/hc-scale-mixes-contiguity",
       "branch_url": "https://github.com/jackgogo360/lmdeploy/tree/fix/hc-scale-mixes-contiguity",
       "compare_url": "https://github.com/InternLM/lmdeploy/compare/main...jackgogo360:lmdeploy:fix/hc-scale-mixes-contiguity?expand=1",
-      "pr_number": null,
-      "pr_url": null,
-      "status": "pushed_fork_only",
+      "pr_number": 5456,
+      "pr_url": "https://github.com/InternLM/lmdeploy/pull/5456",
+      "status": "open",
       "commit_sha": "7a0c962db07aac30190d2addc6589c8056bef726",
       "pr_title": "[Fix] Assert contiguity in hc_scale_mixes before flat-offset kernel launch",
       "modified_files": [
@@ -1672,7 +1674,7 @@
         "python3 -m py_compile and ast.parse passed on both modified files",
         "Isolated CPU AST harness: contiguous launches=1; non-contiguous mixes/x_fp32 raise AssertionError before kernel launch (launches=0)"
       ],
-      "notes": "POST /repos/InternLM/lmdeploy/pulls 最初返回 HTTP 404；2026-12-23 重试 REST（404）与 GraphQL CreatePullRequest（FORBIDDEN: jackgogo360 does not have the correct permissions to execute CreatePullRequest）仍受阻（同期其他外部非协作者 NONE 可正常提 PR）；已推送 fork 分支并在 Issue #5417 留言附带对比链接，可由浏览器 Compare 链接手动尝试。",
+      "notes": "2026-12-23：已通过 REST API（draft=true）创建上游 Draft PR #5456（非 Draft 与取消 Draft 仍受权限限制，docs/readthedocs.org:lmdeploy-zh-cn 已通过；如需转为 Ready 可在 GitHub 网页端点击 Ready for review）。",
       "issue_comment_url": "https://github.com/InternLM/lmdeploy/issues/5417#issuecomment-7964213681"
     },
     {
@@ -1755,7 +1757,7 @@
         "python3 -m py_compile, ruff check, and ruff format --check passed on both modified files",
         "pytest --noconftest -c /dev/null --rootdir=/tmp --import-mode=importlib tests/comm/test_comm_backend.py -v (with flashinfer.comm import shim): 13 passed, 1 skipped (mpi4py required); includes real 4-rank Gloo multi-process tests for reversed key order, asymmetric prior Split history P={0,1} -> Q={0,2}, and nested strict Splits"
       ],
-      "notes": "已按 Review 意见重构修复：1) 全量 WORLD 分支保留 _split_partition 逻辑 key 顺序（Get_rank/allgather/bcast 不受 PyTorch 排序 ranks 影响）；2) 严格子组改由父组广播 split_token + PrefixStore + ProcessGroupGloo 直接构建，避免 device_id 绑定 NCCL WORLD 隐式 ncclCommSplit 挂起及非对称 Split 历史下 len(_world.pg_names)/group_count 命名分歧死锁。无需手动签 CLA。"
+      "notes": "已按 Review 意见重构修复：1) 全量 WORLD 分支保留 _split_partition 逻辑 key 顺序（Get_rank/allgather/bcast 不受 PyTorch 排序 ranks 影响）；2) 严格子组改由父组广播 split_token + PrefixStore + ProcessGroupGloo 直接构建，避免 device_id 绑定 NCCL WORLD 隐式 ncclCommSplit 挂起及非对称 Split 历史下 len(_world.pg_names)/group_count 命名分歧死锁。无需手动签 CLA。 2026-12-23：已回复并关闭（Resolve）全部 Review 线程。"
     },
     {
       "id": "PR-66",
