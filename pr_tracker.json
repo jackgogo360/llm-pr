@@ -2312,6 +2312,61 @@
         "AST-extracted profile_num_available_blocks() verified capped WARNING (6GiB -> 12/20), uncapped INFO (12GiB -> 20/20), and odd planned_blocks uncapped INFO (11 -> 10)"
       ],
       "notes": "2026-12-23 高优巡检 Top 3（来源：GitHub Discussion #416，DeepInfer Issues 已关闭且零撞车）；已直接 git push 并通过 REST API 开启 PR #427；待 CI 运行 pytest 与 ruff 检查。"
+    },
+    {
+      "id": "PR-86",
+      "upstream_repo": "vllm-project/vllm",
+      "issue_number": 77191,
+      "issue_url": "https://github.com/vllm-project/vllm/issues/77191",
+      "issue_title": "[Bug][KVConnector]: `ExampleConnector` builds load `slot_mapping` from token 0 instead of `num_computed_tokens`, overwriting shared read-only local prefix blocks in place on partial hits",
+      "fork_repo": "jackgogo360/vllm",
+      "fork_url": "https://github.com/jackgogo360/vllm",
+      "branch": "fix/example-connector-partial-hit-load",
+      "branch_url": "https://github.com/jackgogo360/vllm/tree/fix/example-connector-partial-hit-load",
+      "compare_url": "https://github.com/vllm-project/vllm/compare/main...jackgogo360:vllm:fix/example-connector-partial-hit-load?expand=1",
+      "pr_number": 77209,
+      "pr_url": "https://github.com/vllm-project/vllm/pull/77209",
+      "status": "open",
+      "commit_sha": "4641ab2f7fcd5c3e9b911df86a383c69febbc527",
+      "pr_title": "[Bugfix][KVConnector] Skip locally cached prefix blocks when loading in ExampleConnector",
+      "modified_files": [
+        "vllm/distributed/kv_transfer/kv_connector/v1/example_connector.py",
+        "tests/v1/kv_connector/unit/test_example_connector.py"
+      ],
+      "verification": [
+        "ruff check and ruff format --check passed on modified files",
+        "pytest -o addopts=\"\" --noconftest -m cpu_test tests/v1/kv_connector/unit/test_example_connector.py passed (12 passed, 1 deselected): covers partial local prefix hits (standard and MLA layouts, lookahead 0/1), capped external hits, and full loads from offset 0"
+      ],
+      "notes": "2026-12-23 高优巡检 PR-1（来源：零撞车 Issue #77191）；通过 REST API 推送至 jackgogo360/vllm 并开启上游 PR #77209（DCO check 通过，无需手动点 CLA）。"
+    },
+    {
+      "id": "PR-87",
+      "upstream_repo": "deepseek-ai/DeepInfer",
+      "issue_number": null,
+      "issue_url": "https://github.com/deepseek-ai/DeepInfer/discussions/393",
+      "issue_title": "Image placeholder from deepseek-recipe server (<|image|>) is not in CANDIDATE_IMAGE_PLACEHOLDER_TOKENS - request succeeds but the model never sees the image",
+      "fork_repo": "jackgogo360/DeepInfer",
+      "fork_url": "https://github.com/jackgogo360/DeepInfer",
+      "branch": "fix/image-placeholder-normalization",
+      "branch_url": "https://github.com/jackgogo360/DeepInfer/tree/fix/image-placeholder-normalization",
+      "compare_url": "https://github.com/deepseek-ai/DeepInfer/compare/main...jackgogo360:DeepInfer:fix/image-placeholder-normalization?expand=1",
+      "pr_number": 428,
+      "pr_url": "https://github.com/deepseek-ai/DeepInfer/pull/428",
+      "status": "open",
+      "commit_sha": "86374eb81539463484a6cb8fc73847a096acfd1a",
+      "pr_title": "fix(multimodal): recognize and normalize <｜image｜> placeholder tokens",
+      "modified_files": [
+        "deepinfer/multimodal_tokens.py",
+        "deepinfer/entrypoints/llm.py",
+        "examples/_prompts.py",
+        "tests/unit/test_multimodal_tokens.py"
+      ],
+      "verification": [
+        "ruff check --no-cache and ruff format --check --no-cache passed on all 4 modified files",
+        "pytest -v tests/unit/test_multimodal_tokens.py tests/unit/test_model_path.py tests/unit/test_topology_bind.py passed (15 passed)",
+        "Verified LLM._add_request normalizes <｜image｜> before tokenizer.encode when multi_modal_data carries images"
+      ],
+      "notes": "2026-12-23 高优巡检 PR-2（来源：GitHub Discussion #393，零撞车）；通过 REST API 推送至 jackgogo360/DeepInfer 并开启上游 PR #428（无需手动点 CLA）。"
     }
   ]
 }

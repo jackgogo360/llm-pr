@@ -91,6 +91,8 @@
 | PR-83 | [triton-lang/triton](https://github.com/triton-lang/triton) | [#13399](https://github.com/triton-lang/triton/issues/13399) | [jackgogo360/triton (`fix/canonicalize-complex-dtype-error`)](https://github.com/jackgogo360/triton/tree/fix/canonicalize-complex-dtype-error) | [Compare](https://github.com/triton-lang/triton/compare/main...jackgogo360:triton:fix/canonicalize-complex-dtype-error?expand=1) | [#13401](https://github.com/triton-lang/triton/pull/13401) | `Open` | `df9eea6` |
 | PR-84 | [vllm-project/vllm-ascend](https://github.com/vllm-project/vllm-ascend) | [#28012](https://github.com/vllm-project/vllm-ascend/issues/28012) | [jackgogo360/vllm-ascend (`fix/fp8-attention-validation-message`)](https://github.com/jackgogo360/vllm-ascend/tree/fix/fp8-attention-validation-message) | [Compare](https://github.com/vllm-project/vllm-ascend/compare/main...jackgogo360:vllm-ascend:fix/fp8-attention-validation-message?expand=1) | [#28015](https://github.com/vllm-project/vllm-ascend/pull/28015) | `Closed`（待 Sync fork 重提） | `fb0db60` |
 | PR-85 | [deepseek-ai/DeepInfer](https://github.com/deepseek-ai/DeepInfer) | [Discussion #416](https://github.com/deepseek-ai/DeepInfer/discussions/416) | [jackgogo360/DeepInfer (`fix/kv-cache-1g-startup-log`)](https://github.com/jackgogo360/DeepInfer/tree/fix/kv-cache-1g-startup-log) | [Compare](https://github.com/deepseek-ai/DeepInfer/compare/main...jackgogo360:DeepInfer:fix/kv-cache-1g-startup-log?expand=1) | [#427](https://github.com/deepseek-ai/DeepInfer/pull/427) | `Open` | `8e21c6f` |
+| PR-86 | [vllm-project/vllm](https://github.com/vllm-project/vllm) | [#77191](https://github.com/vllm-project/vllm/issues/77191) | [jackgogo360/vllm (`fix/example-connector-partial-hit-load`)](https://github.com/jackgogo360/vllm/tree/fix/example-connector-partial-hit-load) | [Compare](https://github.com/vllm-project/vllm/compare/main...jackgogo360:vllm:fix/example-connector-partial-hit-load?expand=1) | [#77209](https://github.com/vllm-project/vllm/pull/77209) | `Open` | `4641ab2` |
+| PR-87 | [deepseek-ai/DeepInfer](https://github.com/deepseek-ai/DeepInfer) | [Discussion #393](https://github.com/deepseek-ai/DeepInfer/discussions/393) | [jackgogo360/DeepInfer (`fix/image-placeholder-normalization`)](https://github.com/jackgogo360/DeepInfer/tree/fix/image-placeholder-normalization) | [Compare](https://github.com/deepseek-ai/DeepInfer/compare/main...jackgogo360:DeepInfer:fix/image-placeholder-normalization?expand=1) | [#428](https://github.com/deepseek-ai/DeepInfer/pull/428) | `Open` | `86374eb` |
 ---
 
 ## 二、PR 详细信息与上下文
@@ -2066,3 +2068,40 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 验证结果
 - `py_compile` 通过；提取 `profile_num_available_blocks()` AST 在桩依赖下验证上述 3 组场景全部通过。待 CI 运行 `pytest` 与 `ruff`。
+
+---
+
+### PR-86：`vllm-project/vllm` — `[Bugfix][KVConnector] Skip locally cached prefix blocks when loading in ExampleConnector`
+- **当前状态**：`Open`
+- **关联 Issue**：[#77191](https://github.com/vllm-project/vllm/issues/77191)
+- **Fork 分支**：[jackgogo360/vllm (`fix/example-connector-partial-hit-load`)](https://github.com/jackgogo360/vllm/tree/fix/example-connector-partial-hit-load)
+- **上游 PR**：https://github.com/vllm-project/vllm/pull/77209
+- **Commit SHA**：`4641ab2f7fcd5c3e9b911df86a383c69febbc527`
+
+#### 问题背景与改动
+- 根因：在局部前缀缓存部分命中（`num_local_computed_tokens > 0`）场景下，`ExampleConnector.get_num_new_matched_tokens()` 仅请求缺失后缀 token（`num_tokens_to_check - num_computed_tokens`），但 `build_connector_meta()` 仍从 token 0 为全部 `new_req.block_ids[0]` 构造 `slot_mapping`，且 `start_load_kv()` 将整段外部 KV 写入对应块，导致只读共享的本地前缀块被就地覆盖。
+- `vllm/distributed/kv_transfer/kv_connector/v1/example_connector.py`：在 `ReqMeta`、`ReqMeta.make_meta` 与 `ExampleConnectorMetadata.add_request` 增加 `skip_tokens` / `end_tokens` 参数，使加载映射切片为 `[skip_tokens:load_end]`；在 `update_state_after_alloc` 记录 `num_external_tokens`，由 `build_connector_meta` 跳过本地已缓存的前缀槽位（同时保持 `is_store=True` 保存完整前缀）；在 `start_load_kv` 中按 `[request.skip_tokens : request.skip_tokens + len(request.slot_mapping)]` 切片 `kv_cache_cpu`（兼容标准注意力与 MLA）。
+- `tests/v1/kv_connector/unit/test_example_connector.py`：补充 CPU 回归单测，覆盖部分本地命中（标准与 MLA 布局、`lookahead=0/1`）、外部命中截断（capped external tokens）及从 0 完整加载场景。
+
+#### 验证结果
+- `ruff check` 与 `ruff format --check` 全部通过；`pytest -o addopts="" --noconftest -m cpu_test tests/v1/kv_connector/unit/test_example_connector.py` 运行通过（`12 passed, 1 deselected`）。DCO check 已通过，无需手动点 CLA。
+
+---
+
+### PR-87：`deepseek-ai/DeepInfer` — `fix(multimodal): recognize and normalize <｜image｜> placeholder tokens`
+- **当前状态**：`Open`
+- **关联 Discussion**：[Discussion #393](https://github.com/deepseek-ai/DeepInfer/discussions/393)
+- **Fork 分支**：[jackgogo360/DeepInfer (`fix/image-placeholder-normalization`)](https://github.com/jackgogo360/DeepInfer/tree/fix/image-placeholder-normalization)
+- **上游 PR**：https://github.com/deepseek-ai/DeepInfer/pull/428
+- **Commit SHA**：`86374eb81539463484a6cb8fc73847a096acfd1a`
+
+#### 问题背景与改动
+- 根因：`deepseek-recipe` 渲染的多模态提示词包含 `<｜image｜>` 占位符，而 `CANDIDATE_IMAGE_PLACEHOLDER_TOKENS` 缺少该字符串且 `LLM._add_request` 直接调用 `tokenizer.encode(prompt)`，导致 DeepSeek VLM 词表将其切分为普通文本 token，推理阶段未触发图像展开。
+- `deepinfer/multimodal_tokens.py`：将 `"<｜image｜>"` 加入 `CANDIDATE_IMAGE_PLACEHOLDER_TOKENS`，并新增公开纯 Python 辅助函数 `normalize_image_placeholders` 与 `normalize_prompt_image_tokens`（仅在多模态请求实际携带 `image_bytes` 或 `image_sizes` 时改写占位符，保持纯文本 prompt 原样）。
+- `deepinfer/entrypoints/llm.py`：在 `LLM._add_request` 中调用 `tokenizer.encode(prompt)` 前执行 `normalize_prompt_image_tokens`。
+- `examples/_prompts.py`：让 `replace_image_tokens` 复用 `normalize_image_placeholders`。
+- `tests/unit/test_multimodal_tokens.py`：新增单测覆盖候选列表、占位符规范化、`_prompts.replace_image_tokens` 及多模态/纯文本边界条件。
+
+#### 验证结果
+- `ruff check --no-cache` 与 `ruff format --check --no-cache` 全部通过；`pytest -v tests/unit/test_multimodal_tokens.py tests/unit/test_model_path.py tests/unit/test_topology_bind.py` 通过（`15 passed`）；并验证了带图请求的 `LLM._add_request` 在编码前正确完成占位符替换。无需手动点 CLA。
+
