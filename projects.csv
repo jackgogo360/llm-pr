@@ -161,7 +161,7 @@ rank,repo,priority_tier,category,org_group,stars,forks,language,license,pushed_a
 160,huggingface/text-embeddings-inference,medium_low,推理引擎与分布式服务,Hugging Face,5177,490,Rust,Apache-2.0,2026-12-08,True,160,69,0,0,True,A (活跃/流程规范),https://github.com/huggingface/text-embeddings-inference,TEI 高并发 Rust Embedding/Reranker 推理服务引擎
 161,OpenNMT/CTranslate2,medium_low,推理引擎与分布式服务,OpenNMT,4799,571,C++,MIT,2026-12-20,True,232,52,0,3,True,A (活跃/流程规范),https://github.com/OpenNMT/CTranslate2,C++ Transformer 快速量化与推理引擎
 162,ModelTC/LightLLM,medium_low,推理引擎与分布式服务,商汤 / ModelTC,4387,409,Python,Apache-2.0,2026-12-21,True,118,129,0,0,True,A (活跃/流程规范),https://github.com/ModelTC/LightLLM,轻量级 Python 高性能 LLM 推理与服务框架
-163,safetensors/safetensors,medium_low,GPU 算子与底层系统,Hugging Face,4089,444,Rust,Apache-2.0,2026-12-19,True,63,102,0,0,True,A (活跃/流程规范),https://github.com/safetensors/safetensors,安全零拷贝高速模型权重存储与加载格式（Rust/Python）
+163,safetensors/safetensors,high,GPU 算子与底层系统,Hugging Face,4089,444,Rust,Apache-2.0,2026-12-19,True,63,102,0,0,True,A (活跃/流程规范),https://github.com/safetensors/safetensors,★高优新增｜安全零拷贝高速模型权重存储与加载格式（Rust/Python）
 164,thu-ml/SageAttention,medium_low,GPU 算子与底层系统,清华 THU-ML,4048,584,Cuda,Apache-2.0,2026-12-04,True,183,38,0,0,False,A (活跃/流程规范),https://github.com/thu-ml/SageAttention,清华量化 Attention 高速推理算子库（CUDA）
 165,NVIDIA/TransformerEngine,medium_low,GPU 算子与底层系统,NVIDIA,3641,936,Python,Apache-2.0,2026-12-19,True,107,261,0,0,False,A (活跃/流程规范),https://github.com/NVIDIA/TransformerEngine,NVIDIA FP8 / FP4 Transformer 加速算子库
 166,ikawrakow/ik_llama.cpp,medium_low,推理引擎与分布式服务,ikawrakow,3624,579,C++,MIT,2026-12-20,True,74,80,0,0,True,A (活跃/流程规范),https://github.com/ikawrakow/ik_llama.cpp,专注 SOTA 量化与 CPU/GPU 性能榨取的 llama.cpp 分支
@@ -178,3 +178,4 @@ rank,repo,priority_tier,category,org_group,stars,forks,language,license,pushed_a
 177,kubeai-project/kubeai,medium_low,推理引擎与分布式服务,KubeAI,1298,155,Go,Apache-2.0,2026-12-15,True,83,37,2,0,False,A (活跃/流程规范),https://github.com/kubeai-project/kubeai,Kubernetes 原生自动扩缩容 LLM 推理编排系统（Go）
 178,pytorch/pytorch,high,训练/RL后训练与评测,Meta / PyTorch,106239,30360,Python,NOASSERTION,2026-12-22,True,15167,4390,39,0,True,S (极易切入/标签丰富),https://github.com/pytorch/pytorch,★高优基石（含 torch.distributed/DDP）｜分布式通信/DDP/FSDP 与算子 Bug 修复机会极多，GFI(39)
 179,hpcaitech/ColossalAI,high,训练/RL后训练与评测,HPC-AI Tech,41420,4489,Python,Apache-2.0,2026-12-21,True,293,97,0,0,True,A (活跃/流程规范),https://github.com/hpcaitech/ColossalAI,★高优新增｜大模型分布式训练与推理并行基础设施（DP/PP/TP/Booster）
+180,pytorch/helion,medium_low,GPU 算子与底层系统,Meta / PyTorch,1020,214,Python,BSD-3-Clause,2026-12-23,True,109,305,0,0,True,A (活跃/流程规范),https://github.com/pytorch/helion,PyTorch 生态面向 ML Kernel 的 Python DSL（编译至 Triton；贡献须签 Meta CLA: https://code.facebook.com/cla）
