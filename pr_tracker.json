@@ -2032,6 +2032,64 @@
         "Full pytest tests/trainer/ppo/test_apply_kl_penalty_on_cpu.py not run locally (offline VM lacks torch/numpy/tensordict)"
       ],
       "notes": "替代此前巡检推荐的 vllm#77084 Phase 1.1（该项刚由上游 #77099 合入而主动避让）；license/cla 检查已自动通过，无需手动签 CLA。"
+    },
+    {
+      "id": "PR-76",
+      "upstream_repo": "vllm-project/vllm-omni",
+      "issue_number": 12603,
+      "issue_url": "https://github.com/vllm-project/vllm-omni/issues/12603",
+      "issue_title": "[Tracking]: Release captured CUDA graphs when audio models drop without waiting for GC",
+      "fork_repo": "jackgogo360/vllm-omni",
+      "fork_url": "https://github.com/jackgogo360/vllm-omni",
+      "branch": "fix/haru-runtime-ref-cycle",
+      "branch_url": "https://github.com/jackgogo360/vllm-omni/tree/fix/haru-runtime-ref-cycle",
+      "compare_url": "https://github.com/vllm-project/vllm-omni/compare/main...jackgogo360:vllm-omni:fix/haru-runtime-ref-cycle?expand=1",
+      "pr_number": 12903,
+      "pr_url": "https://github.com/vllm-project/vllm-omni/pull/12903",
+      "status": "open",
+      "commit_sha": "7329f128c16df9738961329596ea12895ff9bbf4",
+      "pr_title": "[Bugfix][Haru-4B] Break reference cycle in HaruRuntime",
+      "modified_files": [
+        "vllm_omni/model_executor/models/haru/runtime.py",
+        "tests/model_executor/models/haru/test_haru_runtime.py"
+      ],
+      "verification": [
+        "python3 -m py_compile, ruff check, ruff format --check passed on both files",
+        "tools/pre_commit/check_spdx_header.py and check_marks.py passed",
+        "Standalone AST-loaded mock verification of HaruRuntime (gc.disable() + weakref.ref immediate release, ReferenceError on dead owner, and SimpleNamespace test stub fallback) passed",
+        "Full pytest tests/model_executor/models/haru/test_haru_runtime.py not run locally (offline CPU VM lacks torch/vllm)"
+      ],
+      "notes": "认领并完成 #12603 Step 2 的 Haru-4B 子任务（已于 #12603#issuecomment-7984538153 关联 #12903）；DCO 检查已通过，无需手动签 CLA。",
+      "issue_comment_url": "https://github.com/vllm-project/vllm-omni/issues/12603#issuecomment-7984538153"
+    },
+    {
+      "id": "PR-77",
+      "upstream_repo": "vllm-project/vllm-omni",
+      "issue_number": 12603,
+      "issue_url": "https://github.com/vllm-project/vllm-omni/issues/12603",
+      "issue_title": "[Tracking]: Release captured CUDA graphs when audio models drop without waiting for GC",
+      "fork_repo": "jackgogo360/vllm-omni",
+      "fork_url": "https://github.com/jackgogo360/vllm-omni",
+      "branch": "fix/yue2-batched-synthesis-ref-cycle",
+      "branch_url": "https://github.com/jackgogo360/vllm-omni/tree/fix/yue2-batched-synthesis-ref-cycle",
+      "compare_url": "https://github.com/vllm-project/vllm-omni/compare/main...jackgogo360:vllm-omni:fix/yue2-batched-synthesis-ref-cycle?expand=1",
+      "pr_number": 12904,
+      "pr_url": "https://github.com/vllm-project/vllm-omni/pull/12904",
+      "status": "open",
+      "commit_sha": "243b06f32330f9fdd96304c8ac3098ad8a3ee658",
+      "pr_title": "[Bugfix][YuE2] Break reference cycle in BatchedSynthesisQueue",
+      "modified_files": [
+        "vllm_omni/model_executor/models/yue2/batched_synthesis.py",
+        "tests/worker/test_yue2_runtime.py"
+      ],
+      "verification": [
+        "python3 -m py_compile, ruff check, ruff format --check passed on both files",
+        "tools/pre_commit/check_spdx_header.py and check_marks.py passed",
+        "Standalone AST-loaded mock verification of BatchedSynthesisQueue (None support, gc.disable() + weakref.ref release check, ReferenceError on dead owner, and SimpleNamespace fallback) passed",
+        "Full pytest tests/worker/test_yue2_runtime.py not run locally (offline CPU VM lacks torch/vllm)"
+      ],
+      "notes": "认领并完成 #12603 Step 2 的 YuE2 子任务（已于 #12603#issuecomment-7984562065 关联 #12904，达到 vllm-omni 单账号 5 个 Open PR 上限故未继续开启 PersonaPlex/VoxCPM2）；DCO 检查已通过，无需手动签 CLA。",
+      "issue_comment_url": "https://github.com/vllm-project/vllm-omni/issues/12603#issuecomment-7984562065"
     }
   ]
 }
