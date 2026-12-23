@@ -70,7 +70,7 @@
 | PR-62 | [InternLM/lmdeploy](https://github.com/InternLM/lmdeploy) | [#5417](https://github.com/InternLM/lmdeploy/issues/5417) | [jackgogo360/lmdeploy (`fix/hc-scale-mixes-contiguity`)](https://github.com/jackgogo360/lmdeploy/tree/fix/hc-scale-mixes-contiguity) | [Compare](https://github.com/InternLM/lmdeploy/compare/main...jackgogo360:lmdeploy:fix/hc-scale-mixes-contiguity?expand=1) | [#5456](https://github.com/InternLM/lmdeploy/pull/5456) | `Open` | `7a0c962` |
 | PR-63 | [vllm-project/aibrix](https://github.com/vllm-project/aibrix) | [#3981](https://github.com/vllm-project/aibrix/issues/3981) | [jackgogo360/aibrix (`fix/vllm-request-success-total`)](https://github.com/jackgogo360/aibrix/tree/fix/vllm-request-success-total) | [Compare](https://github.com/vllm-project/aibrix/compare/main...jackgogo360:aibrix:fix/vllm-request-success-total?expand=1) | [#3982](https://github.com/vllm-project/aibrix/pull/3982) | `Closed` | `845ba80` |
 | PR-64 | [vllm-project/aibrix](https://github.com/vllm-project/aibrix) | [#3974](https://github.com/vllm-project/aibrix/issues/3974) | [jackgogo360/aibrix (`fix/downloader-track-pending-files`)](https://github.com/jackgogo360/aibrix/tree/fix/downloader-track-pending-files) | [Compare](https://github.com/vllm-project/aibrix/compare/main...jackgogo360:aibrix:fix/downloader-track-pending-files?expand=1) | [#3983](https://github.com/vllm-project/aibrix/pull/3983) | `Closed` | `de5dee6` |
-| PR-65 | [flashinfer-ai/flashinfer](https://github.com/flashinfer-ai/flashinfer) | [#11207](https://github.com/flashinfer-ai/flashinfer/issues/11207) | [jackgogo360/flashinfer (`fix/torch-dist-backend-split-subgroup`)](https://github.com/jackgogo360/flashinfer/tree/fix/torch-dist-backend-split-subgroup) | [Compare](https://github.com/flashinfer-ai/flashinfer/compare/main...jackgogo360:flashinfer:fix/torch-dist-backend-split-subgroup?expand=1) | [#11210](https://github.com/flashinfer-ai/flashinfer/pull/11210) | `Open` | `634d38d` |
+| PR-65 | [flashinfer-ai/flashinfer](https://github.com/flashinfer-ai/flashinfer) | [#11207](https://github.com/flashinfer-ai/flashinfer/issues/11207) | [jackgogo360/flashinfer (`fix/torch-dist-backend-split-subgroup`)](https://github.com/jackgogo360/flashinfer/tree/fix/torch-dist-backend-split-subgroup) | [Compare](https://github.com/flashinfer-ai/flashinfer/compare/main...jackgogo360:flashinfer:fix/torch-dist-backend-split-subgroup?expand=1) | [#11210](https://github.com/flashinfer-ai/flashinfer/pull/11210) | `Open` | `32cd020c` |
 | PR-66 | [deepseek-ai/DeepGEMM](https://github.com/deepseek-ai/DeepGEMM) | [#577](https://github.com/deepseek-ai/DeepGEMM/issues/577) | [jackgogo360/DeepGEMM (`fix/sm90-tf32-hc-prenorm-num-splits`)](https://github.com/jackgogo360/DeepGEMM/tree/fix/sm90-tf32-hc-prenorm-num-splits) | [Compare](https://github.com/deepseek-ai/DeepGEMM/compare/main...jackgogo360:DeepGEMM:fix/sm90-tf32-hc-prenorm-num-splits?expand=1) | [#588](https://github.com/deepseek-ai/DeepGEMM/pull/588) | `Open` | `1238016` |
 | PR-67 | [hpcaitech/ColossalAI](https://github.com/hpcaitech/ColossalAI) | [#6651](https://github.com/hpcaitech/ColossalAI/issues/6651) | [jackgogo360/ColossalAI (`fix/moe-cumsum-syncthreads`)](https://github.com/jackgogo360/ColossalAI/tree/fix/moe-cumsum-syncthreads) | [Compare](https://github.com/hpcaitech/ColossalAI/compare/main...jackgogo360:ColossalAI:fix/moe-cumsum-syncthreads?expand=1) | [#6652](https://github.com/hpcaitech/ColossalAI/pull/6652) | `Open` | `68b0e7d` |
 
@@ -1165,7 +1165,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/verl-project/verl/pull/9430
-- [x] 2026-12-23 巡检：`license/cla` 与自动化预检查已通过；`Linked Issues check` 存在 1 项 Warning（建议补充多 flush 部分失败重试、reseed 失败重试回归测试及确认 `VLLMWeightTransferCheckpointEngine` 增量基线失效处理），因当前环境无 `torch` 待确认是否补充
+- [x] 2026-12-23：已安装本地 `torch` CPU 环境完成多 flush/reseed 失败、`invalidate_delta_baseline` 异常及 `VLLMWeightTransferCheckpointEngine` 补充与回归验证（本地提交 `18ddb73`，`ruff` 与 `84 passed` 全过）；因 Fork 推送权限受限（HTTP 403），待推送 `fix/delta-sharded-retry-reseed` 至 Fork 并更新 PR 描述
 - [ ] 关注 CI 与 Reviewer 反馈
 
 ---
@@ -1571,7 +1571,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - **Fork 仓库**：https://github.com/jackgogo360/flashinfer
 - **分支链接**：https://github.com/jackgogo360/flashinfer/tree/fix/torch-dist-backend-split-subgroup
 - **上游 PR 链接**：https://github.com/flashinfer-ai/flashinfer/pull/11210
-- **Commit SHA**：`634d38debd0f96479590daca0ab9fde7b0bb0fa4`
+- **Commit SHA**：`32cd020ce5a8c8191bd947590810b79a2214f4e9`
 
 #### 问题背景与改动
 - `flashinfer/comm/comm_backend.py`：
@@ -1584,8 +1584,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - 注入仅跳过顶层 CUDA/`tvm_ffi` 初始化的 `flashinfer.comm` shim 后运行 `tests/comm/test_comm_backend.py`：**13 passed, 1 skipped**（`test_mpi_backend_real_collectives` 因未装 `mpi4py` 跳过；真实 4 进程 Gloo 非对称子组测试实测通过）。
 
 #### 后续跟踪事项
-- [x] 已提交上游 PR 并跟进修复 Review 意见（`634d38d`）：https://github.com/flashinfer-ai/flashinfer/pull/11210（无需手动签 CLA；已回复并关闭原 Major Review 线程）
-- [ ] `634d38d` 后新增 1 条 Minor 建议（`comm_backend.py:279`：重排父组下相同 `key` 建议按父逻辑 rank 决胜），因当前环境无 `torch` 待确认是否在含 PyTorch 环境补充
+- [x] 已提交上游 PR 并跟进修复 Review 意见（`634d38d`、`32cd020c`）：https://github.com/flashinfer-ai/flashinfer/pull/11210（无需手动签 CLA；已回复并关闭全部 3 条 Review 线程，`13 passed, 1 skipped`）
 - [ ] 待 GPU CI 验证 `moe_ep` 与 `test_comm_backend.py`
 
 ---
