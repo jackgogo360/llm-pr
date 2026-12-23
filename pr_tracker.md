@@ -88,6 +88,9 @@
 | PR-80 | [BerriAI/litellm](https://github.com/BerriAI/litellm) | [CI Run #51226523610](https://github.com/BerriAI/litellm/actions/runs/51226523610) | [jackgogo360/litellm (`fix/ci-core-dist-tokenizers-cap`)](https://github.com/jackgogo360/litellm/tree/fix/ci-core-dist-tokenizers-cap) | [Compare](https://github.com/BerriAI/litellm/compare/main...jackgogo360:litellm:fix/ci-core-dist-tokenizers-cap?expand=1) | [#60847](https://github.com/BerriAI/litellm/pull/60847) | `Open` | `ac198f2` |
 | PR-81 | [google/adk-python](https://github.com/google/adk-python) | [CI Run #51258927606](https://github.com/google/adk-python/actions/runs/51258927606) | [jackgogo360/adk-python (`fix/teams-runner-agents-sdk-v1-11`)](https://github.com/jackgogo360/adk-python/tree/fix/teams-runner-agents-sdk-v1-11) | [Compare](https://github.com/google/adk-python/compare/main...jackgogo360:adk-python:fix/teams-runner-agents-sdk-v1-11?expand=1) | [#8874](https://github.com/google/adk-python/pull/8874) | `Open` | `4e33d9b` |
 | PR-82 | [huggingface/optimum](https://github.com/huggingface/optimum) | [CI Run #51205983187](https://github.com/huggingface/optimum/actions/runs/51205983187) | 本地分支 (`fix/gptq-cu128-torch-pin`) | —（待 `workflow` 权限推送） | — | `Ready Local` | `5d02b5c` |
+| PR-83 | [triton-lang/triton](https://github.com/triton-lang/triton) | [#13399](https://github.com/triton-lang/triton/issues/13399) | [jackgogo360/triton (`fix/canonicalize-complex-dtype-error`)](https://github.com/jackgogo360/triton/tree/fix/canonicalize-complex-dtype-error) | [Compare](https://github.com/triton-lang/triton/compare/main...jackgogo360:triton:fix/canonicalize-complex-dtype-error?expand=1) | [#13401](https://github.com/triton-lang/triton/pull/13401) | `Open` | `df9eea6` |
+| PR-84 | [vllm-project/vllm-ascend](https://github.com/vllm-project/vllm-ascend) | [#28012](https://github.com/vllm-project/vllm-ascend/issues/28012) | [jackgogo360/vllm-ascend (`fix/fp8-attention-validation-message`)](https://github.com/jackgogo360/vllm-ascend/tree/fix/fp8-attention-validation-message) | [Compare](https://github.com/vllm-project/vllm-ascend/compare/main...jackgogo360:vllm-ascend:fix/fp8-attention-validation-message?expand=1) | [#28015](https://github.com/vllm-project/vllm-ascend/pull/28015) | `Open` | `1b1a6c0` |
+| PR-85 | [deepseek-ai/DeepInfer](https://github.com/deepseek-ai/DeepInfer) | [Discussion #416](https://github.com/deepseek-ai/DeepInfer/discussions/416) | [jackgogo360/DeepInfer (`fix/kv-cache-1g-startup-log`)](https://github.com/jackgogo360/DeepInfer/tree/fix/kv-cache-1g-startup-log) | [Compare](https://github.com/deepseek-ai/DeepInfer/compare/main...jackgogo360:DeepInfer:fix/kv-cache-1g-startup-log?expand=1) | [#427](https://github.com/deepseek-ai/DeepInfer/pull/427) | `Open` | `8e21c6f` |
 ---
 
 ## 二、PR 详细信息与上下文
@@ -2003,3 +2006,54 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 #### 后续跟踪事项
 - [x] 已完成本地修复验证并签发提交，PR 正文已备于本地 scratch 文件
 - [ ] 待使用包含 `workflow` scope 的 Token 或已授权 Fork 的凭据推送 `fix/gptq-cu128-torch-pin` 后提交上游 PR
+
+---
+
+### PR-83：`triton-lang/triton` — `[Frontend] Raise descriptive ValueError for unsupported complex dtypes`
+- **当前状态**：`Open`
+- **关联 Issue**：[#13399](https://github.com/triton-lang/triton/issues/13399)
+- **Fork 分支**：[jackgogo360/triton (`fix/canonicalize-complex-dtype-error`)](https://github.com/jackgogo360/triton/tree/fix/canonicalize-complex-dtype-error)
+- **上游 PR**：https://github.com/triton-lang/triton/pull/13401
+- **Commit SHA**：`df9eea6a10b585a73e668409609a9e2913d8de87`
+
+#### 问题背景与改动
+- 根因：`python/triton/_utils.py` 中 `canonicalize_dtype()` 对不支持的复数 dtype（如 `complex64`/`complex128`）直接查表抛裸 `KeyError`，在任意后端执行前崩溃且无引导信息。
+- `python/triton/_utils.py`：新增 `_UNSUPPORTED_COMPLEX_REAL_DTYPES`（`complex32`/`chalf` -> `float16`、`complex64`/`cfloat` -> `float32`、`complex128`/`cdouble` -> `float64`），仅在 `KeyError` 分支抛出带 `.view(torch.<real_dtype>)` 提示的 `ValueError`（`from None`），零额外热路径开销，保留有效 dtype 映射与未知非复数 dtype 的 `KeyError`。
+- `python/test/unit/test_utils.py`：补充 7 种复数拼写及有效/未知 dtype 单测。
+
+#### 验证结果
+- `py_compile` 通过；直接 `importlib` 加载 `python/triton/_utils.py` 验证全部断言通过。待 CI 执行 `pytest python/test/unit/test_utils.py`。
+
+---
+
+### PR-84：`vllm-project/vllm-ascend` — `[BugFix][Config] Report actionable message when FP8 attention is unsupported`
+- **当前状态**：`Open`（`DCO` 已通过）
+- **关联 Issue**：[#28012](https://github.com/vllm-project/vllm-ascend/issues/28012)
+- **Fork 分支**：[jackgogo360/vllm-ascend (`fix/fp8-attention-validation-message`)](https://github.com/jackgogo360/vllm-ascend/tree/fix/fp8-attention-validation-message)
+- **上游 PR**：https://github.com/vllm-project/vllm-ascend/pull/28015
+- **Commit SHA**：`1b1a6c068a1998425b1b4542a68d82e870b5f410`
+
+#### 问题背景与改动
+- 根因：`vllm_ascend/feature_validation.py:297` 使用无消息的 `assert get_current_hardware_profile().supports(HardwareCapability.FP8_ATTENTION)`，经 pydantic 校验失败时仅报告 `Assertion failed, `。
+- `vllm_ascend/feature_validation.py`：替换为描述性 `ValueError`，输出 `cache_dtype`、`indexer_kv_dtype`、`HardwareCapability.FP8_ATTENTION` 与建议处理方式（不泄露 `_device_type` 私有字段）；避开开放 PR `#27995` 修改的 `DeepSeek-V4-Flash.yaml`。
+- `tests/ut/platform/test_platform.py`：补充 `cache_dtype="fp8"`、`indexer_kv_dtype="fp8"` 拒绝路径及支持路径单测。
+
+#### 验证结果
+- `py_compile` 通过；桩模块加载并直接执行 `validate_features()` 验证 3 组场景全部通过。待 CI 运行完整单测。
+
+---
+
+### PR-85：`deepseek-ai/DeepInfer` — `fix(worker): include block counts in KV cache 1G startup log`
+- **当前状态**：`Open`
+- **关联 Discussion**：[Discussion #416](https://github.com/deepseek-ai/DeepInfer/discussions/416)
+- **Fork 分支**：[jackgogo360/DeepInfer (`fix/kv-cache-1g-startup-log`)](https://github.com/jackgogo360/DeepInfer/tree/fix/kv-cache-1g-startup-log)
+- **上游 PR**：https://github.com/deepseek-ai/DeepInfer/pull/427
+- **Commit SHA**：`8e21c6fc61658050abc4655df893512280458488`
+
+#### 问题背景与改动
+- 根因：`deepinfer/worker/base.py:profile_num_available_blocks()` 的 `KV cache 1G` 日志仅打印每卡 `free_1g`，难以判断实际块数缩减是 1G 大页上限所致还是计划预算下降。
+- `deepinfer/worker/base.py`：在偶数对齐前保留 `capped_by_1g = effective_blocks < planned_blocks` 判定，并在日志中补充 `local_blocks_1g`、`min_blocks_1g`、`planned_blocks` 与偶数对齐后的 `effective_blocks`。
+- `tests/unit/test_kv_cache_1g_log.py`：新增单测覆盖受限 `WARNING`、未受限 `INFO` 及奇数 `planned_blocks` 未受限 `INFO`（`11 -> 10`）。
+
+#### 验证结果
+- `py_compile` 通过；提取 `profile_num_available_blocks()` AST 在桩依赖下验证上述 3 组场景全部通过。待 CI 运行 `pytest` 与 `ruff`。

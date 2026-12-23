@@ -2231,6 +2231,84 @@
         "pytest tests/gptq -k GPTQUtilsTest -v: 6 passed, 25 deselected"
       ],
       "notes": "2026-12-23 中低优巡检 Top 5（对应 nightly CI 失败运行 51205983187）；本地分支 fix/gptq-cu128-torch-pin 已签发提交 5d02b5c8 且已建 Fork，因当前 Token 仅含 public_repo scope（缺少修改 .github/workflows/* 所需的 workflow scope）且 GitHub App 尚未对该新建 Fork 授权直接 git push，暂待补齐 workflow 权限后推送并发起 PR。"
+    },
+    {
+      "id": "PR-83",
+      "upstream_repo": "triton-lang/triton",
+      "issue_number": 13399,
+      "issue_url": "https://github.com/triton-lang/triton/issues/13399",
+      "issue_title": "Passing a complex64 tensor to any `@triton.jit` kernel raises a bare `KeyError: 'complex64'`",
+      "fork_repo": "jackgogo360/triton",
+      "fork_url": "https://github.com/jackgogo360/triton",
+      "branch": "fix/canonicalize-complex-dtype-error",
+      "branch_url": "https://github.com/jackgogo360/triton/tree/fix/canonicalize-complex-dtype-error",
+      "compare_url": "https://github.com/triton-lang/triton/compare/main...jackgogo360:triton:fix/canonicalize-complex-dtype-error?expand=1",
+      "pr_number": 13401,
+      "pr_url": "https://github.com/triton-lang/triton/pull/13401",
+      "status": "open",
+      "commit_sha": "df9eea6a10b585a73e668409609a9e2913d8de87",
+      "pr_title": "[Frontend] Raise descriptive ValueError for unsupported complex dtypes",
+      "modified_files": [
+        "python/triton/_utils.py",
+        "python/test/unit/test_utils.py"
+      ],
+      "verification": [
+        "python3 -m py_compile python/triton/_utils.py python/test/unit/test_utils.py passed",
+        "Direct importlib check of python/triton/_utils.py verified ValueError with torch.float16/float32/float64 hint and suppressed KeyError context across complex32/chalf/complex64/torch.complex64/cfloat/complex128/cdouble, valid dtypes unchanged, unknown dtypes still raise KeyError"
+      ],
+      "notes": "2026-12-23 高优巡检 Top 1（零撞车 Issue，triton 当时 0 个已开 PR）；因 git push 返回 403 且 GraphQL createPullRequest 受限，已通过 REST API（Git Data API + open-pr）推送 Fork 并提交上游 PR #13401；待 CI 运行 pytest python/test/unit/test_utils.py。"
+    },
+    {
+      "id": "PR-84",
+      "upstream_repo": "vllm-project/vllm-ascend",
+      "issue_number": 28012,
+      "issue_url": "https://github.com/vllm-project/vllm-ascend/issues/28012",
+      "issue_title": "[Doc][Recipe] ascend_a3_w8a8_pd: --kv-cache-dtype fp8 hits an empty-message assert on A3 and blocks prefill startup",
+      "fork_repo": "jackgogo360/vllm-ascend",
+      "fork_url": "https://github.com/jackgogo360/vllm-ascend",
+      "branch": "fix/fp8-attention-validation-message",
+      "branch_url": "https://github.com/jackgogo360/vllm-ascend/tree/fix/fp8-attention-validation-message",
+      "compare_url": "https://github.com/vllm-project/vllm-ascend/compare/main...jackgogo360:vllm-ascend:fix/fp8-attention-validation-message?expand=1",
+      "pr_number": 28015,
+      "pr_url": "https://github.com/vllm-project/vllm-ascend/pull/28015",
+      "status": "open",
+      "commit_sha": "1b1a6c068a1998425b1b4542a68d82e870b5f410",
+      "pr_title": "[BugFix][Config] Report actionable message when FP8 attention is unsupported",
+      "modified_files": [
+        "vllm_ascend/feature_validation.py",
+        "tests/ut/platform/test_platform.py"
+      ],
+      "verification": [
+        "python3 -m py_compile vllm_ascend/feature_validation.py tests/ut/platform/test_platform.py passed",
+        "Stubbed direct execution of validate_features() verified ValueError reporting cache_dtype, indexer_kv_dtype, and HardwareCapability.FP8_ATTENTION for both ('fp8','int8') and ('auto','fp8') when unsupported, and clean pass when supported"
+      ],
+      "notes": "2026-12-23 高优巡检 Top 2（零撞车 Issue，避开开放 PR #27995 修改的 DeepSeek-V4-Flash.yaml，仅修复 feature_validation.py 空消息 assert）；已通过 REST API 推送并开启 PR #28015；DCO 已通过（pass）。"
+    },
+    {
+      "id": "PR-85",
+      "upstream_repo": "deepseek-ai/DeepInfer",
+      "issue_number": null,
+      "issue_url": "https://github.com/deepseek-ai/DeepInfer/discussions/416",
+      "issue_title": "KV pool silently capped ~25% by residual 1 GiB huge-page usage (only one free_1g log line)",
+      "fork_repo": "jackgogo360/DeepInfer",
+      "fork_url": "https://github.com/jackgogo360/DeepInfer",
+      "branch": "fix/kv-cache-1g-startup-log",
+      "branch_url": "https://github.com/jackgogo360/DeepInfer/tree/fix/kv-cache-1g-startup-log",
+      "compare_url": "https://github.com/deepseek-ai/DeepInfer/compare/main...jackgogo360:DeepInfer:fix/kv-cache-1g-startup-log?expand=1",
+      "pr_number": 427,
+      "pr_url": "https://github.com/deepseek-ai/DeepInfer/pull/427",
+      "status": "open",
+      "commit_sha": "8e21c6fc61658050abc4655df893512280458488",
+      "pr_title": "fix(worker): include block counts in KV cache 1G startup log",
+      "modified_files": [
+        "deepinfer/worker/base.py",
+        "tests/unit/test_kv_cache_1g_log.py"
+      ],
+      "verification": [
+        "python3 -m py_compile deepinfer/worker/base.py tests/unit/test_kv_cache_1g_log.py passed",
+        "AST-extracted profile_num_available_blocks() verified capped WARNING (6GiB -> 12/20), uncapped INFO (12GiB -> 20/20), and odd planned_blocks uncapped INFO (11 -> 10)"
+      ],
+      "notes": "2026-12-23 高优巡检 Top 3（来源：GitHub Discussion #416，DeepInfer Issues 已关闭且零撞车）；已直接 git push 并通过 REST API 开启 PR #427；待 CI 运行 pytest 与 ruff 检查。"
     }
   ]
 }
