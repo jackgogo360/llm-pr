@@ -73,7 +73,7 @@
 | PR-65 | [flashinfer-ai/flashinfer](https://github.com/flashinfer-ai/flashinfer) | [#11207](https://github.com/flashinfer-ai/flashinfer/issues/11207) | [jackgogo360/flashinfer (`fix/torch-dist-backend-split-subgroup`)](https://github.com/jackgogo360/flashinfer/tree/fix/torch-dist-backend-split-subgroup) | [Compare](https://github.com/flashinfer-ai/flashinfer/compare/main...jackgogo360:flashinfer:fix/torch-dist-backend-split-subgroup?expand=1) | [#11210](https://github.com/flashinfer-ai/flashinfer/pull/11210) | `Open` | `cb26c36` |
 | PR-66 | [deepseek-ai/DeepGEMM](https://github.com/deepseek-ai/DeepGEMM) | [#577](https://github.com/deepseek-ai/DeepGEMM/issues/577) | [jackgogo360/DeepGEMM (`fix/sm90-tf32-hc-prenorm-num-splits`)](https://github.com/jackgogo360/DeepGEMM/tree/fix/sm90-tf32-hc-prenorm-num-splits) | [Compare](https://github.com/deepseek-ai/DeepGEMM/compare/main...jackgogo360:DeepGEMM:fix/sm90-tf32-hc-prenorm-num-splits?expand=1) | [#588](https://github.com/deepseek-ai/DeepGEMM/pull/588) | `Open` | `1238016` |
 | PR-67 | [hpcaitech/ColossalAI](https://github.com/hpcaitech/ColossalAI) | [#6651](https://github.com/hpcaitech/ColossalAI/issues/6651) | [jackgogo360/ColossalAI (`fix/moe-cumsum-syncthreads`)](https://github.com/jackgogo360/ColossalAI/tree/fix/moe-cumsum-syncthreads) | [Compare](https://github.com/hpcaitech/ColossalAI/compare/main...jackgogo360:ColossalAI:fix/moe-cumsum-syncthreads?expand=1) | [#6652](https://github.com/hpcaitech/ColossalAI/pull/6652) | `Open` | `68b0e7d` |
-| PR-68 | [vllm-project/vllm-omni](https://github.com/vllm-project/vllm-omni) | [#12880](https://github.com/vllm-project/vllm-omni/issues/12880) | [jackgogo360/vllm-omni (`fix/realtime-cancel-during-closing`)](https://github.com/jackgogo360/vllm-omni/tree/fix/realtime-cancel-during-closing) | [Compare](https://github.com/vllm-project/vllm-omni/compare/main...jackgogo360:vllm-omni:fix/realtime-cancel-during-closing?expand=1) | [#12886](https://github.com/vllm-project/vllm-omni/pull/12886) | `Open` | `7b15098` |
+| PR-68 | [vllm-project/vllm-omni](https://github.com/vllm-project/vllm-omni) | [#12880](https://github.com/vllm-project/vllm-omni/issues/12880) | [jackgogo360/vllm-omni (`fix/realtime-cancel-during-closing`)](https://github.com/jackgogo360/vllm-omni/tree/fix/realtime-cancel-during-closing) | [Compare](https://github.com/vllm-project/vllm-omni/compare/main...jackgogo360:vllm-omni:fix/realtime-cancel-during-closing?expand=1) | [#12886](https://github.com/vllm-project/vllm-omni/pull/12886) | `Open` | `e45c0ac` |
 | PR-69 | [ai-dynamo/dynamo](https://github.com/ai-dynamo/dynamo) | [#21397](https://github.com/ai-dynamo/dynamo/issues/21397) | [jackgogo360/dynamo (`fix/migration-exhausted-worker-overload`)](https://github.com/jackgogo360/dynamo/tree/fix/migration-exhausted-worker-overload) | [Compare](https://github.com/ai-dynamo/dynamo/compare/main...jackgogo360:dynamo:fix/migration-exhausted-worker-overload?expand=1) | [#21402](https://github.com/ai-dynamo/dynamo/pull/21402) | `Open` | `dbf783f` |
 | PR-70 | [kvcache-ai/Mooncake](https://github.com/kvcache-ai/Mooncake) | [#6825](https://github.com/kvcache-ai/Mooncake/issues/6825) | [jackgogo360/Mooncake (`fix/store-rs-migration-execution-id-epoch`)](https://github.com/jackgogo360/Mooncake/tree/fix/store-rs-migration-execution-id-epoch) | [Compare](https://github.com/kvcache-ai/Mooncake/compare/main...jackgogo360:Mooncake:fix/store-rs-migration-execution-id-epoch?expand=1) | [#6826](https://github.com/kvcache-ai/Mooncake/pull/6826) | `Open` | `6ecc4fb` |
 | PR-71 | [vllm-project/aibrix](https://github.com/vllm-project/aibrix) | [#3919](https://github.com/vllm-project/aibrix/issues/3919) | [jackgogo360/aibrix (`fix/stormservice-paused-scale-out`)](https://github.com/jackgogo360/aibrix/tree/fix/stormservice-paused-scale-out) | [Compare](https://github.com/vllm-project/aibrix/compare/main...jackgogo360:aibrix:fix/stormservice-paused-scale-out?expand=1) | [#3987](https://github.com/vllm-project/aibrix/pull/3987) | `Closed` | `5d44a8d` |
@@ -90,8 +90,8 @@
 | PR-82 | [huggingface/optimum](https://github.com/huggingface/optimum) | [CI Run #51205983187](https://github.com/huggingface/optimum/actions/runs/51205983187) | 本地分支 (`fix/gptq-cu128-torch-pin`) | —（待 `workflow` 权限推送） | — | `Ready Local` | `5d02b5c` |
 | PR-83 | [triton-lang/triton](https://github.com/triton-lang/triton) | [#13399](https://github.com/triton-lang/triton/issues/13399) | [jackgogo360/triton (`fix/canonicalize-complex-dtype-error`)](https://github.com/jackgogo360/triton/tree/fix/canonicalize-complex-dtype-error) | [Compare](https://github.com/triton-lang/triton/compare/main...jackgogo360:triton:fix/canonicalize-complex-dtype-error?expand=1) | [#13401](https://github.com/triton-lang/triton/pull/13401) | `Open` | `df9eea6` |
 | PR-84 | [vllm-project/vllm-ascend](https://github.com/vllm-project/vllm-ascend) | [#28012](https://github.com/vllm-project/vllm-ascend/issues/28012) | [jackgogo360/vllm-ascend (`fix/fp8-attention-validation-message`)](https://github.com/jackgogo360/vllm-ascend/tree/fix/fp8-attention-validation-message) | [Compare](https://github.com/vllm-project/vllm-ascend/compare/main...jackgogo360:vllm-ascend:fix/fp8-attention-validation-message?expand=1) | [#28015](https://github.com/vllm-project/vllm-ascend/pull/28015) | `Closed`（待 Sync fork 重提） | `fb0db60` |
-| PR-85 | [deepseek-ai/DeepInfer](https://github.com/deepseek-ai/DeepInfer) | [Discussion #416](https://github.com/deepseek-ai/DeepInfer/discussions/416) | [jackgogo360/DeepInfer (`fix/kv-cache-1g-startup-log`)](https://github.com/jackgogo360/DeepInfer/tree/fix/kv-cache-1g-startup-log) | [Compare](https://github.com/deepseek-ai/DeepInfer/compare/main...jackgogo360:DeepInfer:fix/kv-cache-1g-startup-log?expand=1) | [#427](https://github.com/deepseek-ai/DeepInfer/pull/427) | `Open` | `8e21c6f` |
-| PR-86 | [vllm-project/vllm](https://github.com/vllm-project/vllm) | [#77191](https://github.com/vllm-project/vllm/issues/77191) | [jackgogo360/vllm (`fix/example-connector-partial-hit-load`)](https://github.com/jackgogo360/vllm/tree/fix/example-connector-partial-hit-load) | [Compare](https://github.com/vllm-project/vllm/compare/main...jackgogo360:vllm:fix/example-connector-partial-hit-load?expand=1) | [#77209](https://github.com/vllm-project/vllm/pull/77209) | `Open` | `4641ab2` |
+| PR-85 | [deepseek-ai/DeepInfer](https://github.com/deepseek-ai/DeepInfer) | [Discussion #416](https://github.com/deepseek-ai/DeepInfer/discussions/416) | [jackgogo360/DeepInfer (`fix/kv-cache-1g-startup-log`)](https://github.com/jackgogo360/DeepInfer/tree/fix/kv-cache-1g-startup-log) | [Compare](https://github.com/deepseek-ai/DeepInfer/compare/main...jackgogo360:DeepInfer:fix/kv-cache-1g-startup-log?expand=1) | [#427](https://github.com/deepseek-ai/DeepInfer/pull/427) | `Open` | `3ead538` |
+| PR-86 | [vllm-project/vllm](https://github.com/vllm-project/vllm) | [#77191](https://github.com/vllm-project/vllm/issues/77191) | [jackgogo360/vllm (`fix/example-connector-partial-hit-load`)](https://github.com/jackgogo360/vllm/tree/fix/example-connector-partial-hit-load) | [Compare](https://github.com/vllm-project/vllm/compare/main...jackgogo360:vllm:fix/example-connector-partial-hit-load?expand=1) | [#77209](https://github.com/vllm-project/vllm/pull/77209) | `Open` | `69faefd` |
 | PR-87 | [deepseek-ai/DeepInfer](https://github.com/deepseek-ai/DeepInfer) | [Discussion #393](https://github.com/deepseek-ai/DeepInfer/discussions/393) | [jackgogo360/DeepInfer (`fix/image-placeholder-normalization`)](https://github.com/jackgogo360/DeepInfer/tree/fix/image-placeholder-normalization) | [Compare](https://github.com/deepseek-ai/DeepInfer/compare/main...jackgogo360:DeepInfer:fix/image-placeholder-normalization?expand=1) | [#428](https://github.com/deepseek-ai/DeepInfer/pull/428) | `Open` | `86374eb` |
 | PR-88 | [pytorch/pytorch](https://github.com/pytorch/pytorch) | [#210364](https://github.com/pytorch/pytorch/issues/210364) | [jackgogo360/pytorch (`fix/ddp-python-reducer-find-unused`)](https://github.com/jackgogo360/pytorch/tree/fix/ddp-python-reducer-find-unused) | [Compare](https://github.com/pytorch/pytorch/compare/main...jackgogo360:pytorch:fix/ddp-python-reducer-find-unused?expand=1) | [#210989](https://github.com/pytorch/pytorch/pull/210989) | `Open` | `7a7f216` |
 | PR-89 | [sgl-project/sglang](https://github.com/sgl-project/sglang) | [#61025](https://github.com/sgl-project/sglang/issues/61025) | [jackgogo360/sglang (`fix/fused-qk-gemma-rmsnorm-cpu-head-dim`)](https://github.com/jackgogo360/sglang/tree/fix/fused-qk-gemma-rmsnorm-cpu-head-dim) | [Compare](https://github.com/sgl-project/sglang/compare/main...jackgogo360:sglang:fix/fused-qk-gemma-rmsnorm-cpu-head-dim?expand=1) | [#61034](https://github.com/sgl-project/sglang/pull/61034) | `Open` | `f91ef0f` |
@@ -1673,7 +1673,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - **Fork 仓库**：https://github.com/jackgogo360/vllm-omni
 - **分支链接**：https://github.com/jackgogo360/vllm-omni/tree/fix/realtime-cancel-during-closing
 - **上游 PR 链接**：https://github.com/vllm-project/vllm-omni/pull/12886
-- **Commit SHA**：`7b15098487bce1693914f320a4e802eaed821f23`
+- **Commit SHA**：`e45c0aced705a059d448ade7c2027fa8404f6bb7`
 
 #### 问题背景与改动
 - `vllm_omni/entrypoints/openai/realtime/session.py`：在 `ActiveResponse` 新增 `closing: bool = False`。
@@ -1687,7 +1687,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 #### 后续跟踪事项
 - [x] 已通过 Method B 提交上游 PR：https://github.com/vllm-project/vllm-omni/pull/12886（`DCO` 与 ReadTheDocs 已通过，无需手动签 CLA）
 - [x] 2026-12-23 12:15Z：已按 `vllm-omni-review-bot` 要求补充作者自审说明（[comment](https://github.com/vllm-project/vllm-omni/pull/12886#issuecomment-7992159592)），已标记 `Priority: high` 并路由 `@alex-jw-brooks @linyueqian @NickCao`
-- [ ] 待处理 `Mark-cyber-cmd` Review（2026-12-23 14:45Z，[review](https://github.com/vllm-project/vllm-omni/pull/12886#pullrequestreview-6481329676)）：建议两处连接存活的 `closing` 等待改用 `await asyncio.shield(response_task)` 并补充 blocked-send 取消 waiter 的单测；21:04Z `YiboZh` 已在 RTX A6000（vLLM 0.35.0）实机验证确认修复 `#12880`（[comment](https://github.com/vllm-project/vllm-omni/pull/12886#issuecomment-8008775786)）
+- [x] 2026-12-24 04:33Z：已按 `Mark-cyber-cmd` Review（[review](https://github.com/vllm-project/vllm-omni/pull/12886#pullrequestreview-6481329676)）将两处连接存活的 `closing` 等待改用 `await asyncio.shield(self._response_task)` 并更新 blocked-send 单测，推送 `e45c0ac` 并回复确认（[comment](https://github.com/vllm-project/vllm-omni/pull/12886#issuecomment-8020615038)），`DCO` 已通过；`YiboZh` 已在 RTX A6000 实机验证修复 `#12880`（[comment](https://github.com/vllm-project/vllm-omni/pull/12886#issuecomment-8008775786)）
 - [ ] 待上游 CI 运行 `test_realtime_prompt_preflight.py`
 
 ---
@@ -2069,7 +2069,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - **关联 Discussion**：[Discussion #416](https://github.com/deepseek-ai/DeepInfer/discussions/416)
 - **Fork 分支**：[jackgogo360/DeepInfer (`fix/kv-cache-1g-startup-log`)](https://github.com/jackgogo360/DeepInfer/tree/fix/kv-cache-1g-startup-log)
 - **上游 PR**：https://github.com/deepseek-ai/DeepInfer/pull/427
-- **Commit SHA**：`8e21c6fc61658050abc4655df893512280458488`
+- **Commit SHA**：`3ead538faa84cfd4d2f3185981d632f914faf9c8`
 
 #### 问题背景与改动
 - 根因：`deepinfer/worker/base.py:profile_num_available_blocks()` 的 `KV cache 1G` 日志仅打印每卡 `free_1g`，难以判断实际块数缩减是 1G 大页上限所致还是计划预算下降。
@@ -2080,7 +2080,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - `py_compile` 通过；提取 `profile_num_available_blocks()` AST 在桩依赖下验证上述 3 组场景全部通过。待 CI 运行 `pytest` 与 `ruff`。
 
 #### 后续跟踪事项
-- [ ] 2026-12-23：`danishkumar26` 两轮逻辑评审结论均为 `Ship logic pending CI`（[11:55Z](https://github.com/deepseek-ai/DeepInfer/pull/427#pullrequestreview-6478710882)、[16:18Z](https://github.com/deepseek-ai/DeepInfer/pull/427#pullrequestreview-6482870304)）；附 1 条 Minor 建议（日志打印了取整前的 `effective_blocks` 与取整后的 `final_blocks`，可按需调整顺序/命名）
+- [x] 2026-12-24 04:33Z：已按 `danishkumar26`（[review](https://github.com/deepseek-ai/DeepInfer/pull/427#pullrequestreview-6482870304)）将 `effective_blocks = effective_blocks // 2 * 2` 提前至日志前并移除 `final_blocks`，推送 `3ead538` 并回复确认（[comment](https://github.com/deepseek-ai/DeepInfer/pull/427#issuecomment-8020615469)）
 
 ---
 
@@ -2089,7 +2089,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - **关联 Issue**：[#77191](https://github.com/vllm-project/vllm/issues/77191)
 - **Fork 分支**：[jackgogo360/vllm (`fix/example-connector-partial-hit-load`)](https://github.com/jackgogo360/vllm/tree/fix/example-connector-partial-hit-load)
 - **上游 PR**：https://github.com/vllm-project/vllm/pull/77209
-- **Commit SHA**：`4641ab2f7fcd5c3e9b911df86a383c69febbc527`
+- **Commit SHA**：`69faefdfef5f973bc42acd62d20450bc23687cb9`
 
 #### 问题背景与改动
 - 根因：在局部前缀缓存部分命中（`num_local_computed_tokens > 0`）场景下，`ExampleConnector.get_num_new_matched_tokens()` 仅请求缺失后缀 token（`num_tokens_to_check - num_computed_tokens`），但 `build_connector_meta()` 仍从 token 0 为全部 `new_req.block_ids[0]` 构造 `slot_mapping`，且 `start_load_kv()` 将整段外部 KV 写入对应块，导致只读共享的本地前缀块被就地覆盖。
@@ -2100,7 +2100,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - `ruff check` 与 `ruff format --check` 全部通过；`pytest -o addopts="" --noconftest -m cpu_test tests/v1/kv_connector/unit/test_example_connector.py` 运行通过（`12 passed, 1 deselected`）。DCO check 已通过，无需手动点 CLA。
 
 #### 后续跟踪事项
-- [ ] 待处理 `shivang21007` Review（2026-12-23 12:30Z，[review](https://github.com/vllm-project/vllm/pull/77209#pullrequestreview-6479200451)）：对方在 macOS CPU 用真实调度器验证通过，建议 1) 同步修复异步示例 `load_recovery_example_connector.py`；2) 简化 `build_connector_meta` 区间计算；3) 单测改用 `create_vllm_config()`/`create_scheduler()`；4) 移除类注释中已过时的覆盖前缀缓存描述
+- [x] 2026-12-24 04:33Z：已逐项按 `shivang21007` Review（[review](https://github.com/vllm-project/vllm/pull/77209#pullrequestreview-6479200451)）更新（同步修复 `load_recovery_example_connector.py` `async_load`、简化 `build_connector_meta`、单测改用 `create_vllm_config()`/`create_scheduler()`/`ForwardContext` 并补测 `async_load`、移除过时类注释），推送 `69faefd` 并回复确认（[comment](https://github.com/vllm-project/vllm/pull/77209#issuecomment-8020615240)），`DCO` 已通过
 
 ---
 

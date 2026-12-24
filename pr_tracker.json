@@ -1830,7 +1830,7 @@
       "pr_number": 12886,
       "pr_url": "https://github.com/vllm-project/vllm-omni/pull/12886",
       "status": "open",
-      "commit_sha": "7b15098487bce1693914f320a4e802eaed821f23",
+      "commit_sha": "e45c0aced705a059d448ade7c2027fa8404f6bb7",
       "pr_title": "[Bugfix][Realtime] Avoid cancelling response task during closing events",
       "modified_files": [
         "vllm_omni/entrypoints/openai/realtime/session.py",
@@ -1842,7 +1842,7 @@
         "Standalone asyncio harness extracting _cancel_active_response passed 4/4 scenarios (connected+closing waits without abort/cancel; disconnected+closing aborts/cancels; SimpleNamespace mock without .closing backward compat; transition to closing during engine.abort skips cancel)",
         "Full pytest suite not run locally (offline CPU VM lacks torch/vllm/openai/fastapi)"
       ],
-      "notes": "通过 Method B（REST API push-commit & open-pr）提交；DCO 与 ReadTheDocs 已通过，无需手动签 CLA。2026-12-23 巡检：已打上 bug 标签（08:42Z），自动分诊标记 Priority: high 并由 vllm-omni-review-bot 路由模块负责人（@alex-jw-brooks @linyueqian @NickCao），同时要求作者先补充简短自审（self-review）评论后再分配评审者。 2026-12-23 12:15Z：已补充作者自审说明（#issuecomment-7992159592）以解锁评审者分配。 2026-12-23 14:45Z 收到 Mark-cyber-cmd Review（#pullrequestreview-6481329676），指出两处连接存活且处于 closing 阶段的 bare await self._response_task 在 cancel handler 本身被取消时仍可能把取消传播进 response task，建议改用 await asyncio.shield(response_task) 并补充 blocked-send 取消 waiter 单测（待处理）；21:04Z YiboZh 实机验证（RTX A6000，vLLM 0.35.0）确认 7b15098487 可修复 #12880，response.cancel 场景下正确保留输出 item 并可正常 truncate（#issuecomment-8008775786）。"
+      "notes": "通过 Method B（REST API push-commit & open-pr）提交；DCO 与 ReadTheDocs 已通过，无需手动签 CLA。2026-12-23 巡检：已打上 bug 标签（08:42Z），自动分诊标记 Priority: high 并由 vllm-omni-review-bot 路由模块负责人（@alex-jw-brooks @linyueqian @NickCao），同时要求作者先补充简短自审（self-review）评论后再分配评审者。 2026-12-23 12:15Z：已补充作者自审说明（#issuecomment-7992159592）以解锁评审者分配。 2026-12-23 14:45Z 收到 Mark-cyber-cmd Review（#pullrequestreview-6481329676），指出两处连接存活且处于 closing 阶段的 bare await self._response_task 在 cancel handler 本身被取消时仍可能把取消传播进 response task，建议改用 await asyncio.shield(response_task) 并补充 blocked-send 取消 waiter 单测；21:04Z YiboZh 实机验证（RTX A6000，vLLM 0.35.0）确认 7b15098487 可修复 #12880，response.cancel 场景下正确保留输出 item 并可正常 truncate（#issuecomment-8008775786）。 2026-12-24 04:33Z：已按建议将两处连接存活的 closing 等待改用 await asyncio.shield(self._response_task)，并在 blocked-send 单测中补充取消 waiter 的验证，推送 e45c0ac 并回复确认（#issuecomment-8020615038），DCO 已通过。"
     },
     {
       "id": "PR-69",
@@ -2304,7 +2304,7 @@
       "pr_number": 427,
       "pr_url": "https://github.com/deepseek-ai/DeepInfer/pull/427",
       "status": "open",
-      "commit_sha": "8e21c6fc61658050abc4655df893512280458488",
+      "commit_sha": "3ead538faa84cfd4d2f3185981d632f914faf9c8",
       "pr_title": "fix(worker): include block counts in KV cache 1G startup log",
       "modified_files": [
         "deepinfer/worker/base.py",
@@ -2314,7 +2314,7 @@
         "python3 -m py_compile deepinfer/worker/base.py tests/unit/test_kv_cache_1g_log.py passed",
         "AST-extracted profile_num_available_blocks() verified capped WARNING (6GiB -> 12/20), uncapped INFO (12GiB -> 20/20), and odd planned_blocks uncapped INFO (11 -> 10)"
       ],
-      "notes": "2026-12-23 高优巡检 Top 3（来源：GitHub Discussion #416，DeepInfer Issues 已关闭且零撞车）；已直接 git push 并通过 REST API 开启 PR #427；待 CI 运行 pytest 与 ruff 检查。 2026-12-23 收到 danishkumar26 两轮逻辑评审（11:55Z #pullrequestreview-6478710882，16:18Z #pullrequestreview-6482870304），结论均为 Ship logic pending CI；附 1 条 Minor 建议：日志行打印了取整前的 effective_blocks 与取整后的 final_blocks，可按需调整赋值/命名顺序避免歧义。"
+      "notes": "2026-12-23 高优巡检 Top 3（来源：GitHub Discussion #416，DeepInfer Issues 已关闭且零撞车）；已直接 git push 并通过 REST API 开启 PR #427；待 CI 运行 pytest 与 ruff 检查。 2026-12-23 收到 danishkumar26 两轮逻辑评审（11:55Z #pullrequestreview-6478710882，16:18Z #pullrequestreview-6482870304），结论均为 Ship logic pending CI；附 1 条 Minor 建议：日志行打印了取整前的 effective_blocks 与取整后的 final_blocks，可按需调整赋值/命名顺序避免歧义。 2026-12-24 04:33Z：已将 effective_blocks = effective_blocks // 2 * 2 提前至日志行前并移除 final_blocks，推送 3ead538 并回复 danishkumar26（#issuecomment-8020615469）。"
     },
     {
       "id": "PR-86",
@@ -2330,17 +2330,18 @@
       "pr_number": 77209,
       "pr_url": "https://github.com/vllm-project/vllm/pull/77209",
       "status": "open",
-      "commit_sha": "4641ab2f7fcd5c3e9b911df86a383c69febbc527",
+      "commit_sha": "69faefdfef5f973bc42acd62d20450bc23687cb9",
       "pr_title": "[Bugfix][KVConnector] Skip locally cached prefix blocks when loading in ExampleConnector",
       "modified_files": [
         "vllm/distributed/kv_transfer/kv_connector/v1/example_connector.py",
+        "examples/disaggregated/kv_load_failure_recovery_offline/load_recovery_example_connector.py",
         "tests/v1/kv_connector/unit/test_example_connector.py"
       ],
       "verification": [
         "ruff check and ruff format --check passed on modified files",
         "pytest -o addopts=\"\" --noconftest -m cpu_test tests/v1/kv_connector/unit/test_example_connector.py passed (12 passed, 1 deselected): covers partial local prefix hits (standard and MLA layouts, lookahead 0/1), capped external hits, and full loads from offset 0"
       ],
-      "notes": "2026-12-23 高优巡检 PR-1（来源：零撞车 Issue #77191）；通过 REST API 推送至 jackgogo360/vllm 并开启上游 PR #77209（DCO check 通过，无需手动点 CLA）。 2026-12-23 12:30Z 收到 shivang21007 Review（#pullrequestreview-6479200451）：已在 macOS CPU 使用真实调度器验证（32 local + 64 external tokens，main 失败、本 PR 通过），并提出 4 项建议：1) 异步示例 load_recovery_example_connector.py 仍未传 skip_tokens 且未清理 _requests_external_tokens；2) build_connector_meta 区间计算可简化；3) 单测建议按 tests/AGENTS.md 改用 create_vllm_config()/create_scheduler() 替代 object.__new__/SimpleNamespace；4) 移除类注释中已过时的覆盖前缀缓存描述（待处理）。"
+      "notes": "2026-12-23 高优巡检 PR-1（来源：零撞车 Issue #77191）；通过 REST API 推送至 jackgogo360/vllm 并开启上游 PR #77209（DCO check 通过，无需手动点 CLA）。 2026-12-23 12:30Z 收到 shivang21007 Review（#pullrequestreview-6479200451）：已在 macOS CPU 使用真实调度器验证（32 local + 64 external tokens，main 失败、本 PR 通过），并提出 4 项建议：1) 异步示例 load_recovery_example_connector.py 仍未传 skip_tokens 且未清理 _requests_external_tokens；2) build_connector_meta 区间计算可简化；3) 单测建议按 tests/AGENTS.md 改用 create_vllm_config()/create_scheduler() 替代 object.__new__/SimpleNamespace；4) 移除类注释中已过时的覆盖前缀缓存描述。 2026-12-24 04:33Z：已逐项按 shivang21007 建议更新（async_load 示例补传 skip_tokens/end_tokens 并清理 _requests_external_tokens、简化 build_connector_meta 区间计算、单测改用 create_vllm_config/create_scheduler/ForwardContext 并补测 async_load、移除过时类注释），推送 69faefd 并回复（#issuecomment-8020615240），DCO 已通过。"
     },
     {
       "id": "PR-87",
