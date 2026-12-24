@@ -102,6 +102,11 @@
 | PR-94 | [verl-project/verl](https://github.com/verl-project/verl) | [CI Run #51502394905](https://github.com/verl-project/verl/actions/runs/51502394905) | [jackgogo360/verl (`fix/mini-batch-trace-get-world-size-mock`)](https://github.com/jackgogo360/verl/tree/fix/mini-batch-trace-get-world-size-mock) | [Compare](https://github.com/verl-project/verl/compare/main...jackgogo360:verl:fix/mini-batch-trace-get-world-size-mock?expand=1) | [#9490](https://github.com/verl-project/verl/pull/9490) | `Closed`（待 Sync fork 重提） | `f4d63e5` |
 | PR-95 | [vllm-project/vllm](https://github.com/vllm-project/vllm) | [#77400](https://github.com/vllm-project/vllm/issues/77400) | [jackgogo360/vllm (`fix/chat-message-text-part-uuid`)](https://github.com/jackgogo360/vllm/tree/fix/chat-message-text-part-uuid) | [Compare](https://github.com/vllm-project/vllm/compare/main...jackgogo360:vllm:fix/chat-message-text-part-uuid?expand=1) | [#77430](https://github.com/vllm-project/vllm/pull/77430) | `Open` | `e15d235` |
 | PR-96 | [vllm-project/vllm](https://github.com/vllm-project/vllm) | [#77403](https://github.com/vllm-project/vllm/issues/77403) | [jackgogo360/vllm (`fix/outlines-unicode-property-escapes`)](https://github.com/jackgogo360/vllm/tree/fix/outlines-unicode-property-escapes) | [Compare](https://github.com/vllm-project/vllm/compare/main...jackgogo360:vllm:fix/outlines-unicode-property-escapes?expand=1) | [#77431](https://github.com/vllm-project/vllm/pull/77431) | `Open` | `4a6a596` |
+| PR-97 | [alibaba/MNN](https://github.com/alibaba/MNN) | [CI Run #51530209964](https://github.com/alibaba/MNN/actions/runs/51530209964) | [jackgogo360/MNN (`fix/layernorm-test-createop-args`)](https://github.com/jackgogo360/MNN/tree/fix/layernorm-test-createop-args) | [Compare](https://github.com/alibaba/MNN/compare/master...jackgogo360:MNN:fix/layernorm-test-createop-args?expand=1) | [#5381](https://github.com/alibaba/MNN/pull/5381) | `Open` | `12fc014` |
+| PR-98 | [langchain-ai/langchain](https://github.com/langchain-ai/langchain) | [#42626](https://github.com/langchain-ai/langchain/issues/42626) | [jackgogo360/langchain (`fix/bm25-tool-retriever-no-properties`)](https://github.com/jackgogo360/langchain/tree/fix/bm25-tool-retriever-no-properties) | [Compare](https://github.com/langchain-ai/langchain/compare/master...jackgogo360:langchain:fix/bm25-tool-retriever-no-properties?expand=1) | [#42629](https://github.com/langchain-ai/langchain/pull/42629) | `Closed` | `faf7b9c` |
+| PR-99 | [bytedance/deer-flow](https://github.com/bytedance/deer-flow) | [CI Run #51515413187](https://github.com/bytedance/deer-flow/actions/runs/51515413187) | [jackgogo360/deer-flow (`fix/extension-compat-watch-empty-report-url`)](https://github.com/jackgogo360/deer-flow/tree/fix/extension-compat-watch-empty-report-url) | [Compare](https://github.com/bytedance/deer-flow/compare/main...jackgogo360:deer-flow:fix/extension-compat-watch-empty-report-url?expand=1) | [#9731](https://github.com/bytedance/deer-flow/pull/9731) | `Open` | `4ef7f71` |
+| PR-100 | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | [#175635](https://github.com/NousResearch/hermes-agent/issues/175635) | [jackgogo360/hermes-agent (`fix/settled-result-corrupt-json`)](https://github.com/jackgogo360/hermes-agent/tree/fix/settled-result-corrupt-json) | [Compare](https://github.com/NousResearch/hermes-agent/compare/main...jackgogo360:hermes-agent:fix/settled-result-corrupt-json?expand=1) | [#175692](https://github.com/NousResearch/hermes-agent/pull/175692) | `Open` | `862150c` |
+| PR-101 | [OpenNMT/CTranslate2](https://github.com/OpenNMT/CTranslate2) | [#2292](https://github.com/OpenNMT/CTranslate2/issues/2292) | [jackgogo360/CTranslate2 (`fix/reject-zero-inter-threads`)](https://github.com/jackgogo360/CTranslate2/tree/fix/reject-zero-inter-threads) | [Compare](https://github.com/OpenNMT/CTranslate2/compare/master...jackgogo360:CTranslate2:fix/reject-zero-inter-threads?expand=1) | —（已推 Fork） | `Pushed to Fork` | `364b5c3` |
 ---
 
 ## 二、PR 详细信息与上下文
@@ -2283,3 +2288,81 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 #### 验证结果
 - `ruff check`、`ruff format --check`、`py_compile` 通过；AST 提取执行并开启 `warnings.simplefilter("error")`，31 条合法模式与 26 条非法/不支持模式全部通过、0 警告。`DCO` 与 `Summary` 检查已通过（`success`），`mergeable=true`，无需手动点 CLA。
 
+---
+
+### PR-97：`alibaba/MNN` — `fix(test): fix CreateOp argument order in LayerNormWeightsTest`
+- **当前状态**：`Open`
+- **关联 CI**：[android run #51530209964](https://github.com/alibaba/MNN/actions/runs/51530209964)（同提交 `windows` 亦失败）
+- **Fork 分支**：[jackgogo360/MNN (`fix/layernorm-test-createop-args`)](https://github.com/jackgogo360/MNN/tree/fix/layernorm-test-createop-args)
+- **上游 PR**：https://github.com/alibaba/MNN/pull/5381
+- **Commit SHA**：`12fc014fdfb6bb2c45723e5b733760803b7a8159`
+
+#### 问题背景与改动
+- 根因：`test/op/LayerNormTest.cpp:329` 调用 `CreateOp(builder, OpType_LayerNorm, 0, 0, 0, OpParameter_LayerNorm, norm.Union())` 时实参顺序与 `schema/current/MNN_generated.h` 中 `CreateOp(_fbb, inputIndexes, main_type, main, name, outputIndexes, type, ...)` 不匹配，导致 `master` 连续两次构建失败。
+- `test/op/LayerNormTest.cpp`：更正为 `CreateOp(builder, 0, OpParameter_LayerNorm, norm.Union(), 0, 0, OpType_LayerNorm)`。
+
+#### 验证结果
+- `-DMNN_BUILD_TEST=ON` 编译 `run_test.out` 成功，运行 `./build/run_test.out op/layernorm` 全部 6 项测试通过（含 `op/layernorm/weights`）。待在 [CLAassistant](https://cla-assistant.io/alibaba/MNN?pullRequest=5381) 签署 CLA。
+
+---
+
+### PR-98：`langchain-ai/langchain` — `fix(langchain): handle tools without properties in BM25ToolRetriever`
+- **当前状态**：`Closed`
+- **关联 Issue**：[#42626](https://github.com/langchain-ai/langchain/issues/42626)
+- **Fork 分支**：[jackgogo360/langchain (`fix/bm25-tool-retriever-no-properties`)](https://github.com/jackgogo360/langchain/tree/fix/bm25-tool-retriever-no-properties)
+- **上游 PR**：https://github.com/langchain-ai/langchain/pull/42629
+- **Commit SHA**：`faf7b9c0f0c1a3111d137c606f27a88ea01971f4`
+
+#### 问题背景与改动
+- 根因：`BM25ToolRetriever` 通过 `_index_fields` 访问 `tool.args` 时，若工具采用字典形式的无参数 JSON Schema 且省略 `"properties"`，`BaseTool.args` 会抛出 `KeyError: 'properties'`。
+- 在 `tool_search.py` 新增 `_tool_arg_names()` 安全读取字段名并补充单元测试（73 passed）。
+- 说明：PR 开启后被仓库 `require-issue-link` 机器人自动关闭（要求先在 Issue 评论并获维护者 assign）；复查 `#42626` 评论区已有社区成员请求认领，故记录为 `Closed` 避让。
+
+---
+
+### PR-99：`bytedance/deer-flow` — `fix(ci): fall back to DEFAULT_REPORT_URL when REPORT_URL is empty`
+- **当前状态**：`Open`
+- **关联 CI**：[Extension Compat Watch #51515413187](https://github.com/bytedance/deer-flow/actions/runs/51515413187)
+- **Fork 分支**：[jackgogo360/deer-flow (`fix/extension-compat-watch-empty-report-url`)](https://github.com/jackgogo360/deer-flow/tree/fix/extension-compat-watch-empty-report-url)
+- **上游 PR**：https://github.com/bytedance/deer-flow/pull/9731
+- **Commit SHA**：`4ef7f71d673037c89ba52c3bb9665e2e9ad3b8d6`
+
+#### 问题背景与改动
+- 根因：定时工作流 `.github/workflows/extension-compat-watch.yml` 传入 `REPORT_URL: ${{ inputs.report_url || '' }}`，使环境变量值为空字符串 `""`，导致 `os.environ.get("REPORT_URL", DEFAULT_REPORT_URL)` 返回 `""` 并触发 `urllib.request.urlopen` 报 `ValueError: unknown url type: ''`。
+- `scripts/validate_extension_compat.py`：改为 `os.environ.get("REPORT_URL") or DEFAULT_REPORT_URL`，并在 `backend/tests/test_extension_compat_watch_script.py` 补充单元测试。
+
+#### 验证结果
+- `uv run --project backend pytest backend/tests/test_extension_compat_watch_script.py` 全部 32 项测试通过；`license/cla` 已自动通过（`pass`）。
+
+---
+
+### PR-100：`NousResearch/hermes-agent` — `fix(persistence): refuse corrupt settled-result rows with storage_unavailable`
+- **当前状态**：`Open`
+- **关联 Issue**：[#175635](https://github.com/NousResearch/hermes-agent/issues/175635)
+- **Fork 分支**：[jackgogo360/hermes-agent (`fix/settled-result-corrupt-json`)](https://github.com/jackgogo360/hermes-agent/tree/fix/settled-result-corrupt-json)
+- **上游 PR**：https://github.com/NousResearch/hermes-agent/pull/175692
+- **Commit SHA**：`862150ce85ef2bc08d7947a438723926a716fe4e`
+
+#### 问题背景与改动
+- 根因：`persistence/sqlite/conversation/_store/terminal.py` 的 `load_result(text)` 直接裸调 `json.loads(text)` 且未校验返回值是否为 `dict`，损坏 JSON 或非对象 JSON（如 `"[1,2]"`）会向 `settled_result` / `finish_result` / `_compact_result` 泄漏 `JSONDecodeError` 或后续 `AttributeError`。
+- 在 `load_result` 中统一捕获 `(TypeError, ValueError)` 并校验 `isinstance(result, dict)`，异常时抛出 `AuthorityRefusal('storage_unavailable')`（与 `local_receipt` 对齐）。
+- 新增 `tests/persistence_sqlite/authority/test_settled_result_corruption.py` 覆盖各调用入口与损坏载荷。
+
+#### 验证结果
+- 运行 7 个 `authority`/`retirement`/`housekeeping`/`gateway` 相关测试集，共 94 项测试全部通过。
+
+---
+
+### PR-101：`OpenNMT/CTranslate2` — `fix: reject zero inter_threads and empty replica pools`
+- **当前状态**：`Pushed to Fork`（待确认是否按仓库条款手动提交 PR）
+- **关联 Issue**：[#2292](https://github.com/OpenNMT/CTranslate2/issues/2292)
+- **Fork 分支**：[jackgogo360/CTranslate2 (`fix/reject-zero-inter-threads`)](https://github.com/jackgogo360/CTranslate2/tree/fix/reject-zero-inter-threads)
+- **Compare 链接**：https://github.com/OpenNMT/CTranslate2/compare/master...jackgogo360:CTranslate2:fix/reject-zero-inter-threads?expand=1
+- **Commit SHA**：`364b5c3ba8fe41a516a7e76167c55626c557eaa3`
+
+#### 问题背景与改动
+- 根因：`ReplicaPoolHelper`（Python 绑定）、`ReplicaPool::initialize_pool` 与 `ThreadPool` 均未拒绝 `inter_threads=0` / `num_replicas_per_device=0` / 空 worker 列表，导致 `translate_batch()` 在无人消费的队列 future 上永久阻塞挂死。
+- 在 `python/cpp/replica_pool.h`、`include/ctranslate2/replica_pool.h` 与 `src/thread_pool.cc` 增加 `> 0` / 非空校验并抛出 `std::invalid_argument`（Python 侧映射为 `ValueError`），同时在 `tests/translator_test.cc` 与 `python/tests/test_translator.py` 补充回归测试。
+
+#### 验证结果
+- C++ `ctranslate2_test --gtest_filter='*Translator*'` 64 项全部通过（含新增 `TranslatorTest.InvalidZeroReplicas`）；编译 Python `_ext` 后验证 `Translator(..., inter_threads=0)` 与 `Generator(..., inter_threads=0)` 均立即抛出 `ValueError` 且 `test_translator_properties` 通过。
