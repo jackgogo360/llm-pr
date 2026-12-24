@@ -99,6 +99,9 @@
 | PR-91 | [pytorch/pytorch](https://github.com/pytorch/pytorch) | [#210991](https://github.com/pytorch/pytorch/issues/210991) | [jackgogo360/pytorch (`fix/transport-cuda-streams-lock`)](https://github.com/jackgogo360/pytorch/tree/fix/transport-cuda-streams-lock) | [Compare](https://github.com/pytorch/pytorch/compare/main...jackgogo360:pytorch:fix/transport-cuda-streams-lock?expand=1) | [#211002](https://github.com/pytorch/pytorch/pull/211002) | `Open` | `90e0e1a` |
 | PR-92 | [vllm-project/vllm](https://github.com/vllm-project/vllm) | [#77360](https://github.com/vllm-project/vllm/issues/77360) | [jackgogo360/vllm (`fix/rust-frontend-stop-metric`)](https://github.com/jackgogo360/vllm/tree/fix/rust-frontend-stop-metric) | [Compare](https://github.com/vllm-project/vllm/compare/main...jackgogo360:vllm:fix/rust-frontend-stop-metric?expand=1) | [#77373](https://github.com/vllm-project/vllm/pull/77373) | `Open` | `586107c` |
 | PR-93 | [tile-ai/tilelang](https://github.com/tile-ai/tilelang) | [#5406](https://github.com/tile-ai/tilelang/issues/5406) | [jackgogo360/tilelang (`fix/fp4-e2m1-zero-subnormal-decode`)](https://github.com/jackgogo360/tilelang/tree/fix/fp4-e2m1-zero-subnormal-decode) | [Compare](https://github.com/tile-ai/tilelang/compare/main...jackgogo360:tilelang:fix/fp4-e2m1-zero-subnormal-decode?expand=1) | [#5419](https://github.com/tile-ai/tilelang/pull/5419) | `Open` | `f96d077` |
+| PR-94 | [verl-project/verl](https://github.com/verl-project/verl) | [CI Run #51502394905](https://github.com/verl-project/verl/actions/runs/51502394905) | [jackgogo360/verl (`fix/mini-batch-trace-get-world-size-mock`)](https://github.com/jackgogo360/verl/tree/fix/mini-batch-trace-get-world-size-mock) | [Compare](https://github.com/verl-project/verl/compare/main...jackgogo360:verl:fix/mini-batch-trace-get-world-size-mock?expand=1) | [#9490](https://github.com/verl-project/verl/pull/9490) | `Closed`（待 Sync fork 重提） | `f4d63e5` |
+| PR-95 | [vllm-project/vllm](https://github.com/vllm-project/vllm) | [#77400](https://github.com/vllm-project/vllm/issues/77400) | [jackgogo360/vllm (`fix/chat-message-text-part-uuid`)](https://github.com/jackgogo360/vllm/tree/fix/chat-message-text-part-uuid) | [Compare](https://github.com/vllm-project/vllm/compare/main...jackgogo360:vllm:fix/chat-message-text-part-uuid?expand=1) | [#77430](https://github.com/vllm-project/vllm/pull/77430) | `Open` | `e15d235` |
+| PR-96 | [vllm-project/vllm](https://github.com/vllm-project/vllm) | [#77403](https://github.com/vllm-project/vllm/issues/77403) | [jackgogo360/vllm (`fix/outlines-unicode-property-escapes`)](https://github.com/jackgogo360/vllm/tree/fix/outlines-unicode-property-escapes) | [Compare](https://github.com/vllm-project/vllm/compare/main...jackgogo360:vllm:fix/outlines-unicode-property-escapes?expand=1) | [#77431](https://github.com/vllm-project/vllm/pull/77431) | `Open` | `4a6a596` |
 ---
 
 ## 二、PR 详细信息与上下文
@@ -2230,3 +2233,53 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 验证结果
 - 全部 6 个文件 `py_compile` 与 `ruff check --no-cache` 通过；精确 `uint16`/`int16` 逐位校验覆盖全部 16 个 E2M1 编码、高低 nibble 与多组 scale（592/592 passed，含 `+0.0`/`-0.0` 符号位）。`pre-commit.ci - pr` 已通过（`success`），无 CLA 门禁。
+---
+
+### PR-94：`verl-project/verl` — `[test] fix: accept default group=None in get_world_size mock`
+- **当前状态**：`Closed`（待 Sync fork 重提）
+- **关联来源**：[CI Run #51502394905 (`cpu_unit_tests`)](https://github.com/verl-project/verl/actions/runs/51502394905)
+- **Fork 分支**：[jackgogo360/verl (`fix/mini-batch-trace-get-world-size-mock`)](https://github.com/jackgogo360/verl/tree/fix/mini-batch-trace-get-world-size-mock)
+- **上游 PR**：https://github.com/verl-project/verl/pull/9490
+- **本地 Commit SHA**：`f4d63e55cc2fa00a88cc23d2fb02548c1876ea67`
+
+#### 问题背景与改动
+- 根因：`cpu_unit_tests` 中前置用例保留了已初始化的 `torch.distributed`，`layout="fixed"` 进入 `DataLoader._get_distributed_settings()` 时以无参方式调用 `torch.distributed.get_world_size()`，而单测 mock `lambda group: 2` 拒绝无参调用导致 `TypeError`（3147 passed / 1 failed）。
+- `tests/workers/test_engine_workers_mini_batch_trace_on_cpu.py`：改为接收 `group=None`，无参时透传原始 `get_world_size()`，传入组时断言 `group is dp_group` 并返回 `2`。
+
+#### 验证与状态
+- `ruff check`、`ruff format --check`、`py_compile` 及 4 组分支逻辑校验通过；`license/cla` 已自动通过。因 `jackgogo360/verl:main` 落后上游且上游含 `.github/workflows/docker-build-ascend-a2.yml` 变更，PAT 缺少 `workflow` 权限无法同步，导致 PR `#9490` 冲突（86+/17-），已主动留言关闭；待手动 Sync fork 后基于本地 `f4d63e5` 重提。
+
+---
+
+### PR-95：`vllm-project/vllm` — `[Bugfix][Renderer] Allow extra uuid metadata on text content parts`
+- **当前状态**：`Open`
+- **关联 Issue**：[#77400](https://github.com/vllm-project/vllm/issues/77400)
+- **Fork 分支**：[jackgogo360/vllm (`fix/chat-message-text-part-uuid`)](https://github.com/jackgogo360/vllm/tree/fix/chat-message-text-part-uuid)
+- **上游 PR**：https://github.com/vllm-project/vllm/pull/77430
+- **Commit SHA**：`e15d23503787d5a27e60820d6583c2225b8223b7`
+
+#### 问题背景与改动
+- 根因：`parse_chat_message_content_mm_part` 对携带 `uuid` 字段的 content part 一律跳过 `MM_PARSER_MAP`，但 `uuid` 仅用于媒体缓存，导致携带业务 `uuid` 元数据的 `type="text"` 等文本 part 落入媒体兜底分支并抛出 `"Missing 'type' field in multimodal part."`。
+- `vllm/renderers/chat_utils/chat_message.py`：当 `part_type in TEXT_PART_TYPES` 时即使存在 `uuid` 仍走 `MM_PARSER_MAP` 分发，与调用方对文本 part 的提前返回一致。
+- `tests/renderers/chat_utils/test_text_only.py`：新增覆盖 5 种 `TEXT_PART_TYPES` 的回归测试 `test_parse_text_part_with_uuid_metadata`。
+
+#### 验证结果
+- `ruff check`、`ruff format --check`、`py_compile` 通过；AST 提取执行 `parse_chat_message_content_mm_part`（14 项断言通过）。`DCO` 与 `Summary` 检查已通过（`success`），`mergeable=true`，无需手动点 CLA。
+
+---
+
+### PR-96：`vllm-project/vllm` — `[Bugfix][Structured Output] Allow Unicode property escapes in Outlines regex validation`
+- **当前状态**：`Open`
+- **关联 Issue**：[#77403](https://github.com/vllm-project/vllm/issues/77403)
+- **Fork 分支**：[jackgogo360/vllm (`fix/outlines-unicode-property-escapes`)](https://github.com/jackgogo360/vllm/tree/fix/outlines-unicode-property-escapes)
+- **上游 PR**：https://github.com/vllm-project/vllm/pull/77431
+- **Commit SHA**：`4a6a5962a2782c90de7b6f2523ad7bcf71b99a40`
+
+#### 问题背景与改动
+- 根因：`outlines_core`（Rust `regex-automata`）支持 `\p{L}`、`\P{N}`、`\pL` 等 Unicode 属性转义，但 `validate_regex_is_buildable` 直接将原始 pattern 交给 Python 标准库 `re._parser.parse()`，提前触发 `bad escape \p` 错误。
+- `vllm/v1/structured_output/backend_outlines.py`：新增 `_mask_unicode_property_escapes()`，仅在送入 `re._parser.parse()` 的结构校验阶段将合法属性转义替换为占位符（字符类内用 `a` 避免嵌套字符类警告，类外用 `[a]`），同时正确保留转义反斜杠 `\\p{L}`、字符类首部字面量 `]` 与畸形转义，且不修改传入 `outlines_core` 与报错信息中的原始 pattern。
+- `tests/v1/structured_output/test_backend_outlines.py`：新增 `TestUnicodePropertyEscapes` 覆盖类内外合法转义、畸形转义及锚点/回溯/零宽断言/词边界组合拒绝。
+
+#### 验证结果
+- `ruff check`、`ruff format --check`、`py_compile` 通过；AST 提取执行并开启 `warnings.simplefilter("error")`，31 条合法模式与 26 条非法/不支持模式全部通过、0 警告。`DCO` 与 `Summary` 检查已通过（`success`），`mergeable=true`，无需手动点 CLA。
+
