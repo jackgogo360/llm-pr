@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23",
+  "updated_at": "2026-12-24",
   "prs": [
     {
       "id": "PR-01",
@@ -2370,6 +2370,93 @@
         "Verified LLM._add_request normalizes <｜image｜> before tokenizer.encode when multi_modal_data carries images"
       ],
       "notes": "2026-12-23 高优巡检 PR-2（来源：GitHub Discussion #393，零撞车）；通过 REST API 推送至 jackgogo360/DeepInfer 并开启上游 PR #428（无需手动点 CLA）。"
+    },
+    {
+      "id": "PR-88",
+      "upstream_repo": "pytorch/pytorch",
+      "issue_number": 210364,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/210364",
+      "issue_title": "DDP optimize_ddp python_reducer with find_unused_parameters=True silently pairs unrelated parameter gradients across ranks or hangs",
+      "fork_repo": "jackgogo360/pytorch",
+      "fork_url": "https://github.com/jackgogo360/pytorch",
+      "branch": "fix/ddp-python-reducer-find-unused",
+      "branch_url": "https://github.com/jackgogo360/pytorch/tree/fix/ddp-python-reducer-find-unused",
+      "compare_url": "https://github.com/pytorch/pytorch/compare/main...jackgogo360:pytorch:fix/ddp-python-reducer-find-unused?expand=1",
+      "pr_number": 210989,
+      "pr_url": "https://github.com/pytorch/pytorch/pull/210989",
+      "status": "open",
+      "commit_sha": "7a7f216f59a1c3ae5b861193a5e3e2c1e76b0a44",
+      "pr_title": "[DDP] Reject find_unused_parameters=True with optimize_ddp=python_reducer",
+      "modified_files": [
+        "torch/nn/parallel/distributed.py",
+        "test/distributed/test_c10d_common.py"
+      ],
+      "verification": [
+        "python3 -m py_compile torch/nn/parallel/distributed.py test/distributed/test_c10d_common.py (passed)",
+        "ruff check --no-cache torch/nn/parallel/distributed.py test/distributed/test_c10d_common.py (all checks passed)",
+        "Verified extracted guard across all 4 (use_python_reducer, find_unused_parameters) combinations (ValueError raised only when both are True)"
+      ],
+      "notes": "2026-12-24 高优巡检 PR-1（来源：零撞车 Issue #210364，torch.distributed/DDP 重点方向）；通过 git push + REST API 开启 PR #210989，EasyCLA 已自动通过（success），无需手动点 CLA。"
+    },
+    {
+      "id": "PR-89",
+      "upstream_repo": "sgl-project/sglang",
+      "issue_number": 61025,
+      "issue_url": "https://github.com/sgl-project/sglang/issues/61025",
+      "issue_title": "[Bug] fused_qk_gemma_rmsnorm_cpu divides by zero when head_dim=0",
+      "fork_repo": "jackgogo360/sglang",
+      "fork_url": "https://github.com/sgl-project/sglang",
+      "branch": "fix/fused-qk-gemma-rmsnorm-cpu-head-dim",
+      "branch_url": "https://github.com/jackgogo360/sglang/tree/fix/fused-qk-gemma-rmsnorm-cpu-head-dim",
+      "compare_url": "https://github.com/sgl-project/sglang/compare/main...jackgogo360:sglang:fix/fused-qk-gemma-rmsnorm-cpu-head-dim?expand=1",
+      "pr_number": 61034,
+      "pr_url": "https://github.com/sgl-project/sglang/pull/61034",
+      "status": "open",
+      "commit_sha": "f91ef0f465c900bcda4fa7074cab73f48077fc62",
+      "pr_title": "[Fix] cpu: validate head_dim before division in fused_qk_gemma_rmsnorm",
+      "modified_files": [
+        "python/sglang/kernels/aot/csrc/cpu/norm.cpp",
+        "test/registered/cpu/test_norm.py"
+      ],
+      "verification": [
+        "Compiled and ran standalone g++ -std=c++17 -Wall -Wextra -Werror harness exercising CHECK_GT/CHECK_EQ guards for both entry points (7/7 invalid shapes rejected, 2/2 valid passed)",
+        "python3 -m py_compile test/registered/cpu/test_norm.py (passed)",
+        "ruff check --no-cache test/registered/cpu/test_norm.py (0 issues on added lines; 13 pre-existing items untouched)"
+      ],
+      "notes": "2026-12-24 高优巡检 PR-2（来源：零撞车 Issue #61025）；git push 返回 403 后经 REST API 推送至 jackgogo360/sglang 并开启 PR #61034（mergeable=true，+38/-0），暂无 CLA 门禁。"
+    },
+    {
+      "id": "PR-90",
+      "upstream_repo": "flagos-ai/FlagGems",
+      "issue_number": 12856,
+      "issue_url": "https://github.com/flagos-ai/FlagGems/issues/12856",
+      "issue_title": "[Bug][TX8110] Unconditional Autograd<DispatchKey> registration intercepts FakeTensor and crashes torch.compile when vendor backends override ops with forward-only kernels",
+      "fork_repo": "jackgogo360/FlagGems",
+      "fork_url": "https://github.com/jackgogo360/FlagGems",
+      "branch": "fix/vendor-autograd-registration-guard",
+      "branch_url": "https://github.com/jackgogo360/FlagGems/tree/fix/vendor-autograd-registration-guard",
+      "compare_url": "https://github.com/flagos-ai/FlagGems/compare/master...jackgogo360:FlagGems:fix/vendor-autograd-registration-guard?expand=1",
+      "pr_number": 12893,
+      "pr_url": "https://github.com/flagos-ai/FlagGems/pull/12893",
+      "status": "open",
+      "commit_sha": "4a4d7468a5ba3519808464c6357904e290fa3187",
+      "pr_title": "[BugFix] Tag autograd-owning ops to avoid leaking Autograd<Key> to forward-only overrides",
+      "modified_files": [
+        "src/flag_gems/ops/neg.py",
+        "src/flag_gems/ops/silu.py",
+        "src/flag_gems/ops/softplus.py",
+        "src/flag_gems/ops/softshrink.py",
+        "src/flag_gems/ops/sort.py",
+        "src/flag_gems/runtime/backend/_enflame/gcu400/ops/neg.py",
+        "src/flag_gems/runtime/backend/_spacemit/ops/silu.py",
+        "tests/test_autograd_override_guard.py"
+      ],
+      "verification": [
+        "python3 -m py_compile passed on all 8 modified/added files",
+        "ruff check --no-cache and ruff format --check --no-cache passed on tests/test_autograd_override_guard.py (0 new issues on modified production files)",
+        "AST-extracted GeneralOpRegistrar._normalized_config check passed (6/6 ops strip AutogradPrivateUse1 on forward-only override and retain it when attaches_autograd=True)"
+      ],
+      "notes": "2026-12-24 高优巡检 PR-3（来源：零撞车 Issue #12856）；通过 git push + REST API 开启 PR #12893，license/cla 已自动通过（success），无需手动点 CLA。"
     }
   ]
 }

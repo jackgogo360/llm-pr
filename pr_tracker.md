@@ -1,6 +1,6 @@
 # PR 跟踪档案（PR Tracker）
 
-> 最后更新时间：`2026-12-23`｜维护脚本/数据：[pr_tracker.json](pr_tracker.json)
+> 最后更新时间：`2026-12-24`｜维护脚本/数据：[pr_tracker.json](pr_tracker.json)
 
 ## 一、总览表
 
@@ -93,6 +93,9 @@
 | PR-85 | [deepseek-ai/DeepInfer](https://github.com/deepseek-ai/DeepInfer) | [Discussion #416](https://github.com/deepseek-ai/DeepInfer/discussions/416) | [jackgogo360/DeepInfer (`fix/kv-cache-1g-startup-log`)](https://github.com/jackgogo360/DeepInfer/tree/fix/kv-cache-1g-startup-log) | [Compare](https://github.com/deepseek-ai/DeepInfer/compare/main...jackgogo360:DeepInfer:fix/kv-cache-1g-startup-log?expand=1) | [#427](https://github.com/deepseek-ai/DeepInfer/pull/427) | `Open` | `8e21c6f` |
 | PR-86 | [vllm-project/vllm](https://github.com/vllm-project/vllm) | [#77191](https://github.com/vllm-project/vllm/issues/77191) | [jackgogo360/vllm (`fix/example-connector-partial-hit-load`)](https://github.com/jackgogo360/vllm/tree/fix/example-connector-partial-hit-load) | [Compare](https://github.com/vllm-project/vllm/compare/main...jackgogo360:vllm:fix/example-connector-partial-hit-load?expand=1) | [#77209](https://github.com/vllm-project/vllm/pull/77209) | `Open` | `4641ab2` |
 | PR-87 | [deepseek-ai/DeepInfer](https://github.com/deepseek-ai/DeepInfer) | [Discussion #393](https://github.com/deepseek-ai/DeepInfer/discussions/393) | [jackgogo360/DeepInfer (`fix/image-placeholder-normalization`)](https://github.com/jackgogo360/DeepInfer/tree/fix/image-placeholder-normalization) | [Compare](https://github.com/deepseek-ai/DeepInfer/compare/main...jackgogo360:DeepInfer:fix/image-placeholder-normalization?expand=1) | [#428](https://github.com/deepseek-ai/DeepInfer/pull/428) | `Open` | `86374eb` |
+| PR-88 | [pytorch/pytorch](https://github.com/pytorch/pytorch) | [#210364](https://github.com/pytorch/pytorch/issues/210364) | [jackgogo360/pytorch (`fix/ddp-python-reducer-find-unused`)](https://github.com/jackgogo360/pytorch/tree/fix/ddp-python-reducer-find-unused) | [Compare](https://github.com/pytorch/pytorch/compare/main...jackgogo360:pytorch:fix/ddp-python-reducer-find-unused?expand=1) | [#210989](https://github.com/pytorch/pytorch/pull/210989) | `Open` | `7a7f216` |
+| PR-89 | [sgl-project/sglang](https://github.com/sgl-project/sglang) | [#61025](https://github.com/sgl-project/sglang/issues/61025) | [jackgogo360/sglang (`fix/fused-qk-gemma-rmsnorm-cpu-head-dim`)](https://github.com/jackgogo360/sglang/tree/fix/fused-qk-gemma-rmsnorm-cpu-head-dim) | [Compare](https://github.com/sgl-project/sglang/compare/main...jackgogo360:sglang:fix/fused-qk-gemma-rmsnorm-cpu-head-dim?expand=1) | [#61034](https://github.com/sgl-project/sglang/pull/61034) | `Open` | `f91ef0f` |
+| PR-90 | [flagos-ai/FlagGems](https://github.com/flagos-ai/FlagGems) | [#12856](https://github.com/flagos-ai/FlagGems/issues/12856) | [jackgogo360/FlagGems (`fix/vendor-autograd-registration-guard`)](https://github.com/jackgogo360/FlagGems/tree/fix/vendor-autograd-registration-guard) | [Compare](https://github.com/flagos-ai/FlagGems/compare/master...jackgogo360:FlagGems:fix/vendor-autograd-registration-guard?expand=1) | [#12893](https://github.com/flagos-ai/FlagGems/pull/12893) | `Open` | `4a4d746` |
 ---
 
 ## 二、PR 详细信息与上下文
@@ -2107,3 +2110,53 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 #### 验证结果
 - `ruff check --no-cache` 与 `ruff format --check --no-cache` 全部通过；`pytest -v tests/unit/test_multimodal_tokens.py tests/unit/test_model_path.py tests/unit/test_topology_bind.py` 通过（`15 passed`）；并验证了带图请求的 `LLM._add_request` 在编码前正确完成占位符替换。无需手动点 CLA。
 
+---
+
+### PR-88：`pytorch/pytorch` — `[DDP] Reject find_unused_parameters=True with optimize_ddp=python_reducer`
+- **当前状态**：`Open`
+- **关联 Issue**：[#210364](https://github.com/pytorch/pytorch/issues/210364)
+- **Fork 分支**：[jackgogo360/pytorch (`fix/ddp-python-reducer-find-unused`)](https://github.com/jackgogo360/pytorch/tree/fix/ddp-python-reducer-find-unused)
+- **上游 PR**：https://github.com/pytorch/pytorch/pull/210989
+- **Commit SHA**：`7a7f216f59a1c3ae5b861193a5e3e2c1e76b0a44`
+
+#### 问题背景与改动
+- 根因：启用 `optimize_ddp="python_reducer"` 时，DDP 禁用 C++ `Reducer` 并注册仅检查本地 `param.grad is not None` 的 `compiled_accum_grad_hook`；搭配 `find_unused_parameters=True` 且不同 rank 执行不同分支时，同形状参数会静默配对错误引发梯度损坏，异形状参数会导致集合通信不匹配挂死。
+- `torch/nn/parallel/distributed.py`：在 `DistributedDataParallel.__init__` 中通过 `self._log_and_throw(ValueError, ...)` 快速拒绝该组合并提示改用 `ddp_optimizer` 或 `False`。
+- `test/distributed/test_c10d_common.py`：在 `CommonDistributedDataParallelTest` 中新增 `test_python_reducer_rejects_find_unused_parameters`。
+
+#### 验证结果
+- `python3 -m py_compile` 与 `ruff check --no-cache` 全部通过；AST 提取校验逻辑覆盖 4 种参数组合均符合预期。`EasyCLA` 已自动通过（`success`），无需手动点 CLA。
+
+---
+
+### PR-89：`sgl-project/sglang` — `[Fix] cpu: validate head_dim before division in fused_qk_gemma_rmsnorm`
+- **当前状态**：`Open`
+- **关联 Issue**：[#61025](https://github.com/sgl-project/sglang/issues/61025)
+- **Fork 分支**：[jackgogo360/sglang (`fix/fused-qk-gemma-rmsnorm-cpu-head-dim`)](https://github.com/jackgogo360/sglang/tree/fix/fused-qk-gemma-rmsnorm-cpu-head-dim)
+- **上游 PR**：https://github.com/sgl-project/sglang/pull/61034
+- **Commit SHA**：`f91ef0f465c900bcda4fa7074cab73f48077fc62`
+
+#### 问题背景与改动
+- 根因：`fused_qk_gemma_rmsnorm_cpu` 与 `fused_qk_gemma_rmsnorm_with_gate_cpu` 在未校验 `head_dim > 0` 前即执行 `size(1) / head_dim`，传入 `head_dim=0` 会触发 `SIGFPE`，非整除宽度会静默截断 head 数。
+- `python/sglang/kernels/aot/csrc/cpu/norm.cpp`：对齐同文件其余 QK-norm CPU 入口约定，在除法前增加 `CHECK_GT(head_dim, 0)` 与宽度整除 `CHECK_EQ(... % head_dim, 0)` 校验。
+- `test/registered/cpu/test_norm.py`：新增 `head_dim` 为 `0`、`-4` 以及非整除宽度的 `RuntimeError` 回归测试。
+
+#### 验证结果
+- 独立 `g++ -std=c++17 -Wall -Wextra -Werror` 校验程序通过（7/7 非法形状拦截，2/2 合法形状放行）；`test_norm.py` `py_compile` 通过，`ruff check` 新增行无告警。暂无 CLA 门禁。
+
+---
+
+### PR-90：`flagos-ai/FlagGems` — `[BugFix] Tag autograd-owning ops to avoid leaking Autograd<Key> to forward-only overrides`
+- **当前状态**：`Open`
+- **关联 Issue**：[#12856](https://github.com/flagos-ai/FlagGems/issues/12856)
+- **Fork 分支**：[jackgogo360/FlagGems (`fix/vendor-autograd-registration-guard`)](https://github.com/jackgogo360/FlagGems/tree/fix/vendor-autograd-registration-guard)
+- **上游 PR**：https://github.com/flagos-ai/FlagGems/pull/12893
+- **Commit SHA**：`4a4d7468a5ba3519808464c6357904e290fa3187`
+
+#### 问题背景与改动
+- 根因：`GeneralOpRegistrar._normalized_config` 仅在通用实现标记 `attaches_autograd = True` 时，才会在厂商前向覆盖替换后剥离 `Autograd<DispatchKey>`。通用算子 `neg`、`silu`、`softplus`、`softshrink`、`sort`、`sort_stable` 未设置该标记，导致纯前向厂商覆盖被误注册到 `Autograd<DispatchKey>` 并拦截 `FakeTensor`。
+- 按仓库既有 `cos.py` / `zeros.py` 约定，在 6 个通用算子及 `_enflame/gcu400/ops/neg.py`、`_spacemit/ops/silu.py` 两个自带 `torch.autograd.Function` 的厂商实现上补充 `attaches_autograd = True`，避免误伤已有厂商 autograd 路径。
+- 新增 `tests/test_autograd_override_guard.py`，校验前向覆盖剥离 `AutogradPrivateUse1`、自带标记覆盖保留 `AutogradPrivateUse1`，并以 AST 检查全部涉及文件。
+
+#### 验证结果
+- 全部 8 个文件 `py_compile` 通过，新增测试 `ruff check` 与 `ruff format --check` 通过；AST 提取执行 `GeneralOpRegistrar._normalized_config` 全部 6 个算子（前向/autograd 双场景）均通过。`license/cla` 已自动通过（`success`），无需手动点 CLA。
