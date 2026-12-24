@@ -2624,6 +2624,136 @@
         "AST-extracted validate_regex_is_buildable harness with warnings.simplefilter('error') (31 valid patterns, 26 invalid/unsupported patterns passed, 0 warnings)"
       ],
       "notes": "2026-12-24 巡检 PR（来源：零撞车 Issue #77403）；git push 返回 403 后经 REST API 推送至 jackgogo360/vllm 并开启 PR #77431，mergeable=true，DCO 与 Summary 检查已通过（success），无需手动点 CLA。"
+    },
+    {
+      "id": "PR-97",
+      "upstream_repo": "alibaba/MNN",
+      "issue_number": null,
+      "issue_url": "https://github.com/alibaba/MNN/actions/runs/51530209964",
+      "issue_title": "[CI Regression] android / windows build failure in test/op/LayerNormTest.cpp:329 (CreateOp argument order)",
+      "fork_repo": "jackgogo360/MNN",
+      "fork_url": "https://github.com/jackgogo360/MNN",
+      "branch": "fix/layernorm-test-createop-args",
+      "branch_url": "https://github.com/jackgogo360/MNN/tree/fix/layernorm-test-createop-args",
+      "compare_url": "https://github.com/alibaba/MNN/compare/master...jackgogo360:MNN:fix/layernorm-test-createop-args?expand=1",
+      "pr_number": 5381,
+      "pr_url": "https://github.com/alibaba/MNN/pull/5381",
+      "status": "open",
+      "commit_sha": "12fc014fdfb6bb2c45723e5b733760803b7a8159",
+      "pr_title": "fix(test): fix CreateOp argument order in LayerNormWeightsTest",
+      "modified_files": [
+        "test/op/LayerNormTest.cpp"
+      ],
+      "verification": [
+        "cmake -DMNN_BUILD_TEST=ON -DCMAKE_BUILD_TYPE=Release && cmake --build build --target run_test.out passed",
+        "./build/run_test.out op/layernorm: all 6 unit tests passed (including op/layernorm/weights)"
+      ],
+      "notes": "2026-12-24 中低优巡检 PR-1（来源：master 连续 CI 构建失败 android #51530209964 / windows #51530210015）；mergeable=True，待点击 CLAassistant（https://cla-assistant.io/alibaba/MNN?pullRequest=5381）。"
+    },
+    {
+      "id": "PR-98",
+      "upstream_repo": "langchain-ai/langchain",
+      "issue_number": 42626,
+      "issue_url": "https://github.com/langchain-ai/langchain/issues/42626",
+      "issue_title": "BM25ToolRetriever: KeyError 'properties' when one tool has no parameters",
+      "fork_repo": "jackgogo360/langchain",
+      "fork_url": "https://github.com/jackgogo360/langchain",
+      "branch": "fix/bm25-tool-retriever-no-properties",
+      "branch_url": "https://github.com/jackgogo360/langchain/tree/fix/bm25-tool-retriever-no-properties",
+      "compare_url": "https://github.com/langchain-ai/langchain/compare/master...jackgogo360:langchain:fix/bm25-tool-retriever-no-properties?expand=1",
+      "pr_number": 42629,
+      "pr_url": "https://github.com/langchain-ai/langchain/pull/42629",
+      "status": "closed",
+      "commit_sha": "faf7b9c0f0c1a3111d137c606f27a88ea01971f4",
+      "pr_title": "fix(langchain): handle tools without properties in BM25ToolRetriever",
+      "modified_files": [
+        "libs/langchain_v1/langchain/agents/middleware/tool_search.py",
+        "libs/langchain_v1/tests/unit_tests/agents/middleware/implementations/test_tool_search.py"
+      ],
+      "verification": [
+        "uv run --group test pytest tests/unit_tests/agents/middleware/implementations/test_tool_search.py: 73 passed"
+      ],
+      "notes": "2026-12-24 中低优巡检 PR-2：开 PR 后被 require-issue-link 机器人自动关闭（需先获 Issue assign 后才允许提 PR），且复查发现评论区已有社区成员请求认领 #42626，记录为 closed 避让。"
+    },
+    {
+      "id": "PR-99",
+      "upstream_repo": "bytedance/deer-flow",
+      "issue_number": null,
+      "issue_url": "https://github.com/bytedance/deer-flow/actions/runs/51515413187",
+      "issue_title": "[CI Regression] Extension Compat Watch fails with ValueError: unknown url type: ''",
+      "fork_repo": "jackgogo360/deer-flow",
+      "fork_url": "https://github.com/jackgogo360/deer-flow",
+      "branch": "fix/extension-compat-watch-empty-report-url",
+      "branch_url": "https://github.com/jackgogo360/deer-flow/tree/fix/extension-compat-watch-empty-report-url",
+      "compare_url": "https://github.com/bytedance/deer-flow/compare/main...jackgogo360:deer-flow:fix/extension-compat-watch-empty-report-url?expand=1",
+      "pr_number": 9731,
+      "pr_url": "https://github.com/bytedance/deer-flow/pull/9731",
+      "status": "open",
+      "commit_sha": "4ef7f71d673037c89ba52c3bb9665e2e9ad3b8d6",
+      "pr_title": "fix(ci): fall back to DEFAULT_REPORT_URL when REPORT_URL is empty",
+      "modified_files": [
+        "scripts/validate_extension_compat.py",
+        "backend/tests/test_extension_compat_watch_script.py"
+      ],
+      "verification": [
+        "uv run --project backend pytest backend/tests/test_extension_compat_watch_script.py: 32 passed"
+      ],
+      "notes": "2026-12-24 中低优巡检 PR-3（来源：scheduled Extension Compat Watch 失败运行 #51515413187）；mergeable=True，license/cla 已通过（pass）。"
+    },
+    {
+      "id": "PR-100",
+      "upstream_repo": "NousResearch/hermes-agent",
+      "issue_number": 175635,
+      "issue_url": "https://github.com/NousResearch/hermes-agent/issues/175635",
+      "issue_title": "[Bug]: settled-result reader leaks JSONDecodeError on corrupt gateway.admission.result.v1 state_meta row",
+      "fork_repo": "jackgogo360/hermes-agent",
+      "fork_url": "https://github.com/jackgogo360/hermes-agent",
+      "branch": "fix/settled-result-corrupt-json",
+      "branch_url": "https://github.com/jackgogo360/hermes-agent/tree/fix/settled-result-corrupt-json",
+      "compare_url": "https://github.com/NousResearch/hermes-agent/compare/main...jackgogo360:hermes-agent:fix/settled-result-corrupt-json?expand=1",
+      "pr_number": 175692,
+      "pr_url": "https://github.com/NousResearch/hermes-agent/pull/175692",
+      "status": "open",
+      "commit_sha": "862150ce85ef2bc08d7947a438723926a716fe4e",
+      "pr_title": "fix(persistence): refuse corrupt settled-result rows with storage_unavailable",
+      "modified_files": [
+        "persistence/sqlite/conversation/_store/terminal.py",
+        "tests/persistence_sqlite/authority/test_settled_result_corruption.py"
+      ],
+      "verification": [
+        "pytest across 7 authority/retirement/housekeeping/gateway suites including test_settled_result_corruption.py: 94 passed"
+      ],
+      "notes": "2026-12-24 中低优巡检 PR-4（来源：零撞车 Issue #175635）；mergeable=True，同源 #175634/#175638 因已有社区 PR #175684 而未重复提交。"
+    },
+    {
+      "id": "PR-101",
+      "upstream_repo": "OpenNMT/CTranslate2",
+      "issue_number": 2292,
+      "issue_url": "https://github.com/OpenNMT/CTranslate2/issues/2292",
+      "issue_title": "[Bug] Translator(inter_threads=0) hangs forever in translate_batch (zero replicas/workers)",
+      "fork_repo": "jackgogo360/CTranslate2",
+      "fork_url": "https://github.com/jackgogo360/CTranslate2",
+      "branch": "fix/reject-zero-inter-threads",
+      "branch_url": "https://github.com/jackgogo360/CTranslate2/tree/fix/reject-zero-inter-threads",
+      "compare_url": "https://github.com/OpenNMT/CTranslate2/compare/master...jackgogo360:CTranslate2:fix/reject-zero-inter-threads?expand=1",
+      "pr_number": null,
+      "pr_url": null,
+      "status": "pushed_fork_only",
+      "commit_sha": "364b5c3ba8fe41a516a7e76167c55626c557eaa3",
+      "pr_title": "fix: reject zero inter_threads and empty replica pools",
+      "modified_files": [
+        "include/ctranslate2/replica_pool.h",
+        "src/thread_pool.cc",
+        "python/cpp/replica_pool.h",
+        "tests/translator_test.cc",
+        "python/tests/test_translator.py"
+      ],
+      "verification": [
+        "./build/tests/ctranslate2_test tests/data --gtest_filter='*Translator*': 64 passed (including InvalidZeroReplicas)",
+        "python setup.py build_ext --inplace + pytest python/tests/test_translator.py -k test_translator_properties: passed",
+        "Python repro confirmed Translator(..., inter_threads=0) and Generator(..., inter_threads=0) raise ValueError immediately"
+      ],
+      "notes": "2026-12-24 中低优巡检 PR-5（来源：零撞车 Issue #2292）；已验证并推送至 Fork 分支，因上游 CONTRIBUTING.md 含额外工具使用披露要求，暂保留在 Fork 分支待确认后提 PR。"
     }
   ]
 }
