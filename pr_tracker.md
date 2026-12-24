@@ -107,6 +107,8 @@
 | PR-99 | [bytedance/deer-flow](https://github.com/bytedance/deer-flow) | [CI Run #51515413187](https://github.com/bytedance/deer-flow/actions/runs/51515413187) | [jackgogo360/deer-flow (`fix/extension-compat-watch-empty-report-url`)](https://github.com/jackgogo360/deer-flow/tree/fix/extension-compat-watch-empty-report-url) | [Compare](https://github.com/bytedance/deer-flow/compare/main...jackgogo360:deer-flow:fix/extension-compat-watch-empty-report-url?expand=1) | [#9731](https://github.com/bytedance/deer-flow/pull/9731) | `Open` | `4ef7f71` |
 | PR-100 | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | [#175635](https://github.com/NousResearch/hermes-agent/issues/175635) | [jackgogo360/hermes-agent (`fix/settled-result-corrupt-json`)](https://github.com/jackgogo360/hermes-agent/tree/fix/settled-result-corrupt-json) | [Compare](https://github.com/NousResearch/hermes-agent/compare/main...jackgogo360:hermes-agent:fix/settled-result-corrupt-json?expand=1) | [#175692](https://github.com/NousResearch/hermes-agent/pull/175692) | `Open` | `862150c` |
 | PR-101 | [OpenNMT/CTranslate2](https://github.com/OpenNMT/CTranslate2) | [#2292](https://github.com/OpenNMT/CTranslate2/issues/2292) | [jackgogo360/CTranslate2 (`fix/reject-zero-inter-threads`)](https://github.com/jackgogo360/CTranslate2/tree/fix/reject-zero-inter-threads) | [Compare](https://github.com/OpenNMT/CTranslate2/compare/master...jackgogo360:CTranslate2:fix/reject-zero-inter-threads?expand=1) | [#2294](https://github.com/OpenNMT/CTranslate2/pull/2294) | `Open` | `364b5c3` |
+| PR-102 | [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) | [#35783](https://github.com/ggml-org/llama.cpp/issues/35783) | [jackgogo360/llama.cpp (`fix/mtmd-parakeet-subsampling-factor`)](https://github.com/jackgogo360/llama.cpp/tree/fix/mtmd-parakeet-subsampling-factor) | [Compare](https://github.com/ggml-org/llama.cpp/compare/master...jackgogo360:llama.cpp:fix/mtmd-parakeet-subsampling-factor?expand=1) | [#35786](https://github.com/ggml-org/llama.cpp/pull/35786) | `Open` | `db3b248` |
+| PR-103 | [vllm-project/vllm](https://github.com/vllm-project/vllm) | [#77489](https://github.com/vllm-project/vllm/issues/77489) | [jackgogo360/vllm (`fix/muse-handoff-header-buffer`)](https://github.com/jackgogo360/vllm/tree/fix/muse-handoff-header-buffer) | [Compare](https://github.com/vllm-project/vllm/compare/main...jackgogo360:vllm:fix/muse-handoff-header-buffer?expand=1) | [#77492](https://github.com/vllm-project/vllm/pull/77492) | `Open` | `6532729` |
 ---
 
 ## 二、PR 详细信息与上下文
@@ -2369,3 +2371,39 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 验证结果
 - C++ `ctranslate2_test --gtest_filter='*Translator*'` 64 项全部通过（含新增 `TranslatorTest.InvalidZeroReplicas`）；编译 Python `_ext` 后验证 `Translator(..., inter_threads=0)` 与 `Generator(..., inter_threads=0)` 均立即抛出 `ValueError` 且 `test_translator_properties` 通过。
+
+---
+
+### PR-102：`ggml-org/llama.cpp` — `mtmd: reject unsupported parakeet subsampling_factor with exception`
+- **当前状态**：`Open`
+- **关联 Issue**：[#35783](https://github.com/ggml-org/llama.cpp/issues/35783)
+- **Fork 分支**：[jackgogo360/llama.cpp (`fix/mtmd-parakeet-subsampling-factor`)](https://github.com/jackgogo360/llama.cpp/tree/fix/mtmd-parakeet-subsampling-factor)
+- **上游 PR**：https://github.com/ggml-org/llama.cpp/pull/35786
+- **Commit SHA**：`db3b24872d3d788fe9b9f60ac2d2d8433c3b2fee`
+
+#### 问题背景与改动
+- 根因：`tools/mtmd/mtmd-model.cpp` 在 `PROJECTOR_TYPE_PARAKEET` 分支中使用 `GGML_ASSERT(hparams.subsampling_factor == 8 ...)` 校验，导致非法 `subsampling_factor` 直接中止进程（`SIGABRT`），而非与同函数内的 `PROJECTOR_TYPE_NEMOTRON_TRANSCRIBE`、`PROJECTOR_TYPE_COHERE_ASR_V2` 一样抛出 `std::runtime_error`。
+- 将该处断言替换为 `if (hparams.subsampling_factor != 8) { throw std::runtime_error(mtmd_format("%s: unsupported subsampling factor %d\n", __func__, hparams.subsampling_factor)); }`。
+
+#### 验证结果
+- CPU 构建 `test-mtmd-model` 与 `llama-mtmd-cli` 成功；`./build/bin/test-mtmd-model -p parakeet` 通过（`1 OK, 0 FAIL`）。
+- 构造 `clip.audio.subsampling_factor = 4` 的最小 Parakeet GGUF v3 文件调用 `mtmd_init_from_file()`：干净返回 `nullptr`（无 `SIGABRT`），并输出 `load_hparams: unsupported subsampling factor 4`。
+- 说明：无需 CLA；机器人提示按 `.github/pull_request_template.md` 补齐必填项。
+
+---
+
+### PR-103：`vllm-project/vllm` — `[Bugfix][Parser] Preserve incomplete Muse header across handoff`
+- **当前状态**：`Open`
+- **关联 Issue**：[#77489](https://github.com/vllm-project/vllm/issues/77489)
+- **Fork 分支**：[jackgogo360/vllm (`fix/muse-handoff-header-buffer`)](https://github.com/jackgogo360/vllm/tree/fix/muse-handoff-header-buffer)
+- **上游 PR**：https://github.com/vllm-project/vllm/pull/77492
+- **Commit SHA**：`6532729e50839266f26869ac3a9e1d43aa5a3185`
+
+#### 问题背景与改动
+- 根因：`MuseStreamingParserEngine` 在推理向工具调用切换（handoff）时，若同一 delta 已进入下一条消息的 header（停在 `<|start|>` 或 `assistant to=NAME` 中间），`finish()` 因 `self._routed_header` 已为 `True` 而跳过 `_flush_unframed_text()` 并清空 `_message_header_buffer`，同时 `<|start|>` 已被状态转移吞掉，导致工具解析阶段丢失后续工具调用或泄漏 `assistant ` 到 `content`。
+- 在 `vllm/parser/muse.py` 跟踪 `_saw_tool_header` 与 `_in_dropped_body`：仅在 `skip_tool_parsing`（推理阶段）、已见过 `TOOL_HEADER`、处于 `MESSAGE_HEADER` 且不在 `to=developer` 丢弃体中时，于 `finish()` 中透传 `START + self._message_header_buffer`。
+- 在 `tests/parser/engine/test_muse.py` 新增 `test_parallel_tool_calls_survive_handoff_cut_in_next_header` 覆盖 `<|eom|>` 到下一条 tool header 末尾的全部切分位置。
+
+#### 验证结果
+- `python3 -m py_compile` 通过；基于真实 `MuseStreamingParserEngine` 与 `StreamingParserEngine` 的双阶段隔离测试覆盖全部 219 个切分点：修复前 24 处失败，修复后 0 处失败（`content == ""` 且完整解析 `["Paris", "Rome"]`）；同时验证 `to=developer` 丢弃体、无工具截断 header 与纯未包裹文本行为不变。
+- `DCO` 与 `Meta Internal-Only Changes Check` 已自动通过，无需 CLA。
