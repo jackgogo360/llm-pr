@@ -114,7 +114,7 @@
         "tsc -p packages/account/tsconfig.json --noEmit (clean)",
         "oxlint (0 warnings, 0 errors)"
       ],
-      "notes": "2026-12-23：已回复并关闭（Resolve）e416ebf 对应的 2 条 Review 线程。"
+      "notes": "2026-12-23：已回复并关闭（Resolve）e416ebf 对应的 2 条 Review 线程。 2026-12-24 15:30 CST 巡检：出现合并冲突（mergeable=false / dirty，落后 main 273 个提交），4 项 CI 工作流（pkg.pr.new、CI、Mutation testing、E2E）待维护者审批（action_required），需变基解决冲突。"
     },
     {
       "id": "PR-05",
@@ -280,7 +280,8 @@
       "verification": [
         "node --experimental-strip-types --test test/effect/observability-headers.test.ts (5 passed)",
         "bun test --config=/dev/null ./test/effect/observability-headers.test.ts (5 passed)"
-      ]
+      ],
+      "notes": "2026-12-24 15:30 CST 巡检：Open、mergeable=true / unstable，3 项工作流（lint、typecheck、test）处于 action_required 待维护者审批。"
     },
     {
       "id": "PR-11",
@@ -358,7 +359,7 @@
       "verification": [
         "pnpm --filter @step-harness/coding-agent exec vitest run test/exec-command-timeout.test.ts test/exec-command-env.test.ts (6 passed)"
       ],
-      "notes": "2026-12-23 巡检确认：上游 Issue #402 仍为 Open（暂无维护者回复），CONTRIBUTING.md 与近期 PR 仍限制仅协作者提交。"
+      "notes": "2026-12-24 15:30 CST 巡检确认：上游 Issue #402 仍为 Open（暂无维护者回复），近 10 个 PR 仍全部为 COLLABORATOR，协作者限制未变。"
     },
     {
       "id": "PR-14",
@@ -384,7 +385,7 @@
       "verification": [
         "pnpm --filter @step-harness/agent-core exec vitest run test/agent-loop.test.ts (42 passed)"
       ],
-      "notes": "2026-12-23 巡检确认：上游 Issue #401 仍为 Open（暂无维护者回复），CONTRIBUTING.md 与近期 PR 仍限制仅协作者提交。"
+      "notes": "2026-12-24 15:30 CST 巡检确认：上游 Issue #401 仍为 Open（暂无维护者回复），近 10 个 PR 仍全部为 COLLABORATOR，协作者限制未变。"
     },
     {
       "id": "PR-15",
@@ -575,7 +576,8 @@
       "verification": [
         "go test (passed)",
         "go vet & gofmt (clean)"
-      ]
+      ],
+      "notes": "2026-12-24 15:30 CST 巡检：Open、mergeable=true / unstable，GITHUB_OPENSOURCE_SCAN_PIPELINE@PULL_REQUEST 已通过，App 与 Go Lint 处于 action_required 待审批，PR Rate Limit 工作流报 startup_failure。"
     },
     {
       "id": "PR-22",
@@ -2125,7 +2127,7 @@
         "ctest --test-dir /tmp/lemonade-build -R \"OpenMossDeviceEnvTest|GpuEnv|SdcppBackendTest\" --output-on-failure: 3/3 passed (BackendUtilsGpuEnvTest 0.01s, SdcppBackendTest 28.57s, OpenMossDeviceEnvTest 0.03s)",
         "/tmp/lemonade-build/test_openmoss_device_env passed all 6 assertions"
       ],
-      "notes": "2026-12-23 中低优巡检 Top 1；已通过 REST API 推送 Fork 并开启上游 PR #4576，遵守 docs/dev/ai-content-policy.md。 2026-12-23 12:14Z：已按自动评审 Major 意见完成修复并推送 7f11779（提取 protected virtual WrappedServer::resolve_common_gpu_visibility_backend 钩子并在 TestOpenMossServer 覆写以彻底脱离宿主默认后端探测），本地重新编译并运行 test_openmoss_device_env 全部 6 项通过；已回复（#discussion_r5032317896）并关闭 Review 线程。"
+      "notes": "2026-12-23 中低优巡检 Top 1；已通过 REST API 推送 Fork 并开启上游 PR #4576，遵守 docs/dev/ai-content-policy.md。 2026-12-23 12:14Z：已按自动评审 Major 意见完成修复并推送 7f11779（提取 protected virtual WrappedServer::resolve_common_gpu_visibility_backend 钩子并在 TestOpenMossServer 覆写以彻底脱离宿主默认后端探测），本地重新编译并运行 test_openmoss_device_env 全部 6 项通过；已回复（#discussion_r5032317896）并关闭 Review 线程。 2026-12-24 15:30 CST 巡检：mergeable=true / behind（落后 main 3 个提交）。"
     },
     {
       "id": "PR-79",
@@ -2210,7 +2212,7 @@
         "pytest tests/unittests/integrations/teams/ -v: 13 passed (4.60s)",
         "isort, pyink, and ruff check passed"
       ],
-      "notes": "2026-12-23 中低优巡检 Top 3（对应 main CI 失败运行 51258927606）；已使用绑定 Google CLA 与 GitHub 账号的个人邮箱签名提交并开启上游 PR #8874。 2026-12-23 12:00Z：已变基至最新 upstream/main（636c3bc77）并强推 f379b7e3 消除 BEHIND 状态，cla/google、header-check 与 check-changes 均已通过（pass）。"
+      "notes": "2026-12-23 中低优巡检 Top 3（对应 main CI 失败运行 51258927606）；已使用绑定 Google CLA 与 GitHub 账号的个人邮箱签名提交并开启上游 PR #8874。 2026-12-23 12:00Z：已变基至最新 upstream/main（636c3bc77）并强推 f379b7e3 消除 BEHIND 状态，cla/google、header-check 与 check-changes 均已通过（pass）。 2026-12-24 15:30 CST 巡检：上游继续推进导致再次落后（mergeable=true / behind，落后 main 10 个提交），7/7 检查（含 cla/google）仍通过。"
     },
     {
       "id": "PR-82",
@@ -2457,7 +2459,7 @@
         "ruff check --no-cache and ruff format --check --no-cache passed on tests/test_autograd_override_guard.py (0 new issues on modified production files)",
         "AST-extracted GeneralOpRegistrar._normalized_config check passed (6/6 ops strip AutogradPrivateUse1 on forward-only override and retain it when attaches_autograd=True)"
       ],
-      "notes": "2026-12-24 高优巡检 PR-3（来源：零撞车 Issue #12856）；通过 git push + REST API 开启 PR #12893，license/cla 已自动通过（success），无需手动点 CLA。"
+      "notes": "2026-12-24 高优巡检 PR-3（来源：零撞车 Issue #12856）；通过 git push + REST API 开启 PR #12893，license/cla 已自动通过（success），无需手动点 CLA。 2026-12-24 15:30 CST 巡检：mergeable=true / behind（落后 master 43 个提交）。"
     },
     {
       "id": "PR-91",
@@ -2484,7 +2486,7 @@
         "ruff check --no-cache torch/distributed/_transport/_api.py test/distributed/test_transport_cuda_stream.py (all checks passed)",
         "AST-extracted TestStreamOrderingConcurrency with stub _CudaStreamOrdering (4/4 passed in 0.010s)"
       ],
-      "notes": "2026-12-24 巡检 PR-1（来源：零撞车 Issue #210991，torch.distributed 重点方向）；通过 git push + REST API 开启 PR #211002，mergeable=True，EasyCLA 已自动通过（success），无需手动点 CLA；已自动打标 ciflow/torchtitan 与 ciflow/distributed-rdma，等待维护者审批触发 CI。"
+      "notes": "2026-12-24 巡检 PR-1（来源：零撞车 Issue #210991，torch.distributed 重点方向）；通过 git push + REST API 开启 PR #211002，mergeable=True，EasyCLA 已自动通过（success），无需手动点 CLA；已自动打标 ciflow/torchtitan 与 ciflow/distributed-rdma，等待维护者审批触发 CI。 2026-12-24 15:30 CST 巡检：pytorch-bot 提示缺少 release notes:（或 topic: not user facing）标签并标记 missing actionable issue（需维护者为 #210991 添加 actionable 或补充 Supported by）。"
     },
     {
       "id": "PR-92",
@@ -2540,7 +2542,7 @@
         "ruff check --no-cache passed on all 6 modified files",
         "Exact uint16/int16 bit-level evaluation across all 16 FP4 E2M1 codes, both nibbles, and scales (592/592 checks passed, including +0.0/-0.0 sign preservation)"
       ],
-      "notes": "2026-12-24 巡检 PR-3（来源：零撞车 Issue #5406）；git push 返回 403 后经 REST API 推送至 jackgogo360/tilelang 并开启 PR #5419，mergeable=True，pre-commit.ci 已通过（success），无 CLA 门禁；与在审 PR #5418 修改行完全不重叠。"
+      "notes": "2026-12-24 巡检 PR-3（来源：零撞车 Issue #5406）；git push 返回 403 后经 REST API 推送至 jackgogo360/tilelang 并开启 PR #5419，mergeable=True，pre-commit.ci 已通过（success），无 CLA 门禁；与在审 PR #5418 修改行完全不重叠。 2026-12-24 15:30 CST 巡检：mergeable=true / unstable（CI 处于 action_required 待审批，PR Reminder Bot 报 startup_failure）；自动评审于 04:18Z 提出 1 条 Minor 非阻塞建议（补充独立于参考实现的 E2M1 回归断言）。"
     },
     {
       "id": "PR-94",
