@@ -1616,7 +1616,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 #### 后续跟踪事项
 - [x] 已提交上游 PR 并跟进修复 Review 意见（`634d38d`、`32cd020c`）：https://github.com/flashinfer-ai/flashinfer/pull/11210（无需手动签 CLA；已回复并关闭全部 3 条 Review 线程，`13 passed, 1 skipped`）
 - [x] 2026-12-23：已在 `cb26c36` 补充 `TorchDistBackend.Split()` Gloo 前置检查文档与运行时校验及父组异常传播（`14 passed, 1 skipped` + `ruff` 通过），同步更新 PR 描述并回复说明 `MnnvlMemory.comm`（`mnnvl.py`）有意保留在本 PR 范围外（https://github.com/flashinfer-ai/flashinfer/pull/11210#issuecomment-7984655796）
-- [x] 2026-12-23：已回复 `Aphelios183`（[comment](https://github.com/flashinfer-ai/flashinfer/pull/11210#issuecomment-7991660710)）确认与关联 PR `#11224` 无文件或范围重叠；08:09Z 自动评审 Minor 架构提示（`cuMemAddressReserve` 预留协调）属范围外
+- [x] 2026-12-23：已回复 `Aphelios183`（[comment](https://github.com/flashinfer-ai/flashinfer/pull/11210#issuecomment-7991660710)）确认与关联 PR `#11224` 无文件或范围重叠；12:06Z 对方回复确认并已将 `#11224` 标记 ready for review（[comment](https://github.com/flashinfer-ai/flashinfer/pull/11210#issuecomment-7991891142)）；08:09Z 自动评审 Minor 架构提示（`cuMemAddressReserve` 预留协调）属范围外
 - [ ] 待 GPU CI 验证 `moe_ep` 与 `test_comm_backend.py`
 
 ---
@@ -1684,6 +1684,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 #### 后续跟踪事项
 - [x] 已通过 Method B 提交上游 PR：https://github.com/vllm-project/vllm-omni/pull/12886（`DCO` 与 ReadTheDocs 已通过，无需手动签 CLA）
 - [x] 2026-12-23 12:15Z：已按 `vllm-omni-review-bot` 要求补充作者自审说明（[comment](https://github.com/vllm-project/vllm-omni/pull/12886#issuecomment-7992159592)），已标记 `Priority: high` 并路由 `@alex-jw-brooks @linyueqian @NickCao`
+- [ ] 待处理 `Mark-cyber-cmd` Review（2026-12-23 14:45Z，[review](https://github.com/vllm-project/vllm-omni/pull/12886#pullrequestreview-6481329676)）：建议两处连接存活的 `closing` 等待改用 `await asyncio.shield(response_task)` 并补充 blocked-send 取消 waiter 的单测；21:04Z `YiboZh` 已在 RTX A6000（vLLM 0.35.0）实机验证确认修复 `#12880`（[comment](https://github.com/vllm-project/vllm-omni/pull/12886#issuecomment-8008775786)）
 - [ ] 待上游 CI 运行 `test_realtime_prompt_preflight.py`
 
 ---
@@ -1802,6 +1803,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - [x] 已提交上游 PR：https://github.com/vllm-project/vllm-omni/pull/12898 并于 [#12603](https://github.com/vllm-project/vllm-omni/issues/12603) 评论认领 **OmniVoice**
 - [x] `DCO` 检查已通过，无需手动签 CLA
 - [x] 2026-12-23 11:58Z：已补充作者自审说明（[comment](https://github.com/vllm-project/vllm-omni/pull/12898#issuecomment-7991659892)），`Priority: high`，路由 `@tzhouam @gcanlin @fake0fan`
+- [x] 2026-12-23 12:47Z：`NumberWan` 只读评审结论 `LGTM`（[review](https://github.com/vllm-project/vllm-omni/pull/12898#pullrequestreview-6479487297)，非正式 approval；注未本地运行 GPU capture/replay）
 
 ---
 
@@ -2021,7 +2023,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已完成本地修复验证并签发提交，PR 正文已备于本地 scratch 文件
-- [ ] 待使用包含 `workflow` scope 的 Token 或已授权 Fork 的凭据推送 `fix/gptq-cu128-torch-pin` 后提交上游 PR
+- [ ] 待确认上游已有的同根因 Open PR [huggingface/optimum#2554](https://github.com/huggingface/optimum/pull/2554)（2026-11-09 提交，同样限制 `gptqmodel<7.7.0`），避免补齐 `workflow` scope 后重复提交
 
 ---
 
@@ -2074,6 +2076,9 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 #### 验证结果
 - `py_compile` 通过；提取 `profile_num_available_blocks()` AST 在桩依赖下验证上述 3 组场景全部通过。待 CI 运行 `pytest` 与 `ruff`。
 
+#### 后续跟踪事项
+- [ ] 2026-12-23：`danishkumar26` 两轮逻辑评审结论均为 `Ship logic pending CI`（[11:55Z](https://github.com/deepseek-ai/DeepInfer/pull/427#pullrequestreview-6478710882)、[16:18Z](https://github.com/deepseek-ai/DeepInfer/pull/427#pullrequestreview-6482870304)）；附 1 条 Minor 建议（日志打印了取整前的 `effective_blocks` 与取整后的 `final_blocks`，可按需调整顺序/命名）
+
 ---
 
 ### PR-86：`vllm-project/vllm` — `[Bugfix][KVConnector] Skip locally cached prefix blocks when loading in ExampleConnector`
@@ -2090,6 +2095,9 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 验证结果
 - `ruff check` 与 `ruff format --check` 全部通过；`pytest -o addopts="" --noconftest -m cpu_test tests/v1/kv_connector/unit/test_example_connector.py` 运行通过（`12 passed, 1 deselected`）。DCO check 已通过，无需手动点 CLA。
+
+#### 后续跟踪事项
+- [ ] 待处理 `shivang21007` Review（2026-12-23 12:30Z，[review](https://github.com/vllm-project/vllm/pull/77209#pullrequestreview-6479200451)）：对方在 macOS CPU 用真实调度器验证通过，建议 1) 同步修复异步示例 `load_recovery_example_connector.py`；2) 简化 `build_connector_meta` 区间计算；3) 单测改用 `create_vllm_config()`/`create_scheduler()`；4) 移除类注释中已过时的覆盖前缀缓存描述
 
 ---
 
@@ -2110,6 +2118,9 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 #### 验证结果
 - `ruff check --no-cache` 与 `ruff format --check --no-cache` 全部通过；`pytest -v tests/unit/test_multimodal_tokens.py tests/unit/test_model_path.py tests/unit/test_topology_bind.py` 通过（`15 passed`）；并验证了带图请求的 `LLM._add_request` 在编码前正确完成占位符替换。无需手动点 CLA。
 
+#### 后续跟踪事项
+- [x] 2026-12-23 14:08Z：`danishkumar26` 逻辑评审结论 `Ship logic`（[review](https://github.com/deepseek-ai/DeepInfer/pull/428#pullrequestreview-6480755283)），待 NPU CI
+
 ---
 
 ### PR-88：`pytorch/pytorch` — `[DDP] Reject find_unused_parameters=True with optimize_ddp=python_reducer`
@@ -2127,6 +2138,9 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 #### 验证结果
 - `python3 -m py_compile` 与 `ruff check --no-cache` 全部通过；AST 提取校验逻辑覆盖 4 种参数组合均符合预期。`EasyCLA` 已自动通过（`success`），无需手动点 CLA。
 
+#### 后续跟踪事项
+- [ ] 2026-12-24 01:09Z：`pytorch-bot` 标记 `missing actionable issue`（[comment](https://github.com/pytorch/pytorch/pull/210989#issuecomment-8015580009)），待维护者为 `#210364` 添加 `actionable` 标签或补充 `Supported by @<maintainer>`
+
 ---
 
 ### PR-89：`sgl-project/sglang` — `[Fix] cpu: validate head_dim before division in fused_qk_gemma_rmsnorm`
@@ -2143,6 +2157,9 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 验证结果
 - 独立 `g++ -std=c++17 -Wall -Wextra -Werror` 校验程序通过（7/7 非法形状拦截，2/2 合法形状放行）；`test_norm.py` `py_compile` 通过，`ruff check` 新增行无告警。暂无 CLA 门禁。
+
+#### 后续跟踪事项
+- [ ] 2026-12-24 巡检：已打上 `sgl-kernel` 标签；`pr-test-finish` 失败仅因 fork PR 缺少 `run-ci` 标签及维护者 `/tag-and-rerun-ci` 审批导致测试被跳过（非代码故障），自动代码评审机器人亦提示 fork PR 已禁用自动评审
 
 ---
 
