@@ -2529,7 +2529,7 @@
       "pr_number": 5419,
       "pr_url": "https://github.com/tile-ai/tilelang/pull/5419",
       "status": "open",
-      "commit_sha": "f96d0772bb979559a1b6406e69fcff1a5d88e475",
+      "commit_sha": "a25a280b9adaf9c4cbf68f05df6a12b203cabb62",
       "pr_title": "[BugFix][Example] Decode OCP FP4 E2M1 zero and subnormal codes",
       "modified_files": [
         "examples/dequantize_gemm/dequantize_utils.py",
@@ -2540,11 +2540,12 @@
         "examples/dequantize_gemm/quantize/quantization.py"
       ],
       "verification": [
-        "python3 -m py_compile passed on all 6 modified files",
-        "ruff check --no-cache passed on all 6 modified files",
-        "Exact uint16/int16 bit-level evaluation across all 16 FP4 E2M1 codes, both nibbles, and scales (592/592 checks passed, including +0.0/-0.0 sign preservation)"
+        "python3 -m py_compile, ruff check --no-cache, and ruff format --check passed on modified files",
+        "CPU torch_convert bit-exact check across all 256 packed bytes (512 nibbles) for FP16 and BF16 (with Scale in {None, 0, 1, 10, 129, 255}) passed",
+        "Offline TileLang lowering, nvcc 13.5 PTX/CUBIN, and tvm_ffi compilation passed on sm_90a (including full bf16_fp4_hopper.matmul(fast_dequant=False)) and HIP gfx950 lowering passed on mxfp4_cdna4",
+        "testing/python/issue/test_tilelang_issue_2615.py passed (2 passed)"
       ],
-      "notes": "2026-12-24 巡检 PR-3（来源：零撞车 Issue #5406）；git push 返回 403 后经 REST API 推送至 jackgogo360/tilelang 并开启 PR #5419，mergeable=True，pre-commit.ci 已通过（success），无 CLA 门禁；与在审 PR #5418 修改行完全不重叠。 2026-12-24 15:30 CST 巡检：mergeable=true / unstable（CI 处于 action_required 待审批，PR Reminder Bot 报 startup_failure）；自动评审于 04:18Z 提出 1 条 Minor 非阻塞建议（补充独立于参考实现的 E2M1 回归断言）。"
+      "notes": "2026-12-24 巡检 PR-3（来源：零撞车 Issue #5406）；经 REST API 推送至 jackgogo360/tilelang 并开启 PR #5419，mergeable=True，无 CLA 门禁；与在审 PR #5418 修改行完全不重叠。2026-12-24 17:30 CST 补充提交 a25a280 修复 example_dequant_gemm_bf16_fp4_hopper.py 中 T.min(e_bf16 + T.cast(scale, T.uint16), ...) 缺失 uint16 强转导致 fast_dequant=False 时 tirx.Select(int32 vs uint16) 报错的问题；pre-commit.ci 已通过（success）。"
     },
     {
       "id": "PR-94",
