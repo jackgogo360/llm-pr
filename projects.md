@@ -1,32 +1,32 @@
-# 大模型与 Agent 开源项目 PR 机会清单（共 132 个，Star > 1000）
+# 大模型与 Agent 开源项目 PR 机会清单（共 130 个，Star > 1000）
 
-> 数据采集时间：`2026-12-22`（通过 GitHub GraphQL API 实时核验，全部活跃收录项目均满足 **Star > 1,000** 且未归档；已按巡检策略划分为 **高优 30 个** 与 **中低优 102 个**，结构化数据见 [projects.json](projects.json) / [projects.csv](projects.csv)）
+> 数据采集时间：`2026-12-22`（通过 GitHub GraphQL API 实时核验，全部活跃收录项目均满足 **Star > 1,000** 且未归档；已按巡检策略划分为 **高优 30 个** 与 **中低优 100 个**，结构化数据见 [projects.json](projects.json) / [projects.csv](projects.csv)）
 
 ## 一、统计概览
 
-- **收录活跃项目总数**：`132` 个（高优：`30` 个｜中低优：`102` 个；最低 Star：`1,020`，最高 Star：`396,376`）
+- **收录活跃项目总数**：`130` 个（高优：`30` 个｜中低优：`100` 个；最低 Star：`1,020`，最高 Star：`396,376`）
 - **涵盖方向**：
-  - **推理引擎与分布式服务**：58 个
+  - **推理引擎与分布式服务**：57 个
   - **GPU 算子与底层系统**：18 个
   - **训练/RL后训练与评测**：9 个
   - **AI 编程 Agent 与 CLI**：11 个
-  - **Agent 框架与平台**：22 个
+  - **Agent 框架与平台**：21 个
   - **RAG/记忆/MCP与网关**：14 个
-- **主要语言分布**：`Python` (72)、`TypeScript` (19)、`Go` (17)、`C++` (13)、`Rust` (5)、`Cuda` (4)、`C` (1)、`MLIR` (1)
+- **主要语言分布**：`Python` (72)、`TypeScript` (18)、`Go` (17)、`C++` (13)、`Cuda` (4)、`Rust` (4)、`C` (1)、`MLIR` (1)
 - **PR 切入难度分级**：
   - **A (活跃/流程规范)**：66 个
   - **B (中等/需挑Issue)**：32 个
   - **C (Issues关闭/源码PR)**：1 个
-  - **C (较安静/门槛较高)**：10 个
-  - **S (极易切入/标签丰富)**：23 个
+  - **C (较安静/门槛较高)**：9 个
+  - **S (极易切入/标签丰富)**：22 个
 
-### 1.1 仓库巡检优先级分级（高优 30 个 vs 中低优 102 个）
+### 1.1 仓库巡检优先级分级（高优 30 个 vs 中低优 100 个）
 
 - **第一类：高优仓库（`priority_tier = "high"`，共 30 个活跃仓库）**
   - **推理与服务**：[vllm-project/vllm](https://github.com/vllm-project/vllm)、[sgl-project/sglang](https://github.com/sgl-project/sglang)、[NVIDIA/TensorRT-LLM](https://github.com/NVIDIA/TensorRT-LLM)、[vllm-project/vllm-ascend](https://github.com/vllm-project/vllm-ascend)、[ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp)、[InternLM/lmdeploy](https://github.com/InternLM/lmdeploy)、[vllm-project/vllm-omni](https://github.com/vllm-project/vllm-omni)、[kvcache-ai/Mooncake](https://github.com/kvcache-ai/Mooncake)、[ai-dynamo/dynamo](https://github.com/ai-dynamo/dynamo) (Nvidia Dynamo)、[ray-project/ray](https://github.com/ray-project/ray) (Ray Serve)、[kvcache-ai/ktransformers](https://github.com/kvcache-ai/ktransformers)、[LMCache/LMCache](https://github.com/LMCache/LMCache)、[vllm-project/aibrix](https://github.com/vllm-project/aibrix)、[deepseek-ai/DeepInfer](https://github.com/deepseek-ai/DeepInfer)（注：Issues 已关闭，巡检时侧重最新源码提交缺陷排查）
   - **算子与编译器**：[tile-ai/tilelang](https://github.com/tile-ai/tilelang)、[triton-lang/triton](https://github.com/triton-lang/triton)、[deepseek-ai/DeepGEMM](https://github.com/deepseek-ai/DeepGEMM)、[flashinfer-ai/flashinfer](https://github.com/flashinfer-ai/flashinfer)、[deepseek-ai/DeepEP](https://github.com/deepseek-ai/DeepEP)、[deepseek-ai/FlashMLA](https://github.com/deepseek-ai/FlashMLA)、[Dao-AILab/flash-attention](https://github.com/Dao-AILab/flash-attention)、[NVIDIA/cutlass](https://github.com/NVIDIA/cutlass)、[flagos-ai/FlagGems](https://github.com/flagos-ai/FlagGems)、[safetensors/safetensors](https://github.com/safetensors/safetensors)
   - **分布式训练与 RL**：[pytorch/pytorch](https://github.com/pytorch/pytorch)（涵盖 PyTorch 与 `torch.distributed/DDP`）、[verl-project/verl](https://github.com/verl-project/verl)、[deepspeedai/DeepSpeed](https://github.com/deepspeedai/DeepSpeed)、[NVIDIA/Megatron-LM](https://github.com/NVIDIA/Megatron-LM)、[hpcaitech/ColossalAI](https://github.com/hpcaitech/ColossalAI)、[OpenRLHF/OpenRLHF](https://github.com/OpenRLHF/OpenRLHF)
-- **第二类：中低优仓库（`priority_tier = "medium_low"`，共 102 个）**：除上述 30 个高优仓库之外的其余全部收录仓库。
+- **第二类：中低优仓库（`priority_tier = "medium_low"`，共 100 个）**：除上述 30 个高优仓库之外的其余全部收录仓库。
 
 ## 二、用户重点关注 & 优先推荐切入榜（S 级高机会项目）
 
@@ -44,21 +44,20 @@
 | 8 | [vllm-project/vllm-ascend](https://github.com/vllm-project/vllm-ascend) | vLLM / 华为昇腾 | 3,452 | Python | 2268 | 3437 | 0 / 73 | 2026-12-18 | vLLM 华为昇腾 NPU 插件，HW(73) 丰富，硬件适配与算子集成 PR 多 |
 | 9 | [vllm-project/vllm](https://github.com/vllm-project/vllm) | vLLM | 99,048 | Python | 3389 | 9523 | 14 / 22 | 2026-12-18 | ★旗舰推理引擎｜新模型适配、量化、硬件后端与 Bug 修复 PR 极多 |
 | 10 | [exo-explore/exo](https://github.com/exo-explore/exo) | EXO Labs | 48,893 | Python | 218 | 278 | 3 / 1 | 2026-11-06 | 多设备分布式本地大模型推理引擎，近期外部PR极活跃 |
-| 11 | [huggingface/candle](https://github.com/huggingface/candle) | Hugging Face | 21,580 | Rust | 561 | 569 | 0 / 5 | 2026-12-17 | Hugging Face 极简 Rust 机器学习与 LLM 推理框架 |
-| 12 | [kserve/kserve](https://github.com/kserve/kserve) | CNCF / KServe | 6,340 | Go | 141 | 261 | 7 / 5 | 2026-12-18 | Kubernetes 标准化分布式 AI 推理服务平台（Go/Python） |
-| 13 | [volcano-sh/volcano](https://github.com/volcano-sh/volcano) | CNCF / Volcano | 6,174 | Go | 604 | 492 | 15 / 28 | 2026-12-21 | CNCF 云原生高性能 AI 批处理与推理队列调度系统（Go） |
-| 14 | [vllm-project/production-stack](https://github.com/vllm-project/production-stack) | vLLM | 2,765 | Python | 133 | 210 | 3 / 3 | 2026-11-07 | vLLM 官方 K8s 原生集群部署与路由参考架构 |
-| 15 | [higress-group/higress](https://github.com/higress-group/higress) | 阿里巴巴 Higress | 9,989 | Go | 1172 | 374 | 31 / 91 | 2026-12-10 | ★PR宝库｜阿里开源云原生 AI 网关与 MCP 代理（Go），GFI(31)/HW(91) |
-| 16 | [verl-project/verl](https://github.com/verl-project/verl) | 字节跳动 / verl | 24,619 | Python | 720 | 1040 | 2 / 4 | 2026-12-17 | 字节跳动发起的 HybridFlow LLM RL 后训练核心框架（GRPO/PPO） |
-| 17 | [bytedance/deer-flow](https://github.com/bytedance/deer-flow) | 字节跳动 | 86,585 | Python | 628 | 440 | 0 / 9 | 2026-12-18 | 字节开源长程 SuperAgent Harness（研究/编码/创作），HW(9)，热度极高 |
-| 18 | [agentscope-ai/agentscope](https://github.com/agentscope-ai/agentscope) | 阿里巴巴 | 37,693 | Python | 438 | 477 | 0 / 16 | 2026-12-17 | 阿里通义实验室多智能体开发框架，HW(16)，PR 机会较多 |
-| 19 | [ai-dynamo/dynamo](https://github.com/ai-dynamo/dynamo) | NVIDIA | 8,730 | Rust | 1047 | 1126 | 8 / 1 | 2026-12-18 | 数据中心级分布式推理服务框架（Rust/Python），GFI(8) |
-| 20 | [OpenHands/OpenHands](https://github.com/OpenHands/OpenHands) | OpenHands | 95,784 | TypeScript | 741 | 712 | 20 / 0 | 2026-12-18 | 头部开源软件工程自治 Agent，GFI(20)，贡献指引完善 |
-| 21 | [CherryHQ/cherry-studio](https://github.com/CherryHQ/cherry-studio) | Cherry Studio | 54,517 | TypeScript | 2392 | 1629 | 0 / 44 | 2026-12-18 | 国内极高人气跨平台桌面端 AI 客户端，HW(44) |
-| 22 | [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) | llama.cpp | 139,615 | C++ | 848 | 2349 | 14 / 25 | 2026-12-18 | 端侧与 C/C++ LLM 推理基石，GFI(14)/HW(25)，新模型/量化/Server PR 极活跃 |
-| 23 | [langgenius/dify](https://github.com/langgenius/dify) | Dify | 163,249 | Python | 715 | 919 | 11 / 0 | 2026-12-18 | 领先开源 LLMOps / 可视化 Agent 与 Workflow 平台，GFI(11) |
-| 24 | [Portkey-AI/gateway](https://github.com/Portkey-AI/gateway) | Portkey | 13,522 | TypeScript | 148 | 246 | 7 / 0 | 2026-11-20 | TypeScript 高性能多模型 AI 网关，GFI(7) |
-| 25 | [google-gemini/gemini-cli](https://github.com/google-gemini/gemini-cli) | Google | 110,043 | TypeScript | 529 | 342 | 1 / 9 | 2026-12-18 | Google 官方开源终端 AI Agent（TypeScript），HW(9)，极为活跃 |
+| 11 | [kserve/kserve](https://github.com/kserve/kserve) | CNCF / KServe | 6,340 | Go | 141 | 261 | 7 / 5 | 2026-12-18 | Kubernetes 标准化分布式 AI 推理服务平台（Go/Python） |
+| 12 | [volcano-sh/volcano](https://github.com/volcano-sh/volcano) | CNCF / Volcano | 6,174 | Go | 604 | 492 | 15 / 28 | 2026-12-21 | CNCF 云原生高性能 AI 批处理与推理队列调度系统（Go） |
+| 13 | [vllm-project/production-stack](https://github.com/vllm-project/production-stack) | vLLM | 2,765 | Python | 133 | 210 | 3 / 3 | 2026-11-07 | vLLM 官方 K8s 原生集群部署与路由参考架构 |
+| 14 | [higress-group/higress](https://github.com/higress-group/higress) | 阿里巴巴 Higress | 9,989 | Go | 1172 | 374 | 31 / 91 | 2026-12-10 | ★PR宝库｜阿里开源云原生 AI 网关与 MCP 代理（Go），GFI(31)/HW(91) |
+| 15 | [verl-project/verl](https://github.com/verl-project/verl) | 字节跳动 / verl | 24,619 | Python | 720 | 1040 | 2 / 4 | 2026-12-17 | 字节跳动发起的 HybridFlow LLM RL 后训练核心框架（GRPO/PPO） |
+| 16 | [bytedance/deer-flow](https://github.com/bytedance/deer-flow) | 字节跳动 | 86,585 | Python | 628 | 440 | 0 / 9 | 2026-12-18 | 字节开源长程 SuperAgent Harness（研究/编码/创作），HW(9)，热度极高 |
+| 17 | [agentscope-ai/agentscope](https://github.com/agentscope-ai/agentscope) | 阿里巴巴 | 37,693 | Python | 438 | 477 | 0 / 16 | 2026-12-17 | 阿里通义实验室多智能体开发框架，HW(16)，PR 机会较多 |
+| 18 | [ai-dynamo/dynamo](https://github.com/ai-dynamo/dynamo) | NVIDIA | 8,730 | Rust | 1047 | 1126 | 8 / 1 | 2026-12-18 | 数据中心级分布式推理服务框架（Rust/Python），GFI(8) |
+| 19 | [OpenHands/OpenHands](https://github.com/OpenHands/OpenHands) | OpenHands | 95,784 | TypeScript | 741 | 712 | 20 / 0 | 2026-12-18 | 头部开源软件工程自治 Agent，GFI(20)，贡献指引完善 |
+| 20 | [CherryHQ/cherry-studio](https://github.com/CherryHQ/cherry-studio) | Cherry Studio | 54,517 | TypeScript | 2392 | 1629 | 0 / 44 | 2026-12-18 | 国内极高人气跨平台桌面端 AI 客户端，HW(44) |
+| 21 | [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) | llama.cpp | 139,615 | C++ | 848 | 2349 | 14 / 25 | 2026-12-18 | 端侧与 C/C++ LLM 推理基石，GFI(14)/HW(25)，新模型/量化/Server PR 极活跃 |
+| 22 | [langgenius/dify](https://github.com/langgenius/dify) | Dify | 163,249 | Python | 715 | 919 | 11 / 0 | 2026-12-18 | 领先开源 LLMOps / 可视化 Agent 与 Workflow 平台，GFI(11) |
+| 23 | [Portkey-AI/gateway](https://github.com/Portkey-AI/gateway) | Portkey | 13,522 | TypeScript | 148 | 246 | 7 / 0 | 2026-11-20 | TypeScript 高性能多模型 AI 网关，GFI(7) |
+| 24 | [google-gemini/gemini-cli](https://github.com/google-gemini/gemini-cli) | Google | 110,043 | TypeScript | 529 | 342 | 1 / 9 | 2026-12-18 | Google 官方开源终端 AI Agent（TypeScript），HW(9)，极为活跃 |
 
 ---
 
@@ -66,7 +65,7 @@
 
 > 说明：`GFI` = `good first issue` 数量，`HW` = `help wanted` 数量，`CONTRIB` = 根目录或 `.github/` 是否存在 `CONTRIBUTING.md`。
 
-### 3.1 推理引擎与分布式服务（58 个）
+### 3.1 推理引擎与分布式服务（57 个）
 
 | # | 项目 | 组织/阵营 | Stars | 语言 | 协议 | Open Issues | Open PRs | GFI / HW | CONTRIB | 最近推送 | PR 评级 | 简介与切入方向 |
 |---:|---|---|---:|---|---|---:|---:|---:|:---:|---|---|---|
@@ -82,52 +81,51 @@
 | 10 | [jundot/omlx](https://github.com/jundot/omlx) | oMLX | 26,047 | Python | Apache-2.0 | 351 | 348 | 0 / 0 | ❌ | 2026-12-21 | A (活跃/流程规范) | Apple Silicon 连续批处理与 SSD KV 缓存推理服务器 |
 | 11 | [antirez/ds4](https://github.com/antirez/ds4) | antirez | 25,091 | C | MIT | 346 | 616 | 0 / 1 | ✅ | 2026-12-19 | A (活跃/流程规范) | DeepSeek 4 Flash/PRO 本地推理引擎（C语言，支持 Metal/CUDA/ROCm） |
 | 12 | [mlc-ai/mlc-llm](https://github.com/mlc-ai/mlc-llm) | MLC AI | 23,496 | Python | Apache-2.0 | 315 | 78 | 0 / 2 | ❌ | 2026-12-12 | B (中等/需挑Issue) | 基于 TVM 的跨平台 LLM 编译与部署引擎 |
-| 13 | [huggingface/candle](https://github.com/huggingface/candle) | Hugging Face | 21,580 | Rust | Apache-2.0 | 561 | 569 | 0 / 5 | ❌ | 2026-12-17 | S (极易切入/标签丰富) | Hugging Face 极简 Rust 机器学习与 LLM 推理框架 |
-| 14 | [kvcache-ai/ktransformers](https://github.com/kvcache-ai/ktransformers) | 清华 / KVCache.ai | 19,803 | Python | Apache-2.0 | 480 | 93 | 1 / 1 | ❌ | 2026-12-17 | B (中等/需挑Issue) | 异构 CPU/GPU 大模型推理与微调优化框架，模型兼容与文档 PR 多 |
-| 15 | [mlc-ai/web-llm](https://github.com/mlc-ai/web-llm) | MLC AI | 19,499 | TypeScript | Apache-2.0 | 142 | 34 | 0 / 0 | ✅ | 2026-12-12 | A (活跃/流程规范) | 浏览器内 WebGPU 高性能 LLM 推理引擎（TypeScript） |
-| 16 | [alibaba/MNN](https://github.com/alibaba/MNN) | 阿里巴巴 | 16,803 | C++ | Apache-2.0 | 55 | 120 | 0 / 0 | ✅ | 2026-12-17 | A (活跃/流程规范) | 阿里端侧高性能推理引擎（含 MNN-LLM 端侧大模型推理） |
-| 17 | [NVIDIA/TensorRT-LLM](https://github.com/NVIDIA/TensorRT-LLM) | NVIDIA | 15,291 | Python | NOASSERTION | 823 | 1408 | 0 / 0 | ✅ | 2026-12-18 | A (活跃/流程规范) | NVIDIA 官方高性能推理引擎，企业级 Bug 修复与插件适配需求大 |
-| 18 | [LMCache/LMCache](https://github.com/LMCache/LMCache) | LMCache | 12,656 | Python | Apache-2.0 | 328 | 814 | 5 / 16 | ✅ | 2026-12-18 | S (极易切入/标签丰富) | ★KV Cache 核心层｜跨请求 KV 缓存共享与多级卸载，与 vLLM/SGLang 集成 PR 多 |
-| 19 | [bentoml/OpenLLM](https://github.com/bentoml/OpenLLM) | BentoML | 12,635 | Python | Apache-2.0 | 8 | 19 | 0 / 0 | ❌ | 2026-12-14 | C (较安静/门槛较高) | 开源大模型 OpenAI 兼容推理服务与一键部署平台 |
-| 20 | [triton-inference-server/server](https://github.com/triton-inference-server/server) | NVIDIA | 11,220 | Python | BSD-3-Clause | 762 | 120 | 1 / 3 | ✅ | 2026-12-19 | A (活跃/流程规范) | NVIDIA Triton Inference Server 生产级多框架推理服务 |
-| 21 | [huggingface/accelerate](https://github.com/huggingface/accelerate) | Hugging Face | 9,989 | Python | Apache-2.0 | 17 | 46 | 0 / 0 | ✅ | 2026-12-17 | B (中等/需挑Issue) | PyTorch 多卡模型分片加载与分布式推理基础库 |
-| 22 | [xorbitsai/inference](https://github.com/xorbitsai/inference) | Xorbits | 9,728 | Python | Apache-2.0 | 16 | 39 | 0 / 0 | ❌ | 2026-12-17 | C (较安静/门槛较高) | Xinference 分布式多模型推理服务，新模型接入/API 修复 PR 友好 |
-| 23 | [ai-dynamo/dynamo](https://github.com/ai-dynamo/dynamo) | NVIDIA | 8,730 | Rust | NOASSERTION | 1047 | 1126 | 8 / 1 | ✅ | 2026-12-18 | A (活跃/流程规范) | 数据中心级分布式推理服务框架（Rust/Python），GFI(8) |
-| 24 | [bitsandbytes-foundation/bitsandbytes](https://github.com/bitsandbytes-foundation/bitsandbytes) | BitsAndBytes | 8,578 | Python | MIT | 59 | 89 | 0 / 0 | ✅ | 2026-12-14 | A (活跃/流程规范) | PyTorch 8-bit / 4-bit 量化与低显存推理核心库 |
-| 25 | [vllm-project/vllm-omni](https://github.com/vllm-project/vllm-omni) | vLLM | 8,364 | Python | Apache-2.0 | 907 | 1435 | 67 / 138 | ✅ | 2026-12-18 | S (极易切入/标签丰富) | vLLM 全模态推理框架，GFI(67)/HW(138) 极其丰富，新手友好度极高 |
-| 26 | [InternLM/lmdeploy](https://github.com/InternLM/lmdeploy) | 上海AI实验室 / 书生 | 8,177 | Python | Apache-2.0 | 586 | 195 | 0 / 0 | ❌ | 2026-12-17 | B (中等/需挑Issue) | LLM/VLM 量化与推理部署工具链（TurboMind/PyTorch 引擎） |
-| 27 | [ml-explore/mlx-lm](https://github.com/ml-explore/mlx-lm) | Apple / MLX | 8,032 | Python | MIT | 201 | 174 | 0 / 0 | ✅ | 2026-12-17 | A (活跃/流程规范) | MLX 官方大语言模型推理、量化与服务工具库 |
-| 28 | [deepseek-ai/DeepSpec](https://github.com/deepseek-ai/DeepSpec) | DeepSeek | 7,377 | Python | MIT | 37 | 33 | 0 / 0 | ❌ | 2026-07-09 | B (中等/需挑Issue) | DeepSeek 开源投机解码（Speculative Decoding）训练与推理评测全栈 |
-| 29 | [kvcache-ai/Mooncake](https://github.com/kvcache-ai/Mooncake) | Moonshot / Kimi | 7,303 | C++ | Apache-2.0 | 505 | 880 | 1 / 2 | ✅ | 2026-12-17 | A (活跃/流程规范) | ★用户点名｜Kimi 底层 PD 分离与以 KV Cache 为中心的推理平台（Transfer Engine / Store） |
-| 30 | [microsoft/LLMLingua](https://github.com/microsoft/LLMLingua) | Microsoft | 7,113 | Python | MIT | 107 | 26 | 0 / 0 | ❌ | 2026-11-30 | A (活跃/流程规范) | 微软 Prompt 压缩加速大模型推理库 |
-| 31 | [google/gemma.cpp](https://github.com/google/gemma.cpp) | Google | 7,110 | C++ | Apache-2.0 | 33 | 31 | 1 / 0 | ❌ | 2026-12-18 | B (中等/需挑Issue) | Google 轻量级独立 C++ Gemma 推理引擎 |
-| 32 | [vllm-project/semantic-router](https://github.com/vllm-project/semantic-router) | vLLM | 6,751 | Go | Apache-2.0 | 480 | 315 | 0 / 0 | ✅ | 2026-12-17 | A (活跃/流程规范) | 面向大模型与算力的可编程语义路由层（Go） |
-| 33 | [lemonade-sdk/lemonade](https://github.com/lemonade-sdk/lemonade) | Lemonade / AMD | 6,496 | C++ | Apache-2.0 | 521 | 190 | 0 / 0 | ✅ | 2026-12-21 | A (活跃/流程规范) | 本地 NPU/GPU LLM 优化推理运行时与服务（C++/Python） |
-| 34 | [kserve/kserve](https://github.com/kserve/kserve) | CNCF / KServe | 6,340 | Go | Apache-2.0 | 141 | 261 | 7 / 5 | ✅ | 2026-12-18 | S (极易切入/标签丰富) | Kubernetes 标准化分布式 AI 推理服务平台（Go/Python） |
-| 35 | [volcano-sh/volcano](https://github.com/volcano-sh/volcano) | CNCF / Volcano | 6,174 | Go | Apache-2.0 | 604 | 492 | 15 / 28 | ✅ | 2026-12-21 | S (极易切入/标签丰富) | CNCF 云原生高性能 AI 批处理与推理队列调度系统（Go） |
-| 36 | [NVIDIA/Model-Optimizer](https://github.com/NVIDIA/Model-Optimizer) | NVIDIA | 5,845 | Python | Apache-2.0 | 153 | 525 | 0 / 0 | ✅ | 2026-12-21 | A (活跃/流程规范) | NVIDIA TensorRT/vLLM 量化（FP8/INT4）、剪枝与投机采样优化库 |
-| 37 | [sgl-project/mini-sglang](https://github.com/sgl-project/mini-sglang) | SGLang | 5,801 | Python | MIT | 25 | 80 | 0 / 0 | ❌ | 2026-05-17 | B (中等/需挑Issue) | SGLang 精简清晰版推理引擎实现（适合读源码/改调度） |
-| 38 | [Project-HAMi/HAMi](https://github.com/Project-HAMi/HAMi) | CNCF / HAMi | 5,512 | Go | Apache-2.0 | 30 | 10 | 0 / 0 | ✅ | 2026-12-20 | A (活跃/流程规范) | K8s 异构 GPU 虚拟化与显存算力切分中间件（推理复用核心） |
-| 39 | [llm-d/llm-d](https://github.com/llm-d/llm-d) | llm-d (Red Hat/Google/IBM等) | 5,493 | Python | Apache-2.0 | 122 | 118 | 0 / 11 | ✅ | 2026-12-18 | S (极易切入/标签丰富) | ★用户点名｜K8s 分布式现代加速器推理编排框架，HW(11)，云原生方向热门 |
-| 40 | [vllm-project/aibrix](https://github.com/vllm-project/aibrix) | vLLM / 字节参与 | 5,262 | Go | Apache-2.0 | 386 | 71 | 6 / 17 | ✅ | 2026-12-18 | S (极易切入/标签丰富) | ★用户点名｜K8s GenAI 推理控制面（路由/扩缩容/KV 管理），Go 为主，GFI/HW 多 |
-| 41 | [ModelTC/LightLLM](https://github.com/ModelTC/LightLLM) | 商汤 / ModelTC | 4,387 | Python | Apache-2.0 | 118 | 129 | 0 / 0 | ✅ | 2026-12-21 | A (活跃/流程规范) | 轻量级 Python 高性能 LLM 推理与服务框架 |
-| 42 | [vllm-project/llm-compressor](https://github.com/vllm-project/llm-compressor) | vLLM | 4,034 | Python | Apache-2.0 | 71 | 147 | 5 / 0 | ✅ | 2026-12-18 | A (活跃/流程规范) | vLLM 生产级模型压缩与量化工具链 |
-| 43 | [ikawrakow/ik_llama.cpp](https://github.com/ikawrakow/ik_llama.cpp) | ikawrakow | 3,624 | C++ | MIT | 74 | 80 | 0 / 0 | ✅ | 2026-12-20 | A (活跃/流程规范) | 专注 SOTA 量化与 CPU/GPU 性能榨取的 llama.cpp 分支 |
-| 44 | [huggingface/optimum](https://github.com/huggingface/optimum) | Hugging Face | 3,549 | Python | Apache-2.0 | 259 | 54 | 1 / 2 | ✅ | 2026-12-14 | A (活跃/流程规范) | Transformers ONNX Runtime 等跨硬件推理加速工具 |
-| 45 | [vllm-project/vllm-ascend](https://github.com/vllm-project/vllm-ascend) | vLLM / 华为昇腾 | 3,452 | Python | Apache-2.0 | 2268 | 3437 | 0 / 73 | ✅ | 2026-12-18 | S (极易切入/标签丰富) | vLLM 华为昇腾 NPU 插件，HW(73) 丰富，硬件适配与算子集成 PR 多 |
-| 46 | [MiniMax-AI/MFlashKV](https://github.com/MiniMax-AI/MFlashKV) | MiniMax | 3,317 | C++ | MIT | 11 | 11 | 0 / 0 | ❌ | 2026-12-15 | C (较安静/门槛较高) | MiniMax 开源高效 KV Cache 推理优化项目（C++） |
-| 47 | [rednote-machine-learning/RedKnot](https://github.com/rednote-machine-learning/RedKnot) | 小红书 | 2,868 | Python | Apache-2.0 | 7 | 1 | 0 / 0 | ✅ | 2026-12-11 | C (较安静/门槛较高) | 小红书开源长上下文 Head-Aware KV 复用与 SegPagedAttention 推理引擎 |
-| 48 | [vllm-project/production-stack](https://github.com/vllm-project/production-stack) | vLLM | 2,765 | Python | Apache-2.0 | 133 | 210 | 3 / 3 | ✅ | 2026-11-07 | S (极易切入/标签丰富) | vLLM 官方 K8s 原生集群部署与路由参考架构 |
-| 49 | [SafeAILab/EAGLE](https://github.com/SafeAILab/EAGLE) | SafeAILab | 2,599 | Python | NOASSERTION | 89 | 15 | 0 / 0 | ❌ | 2026-02-20 | A (活跃/流程规范) | EAGLE 系列投机解码（Speculative Decoding）推理加速框架 |
-| 50 | [sgl-project/sglang-omni](https://github.com/sgl-project/sglang-omni) | SGLang | 2,239 | Python | Apache-2.0 | 465 | 981 | 5 / 0 | ✅ | 2026-12-18 | A (活跃/流程规范) | SGLang 全模态交互推理运行时 |
-| 51 | [vllm-project/vllm-metal](https://github.com/vllm-project/vllm-metal) | vLLM | 2,104 | Python | Apache-2.0 | 34 | 54 | 0 / 0 | ✅ | 2026-12-20 | A (活跃/流程规范) | vLLM Apple Silicon Metal 推理加速后端 |
-| 52 | [mlc-ai/xgrammar](https://github.com/mlc-ai/xgrammar) | MLC AI | 2,063 | Python | Apache-2.0 | 96 | 189 | 0 / 0 | ✅ | 2026-12-17 | A (活跃/流程规范) | vLLM / SGLang 集成的高速结构化输出解码引擎（C++/Python） |
-| 53 | [vllm-project/guidellm](https://github.com/vllm-project/guidellm) | vLLM | 1,859 | Python | Apache-2.0 | 59 | 52 | 0 / 0 | ✅ | 2026-12-17 | A (活跃/流程规范) | LLM 推理压测与性能评估工具，适合提指标/CLI/导出类 PR |
-| 54 | [ai-dynamo/nixl](https://github.com/ai-dynamo/nixl) | NVIDIA | 1,419 | C++ | NOASSERTION | 86 | 200 | 0 / 0 | ✅ | 2026-12-17 | A (活跃/流程规范) | NVIDIA 推理高速传输库（NIXL），支撑 PD 分离 KV 传输 |
-| 55 | [sgl-project/SpecForge](https://github.com/sgl-project/SpecForge) | SGLang | 1,332 | Python | MIT | 82 | 177 | 0 / 3 | ❌ | 2026-12-17 | B (中等/需挑Issue) | 投机解码模型训练与 SGLang 无缝集成框架 |
-| 56 | [ModelCloud/GPTQModel](https://github.com/ModelCloud/GPTQModel) | ModelCloud | 1,318 | Python | NOASSERTION | 51 | 7 | 0 / 0 | ❌ | 2026-12-21 | B (中等/需挑Issue) | 大模型 GPTQ 量化压缩与多后端推理库 |
-| 57 | [kubeai-project/kubeai](https://github.com/kubeai-project/kubeai) | KubeAI | 1,298 | Go | Apache-2.0 | 83 | 37 | 2 / 0 | ❌ | 2026-12-15 | A (活跃/流程规范) | Kubernetes 原生自动扩缩容 LLM 推理编排系统（Go） |
-| 58 | [MoonshotAI/checkpoint-engine](https://github.com/MoonshotAI/checkpoint-engine) | Moonshot / Kimi | 1,030 | Python | MIT | 9 | 14 | 0 / 0 | ❌ | 2026-10-22 | C (较安静/门槛较高) | RL/推理引擎权重热更新中间件 |
+| 13 | [kvcache-ai/ktransformers](https://github.com/kvcache-ai/ktransformers) | 清华 / KVCache.ai | 19,803 | Python | Apache-2.0 | 480 | 93 | 1 / 1 | ❌ | 2026-12-17 | B (中等/需挑Issue) | 异构 CPU/GPU 大模型推理与微调优化框架，模型兼容与文档 PR 多 |
+| 14 | [mlc-ai/web-llm](https://github.com/mlc-ai/web-llm) | MLC AI | 19,499 | TypeScript | Apache-2.0 | 142 | 34 | 0 / 0 | ✅ | 2026-12-12 | A (活跃/流程规范) | 浏览器内 WebGPU 高性能 LLM 推理引擎（TypeScript） |
+| 15 | [alibaba/MNN](https://github.com/alibaba/MNN) | 阿里巴巴 | 16,803 | C++ | Apache-2.0 | 55 | 120 | 0 / 0 | ✅ | 2026-12-17 | A (活跃/流程规范) | 阿里端侧高性能推理引擎（含 MNN-LLM 端侧大模型推理） |
+| 16 | [NVIDIA/TensorRT-LLM](https://github.com/NVIDIA/TensorRT-LLM) | NVIDIA | 15,291 | Python | NOASSERTION | 823 | 1408 | 0 / 0 | ✅ | 2026-12-18 | A (活跃/流程规范) | NVIDIA 官方高性能推理引擎，企业级 Bug 修复与插件适配需求大 |
+| 17 | [LMCache/LMCache](https://github.com/LMCache/LMCache) | LMCache | 12,656 | Python | Apache-2.0 | 328 | 814 | 5 / 16 | ✅ | 2026-12-18 | S (极易切入/标签丰富) | ★KV Cache 核心层｜跨请求 KV 缓存共享与多级卸载，与 vLLM/SGLang 集成 PR 多 |
+| 18 | [bentoml/OpenLLM](https://github.com/bentoml/OpenLLM) | BentoML | 12,635 | Python | Apache-2.0 | 8 | 19 | 0 / 0 | ❌ | 2026-12-14 | C (较安静/门槛较高) | 开源大模型 OpenAI 兼容推理服务与一键部署平台 |
+| 19 | [triton-inference-server/server](https://github.com/triton-inference-server/server) | NVIDIA | 11,220 | Python | BSD-3-Clause | 762 | 120 | 1 / 3 | ✅ | 2026-12-19 | A (活跃/流程规范) | NVIDIA Triton Inference Server 生产级多框架推理服务 |
+| 20 | [huggingface/accelerate](https://github.com/huggingface/accelerate) | Hugging Face | 9,989 | Python | Apache-2.0 | 17 | 46 | 0 / 0 | ✅ | 2026-12-17 | B (中等/需挑Issue) | PyTorch 多卡模型分片加载与分布式推理基础库 |
+| 21 | [xorbitsai/inference](https://github.com/xorbitsai/inference) | Xorbits | 9,728 | Python | Apache-2.0 | 16 | 39 | 0 / 0 | ❌ | 2026-12-17 | C (较安静/门槛较高) | Xinference 分布式多模型推理服务，新模型接入/API 修复 PR 友好 |
+| 22 | [ai-dynamo/dynamo](https://github.com/ai-dynamo/dynamo) | NVIDIA | 8,730 | Rust | NOASSERTION | 1047 | 1126 | 8 / 1 | ✅ | 2026-12-18 | A (活跃/流程规范) | 数据中心级分布式推理服务框架（Rust/Python），GFI(8) |
+| 23 | [bitsandbytes-foundation/bitsandbytes](https://github.com/bitsandbytes-foundation/bitsandbytes) | BitsAndBytes | 8,578 | Python | MIT | 59 | 89 | 0 / 0 | ✅ | 2026-12-14 | A (活跃/流程规范) | PyTorch 8-bit / 4-bit 量化与低显存推理核心库 |
+| 24 | [vllm-project/vllm-omni](https://github.com/vllm-project/vllm-omni) | vLLM | 8,364 | Python | Apache-2.0 | 907 | 1435 | 67 / 138 | ✅ | 2026-12-18 | S (极易切入/标签丰富) | vLLM 全模态推理框架，GFI(67)/HW(138) 极其丰富，新手友好度极高 |
+| 25 | [InternLM/lmdeploy](https://github.com/InternLM/lmdeploy) | 上海AI实验室 / 书生 | 8,177 | Python | Apache-2.0 | 586 | 195 | 0 / 0 | ❌ | 2026-12-17 | B (中等/需挑Issue) | LLM/VLM 量化与推理部署工具链（TurboMind/PyTorch 引擎） |
+| 26 | [ml-explore/mlx-lm](https://github.com/ml-explore/mlx-lm) | Apple / MLX | 8,032 | Python | MIT | 201 | 174 | 0 / 0 | ✅ | 2026-12-17 | A (活跃/流程规范) | MLX 官方大语言模型推理、量化与服务工具库 |
+| 27 | [deepseek-ai/DeepSpec](https://github.com/deepseek-ai/DeepSpec) | DeepSeek | 7,377 | Python | MIT | 37 | 33 | 0 / 0 | ❌ | 2026-07-09 | B (中等/需挑Issue) | DeepSeek 开源投机解码（Speculative Decoding）训练与推理评测全栈 |
+| 28 | [kvcache-ai/Mooncake](https://github.com/kvcache-ai/Mooncake) | Moonshot / Kimi | 7,303 | C++ | Apache-2.0 | 505 | 880 | 1 / 2 | ✅ | 2026-12-17 | A (活跃/流程规范) | ★用户点名｜Kimi 底层 PD 分离与以 KV Cache 为中心的推理平台（Transfer Engine / Store） |
+| 29 | [microsoft/LLMLingua](https://github.com/microsoft/LLMLingua) | Microsoft | 7,113 | Python | MIT | 107 | 26 | 0 / 0 | ❌ | 2026-11-30 | A (活跃/流程规范) | 微软 Prompt 压缩加速大模型推理库 |
+| 30 | [google/gemma.cpp](https://github.com/google/gemma.cpp) | Google | 7,110 | C++ | Apache-2.0 | 33 | 31 | 1 / 0 | ❌ | 2026-12-18 | B (中等/需挑Issue) | Google 轻量级独立 C++ Gemma 推理引擎 |
+| 31 | [vllm-project/semantic-router](https://github.com/vllm-project/semantic-router) | vLLM | 6,751 | Go | Apache-2.0 | 480 | 315 | 0 / 0 | ✅ | 2026-12-17 | A (活跃/流程规范) | 面向大模型与算力的可编程语义路由层（Go） |
+| 32 | [lemonade-sdk/lemonade](https://github.com/lemonade-sdk/lemonade) | Lemonade / AMD | 6,496 | C++ | Apache-2.0 | 521 | 190 | 0 / 0 | ✅ | 2026-12-21 | A (活跃/流程规范) | 本地 NPU/GPU LLM 优化推理运行时与服务（C++/Python） |
+| 33 | [kserve/kserve](https://github.com/kserve/kserve) | CNCF / KServe | 6,340 | Go | Apache-2.0 | 141 | 261 | 7 / 5 | ✅ | 2026-12-18 | S (极易切入/标签丰富) | Kubernetes 标准化分布式 AI 推理服务平台（Go/Python） |
+| 34 | [volcano-sh/volcano](https://github.com/volcano-sh/volcano) | CNCF / Volcano | 6,174 | Go | Apache-2.0 | 604 | 492 | 15 / 28 | ✅ | 2026-12-21 | S (极易切入/标签丰富) | CNCF 云原生高性能 AI 批处理与推理队列调度系统（Go） |
+| 35 | [NVIDIA/Model-Optimizer](https://github.com/NVIDIA/Model-Optimizer) | NVIDIA | 5,845 | Python | Apache-2.0 | 153 | 525 | 0 / 0 | ✅ | 2026-12-21 | A (活跃/流程规范) | NVIDIA TensorRT/vLLM 量化（FP8/INT4）、剪枝与投机采样优化库 |
+| 36 | [sgl-project/mini-sglang](https://github.com/sgl-project/mini-sglang) | SGLang | 5,801 | Python | MIT | 25 | 80 | 0 / 0 | ❌ | 2026-05-17 | B (中等/需挑Issue) | SGLang 精简清晰版推理引擎实现（适合读源码/改调度） |
+| 37 | [Project-HAMi/HAMi](https://github.com/Project-HAMi/HAMi) | CNCF / HAMi | 5,512 | Go | Apache-2.0 | 30 | 10 | 0 / 0 | ✅ | 2026-12-20 | A (活跃/流程规范) | K8s 异构 GPU 虚拟化与显存算力切分中间件（推理复用核心） |
+| 38 | [llm-d/llm-d](https://github.com/llm-d/llm-d) | llm-d (Red Hat/Google/IBM等) | 5,493 | Python | Apache-2.0 | 122 | 118 | 0 / 11 | ✅ | 2026-12-18 | S (极易切入/标签丰富) | ★用户点名｜K8s 分布式现代加速器推理编排框架，HW(11)，云原生方向热门 |
+| 39 | [vllm-project/aibrix](https://github.com/vllm-project/aibrix) | vLLM / 字节参与 | 5,262 | Go | Apache-2.0 | 386 | 71 | 6 / 17 | ✅ | 2026-12-18 | S (极易切入/标签丰富) | ★用户点名｜K8s GenAI 推理控制面（路由/扩缩容/KV 管理），Go 为主，GFI/HW 多 |
+| 40 | [ModelTC/LightLLM](https://github.com/ModelTC/LightLLM) | 商汤 / ModelTC | 4,387 | Python | Apache-2.0 | 118 | 129 | 0 / 0 | ✅ | 2026-12-21 | A (活跃/流程规范) | 轻量级 Python 高性能 LLM 推理与服务框架 |
+| 41 | [vllm-project/llm-compressor](https://github.com/vllm-project/llm-compressor) | vLLM | 4,034 | Python | Apache-2.0 | 71 | 147 | 5 / 0 | ✅ | 2026-12-18 | A (活跃/流程规范) | vLLM 生产级模型压缩与量化工具链 |
+| 42 | [ikawrakow/ik_llama.cpp](https://github.com/ikawrakow/ik_llama.cpp) | ikawrakow | 3,624 | C++ | MIT | 74 | 80 | 0 / 0 | ✅ | 2026-12-20 | A (活跃/流程规范) | 专注 SOTA 量化与 CPU/GPU 性能榨取的 llama.cpp 分支 |
+| 43 | [huggingface/optimum](https://github.com/huggingface/optimum) | Hugging Face | 3,549 | Python | Apache-2.0 | 259 | 54 | 1 / 2 | ✅ | 2026-12-14 | A (活跃/流程规范) | Transformers ONNX Runtime 等跨硬件推理加速工具 |
+| 44 | [vllm-project/vllm-ascend](https://github.com/vllm-project/vllm-ascend) | vLLM / 华为昇腾 | 3,452 | Python | Apache-2.0 | 2268 | 3437 | 0 / 73 | ✅ | 2026-12-18 | S (极易切入/标签丰富) | vLLM 华为昇腾 NPU 插件，HW(73) 丰富，硬件适配与算子集成 PR 多 |
+| 45 | [MiniMax-AI/MFlashKV](https://github.com/MiniMax-AI/MFlashKV) | MiniMax | 3,317 | C++ | MIT | 11 | 11 | 0 / 0 | ❌ | 2026-12-15 | C (较安静/门槛较高) | MiniMax 开源高效 KV Cache 推理优化项目（C++） |
+| 46 | [rednote-machine-learning/RedKnot](https://github.com/rednote-machine-learning/RedKnot) | 小红书 | 2,868 | Python | Apache-2.0 | 7 | 1 | 0 / 0 | ✅ | 2026-12-11 | C (较安静/门槛较高) | 小红书开源长上下文 Head-Aware KV 复用与 SegPagedAttention 推理引擎 |
+| 47 | [vllm-project/production-stack](https://github.com/vllm-project/production-stack) | vLLM | 2,765 | Python | Apache-2.0 | 133 | 210 | 3 / 3 | ✅ | 2026-11-07 | S (极易切入/标签丰富) | vLLM 官方 K8s 原生集群部署与路由参考架构 |
+| 48 | [SafeAILab/EAGLE](https://github.com/SafeAILab/EAGLE) | SafeAILab | 2,599 | Python | NOASSERTION | 89 | 15 | 0 / 0 | ❌ | 2026-02-20 | A (活跃/流程规范) | EAGLE 系列投机解码（Speculative Decoding）推理加速框架 |
+| 49 | [sgl-project/sglang-omni](https://github.com/sgl-project/sglang-omni) | SGLang | 2,239 | Python | Apache-2.0 | 465 | 981 | 5 / 0 | ✅ | 2026-12-18 | A (活跃/流程规范) | SGLang 全模态交互推理运行时 |
+| 50 | [vllm-project/vllm-metal](https://github.com/vllm-project/vllm-metal) | vLLM | 2,104 | Python | Apache-2.0 | 34 | 54 | 0 / 0 | ✅ | 2026-12-20 | A (活跃/流程规范) | vLLM Apple Silicon Metal 推理加速后端 |
+| 51 | [mlc-ai/xgrammar](https://github.com/mlc-ai/xgrammar) | MLC AI | 2,063 | Python | Apache-2.0 | 96 | 189 | 0 / 0 | ✅ | 2026-12-17 | A (活跃/流程规范) | vLLM / SGLang 集成的高速结构化输出解码引擎（C++/Python） |
+| 52 | [vllm-project/guidellm](https://github.com/vllm-project/guidellm) | vLLM | 1,859 | Python | Apache-2.0 | 59 | 52 | 0 / 0 | ✅ | 2026-12-17 | A (活跃/流程规范) | LLM 推理压测与性能评估工具，适合提指标/CLI/导出类 PR |
+| 53 | [ai-dynamo/nixl](https://github.com/ai-dynamo/nixl) | NVIDIA | 1,419 | C++ | NOASSERTION | 86 | 200 | 0 / 0 | ✅ | 2026-12-17 | A (活跃/流程规范) | NVIDIA 推理高速传输库（NIXL），支撑 PD 分离 KV 传输 |
+| 54 | [sgl-project/SpecForge](https://github.com/sgl-project/SpecForge) | SGLang | 1,332 | Python | MIT | 82 | 177 | 0 / 3 | ❌ | 2026-12-17 | B (中等/需挑Issue) | 投机解码模型训练与 SGLang 无缝集成框架 |
+| 55 | [ModelCloud/GPTQModel](https://github.com/ModelCloud/GPTQModel) | ModelCloud | 1,318 | Python | NOASSERTION | 51 | 7 | 0 / 0 | ❌ | 2026-12-21 | B (中等/需挑Issue) | 大模型 GPTQ 量化压缩与多后端推理库 |
+| 56 | [kubeai-project/kubeai](https://github.com/kubeai-project/kubeai) | KubeAI | 1,298 | Go | Apache-2.0 | 83 | 37 | 2 / 0 | ❌ | 2026-12-15 | A (活跃/流程规范) | Kubernetes 原生自动扩缩容 LLM 推理编排系统（Go） |
+| 57 | [MoonshotAI/checkpoint-engine](https://github.com/MoonshotAI/checkpoint-engine) | Moonshot / Kimi | 1,030 | Python | MIT | 9 | 14 | 0 / 0 | ❌ | 2026-10-22 | C (较安静/门槛较高) | RL/推理引擎权重热更新中间件 |
 
 ### 3.2 GPU 算子与底层系统（18 个）
 
@@ -182,7 +180,7 @@
 | 10 | [Tencent/LoopForge](https://github.com/Tencent/LoopForge) | 腾讯 | 6,867 | Go | NOASSERTION | 276 | 399 | 0 / 0 | ✅ | 2026-12-17 | A (活跃/流程规范) | 自托管多编程 Agent 交付编排平台（Go，编排 Codex/Claude Code 等） |
 | 11 | [MiniMax-AI/minimax-code](https://github.com/MiniMax-AI/minimax-code) | MiniMax | 3,766 | TypeScript | MIT | 237 | 14 | 0 / 0 | ✅ | 2026-12-12 | A (活跃/流程规范) | MiniMax 开源 AI 编程 Agent（TypeScript） |
 
-### 3.5 Agent 框架与平台（22 个）
+### 3.5 Agent 框架与平台（21 个）
 
 | # | 项目 | 组织/阵营 | Stars | 语言 | 协议 | Open Issues | Open PRs | GFI / HW | CONTRIB | 最近推送 | PR 评级 | 简介与切入方向 |
 |---:|---|---|---:|---|---|---:|---:|---:|:---:|---|---|---|
@@ -201,13 +199,12 @@
 | 13 | [huggingface/smolagents](https://github.com/huggingface/smolagents) | Hugging Face | 30,873 | Python | Apache-2.0 | 524 | 190 | 0 / 1 | ✅ | 2026-12-17 | A (活跃/流程规范) | 极简 Code-first 轻量 Python Agent 库 |
 | 14 | [alibaba/page-agent](https://github.com/alibaba/page-agent) | 阿里巴巴 | 29,801 | TypeScript | MIT | 52 | 60 | 0 / 0 | ✅ | 2026-12-14 | A (活跃/流程规范) | 页面内自然语言 JavaScript GUI Agent（TypeScript） |
 | 15 | [google/adk-python](https://github.com/google/adk-python) | Google | 22,700 | Python | Apache-2.0 | 347 | 345 | 0 / 0 | ✅ | 2026-12-18 | A (活跃/流程规范) | Google 官方开源 Agent Development Kit（Python） |
-| 16 | [coze-dev/coze-studio](https://github.com/coze-dev/coze-studio) | 字节跳动 Coze | 21,857 | TypeScript | Apache-2.0 | 502 | 82 | 0 / 1 | ✅ | 2026-07-29 | C (较安静/门槛较高) | Coze 开源一站式可视化 AI Agent 开发与部署平台 |
-| 17 | [Tencent/BrowserSkill](https://github.com/Tencent/BrowserSkill) | 腾讯 | 11,141 | TypeScript | MIT | 59 | 65 | 0 / 0 | ❌ | 2026-12-17 | B (中等/需挑Issue) | 让 AI Agent 直接操作已登录浏览器的 CLI 与扩展（TypeScript） |
-| 18 | [bytedance/flowgram.ai](https://github.com/bytedance/flowgram.ai) | 字节跳动 | 8,653 | TypeScript | MIT | 74 | 75 | 0 / 5 | ✅ | 2026-12-15 | A (活跃/流程规范) | 字节可扩展 AI 工作流画布与节点框架（TypeScript） |
-| 19 | [Tencent/teamai-cli](https://github.com/Tencent/teamai-cli) | 腾讯 | 6,080 | TypeScript | NOASSERTION | 97 | 164 | 0 / 6 | ❌ | 2026-12-17 | B (中等/需挑Issue) | 腾讯开源团队 AI 原生协作 CLI 工具 |
-| 20 | [coze-dev/coze-loop](https://github.com/coze-dev/coze-loop) | 字节跳动 Coze | 5,826 | Go | Apache-2.0 | 46 | 59 | 0 / 0 | ✅ | 2026-11-17 | B (中等/需挑Issue) | Coze 开源 Agent 全生命周期调试、评测与观测平台（Go） |
-| 21 | [modelscope/ms-agent](https://github.com/modelscope/ms-agent) | 阿里巴巴 ModelScope | 4,446 | Python | Apache-2.0 | 23 | 81 | 0 / 0 | ✅ | 2026-12-17 | B (中等/需挑Issue) | 魔搭轻量级复杂任务 Agent 执行框架 |
-| 22 | [alibaba/skill-up](https://github.com/alibaba/skill-up) | 阿里巴巴 | 1,575 | Go | Apache-2.0 | 26 | 22 | 0 / 0 | ✅ | 2026-12-18 | B (中等/需挑Issue) | Agent Skills 评测与证据驱动自动演进框架（Go） |
+| 16 | [Tencent/BrowserSkill](https://github.com/Tencent/BrowserSkill) | 腾讯 | 11,141 | TypeScript | MIT | 59 | 65 | 0 / 0 | ❌ | 2026-12-17 | B (中等/需挑Issue) | 让 AI Agent 直接操作已登录浏览器的 CLI 与扩展（TypeScript） |
+| 17 | [bytedance/flowgram.ai](https://github.com/bytedance/flowgram.ai) | 字节跳动 | 8,653 | TypeScript | MIT | 74 | 75 | 0 / 5 | ✅ | 2026-12-15 | A (活跃/流程规范) | 字节可扩展 AI 工作流画布与节点框架（TypeScript） |
+| 18 | [Tencent/teamai-cli](https://github.com/Tencent/teamai-cli) | 腾讯 | 6,080 | TypeScript | NOASSERTION | 97 | 164 | 0 / 6 | ❌ | 2026-12-17 | B (中等/需挑Issue) | 腾讯开源团队 AI 原生协作 CLI 工具 |
+| 19 | [coze-dev/coze-loop](https://github.com/coze-dev/coze-loop) | 字节跳动 Coze | 5,826 | Go | Apache-2.0 | 46 | 59 | 0 / 0 | ✅ | 2026-11-17 | B (中等/需挑Issue) | Coze 开源 Agent 全生命周期调试、评测与观测平台（Go） |
+| 20 | [modelscope/ms-agent](https://github.com/modelscope/ms-agent) | 阿里巴巴 ModelScope | 4,446 | Python | Apache-2.0 | 23 | 81 | 0 / 0 | ✅ | 2026-12-17 | B (中等/需挑Issue) | 魔搭轻量级复杂任务 Agent 执行框架 |
+| 21 | [alibaba/skill-up](https://github.com/alibaba/skill-up) | 阿里巴巴 | 1,575 | Go | Apache-2.0 | 26 | 22 | 0 / 0 | ✅ | 2026-12-18 | B (中等/需挑Issue) | Agent Skills 评测与证据驱动自动演进框架（Go） |
 
 ### 3.6 RAG/记忆/MCP与网关（14 个）
 
