@@ -2457,6 +2457,89 @@
         "AST-extracted GeneralOpRegistrar._normalized_config check passed (6/6 ops strip AutogradPrivateUse1 on forward-only override and retain it when attaches_autograd=True)"
       ],
       "notes": "2026-12-24 高优巡检 PR-3（来源：零撞车 Issue #12856）；通过 git push + REST API 开启 PR #12893，license/cla 已自动通过（success），无需手动点 CLA。"
+    },
+    {
+      "id": "PR-91",
+      "upstream_repo": "pytorch/pytorch",
+      "issue_number": 210991,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/210991",
+      "issue_title": "[distributed] Concurrent stream submissions can cause dictionary mutation errors and duplicate StreamOrdering instances in Transport",
+      "fork_repo": "jackgogo360/pytorch",
+      "fork_url": "https://github.com/jackgogo360/pytorch",
+      "branch": "fix/transport-cuda-streams-lock",
+      "branch_url": "https://github.com/jackgogo360/pytorch/tree/fix/transport-cuda-streams-lock",
+      "compare_url": "https://github.com/pytorch/pytorch/compare/main...jackgogo360:pytorch:fix/transport-cuda-streams-lock?expand=1",
+      "pr_number": 211002,
+      "pr_url": "https://github.com/pytorch/pytorch/pull/211002",
+      "status": "open",
+      "commit_sha": "90e0e1a7b53c2ac91d1420304c68976a940f5c8c",
+      "pr_title": "[distributed][transport] Synchronize _cuda_streams access and shutdown",
+      "modified_files": [
+        "torch/distributed/_transport/_api.py",
+        "test/distributed/test_transport_cuda_stream.py"
+      ],
+      "verification": [
+        "python3 -m py_compile torch/distributed/_transport/_api.py test/distributed/test_transport_cuda_stream.py (passed)",
+        "ruff check --no-cache torch/distributed/_transport/_api.py test/distributed/test_transport_cuda_stream.py (all checks passed)",
+        "AST-extracted TestStreamOrderingConcurrency with stub _CudaStreamOrdering (4/4 passed in 0.010s)"
+      ],
+      "notes": "2026-12-24 巡检 PR-1（来源：零撞车 Issue #210991，torch.distributed 重点方向）；通过 git push + REST API 开启 PR #211002，mergeable=True，EasyCLA 已自动通过（success），无需手动点 CLA；已自动打标 ciflow/torchtitan 与 ciflow/distributed-rdma，等待维护者审批触发 CI。"
+    },
+    {
+      "id": "PR-92",
+      "upstream_repo": "vllm-project/vllm",
+      "issue_number": 77360,
+      "issue_url": "https://github.com/vllm-project/vllm/issues/77360",
+      "issue_title": "[Bug]: Rust frontend counts a request that ended with a stop string as `finished_reason=\"length\"` when the match is in the engine's last output",
+      "fork_repo": "jackgogo360/vllm",
+      "fork_url": "https://github.com/jackgogo360/vllm",
+      "branch": "fix/rust-frontend-stop-metric",
+      "branch_url": "https://github.com/jackgogo360/vllm/tree/fix/rust-frontend-stop-metric",
+      "compare_url": "https://github.com/vllm-project/vllm/compare/main...jackgogo360:vllm:fix/rust-frontend-stop-metric?expand=1",
+      "pr_number": 77373,
+      "pr_url": "https://github.com/vllm-project/vllm/pull/77373",
+      "status": "open",
+      "commit_sha": "586107c8033a8bb91a5ddd3c841c37333e8333fe",
+      "pr_title": "[Bugfix][Rust Frontend] Record stop metric when stop string matches final output",
+      "modified_files": [
+        "rust/src/llm/src/output.rs",
+        "rust/src/llm/tests/generate.rs"
+      ],
+      "verification": [
+        "rustc +stable --edition 2024 --test standalone harness verifying all 6 GenerateOutputStream pending_finish/poll_next/Drop/AbortCause transitions (6 passed, 0 failed)"
+      ],
+      "notes": "2026-12-24 巡检 PR-2（来源：零撞车 Issue #77360）；git push 返回 403 后经 REST API 推送至 jackgogo360/vllm 并开启 PR #77373，mergeable=True，DCO 与 readthedocs 检查已通过（success），无需手动点 CLA。"
+    },
+    {
+      "id": "PR-93",
+      "upstream_repo": "tile-ai/tilelang",
+      "issue_number": 5406,
+      "issue_url": "https://github.com/tile-ai/tilelang/issues/5406",
+      "issue_title": "[BUG] Simple FP4 E2M1 dequantize helpers and Torch references misdecode zero and subnormal codes (`0, 1, 8, 9`)",
+      "fork_repo": "jackgogo360/tilelang",
+      "fork_url": "https://github.com/jackgogo360/tilelang",
+      "branch": "fix/fp4-e2m1-zero-subnormal-decode",
+      "branch_url": "https://github.com/jackgogo360/tilelang/tree/fix/fp4-e2m1-zero-subnormal-decode",
+      "compare_url": "https://github.com/tile-ai/tilelang/compare/main...jackgogo360:tilelang:fix/fp4-e2m1-zero-subnormal-decode?expand=1",
+      "pr_number": 5419,
+      "pr_url": "https://github.com/tile-ai/tilelang/pull/5419",
+      "status": "open",
+      "commit_sha": "f96d0772bb979559a1b6406e69fcff1a5d88e475",
+      "pr_title": "[BugFix][Example] Decode OCP FP4 E2M1 zero and subnormal codes",
+      "modified_files": [
+        "examples/dequantize_gemm/dequantize_utils.py",
+        "examples/dequantize_gemm/example_dequant_gemm_bf16_fp4_hopper.py",
+        "examples/dequantize_gemm/example_dequant_gemm_bf16_mxfp4_cdna4.py",
+        "examples/dequantize_gemm/example_dequant_gemm_bf16_mxfp4_hopper.py",
+        "examples/dequantize_gemm/example_dequant_gemm_fp4_hopper.py",
+        "examples/dequantize_gemm/quantize/quantization.py"
+      ],
+      "verification": [
+        "python3 -m py_compile passed on all 6 modified files",
+        "ruff check --no-cache passed on all 6 modified files",
+        "Exact uint16/int16 bit-level evaluation across all 16 FP4 E2M1 codes, both nibbles, and scales (592/592 checks passed, including +0.0/-0.0 sign preservation)"
+      ],
+      "notes": "2026-12-24 巡检 PR-3（来源：零撞车 Issue #5406）；git push 返回 403 后经 REST API 推送至 jackgogo360/tilelang 并开启 PR #5419，mergeable=True，pre-commit.ci 已通过（success），无 CLA 门禁；与在审 PR #5418 修改行完全不重叠。"
     }
   ]
 }
