@@ -1764,7 +1764,7 @@
         "python3 -m py_compile, ruff check, and ruff format --check passed on both modified files",
         "PyTorch 2.16.0+cpu venv: pytest --noconftest -c /dev/null --rootdir=/tmp --import-mode=importlib tests/comm/test_comm_backend.py -v -> 13 passed, 1 skipped (mpi4py required), including real 4-rank Gloo multi-process equal-key tie-break on reordered parent subgroup q_sub"
       ],
-      "notes": "已按 Review 意见完成重构（634d38d）、等 key 决胜修正（32cd020c）及 Gloo 前置检查与父组异常传播（cb26c36）；真实多进程 Gloo 测试（14 passed, 1 skipped without mpi4py）与 ruff check/format 全过；已同步刷新 PR 描述并回复说明 MnnvlMemory.comm（mnnvl.py）有意保留在本 PR 范围外；无需手动签 CLA，待 GPU CI。 2026-12-23T08:20Z Aphelios183 回复确认范围拆分并提交关联修复 PR #11224（#issuecomment-7985266068）；11:58Z 已回复确认与 #11224 无文件或范围重叠（#issuecomment-7991660710）。"
+      "notes": "已按 Review 意见完成重构（634d38d）、等 key 决胜修正（32cd020c）及 Gloo 前置检查与父组异常传播（cb26c36）；真实多进程 Gloo 测试（14 passed, 1 skipped without mpi4py）与 ruff check/format 全过；已同步刷新 PR 描述并回复说明 MnnvlMemory.comm（mnnvl.py）有意保留在本 PR 范围外；无需手动签 CLA，待 GPU CI。 2026-12-23T08:20Z Aphelios183 回复确认范围拆分并提交关联修复 PR #11224（#issuecomment-7985266068）；11:58Z 已回复确认与 #11224 无文件或范围重叠（#issuecomment-7991660710）。 2026-12-23T12:06Z Aphelios183 回复确认 Split() 处理正确，并已将关联 PR #11224 标记 ready for review（#issuecomment-7991891142）。"
     },
     {
       "id": "PR-66",
@@ -1842,7 +1842,7 @@
         "Standalone asyncio harness extracting _cancel_active_response passed 4/4 scenarios (connected+closing waits without abort/cancel; disconnected+closing aborts/cancels; SimpleNamespace mock without .closing backward compat; transition to closing during engine.abort skips cancel)",
         "Full pytest suite not run locally (offline CPU VM lacks torch/vllm/openai/fastapi)"
       ],
-      "notes": "通过 Method B（REST API push-commit & open-pr）提交；DCO 与 ReadTheDocs 已通过，无需手动签 CLA。2026-12-23 巡检：已打上 bug 标签（08:42Z），自动分诊标记 Priority: high 并由 vllm-omni-review-bot 路由模块负责人（@alex-jw-brooks @linyueqian @NickCao），同时要求作者先补充简短自审（self-review）评论后再分配评审者。 2026-12-23 12:15Z：已补充作者自审说明（#issuecomment-7992159592）以解锁评审者分配。"
+      "notes": "通过 Method B（REST API push-commit & open-pr）提交；DCO 与 ReadTheDocs 已通过，无需手动签 CLA。2026-12-23 巡检：已打上 bug 标签（08:42Z），自动分诊标记 Priority: high 并由 vllm-omni-review-bot 路由模块负责人（@alex-jw-brooks @linyueqian @NickCao），同时要求作者先补充简短自审（self-review）评论后再分配评审者。 2026-12-23 12:15Z：已补充作者自审说明（#issuecomment-7992159592）以解锁评审者分配。 2026-12-23 14:45Z 收到 Mark-cyber-cmd Review（#pullrequestreview-6481329676），指出两处连接存活且处于 closing 阶段的 bare await self._response_task 在 cancel handler 本身被取消时仍可能把取消传播进 response task，建议改用 await asyncio.shield(response_task) 并补充 blocked-send 取消 waiter 单测（待处理）；21:04Z YiboZh 实机验证（RTX A6000，vLLM 0.35.0）确认 7b15098487 可修复 #12880，response.cancel 场景下正确保留输出 item 并可正常 truncate（#issuecomment-8008775786）。"
     },
     {
       "id": "PR-69",
@@ -1978,7 +1978,7 @@
         "Standalone AST-loaded mock lifecycle verification of _OmniVoiceCUDAGraphForward (gc.disable() + weakref.ref checks across warmup/lazy captures and ReferenceError on dead owner) passed",
         "Full pytest tests/model_executor/models/omnivoice/test_cuda_graph_lifecycle.py not run locally (offline CPU VM lacks torch/CUDA)"
       ],
-      "notes": "认领并完成 #12603 Step 2 的 OmniVoice 子任务（已于 #12603 评论关联 #12898）；DCO 检查已通过，无需手动签 CLA。 2026-12-23 11:58Z：已按 vllm-omni-review-bot 要求补充作者自审说明（#issuecomment-7991659892），已标记 Priority: high 并路由 @tzhouam @gcanlin @fake0fan。",
+      "notes": "认领并完成 #12603 Step 2 的 OmniVoice 子任务（已于 #12603 评论关联 #12898）；DCO 检查已通过，无需手动签 CLA。 2026-12-23 11:58Z：已按 vllm-omni-review-bot 要求补充作者自审说明（#issuecomment-7991659892），已标记 Priority: high 并路由 @tzhouam @gcanlin @fake0fan。 2026-12-23 12:47Z 收到 NumberWan 只读评审（#pullrequestreview-6479487297），结论 LGTM（非正式 approval；提示本地未跑 GPU capture/replay，确认 OmniVoiceGenerator 继承 nn.Module 支持 weakref）。",
       "issue_comment_url": "https://github.com/vllm-project/vllm-omni/issues/12603"
     },
     {
@@ -2236,7 +2236,7 @@
         "pytest --collect-only tests/gptq collected 31 tests cleanly without torchvision::nms ImportError",
         "pytest tests/gptq -k GPTQUtilsTest -v: 6 passed, 25 deselected"
       ],
-      "notes": "2026-12-23 中低优巡检 Top 5（对应 nightly CI 失败运行 51205983187）；本地分支 fix/gptq-cu128-torch-pin 已签发提交 5d02b5c8 且已建 Fork，因当前 Token 仅含 public_repo scope（缺少修改 .github/workflows/* 所需的 workflow scope）且 GitHub App 尚未对该新建 Fork 授权直接 git push，暂待补齐 workflow 权限后推送并发起 PR。"
+      "notes": "2026-12-23 中低优巡检 Top 5（对应 nightly CI 失败运行 51205983187）；本地分支 fix/gptq-cu128-torch-pin 已签发提交 5d02b5c8 且已建 Fork，因当前 Token 仅含 public_repo scope（缺少修改 .github/workflows/* 所需的 workflow scope）且 GitHub App 尚未对该新建 Fork 授权直接 git push，暂待补齐 workflow 权限后推送并发起 PR。 2026-12-24 巡检补充：上游已存在同根因 Open PR #2554（Fix GPTQ CI dependency compatibility，由 GPT-AGI 于 2026-11-09 提交，同样将 gptqmodel 限制在 <7.7.0），后续补齐权限时应避免重复提交。"
     },
     {
       "id": "PR-83",
@@ -2314,7 +2314,7 @@
         "python3 -m py_compile deepinfer/worker/base.py tests/unit/test_kv_cache_1g_log.py passed",
         "AST-extracted profile_num_available_blocks() verified capped WARNING (6GiB -> 12/20), uncapped INFO (12GiB -> 20/20), and odd planned_blocks uncapped INFO (11 -> 10)"
       ],
-      "notes": "2026-12-23 高优巡检 Top 3（来源：GitHub Discussion #416，DeepInfer Issues 已关闭且零撞车）；已直接 git push 并通过 REST API 开启 PR #427；待 CI 运行 pytest 与 ruff 检查。"
+      "notes": "2026-12-23 高优巡检 Top 3（来源：GitHub Discussion #416，DeepInfer Issues 已关闭且零撞车）；已直接 git push 并通过 REST API 开启 PR #427；待 CI 运行 pytest 与 ruff 检查。 2026-12-23 收到 danishkumar26 两轮逻辑评审（11:55Z #pullrequestreview-6478710882，16:18Z #pullrequestreview-6482870304），结论均为 Ship logic pending CI；附 1 条 Minor 建议：日志行打印了取整前的 effective_blocks 与取整后的 final_blocks，可按需调整赋值/命名顺序避免歧义。"
     },
     {
       "id": "PR-86",
@@ -2340,7 +2340,7 @@
         "ruff check and ruff format --check passed on modified files",
         "pytest -o addopts=\"\" --noconftest -m cpu_test tests/v1/kv_connector/unit/test_example_connector.py passed (12 passed, 1 deselected): covers partial local prefix hits (standard and MLA layouts, lookahead 0/1), capped external hits, and full loads from offset 0"
       ],
-      "notes": "2026-12-23 高优巡检 PR-1（来源：零撞车 Issue #77191）；通过 REST API 推送至 jackgogo360/vllm 并开启上游 PR #77209（DCO check 通过，无需手动点 CLA）。"
+      "notes": "2026-12-23 高优巡检 PR-1（来源：零撞车 Issue #77191）；通过 REST API 推送至 jackgogo360/vllm 并开启上游 PR #77209（DCO check 通过，无需手动点 CLA）。 2026-12-23 12:30Z 收到 shivang21007 Review（#pullrequestreview-6479200451）：已在 macOS CPU 使用真实调度器验证（32 local + 64 external tokens，main 失败、本 PR 通过），并提出 4 项建议：1) 异步示例 load_recovery_example_connector.py 仍未传 skip_tokens 且未清理 _requests_external_tokens；2) build_connector_meta 区间计算可简化；3) 单测建议按 tests/AGENTS.md 改用 create_vllm_config()/create_scheduler() 替代 object.__new__/SimpleNamespace；4) 移除类注释中已过时的覆盖前缀缓存描述（待处理）。"
     },
     {
       "id": "PR-87",
@@ -2369,7 +2369,7 @@
         "pytest -v tests/unit/test_multimodal_tokens.py tests/unit/test_model_path.py tests/unit/test_topology_bind.py passed (15 passed)",
         "Verified LLM._add_request normalizes <｜image｜> before tokenizer.encode when multi_modal_data carries images"
       ],
-      "notes": "2026-12-23 高优巡检 PR-2（来源：GitHub Discussion #393，零撞车）；通过 REST API 推送至 jackgogo360/DeepInfer 并开启上游 PR #428（无需手动点 CLA）。"
+      "notes": "2026-12-23 高优巡检 PR-2（来源：GitHub Discussion #393，零撞车）；通过 REST API 推送至 jackgogo360/DeepInfer 并开启上游 PR #428（无需手动点 CLA）。 2026-12-23 14:08Z 收到 danishkumar26 逻辑评审（#pullrequestreview-6480755283），结论 Ship logic（确认候选占位符互不为子串，顺序 .replace() 安全；待 NPU CI）。"
     },
     {
       "id": "PR-88",
@@ -2396,7 +2396,7 @@
         "ruff check --no-cache torch/nn/parallel/distributed.py test/distributed/test_c10d_common.py (all checks passed)",
         "Verified extracted guard across all 4 (use_python_reducer, find_unused_parameters) combinations (ValueError raised only when both are True)"
       ],
-      "notes": "2026-12-24 高优巡检 PR-1（来源：零撞车 Issue #210364，torch.distributed/DDP 重点方向）；通过 git push + REST API 开启 PR #210989，EasyCLA 已自动通过（success），无需手动点 CLA。"
+      "notes": "2026-12-24 高优巡检 PR-1（来源：零撞车 Issue #210364，torch.distributed/DDP 重点方向）；通过 git push + REST API 开启 PR #210989，EasyCLA 已自动通过（success），无需手动点 CLA。 2026-12-24 01:09Z pytorch-bot 自动分诊标记 missing actionable issue（#issuecomment-8015580009），需由维护者给 #210364 添加 actionable 标签或补充 Supported by @<maintainer> 提升评审优先级。"
     },
     {
       "id": "PR-89",
@@ -2423,7 +2423,7 @@
         "python3 -m py_compile test/registered/cpu/test_norm.py (passed)",
         "ruff check --no-cache test/registered/cpu/test_norm.py (0 issues on added lines; 13 pre-existing items untouched)"
       ],
-      "notes": "2026-12-24 高优巡检 PR-2（来源：零撞车 Issue #61025）；git push 返回 403 后经 REST API 推送至 jackgogo360/sglang 并开启 PR #61034（mergeable=true，+38/-0），暂无 CLA 门禁。"
+      "notes": "2026-12-24 高优巡检 PR-2（来源：零撞车 Issue #61025）；git push 返回 403 后经 REST API 推送至 jackgogo360/sglang 并开启 PR #61034（mergeable=true，+38/-0），暂无 CLA 门禁。 2026-12-24 巡检：已打上 sgl-kernel 标签；自动代码评审机器人提示 fork PR 已禁用自动评审（#pullrequestreview-6489310796）；CI 中 pr-test-finish 报 failure 仅因缺少 run-ci 标签及维护者 /tag-and-rerun-ci 审批导致测试被跳过，非代码故障。"
     },
     {
       "id": "PR-90",
