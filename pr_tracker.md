@@ -259,7 +259,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - [x] 已提交上游 PR：https://github.com/MoonshotAI/kimi-code/pull/6585
 - [x] 已按 Review 建议修复显式清空保留与 `ModelCatalogChanged` 触发逻辑并推送更新
 - [x] 2026-12-23：已回复并关闭（Resolve）`e416ebf` 对应的 2 条 Review 线程
-- [ ] 关注 CI 与 Maintainer 审核
+- [ ] 2026-12-24 15:30 CST 巡检：出现合并冲突（`CONFLICTING` / `dirty`，落后 `main` 273 个提交），4 项工作流（`pkg.pr.new`、`CI`、`Mutation testing`、`E2E`）待审批（`action_required`），需变基解决冲突
 
 ---
 
@@ -392,7 +392,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/XiaomiMiMo/MiMo-Code/pull/2921
-- [ ] 关注 CI 与 Reviewer 反馈
+- [ ] 2026-12-24 15:30 CST 巡检：`mergeable=true` / `unstable`，3 项工作流（`lint`、`typecheck`、`test`）待维护者审批（`action_required`）
 
 ---
 
@@ -457,7 +457,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已推送至 Fork 分支：`fix/exec-command-timeout-exit-code`
-- [ ] 需按上游 `CONTRIBUTING.md` 在 Issue [#402](https://github.com/stepfun-ai/Step-Code/issues/402) 沟通协作者权限或提交方式（2026-12-23 巡检确认 Issue 仍为 Open，暂无维护者回复，协作者限制未变）
+- [ ] 需按上游 `CONTRIBUTING.md` 在 Issue [#402](https://github.com/stepfun-ai/Step-Code/issues/402) 沟通协作者权限或提交方式（2026-12-24 15:30 CST 巡检确认 Issue 仍为 Open，暂无维护者回复，近 10 个 PR 仍全部为 `COLLABORATOR`）
 
 ---
 
@@ -478,7 +478,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已推送至 Fork 分支：`fix/parallel-tool-preflight-abort`
-- [ ] 需按上游 `CONTRIBUTING.md` 在 Issue [#401](https://github.com/stepfun-ai/Step-Code/issues/401) 沟通协作者权限或提交方式（2026-12-23 巡检确认 Issue 仍为 Open，暂无维护者回复，协作者限制未变）
+- [ ] 需按上游 `CONTRIBUTING.md` 在 Issue [#401](https://github.com/stepfun-ai/Step-Code/issues/401) 沟通协作者权限或提交方式（2026-12-24 15:30 CST 巡检确认 Issue 仍为 Open，暂无维护者回复，近 10 个 PR 仍全部为 `COLLABORATOR`）
 
 ---
 
@@ -639,7 +639,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/Tencent/WeKnora/pull/7102
-- [ ] 关注 CI 与 Reviewer 反馈
+- [ ] 2026-12-24 15:30 CST 巡检：`mergeable=true` / `unstable`，`GITHUB_OPENSOURCE_SCAN_PIPELINE@PULL_REQUEST` 已通过，`App` / `Go Lint` 待审批（`action_required`），`PR Rate Limit` 报 `startup_failure`
 
 ---
 
@@ -1935,7 +1935,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 #### 后续跟踪事项
 - [x] 已通过 REST API 推送 Fork 并提交上游 PR：https://github.com/lemonade-sdk/lemonade/pull/4576
 - [x] 2026-12-23 12:14Z：已按 Major 行内意见修复并推送 `7f11779`（新增 `WrappedServer::resolve_common_gpu_visibility_backend` 虚方法并在 `TestOpenMossServer` 覆写以脱离宿主默认后端探测，本地编译运行 `test_openmoss_device_env` 6/6 通过），已回复（[discussion_r5032317896](https://github.com/lemonade-sdk/lemonade/pull/4576#discussion_r5032317896)）并关闭 Review 线程
-- [ ] 待上游 CI 与维护者评审
+- [ ] 2026-12-24 15:30 CST 巡检：`mergeable=true` / `behind`（落后 `main` 3 个提交）；待上游 CI 与维护者评审
 
 ---
 
@@ -2009,7 +2009,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - [x] 已改用同时绑定 Google CLA 与 GitHub 账号的个人邮箱重签并强推 Fork，提交上游 PR：https://github.com/google/adk-python/pull/8874
 - [x] `cla/google` 与 `header-check` 已通过（`SUCCESS`）
 - [x] 2026-12-23 12:00Z：已变基至最新 `upstream/main`（`636c3bc77`）并强推 `f379b7e3` 消除 `BEHIND` 状态，`cla/google`、`header-check` 与 `check-changes` 均已通过
-- [ ] 待上游完整 CI 与维护者评审
+- [ ] 2026-12-24 15:30 CST 巡检：上游继续推进导致再次落后（`mergeable=true` / `behind`，落后 `main` 10 个提交），7/7 检查（含 `cla/google`）仍通过；待上游完整 CI 与维护者评审
 
 ---
 
@@ -2182,7 +2182,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - 新增 `tests/test_autograd_override_guard.py`，校验前向覆盖剥离 `AutogradPrivateUse1`、自带标记覆盖保留 `AutogradPrivateUse1`，并以 AST 检查全部涉及文件。
 
 #### 验证结果
-- 全部 8 个文件 `py_compile` 通过，新增测试 `ruff check` 与 `ruff format --check` 通过；AST 提取执行 `GeneralOpRegistrar._normalized_config` 全部 6 个算子（前向/autograd 双场景）均通过。`license/cla` 已自动通过（`success`），无需手动点 CLA。
+- 全部 8 个文件 `py_compile` 通过，新增测试 `ruff check` 与 `ruff format --check` 通过；AST 提取执行 `GeneralOpRegistrar._normalized_config` 全部 6 个算子（前向/autograd 双场景）均通过。`license/cla` 已自动通过（`success`），无需手动点 CLA。2026-12-24 15:30 CST 巡检：`mergeable=true` / `behind`（落后 `master` 43 个提交）。
 
 ---
 
@@ -2199,7 +2199,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - `test/distributed/test_transport_cuda_stream.py`：新增无需 GPU 的 `TestStreamOrderingConcurrency` 覆盖并发首次创建、锁内快照、关闭期间拒绝新流及失败重试语义。
 
 #### 验证结果
-- `py_compile` 与 `ruff check --no-cache` 全通过；AST 提取执行 `TestStreamOrderingConcurrency` 4/4 通过（0.010s）。`EasyCLA` 已自动通过（`success`），无需手动点 CLA；等待维护者审批触发 `ciflow/torchtitan` / `ciflow/distributed-rdma`。
+- `py_compile` 与 `ruff check --no-cache` 全通过；AST 提取执行 `TestStreamOrderingConcurrency` 4/4 通过（0.010s）。`EasyCLA` 已自动通过（`success`），无需手动点 CLA；等待维护者审批触发 `ciflow/torchtitan` / `ciflow/distributed-rdma`。2026-12-24 15:30 CST 巡检：`pytorch-bot` 提示缺少 `release notes:`（或 `topic: not user facing`）标签并标记 `missing actionable issue`。
 
 ---
 
@@ -2232,7 +2232,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - 同步修复 `example_dequant_gemm_fp4_hopper.py`、`dequantize_utils.py`、`example_dequant_gemm_bf16_fp4_hopper.py`、`example_dequant_gemm_bf16_mxfp4_hopper.py`（仅改 38–46 行，避开 PR `#5418`）、`example_dequant_gemm_bf16_mxfp4_cdna4.py` 与 `quantize/quantization.py`：`is_zero`（`(f4 & 7) == 0`）时在 scale/clamp 后将目标指数置 0，`e_f4 == 0` 时将目标尾数置 0。
 
 #### 验证结果
-- 全部 6 个文件 `py_compile` 与 `ruff check --no-cache` 通过；精确 `uint16`/`int16` 逐位校验覆盖全部 16 个 E2M1 编码、高低 nibble 与多组 scale（592/592 passed，含 `+0.0`/`-0.0` 符号位）。`pre-commit.ci - pr` 已通过（`success`），无 CLA 门禁。
+- 全部 6 个文件 `py_compile` 与 `ruff check --no-cache` 通过；精确 `uint16`/`int16` 逐位校验覆盖全部 16 个 E2M1 编码、高低 nibble 与多组 scale（592/592 passed，含 `+0.0`/`-0.0` 符号位）。`pre-commit.ci - pr` 已通过（`success`），无 CLA 门禁。2026-12-24 15:30 CST 巡检：`mergeable=true` / `unstable`（`CI` 为 `action_required` 待审批，`PR Reminder Bot` 报 `startup_failure`）；自动评审提出 1 条 Minor 非阻塞建议（补充独立于参考实现的 E2M1 回归断言）。
 ---
 
 ### PR-94：`verl-project/verl` — `[test] fix: accept default group=None in get_world_size mock`
