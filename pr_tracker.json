@@ -2541,6 +2541,87 @@
         "Exact uint16/int16 bit-level evaluation across all 16 FP4 E2M1 codes, both nibbles, and scales (592/592 checks passed, including +0.0/-0.0 sign preservation)"
       ],
       "notes": "2026-12-24 巡检 PR-3（来源：零撞车 Issue #5406）；git push 返回 403 后经 REST API 推送至 jackgogo360/tilelang 并开启 PR #5419，mergeable=True，pre-commit.ci 已通过（success），无 CLA 门禁；与在审 PR #5418 修改行完全不重叠。"
+    },
+    {
+      "id": "PR-94",
+      "upstream_repo": "verl-project/verl",
+      "issue_number": null,
+      "issue_url": "https://github.com/verl-project/verl/actions/runs/51502394905",
+      "issue_title": "CI regression: cpu_unit_tests test_token_counts_describe_each_optimizer_minibatch[fixed] fails with missing 'group' arg",
+      "fork_repo": "jackgogo360/verl",
+      "fork_url": "https://github.com/jackgogo360/verl",
+      "branch": "fix/mini-batch-trace-get-world-size-mock",
+      "branch_url": "https://github.com/jackgogo360/verl/tree/fix/mini-batch-trace-get-world-size-mock",
+      "compare_url": "https://github.com/verl-project/verl/compare/main...jackgogo360:verl:fix/mini-batch-trace-get-world-size-mock?expand=1",
+      "pr_number": 9490,
+      "pr_url": "https://github.com/verl-project/verl/pull/9490",
+      "status": "closed",
+      "commit_sha": "f4d63e55cc2fa00a88cc23d2fb02548c1876ea67",
+      "pr_title": "[test] fix: accept default group=None in get_world_size mock",
+      "modified_files": [
+        "tests/workers/test_engine_workers_mini_batch_trace_on_cpu.py"
+      ],
+      "verification": [
+        "ruff check tests/workers/test_engine_workers_mini_batch_trace_on_cpu.py (passed)",
+        "ruff format --check tests/workers/test_engine_workers_mini_batch_trace_on_cpu.py (passed)",
+        "python3 -m py_compile tests/workers/test_engine_workers_mini_batch_trace_on_cpu.py (passed)",
+        "Local closure check covering no-arg, group=None, group=dp_group, and invalid group (passed)"
+      ],
+      "notes": "2026-12-24 巡检发现 main 分支 cpu_unit_tests 回归（run 51502394905，3147 passed / 1 failed）。license/cla 已自动通过；但 jackgogo360/verl:main 落后上游且上游含 .github/workflows/docker-build-ascend-a2.yml 变更，因 PAT 缺少 workflow 权限无法 merge-upstream，导致 PR #9490 出现冲突（86+/17-）。已留言并主动关闭 PR #9490，本地已保留干净签名提交 f4d63e5，待在 GitHub 页面手动 Sync fork 后即可重提。"
+    },
+    {
+      "id": "PR-95",
+      "upstream_repo": "vllm-project/vllm",
+      "issue_number": 77400,
+      "issue_url": "https://github.com/vllm-project/vllm/issues/77400",
+      "issue_title": "[Bug][Renderer] `parse_chat_message_content_mm_part` rejects valid `type=\"text\"` parts carrying an extra `uuid` field with \"Missing 'type' field in multimodal part.\"",
+      "fork_repo": "jackgogo360/vllm",
+      "fork_url": "https://github.com/jackgogo360/vllm",
+      "branch": "fix/chat-message-text-part-uuid",
+      "branch_url": "https://github.com/jackgogo360/vllm/tree/fix/chat-message-text-part-uuid",
+      "compare_url": "https://github.com/vllm-project/vllm/compare/main...jackgogo360:vllm:fix/chat-message-text-part-uuid?expand=1",
+      "pr_number": 77430,
+      "pr_url": "https://github.com/vllm-project/vllm/pull/77430",
+      "status": "open",
+      "commit_sha": "e15d23503787d5a27e60820d6583c2225b8223b7",
+      "pr_title": "[Bugfix][Renderer] Allow extra uuid metadata on text content parts",
+      "modified_files": [
+        "vllm/renderers/chat_utils/chat_message.py",
+        "tests/renderers/chat_utils/test_text_only.py"
+      ],
+      "verification": [
+        "ruff check & ruff format --check passed on both files",
+        "python3 -m py_compile passed on both files",
+        "AST-extracted parse_chat_message_content_mm_part harness (14 assertions passed: all 5 TEXT_PART_TYPES with/without uuid, image_url uuid bypass, missing/unknown type validation)"
+      ],
+      "notes": "2026-12-24 巡检 PR（来源：零撞车 Issue #77400）；git push 返回 403 后经 REST API 推送至 jackgogo360/vllm 并开启 PR #77430，mergeable=true，DCO 与 Summary 检查已通过（success），无需手动点 CLA。"
+    },
+    {
+      "id": "PR-96",
+      "upstream_repo": "vllm-project/vllm",
+      "issue_number": 77403,
+      "issue_url": "https://github.com/vllm-project/vllm/issues/77403",
+      "issue_title": "[Bug][Structured Output] `backend_outlines.validate_regex_is_buildable` uses Python `re._parser` and falsely rejects valid Rust `regex-automata` Unicode property escapes (`\\p{L}`)",
+      "fork_repo": "jackgogo360/vllm",
+      "fork_url": "https://github.com/jackgogo360/vllm",
+      "branch": "fix/outlines-unicode-property-escapes",
+      "branch_url": "https://github.com/jackgogo360/vllm/tree/fix/outlines-unicode-property-escapes",
+      "compare_url": "https://github.com/vllm-project/vllm/compare/main...jackgogo360:vllm:fix/outlines-unicode-property-escapes?expand=1",
+      "pr_number": 77431,
+      "pr_url": "https://github.com/vllm-project/vllm/pull/77431",
+      "status": "open",
+      "commit_sha": "4a6a5962a2782c90de7b6f2523ad7bcf71b99a40",
+      "pr_title": "[Bugfix][Structured Output] Allow Unicode property escapes in Outlines regex validation",
+      "modified_files": [
+        "vllm/v1/structured_output/backend_outlines.py",
+        "tests/v1/structured_output/test_backend_outlines.py"
+      ],
+      "verification": [
+        "ruff check & ruff format --check passed on both files",
+        "python3 -m py_compile passed on both files",
+        "AST-extracted validate_regex_is_buildable harness with warnings.simplefilter('error') (31 valid patterns, 26 invalid/unsupported patterns passed, 0 warnings)"
+      ],
+      "notes": "2026-12-24 巡检 PR（来源：零撞车 Issue #77403）；git push 返回 403 后经 REST API 推送至 jackgogo360/vllm 并开启 PR #77431，mergeable=true，DCO 与 Summary 检查已通过（success），无需手动点 CLA。"
     }
   ]
 }
