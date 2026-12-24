@@ -1,7 +1,7 @@
 {
   "generated_at": "2026-12-22",
   "min_stars": 1000,
-  "total_count": 132,
+  "total_count": 130,
   "projects": [
     {
       "rank": 1,
@@ -1621,36 +1621,6 @@
     },
     {
       "rank": 61,
-      "repo": "coze-dev/coze-studio",
-      "url": "https://github.com/coze-dev/coze-studio",
-      "category": "Agent 框架与平台",
-      "org_group": "字节跳动 Coze",
-      "stars": 21857,
-      "forks": 3147,
-      "language": "TypeScript",
-      "license": "Apache-2.0",
-      "pushed_at": "2026-07-29",
-      "has_issues_enabled": true,
-      "open_issues": 502,
-      "open_prs": 82,
-      "good_first_issues": 0,
-      "help_wanted_issues": 1,
-      "has_contributing_md": true,
-      "pr_tier": "C (较安静/门槛较高)",
-      "topics": [
-        "agent",
-        "chatbot-framework",
-        "generative-ai",
-        "go",
-        "low-code-ai",
-        "multimodel-ai"
-      ],
-      "description": "An AI agent development platform with all-in-one visual tools, simplifying agent creation, debugging, and deployment like never before. Coze your way to AI Agent creation.",
-      "note": "Coze 开源一站式可视化 AI Agent 开发与部署平台",
-      "priority_tier": "medium_low"
-    },
-    {
-      "rank": 62,
       "repo": "agentscope-ai/agentscope",
       "url": "https://github.com/agentscope-ai/agentscope",
       "category": "Agent 框架与平台",
@@ -1680,7 +1650,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 63,
+      "rank": 62,
       "repo": "alibaba/page-agent",
       "url": "https://github.com/alibaba/page-agent",
       "category": "Agent 框架与平台",
@@ -1710,7 +1680,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 64,
+      "rank": 63,
       "repo": "alibaba/skill-up",
       "url": "https://github.com/alibaba/skill-up",
       "category": "Agent 框架与平台",
@@ -1739,7 +1709,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 65,
+      "rank": 64,
       "repo": "modelscope/ms-agent",
       "url": "https://github.com/modelscope/ms-agent",
       "category": "Agent 框架与平台",
@@ -1769,7 +1739,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 66,
+      "rank": 65,
       "repo": "Tencent/BrowserSkill",
       "url": "https://github.com/Tencent/BrowserSkill",
       "category": "Agent 框架与平台",
@@ -1796,7 +1766,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 67,
+      "rank": 66,
       "repo": "Tencent/teamai-cli",
       "url": "https://github.com/Tencent/teamai-cli",
       "category": "Agent 框架与平台",
@@ -1819,7 +1789,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 68,
+      "rank": 67,
       "repo": "FoundationAgents/OpenManus",
       "url": "https://github.com/FoundationAgents/OpenManus",
       "category": "Agent 框架与平台",
@@ -1842,7 +1812,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 69,
+      "rank": 68,
       "repo": "openclaw/openclaw",
       "url": "https://github.com/openclaw/openclaw",
       "category": "Agent 框架与平台",
@@ -1872,7 +1842,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 70,
+      "rank": 69,
       "repo": "NousResearch/hermes-agent",
       "url": "https://github.com/NousResearch/hermes-agent",
       "category": "Agent 框架与平台",
@@ -1902,7 +1872,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 71,
+      "rank": 70,
       "repo": "langchain-ai/langchain",
       "url": "https://github.com/langchain-ai/langchain",
       "category": "Agent 框架与平台",
@@ -1932,7 +1902,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 72,
+      "rank": 71,
       "repo": "langchain-ai/langgraph",
       "url": "https://github.com/langchain-ai/langgraph",
       "category": "Agent 框架与平台",
@@ -1962,7 +1932,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 73,
+      "rank": 72,
       "repo": "run-llama/llama_index",
       "url": "https://github.com/run-llama/llama_index",
       "category": "Agent 框架与平台",
@@ -1992,7 +1962,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 74,
+      "rank": 73,
       "repo": "openai/openai-agents-python",
       "url": "https://github.com/openai/openai-agents-python",
       "category": "Agent 框架与平台",
@@ -2022,7 +1992,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 75,
+      "rank": 74,
       "repo": "google/adk-python",
       "url": "https://github.com/google/adk-python",
       "category": "Agent 框架与平台",
@@ -2052,7 +2022,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 76,
+      "rank": 75,
       "repo": "crewAIInc/crewAI",
       "url": "https://github.com/crewAIInc/crewAI",
       "category": "Agent 框架与平台",
@@ -2081,7 +2051,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 77,
+      "rank": 76,
       "repo": "huggingface/smolagents",
       "url": "https://github.com/huggingface/smolagents",
       "category": "Agent 框架与平台",
@@ -2104,7 +2074,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 78,
+      "rank": 77,
       "repo": "browser-use/browser-use",
       "url": "https://github.com/browser-use/browser-use",
       "category": "Agent 框架与平台",
@@ -2134,7 +2104,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 79,
+      "rank": 78,
       "repo": "langgenius/dify",
       "url": "https://github.com/langgenius/dify",
       "category": "Agent 框架与平台",
@@ -2164,7 +2134,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 80,
+      "rank": 79,
       "repo": "volcengine/OpenViking",
       "url": "https://github.com/volcengine/OpenViking",
       "category": "RAG/记忆/MCP与网关",
@@ -2194,7 +2164,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 81,
+      "rank": 80,
       "repo": "Tencent/WeKnora",
       "url": "https://github.com/Tencent/WeKnora",
       "category": "RAG/记忆/MCP与网关",
@@ -2224,7 +2194,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 82,
+      "rank": 81,
       "repo": "infiniflow/ragflow",
       "url": "https://github.com/infiniflow/ragflow",
       "category": "RAG/记忆/MCP与网关",
@@ -2254,7 +2224,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 83,
+      "rank": 82,
       "repo": "labring/FastGPT",
       "url": "https://github.com/labring/FastGPT",
       "category": "RAG/记忆/MCP与网关",
@@ -2284,7 +2254,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 84,
+      "rank": 83,
       "repo": "mem0ai/mem0",
       "url": "https://github.com/mem0ai/mem0",
       "category": "RAG/记忆/MCP与网关",
@@ -2314,7 +2284,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 85,
+      "rank": 84,
       "repo": "modelcontextprotocol/python-sdk",
       "url": "https://github.com/modelcontextprotocol/python-sdk",
       "category": "RAG/记忆/MCP与网关",
@@ -2342,7 +2312,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 86,
+      "rank": 85,
       "repo": "higress-group/higress",
       "url": "https://github.com/higress-group/higress",
       "category": "RAG/记忆/MCP与网关",
@@ -2371,7 +2341,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 87,
+      "rank": 86,
       "repo": "BerriAI/litellm",
       "url": "https://github.com/BerriAI/litellm",
       "category": "RAG/记忆/MCP与网关",
@@ -2401,7 +2371,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 88,
+      "rank": 87,
       "repo": "QuantumNous/new-api",
       "url": "https://github.com/QuantumNous/new-api",
       "category": "RAG/记忆/MCP与网关",
@@ -2431,7 +2401,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 89,
+      "rank": 88,
       "repo": "Portkey-AI/gateway",
       "url": "https://github.com/Portkey-AI/gateway",
       "category": "RAG/记忆/MCP与网关",
@@ -2461,7 +2431,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 90,
+      "rank": 89,
       "repo": "langfuse/langfuse",
       "url": "https://github.com/langfuse/langfuse",
       "category": "RAG/记忆/MCP与网关",
@@ -2491,7 +2461,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 91,
+      "rank": 90,
       "repo": "CherryHQ/cherry-studio",
       "url": "https://github.com/CherryHQ/cherry-studio",
       "category": "RAG/记忆/MCP与网关",
@@ -2521,7 +2491,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 92,
+      "rank": 91,
       "repo": "exo-explore/exo",
       "url": "https://github.com/exo-explore/exo",
       "category": "推理引擎与分布式服务",
@@ -2544,7 +2514,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 93,
+      "rank": 92,
       "repo": "ray-project/ray",
       "url": "https://github.com/ray-project/ray",
       "category": "推理引擎与分布式服务",
@@ -2578,7 +2548,7 @@
       "priority_tier": "high"
     },
     {
-      "rank": 94,
+      "rank": 93,
       "repo": "microsoft/BitNet",
       "url": "https://github.com/microsoft/BitNet",
       "category": "推理引擎与分布式服务",
@@ -2601,7 +2571,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 95,
+      "rank": 94,
       "repo": "ml-explore/mlx",
       "url": "https://github.com/ml-explore/mlx",
       "category": "GPU 算子与底层系统",
@@ -2626,7 +2596,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 96,
+      "rank": 95,
       "repo": "jundot/omlx",
       "url": "https://github.com/jundot/omlx",
       "category": "推理引擎与分布式服务",
@@ -2656,7 +2626,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 97,
+      "rank": 96,
       "repo": "antirez/ds4",
       "url": "https://github.com/antirez/ds4",
       "category": "推理引擎与分布式服务",
@@ -2679,30 +2649,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 98,
-      "repo": "huggingface/candle",
-      "url": "https://github.com/huggingface/candle",
-      "category": "推理引擎与分布式服务",
-      "org_group": "Hugging Face",
-      "stars": 21580,
-      "forks": 1939,
-      "language": "Rust",
-      "license": "Apache-2.0",
-      "pushed_at": "2026-12-17",
-      "has_issues_enabled": true,
-      "open_issues": 561,
-      "open_prs": 569,
-      "good_first_issues": 0,
-      "help_wanted_issues": 5,
-      "has_contributing_md": false,
-      "pr_tier": "S (极易切入/标签丰富)",
-      "topics": [],
-      "description": "Minimalist ML framework for Rust",
-      "note": "Hugging Face 极简 Rust 机器学习与 LLM 推理框架",
-      "priority_tier": "medium_low"
-    },
-    {
-      "rank": 99,
+      "rank": 97,
       "repo": "mlc-ai/web-llm",
       "url": "https://github.com/mlc-ai/web-llm",
       "category": "推理引擎与分布式服务",
@@ -2733,7 +2680,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 100,
+      "rank": 98,
       "repo": "bentoml/OpenLLM",
       "url": "https://github.com/bentoml/OpenLLM",
       "category": "推理引擎与分布式服务",
@@ -2767,7 +2714,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 101,
+      "rank": 99,
       "repo": "triton-inference-server/server",
       "url": "https://github.com/triton-inference-server/server",
       "category": "推理引擎与分布式服务",
@@ -2798,7 +2745,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 102,
+      "rank": 100,
       "repo": "NVIDIA/cutlass",
       "url": "https://github.com/NVIDIA/cutlass",
       "category": "GPU 算子与底层系统",
@@ -2829,7 +2776,7 @@
       "priority_tier": "high"
     },
     {
-      "rank": 103,
+      "rank": 101,
       "repo": "huggingface/accelerate",
       "url": "https://github.com/huggingface/accelerate",
       "category": "推理引擎与分布式服务",
@@ -2852,7 +2799,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 104,
+      "rank": 102,
       "repo": "bitsandbytes-foundation/bitsandbytes",
       "url": "https://github.com/bitsandbytes-foundation/bitsandbytes",
       "category": "推理引擎与分布式服务",
@@ -2881,7 +2828,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 105,
+      "rank": 103,
       "repo": "ml-explore/mlx-lm",
       "url": "https://github.com/ml-explore/mlx-lm",
       "category": "推理引擎与分布式服务",
@@ -2907,7 +2854,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 106,
+      "rank": 104,
       "repo": "deepseek-ai/DeepSpec",
       "url": "https://github.com/deepseek-ai/DeepSpec",
       "category": "推理引擎与分布式服务",
@@ -2930,7 +2877,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 107,
+      "rank": 105,
       "repo": "microsoft/LLMLingua",
       "url": "https://github.com/microsoft/LLMLingua",
       "category": "推理引擎与分布式服务",
@@ -2953,7 +2900,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 108,
+      "rank": 106,
       "repo": "google/gemma.cpp",
       "url": "https://github.com/google/gemma.cpp",
       "category": "推理引擎与分布式服务",
@@ -2976,7 +2923,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 109,
+      "rank": 107,
       "repo": "linkedin/Liger-Kernel",
       "url": "https://github.com/linkedin/Liger-Kernel",
       "category": "GPU 算子与底层系统",
@@ -3010,7 +2957,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 110,
+      "rank": 108,
       "repo": "lemonade-sdk/lemonade",
       "url": "https://github.com/lemonade-sdk/lemonade",
       "category": "推理引擎与分布式服务",
@@ -3044,7 +2991,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 111,
+      "rank": 109,
       "repo": "kserve/kserve",
       "url": "https://github.com/kserve/kserve",
       "category": "推理引擎与分布式服务",
@@ -3078,7 +3025,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 112,
+      "rank": 110,
       "repo": "volcano-sh/volcano",
       "url": "https://github.com/volcano-sh/volcano",
       "category": "推理引擎与分布式服务",
@@ -3112,7 +3059,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 113,
+      "rank": 111,
       "repo": "NVIDIA/Model-Optimizer",
       "url": "https://github.com/NVIDIA/Model-Optimizer",
       "category": "推理引擎与分布式服务",
@@ -3135,7 +3082,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 114,
+      "rank": 112,
       "repo": "sgl-project/mini-sglang",
       "url": "https://github.com/sgl-project/mini-sglang",
       "category": "推理引擎与分布式服务",
@@ -3158,7 +3105,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 115,
+      "rank": 113,
       "repo": "looplj/axonhub",
       "url": "https://github.com/looplj/axonhub",
       "category": "RAG/记忆/MCP与网关",
@@ -3192,7 +3139,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 116,
+      "rank": 114,
       "repo": "Project-HAMi/HAMi",
       "url": "https://github.com/Project-HAMi/HAMi",
       "category": "推理引擎与分布式服务",
@@ -3226,7 +3173,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 117,
+      "rank": 115,
       "repo": "ModelTC/LightLLM",
       "url": "https://github.com/ModelTC/LightLLM",
       "category": "推理引擎与分布式服务",
@@ -3257,7 +3204,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 118,
+      "rank": 116,
       "repo": "safetensors/safetensors",
       "url": "https://github.com/safetensors/safetensors",
       "category": "GPU 算子与底层系统",
@@ -3280,7 +3227,7 @@
       "priority_tier": "high"
     },
     {
-      "rank": 119,
+      "rank": 117,
       "repo": "NVIDIA/TransformerEngine",
       "url": "https://github.com/NVIDIA/TransformerEngine",
       "category": "GPU 算子与底层系统",
@@ -3313,7 +3260,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 120,
+      "rank": 118,
       "repo": "ikawrakow/ik_llama.cpp",
       "url": "https://github.com/ikawrakow/ik_llama.cpp",
       "category": "推理引擎与分布式服务",
@@ -3336,7 +3283,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 121,
+      "rank": 119,
       "repo": "huggingface/optimum",
       "url": "https://github.com/huggingface/optimum",
       "category": "推理引擎与分布式服务",
@@ -3370,7 +3317,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 122,
+      "rank": 120,
       "repo": "rednote-machine-learning/RedKnot",
       "url": "https://github.com/rednote-machine-learning/RedKnot",
       "category": "推理引擎与分布式服务",
@@ -3393,7 +3340,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 123,
+      "rank": 121,
       "repo": "vllm-project/production-stack",
       "url": "https://github.com/vllm-project/production-stack",
       "category": "推理引擎与分布式服务",
@@ -3416,7 +3363,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 124,
+      "rank": 122,
       "repo": "SafeAILab/EAGLE",
       "url": "https://github.com/SafeAILab/EAGLE",
       "category": "推理引擎与分布式服务",
@@ -3443,7 +3390,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 125,
+      "rank": 123,
       "repo": "theagentrouter/agent-router",
       "url": "https://github.com/theagentrouter/agent-router",
       "category": "RAG/记忆/MCP与网关",
@@ -3475,7 +3422,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 126,
+      "rank": 124,
       "repo": "vllm-project/vllm-metal",
       "url": "https://github.com/vllm-project/vllm-metal",
       "category": "推理引擎与分布式服务",
@@ -3507,7 +3454,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 127,
+      "rank": 125,
       "repo": "mlc-ai/xgrammar",
       "url": "https://github.com/mlc-ai/xgrammar",
       "category": "推理引擎与分布式服务",
@@ -3533,7 +3480,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 128,
+      "rank": 126,
       "repo": "ModelCloud/GPTQModel",
       "url": "https://github.com/ModelCloud/GPTQModel",
       "category": "推理引擎与分布式服务",
@@ -3567,7 +3514,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 129,
+      "rank": 127,
       "repo": "kubeai-project/kubeai",
       "url": "https://github.com/kubeai-project/kubeai",
       "category": "推理引擎与分布式服务",
@@ -3601,7 +3548,7 @@
       "priority_tier": "medium_low"
     },
     {
-      "rank": 130,
+      "rank": 128,
       "repo": "pytorch/pytorch",
       "url": "https://github.com/pytorch/pytorch",
       "category": "训练/RL后训练与评测",
@@ -3633,7 +3580,7 @@
       "priority_tier": "high"
     },
     {
-      "rank": 131,
+      "rank": 129,
       "repo": "hpcaitech/ColossalAI",
       "url": "https://github.com/hpcaitech/ColossalAI",
       "category": "训练/RL后训练与评测",
@@ -3667,7 +3614,7 @@
       "priority_tier": "high"
     },
     {
-      "rank": 132,
+      "rank": 130,
       "repo": "pytorch/helion",
       "url": "https://github.com/pytorch/helion",
       "category": "GPU 算子与底层系统",
@@ -3692,7 +3639,7 @@
   ],
   "priority_summary": {
     "high_count": 30,
-    "medium_low_count": 102,
+    "medium_low_count": 100,
     "high_repos": [
       "ai-dynamo/dynamo",
       "Dao-AILab/flash-attention",
