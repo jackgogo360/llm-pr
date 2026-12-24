@@ -106,7 +106,7 @@
 | PR-98 | [langchain-ai/langchain](https://github.com/langchain-ai/langchain) | [#42626](https://github.com/langchain-ai/langchain/issues/42626) | [jackgogo360/langchain (`fix/bm25-tool-retriever-no-properties`)](https://github.com/jackgogo360/langchain/tree/fix/bm25-tool-retriever-no-properties) | [Compare](https://github.com/langchain-ai/langchain/compare/master...jackgogo360:langchain:fix/bm25-tool-retriever-no-properties?expand=1) | [#42629](https://github.com/langchain-ai/langchain/pull/42629) | `Closed` | `faf7b9c` |
 | PR-99 | [bytedance/deer-flow](https://github.com/bytedance/deer-flow) | [CI Run #51515413187](https://github.com/bytedance/deer-flow/actions/runs/51515413187) | [jackgogo360/deer-flow (`fix/extension-compat-watch-empty-report-url`)](https://github.com/jackgogo360/deer-flow/tree/fix/extension-compat-watch-empty-report-url) | [Compare](https://github.com/bytedance/deer-flow/compare/main...jackgogo360:deer-flow:fix/extension-compat-watch-empty-report-url?expand=1) | [#9731](https://github.com/bytedance/deer-flow/pull/9731) | `Open` | `4ef7f71` |
 | PR-100 | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | [#175635](https://github.com/NousResearch/hermes-agent/issues/175635) | [jackgogo360/hermes-agent (`fix/settled-result-corrupt-json`)](https://github.com/jackgogo360/hermes-agent/tree/fix/settled-result-corrupt-json) | [Compare](https://github.com/NousResearch/hermes-agent/compare/main...jackgogo360:hermes-agent:fix/settled-result-corrupt-json?expand=1) | [#175692](https://github.com/NousResearch/hermes-agent/pull/175692) | `Open` | `862150c` |
-| PR-101 | [OpenNMT/CTranslate2](https://github.com/OpenNMT/CTranslate2) | [#2292](https://github.com/OpenNMT/CTranslate2/issues/2292) | [jackgogo360/CTranslate2 (`fix/reject-zero-inter-threads`)](https://github.com/jackgogo360/CTranslate2/tree/fix/reject-zero-inter-threads) | [Compare](https://github.com/OpenNMT/CTranslate2/compare/master...jackgogo360:CTranslate2:fix/reject-zero-inter-threads?expand=1) | —（已推 Fork） | `Pushed to Fork` | `364b5c3` |
+| PR-101 | [OpenNMT/CTranslate2](https://github.com/OpenNMT/CTranslate2) | [#2292](https://github.com/OpenNMT/CTranslate2/issues/2292) | [jackgogo360/CTranslate2 (`fix/reject-zero-inter-threads`)](https://github.com/jackgogo360/CTranslate2/tree/fix/reject-zero-inter-threads) | [Compare](https://github.com/OpenNMT/CTranslate2/compare/master...jackgogo360:CTranslate2:fix/reject-zero-inter-threads?expand=1) | [#2294](https://github.com/OpenNMT/CTranslate2/pull/2294) | `Open` | `364b5c3` |
 ---
 
 ## 二、PR 详细信息与上下文
@@ -2303,7 +2303,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - `test/op/LayerNormTest.cpp`：更正为 `CreateOp(builder, 0, OpParameter_LayerNorm, norm.Union(), 0, 0, OpType_LayerNorm)`。
 
 #### 验证结果
-- `-DMNN_BUILD_TEST=ON` 编译 `run_test.out` 成功，运行 `./build/run_test.out op/layernorm` 全部 6 项测试通过（含 `op/layernorm/weights`）。待在 [CLAassistant](https://cla-assistant.io/alibaba/MNN?pullRequest=5381) 签署 CLA。
+- `-DMNN_BUILD_TEST=ON` 编译 `run_test.out` 成功，运行 `./build/run_test.out op/layernorm` 全部 6 项测试通过（含 `op/layernorm/weights`）。`license/cla` 已签署通过（`SUCCESS`）。
 
 ---
 
@@ -2355,10 +2355,10 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 ---
 
 ### PR-101：`OpenNMT/CTranslate2` — `fix: reject zero inter_threads and empty replica pools`
-- **当前状态**：`Pushed to Fork`（待确认是否按仓库条款手动提交 PR）
+- **当前状态**：`Open`
 - **关联 Issue**：[#2292](https://github.com/OpenNMT/CTranslate2/issues/2292)
 - **Fork 分支**：[jackgogo360/CTranslate2 (`fix/reject-zero-inter-threads`)](https://github.com/jackgogo360/CTranslate2/tree/fix/reject-zero-inter-threads)
-- **Compare 链接**：https://github.com/OpenNMT/CTranslate2/compare/master...jackgogo360:CTranslate2:fix/reject-zero-inter-threads?expand=1
+- **上游 PR**：https://github.com/OpenNMT/CTranslate2/pull/2294
 - **Commit SHA**：`364b5c3ba8fe41a516a7e76167c55626c557eaa3`
 
 #### 问题背景与改动

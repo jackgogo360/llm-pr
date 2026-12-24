@@ -2650,7 +2650,7 @@
         "cmake -DMNN_BUILD_TEST=ON -DCMAKE_BUILD_TYPE=Release && cmake --build build --target run_test.out passed",
         "./build/run_test.out op/layernorm: all 6 unit tests passed (including op/layernorm/weights)"
       ],
-      "notes": "2026-12-24 中低优巡检 PR-1（来源：master 连续 CI 构建失败 android #51530209964 / windows #51530210015）；mergeable=True，待点击 CLAassistant（https://cla-assistant.io/alibaba/MNN?pullRequest=5381）。"
+      "notes": "2026-12-24 中低优巡检 PR-1（来源：master 连续 CI 构建失败 android #51530209964 / windows #51530210015）；mergeable=True，license/cla 已签署通过（SUCCESS）。"
     },
     {
       "id": "PR-98",
@@ -2738,9 +2738,9 @@
       "branch": "fix/reject-zero-inter-threads",
       "branch_url": "https://github.com/jackgogo360/CTranslate2/tree/fix/reject-zero-inter-threads",
       "compare_url": "https://github.com/OpenNMT/CTranslate2/compare/master...jackgogo360:CTranslate2:fix/reject-zero-inter-threads?expand=1",
-      "pr_number": null,
-      "pr_url": null,
-      "status": "pushed_fork_only",
+      "pr_number": 2294,
+      "pr_url": "https://github.com/OpenNMT/CTranslate2/pull/2294",
+      "status": "open",
       "commit_sha": "364b5c3ba8fe41a516a7e76167c55626c557eaa3",
       "pr_title": "fix: reject zero inter_threads and empty replica pools",
       "modified_files": [
@@ -2755,7 +2755,7 @@
         "python setup.py build_ext --inplace + pytest python/tests/test_translator.py -k test_translator_properties: passed",
         "Python repro confirmed Translator(..., inter_threads=0) and Generator(..., inter_threads=0) raise ValueError immediately"
       ],
-      "notes": "2026-12-24 中低优巡检 PR-5（来源：零撞车 Issue #2292）；已验证并推送至 Fork 分支，因上游 CONTRIBUTING.md 含额外工具使用披露要求，暂保留在 Fork 分支待确认后提 PR。"
+      "notes": "2026-12-24 中低优巡检 PR-5（来源：零撞车 Issue #2292）；已获用户审阅确认并经 REST API 开启上游 PR #2294，mergeable=True，CI 工作流已触发运行中。"
     }
   ]
 }
