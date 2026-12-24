@@ -2757,6 +2757,59 @@
         "Python repro confirmed Translator(..., inter_threads=0) and Generator(..., inter_threads=0) raise ValueError immediately"
       ],
       "notes": "2026-12-24 中低优巡检 PR-5（来源：零撞车 Issue #2292）；已获用户审阅确认并经 REST API 开启上游 PR #2294，mergeable=True，CI 工作流已触发运行中。"
+    },
+    {
+      "id": "PR-102",
+      "upstream_repo": "ggml-org/llama.cpp",
+      "issue_number": 35783,
+      "issue_url": "https://github.com/ggml-org/llama.cpp/issues/35783",
+      "issue_title": "Misc. bug: mtmd: GGML_ASSERT failure causes an abort when subsampling_factor of parakeet mmproj is not 8",
+      "fork_repo": "jackgogo360/llama.cpp",
+      "fork_url": "https://github.com/jackgogo360/llama.cpp",
+      "branch": "fix/mtmd-parakeet-subsampling-factor",
+      "branch_url": "https://github.com/jackgogo360/llama.cpp/tree/fix/mtmd-parakeet-subsampling-factor",
+      "compare_url": "https://github.com/ggml-org/llama.cpp/compare/master...jackgogo360:llama.cpp:fix/mtmd-parakeet-subsampling-factor?expand=1",
+      "pr_number": 35786,
+      "pr_url": "https://github.com/ggml-org/llama.cpp/pull/35786",
+      "status": "open",
+      "commit_sha": "db3b24872d3d788fe9b9f60ac2d2d8433c3b2fee",
+      "pr_title": "mtmd: reject unsupported parakeet subsampling_factor with exception",
+      "modified_files": [
+        "tools/mtmd/mtmd-model.cpp"
+      ],
+      "verification": [
+        "cmake -B build -DCMAKE_BUILD_TYPE=Release -DGGML_CUDA=OFF -DLLAMA_BUILD_TESTS=ON -DLLAMA_BUILD_TOOLS=ON -DLLAMA_CURL=OFF && cmake --build build --target test-mtmd-model llama-mtmd-cli (succeeded)",
+        "./build/bin/test-mtmd-model -p parakeet (1 OK, 0 FAIL, 0 TODO, 0 not covered)",
+        "Synthetic Parakeet GGUF v3 with clip.audio.subsampling_factor=4: mtmd_init_from_file returned nullptr cleanly without SIGABRT and logged 'load_hparams: unsupported subsampling factor 4'"
+      ],
+      "notes": "2026-12-24 高优巡检 PR-1（来源：零撞车 Issue #35783）；mergeable=true，convert-to-draft/labeler/video-demo-label 已通过，无需 CLA。机器人提示需按 .github/pull_request_template.md 补齐必填项（CONTRIBUTING 确认与说明字段）。"
+    },
+    {
+      "id": "PR-103",
+      "upstream_repo": "vllm-project/vllm",
+      "issue_number": 77489,
+      "issue_url": "https://github.com/vllm-project/vllm/issues/77489",
+      "issue_title": "[Bug]: `muse` parsers lose a streamed tool call when the handoff delta ends inside the next tool header",
+      "fork_repo": "jackgogo360/vllm",
+      "fork_url": "https://github.com/jackgogo360/vllm",
+      "branch": "fix/muse-handoff-header-buffer",
+      "branch_url": "https://github.com/jackgogo360/vllm/tree/fix/muse-handoff-header-buffer",
+      "compare_url": "https://github.com/vllm-project/vllm/compare/main...jackgogo360:vllm:fix/muse-handoff-header-buffer?expand=1",
+      "pr_number": 77492,
+      "pr_url": "https://github.com/vllm-project/vllm/pull/77492",
+      "status": "open",
+      "commit_sha": "6532729e50839266f26869ac3a9e1d43aa5a3185",
+      "pr_title": "[Bugfix][Parser] Preserve incomplete Muse header across handoff",
+      "modified_files": [
+        "vllm/parser/muse.py",
+        "tests/parser/engine/test_muse.py"
+      ],
+      "verification": [
+        "python3 -m py_compile vllm/parser/muse.py tests/parser/engine/test_muse.py (passed)",
+        "Isolated two-pass MuseStreamingParserEngine/StreamingParserEngine harness across 219 handoff cuts: 24 failures on HEAD -> 0 failures after patch (both Paris and Rome parsed, content='')",
+        "Verified to=developer dropped body, no-tool truncated header, and plain unframed text remain intact"
+      ],
+      "notes": "2026-12-24 高优巡检 PR-2（来源：零撞车 Issue #77489）；经 REST API 推送并开启上游 PR #77492，mergeable=true，DCO 与 Meta Internal-Only Changes Check 已通过，无需 CLA。"
     }
   ]
 }
