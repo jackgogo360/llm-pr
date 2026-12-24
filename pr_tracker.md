@@ -96,6 +96,9 @@
 | PR-88 | [pytorch/pytorch](https://github.com/pytorch/pytorch) | [#210364](https://github.com/pytorch/pytorch/issues/210364) | [jackgogo360/pytorch (`fix/ddp-python-reducer-find-unused`)](https://github.com/jackgogo360/pytorch/tree/fix/ddp-python-reducer-find-unused) | [Compare](https://github.com/pytorch/pytorch/compare/main...jackgogo360:pytorch:fix/ddp-python-reducer-find-unused?expand=1) | [#210989](https://github.com/pytorch/pytorch/pull/210989) | `Open` | `7a7f216` |
 | PR-89 | [sgl-project/sglang](https://github.com/sgl-project/sglang) | [#61025](https://github.com/sgl-project/sglang/issues/61025) | [jackgogo360/sglang (`fix/fused-qk-gemma-rmsnorm-cpu-head-dim`)](https://github.com/jackgogo360/sglang/tree/fix/fused-qk-gemma-rmsnorm-cpu-head-dim) | [Compare](https://github.com/sgl-project/sglang/compare/main...jackgogo360:sglang:fix/fused-qk-gemma-rmsnorm-cpu-head-dim?expand=1) | [#61034](https://github.com/sgl-project/sglang/pull/61034) | `Open` | `f91ef0f` |
 | PR-90 | [flagos-ai/FlagGems](https://github.com/flagos-ai/FlagGems) | [#12856](https://github.com/flagos-ai/FlagGems/issues/12856) | [jackgogo360/FlagGems (`fix/vendor-autograd-registration-guard`)](https://github.com/jackgogo360/FlagGems/tree/fix/vendor-autograd-registration-guard) | [Compare](https://github.com/flagos-ai/FlagGems/compare/master...jackgogo360:FlagGems:fix/vendor-autograd-registration-guard?expand=1) | [#12893](https://github.com/flagos-ai/FlagGems/pull/12893) | `Open` | `4a4d746` |
+| PR-91 | [pytorch/pytorch](https://github.com/pytorch/pytorch) | [#210991](https://github.com/pytorch/pytorch/issues/210991) | [jackgogo360/pytorch (`fix/transport-cuda-streams-lock`)](https://github.com/jackgogo360/pytorch/tree/fix/transport-cuda-streams-lock) | [Compare](https://github.com/pytorch/pytorch/compare/main...jackgogo360:pytorch:fix/transport-cuda-streams-lock?expand=1) | [#211002](https://github.com/pytorch/pytorch/pull/211002) | `Open` | `90e0e1a` |
+| PR-92 | [vllm-project/vllm](https://github.com/vllm-project/vllm) | [#77360](https://github.com/vllm-project/vllm/issues/77360) | [jackgogo360/vllm (`fix/rust-frontend-stop-metric`)](https://github.com/jackgogo360/vllm/tree/fix/rust-frontend-stop-metric) | [Compare](https://github.com/vllm-project/vllm/compare/main...jackgogo360:vllm:fix/rust-frontend-stop-metric?expand=1) | [#77373](https://github.com/vllm-project/vllm/pull/77373) | `Open` | `586107c` |
+| PR-93 | [tile-ai/tilelang](https://github.com/tile-ai/tilelang) | [#5406](https://github.com/tile-ai/tilelang/issues/5406) | [jackgogo360/tilelang (`fix/fp4-e2m1-zero-subnormal-decode`)](https://github.com/jackgogo360/tilelang/tree/fix/fp4-e2m1-zero-subnormal-decode) | [Compare](https://github.com/tile-ai/tilelang/compare/main...jackgogo360:tilelang:fix/fp4-e2m1-zero-subnormal-decode?expand=1) | [#5419](https://github.com/tile-ai/tilelang/pull/5419) | `Open` | `f96d077` |
 ---
 
 ## 二、PR 详细信息与上下文
@@ -2177,3 +2180,53 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 验证结果
 - 全部 8 个文件 `py_compile` 通过，新增测试 `ruff check` 与 `ruff format --check` 通过；AST 提取执行 `GeneralOpRegistrar._normalized_config` 全部 6 个算子（前向/autograd 双场景）均通过。`license/cla` 已自动通过（`success`），无需手动点 CLA。
+
+---
+
+### PR-91：`pytorch/pytorch` — `[distributed][transport] Synchronize _cuda_streams access and shutdown`
+- **当前状态**：`Open`
+- **关联 Issue**：[#210991](https://github.com/pytorch/pytorch/issues/210991)
+- **Fork 分支**：[jackgogo360/pytorch (`fix/transport-cuda-streams-lock`)](https://github.com/jackgogo360/pytorch/tree/fix/transport-cuda-streams-lock)
+- **上游 PR**：https://github.com/pytorch/pytorch/pull/211002
+- **Commit SHA**：`90e0e1a7b53c2ac91d1420304c68976a940f5c8c`
+
+#### 问题背景与改动
+- 根因：`Transport._cuda_stream()`、`_cuda_stream_transfers()` 与 `_close_cuda_streams()` 在无同步的情况下共享访问 `self._cuda_streams`，并发调用 `write_stream()` / `read_stream()` / `unregister_memory()` / `close()` 可触发 `RuntimeError: dictionary changed size during iteration`、同流重复创建 `_StreamOrdering` 或关闭快照遗漏。
+- `torch/distributed/_transport/_api.py`：引入 `self._cuda_streams_lock` 与 `self._cuda_streams_closing`，在锁内完成查表/创建/插入与快照；`_close_cuda_streams()` 先置位并取快照，释放锁后执行阻塞 `ordering.close()`，全部成功后再 `clear()` 以保持失败可重试。
+- `test/distributed/test_transport_cuda_stream.py`：新增无需 GPU 的 `TestStreamOrderingConcurrency` 覆盖并发首次创建、锁内快照、关闭期间拒绝新流及失败重试语义。
+
+#### 验证结果
+- `py_compile` 与 `ruff check --no-cache` 全通过；AST 提取执行 `TestStreamOrderingConcurrency` 4/4 通过（0.010s）。`EasyCLA` 已自动通过（`success`），无需手动点 CLA；等待维护者审批触发 `ciflow/torchtitan` / `ciflow/distributed-rdma`。
+
+---
+
+### PR-92：`vllm-project/vllm` — `[Bugfix][Rust Frontend] Record stop metric when stop string matches final output`
+- **当前状态**：`Open`
+- **关联 Issue**：[#77360](https://github.com/vllm-project/vllm/issues/77360)
+- **Fork 分支**：[jackgogo360/vllm (`fix/rust-frontend-stop-metric`)](https://github.com/jackgogo360/vllm/tree/fix/rust-frontend-stop-metric)
+- **上游 PR**：https://github.com/vllm-project/vllm/pull/77373
+- **Commit SHA**：`586107c8033a8bb91a5ddd3c841c37333e8333fe`
+
+#### 问题背景与改动
+- 根因：`GenerateOutputStream::convert_output()` 在收到引擎末帧输出时立即调用 `record_finished()`，早于 `decoded.rs` 的 stop string 匹配；随后 `AbortCause::StopStringMatched.drop_as(raw_stream)` 进入 `Drop` 时因 `is_terminated()` 已为 `true` 而提前返回，导致 `vllm:request_success_total` 错记为 `finished_reason="length"`。
+- `rust/src/llm/src/output.rs`：新增 `pending_finish: Option<(f64, FinishReason)>`，在 `poll_next` 返回 `None` 时立即刷出，或在 `Drop` 中依据 `AbortCause::current()` 将 `StopStringMatched` 改记为 `FinishReason::Stop(None)`（保留原始 `received_at`）。
+- `rust/src/llm/tests/generate.rs`：新增 `stop_string_match_on_terminal_length_output_records_stop_metric` 回归测试。
+
+#### 验证结果
+- 使用 `rustc +stable --edition 2024 --test` 对全部 6 条 `pending_finish` / `poll_next` / `Drop` / `AbortCause` 状态转移验证通过（6 passed, 0 failed）。`DCO` 与 `docs/readthedocs.org:vllm` 已通过（`success`），无需手动点 CLA。
+
+---
+
+### PR-93：`tile-ai/tilelang` — `[BugFix][Example] Decode OCP FP4 E2M1 zero and subnormal codes`
+- **当前状态**：`Open`
+- **关联 Issue**：[#5406](https://github.com/tile-ai/tilelang/issues/5406)
+- **Fork 分支**：[jackgogo360/tilelang (`fix/fp4-e2m1-zero-subnormal-decode`)](https://github.com/jackgogo360/tilelang/tree/fix/fp4-e2m1-zero-subnormal-decode)
+- **上游 PR**：https://github.com/tile-ai/tilelang/pull/5419
+- **Commit SHA**：`f96d0772bb979559a1b6406e69fcff1a5d88e475`
+
+#### 问题背景与改动
+- 根因：`examples/dequantize_gemm/` 下 6 个简易 FP4 E2M1 解码器与参考实现在 `e_f4 == 0` 时无条件加上正常指数偏置（FP16 `+14` / BF16 `+126`），将 `±0.0`（code `0, 8`）与次正规数 `±0.5`（code `1, 9`）错解为 `±0.5` 与 `±0.75`。
+- 同步修复 `example_dequant_gemm_fp4_hopper.py`、`dequantize_utils.py`、`example_dequant_gemm_bf16_fp4_hopper.py`、`example_dequant_gemm_bf16_mxfp4_hopper.py`（仅改 38–46 行，避开 PR `#5418`）、`example_dequant_gemm_bf16_mxfp4_cdna4.py` 与 `quantize/quantization.py`：`is_zero`（`(f4 & 7) == 0`）时在 scale/clamp 后将目标指数置 0，`e_f4 == 0` 时将目标尾数置 0。
+
+#### 验证结果
+- 全部 6 个文件 `py_compile` 与 `ruff check --no-cache` 通过；精确 `uint16`/`int16` 逐位校验覆盖全部 16 个 E2M1 编码、高低 nibble 与多组 scale（592/592 passed，含 `+0.0`/`-0.0` 符号位）。`pre-commit.ci - pr` 已通过（`success`），无 CLA 门禁。
