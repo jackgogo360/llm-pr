@@ -9,7 +9,7 @@
 | PR-01 | [xorbitsai/inference](https://github.com/xorbitsai/inference) | [#6545](https://github.com/xorbitsai/inference/issues/6545) | [jackgogo360/inference (`fix/rerank-top-n-validation`)](https://github.com/jackgogo360/inference/tree/fix/rerank-top-n-validation) | [Compare](https://github.com/xorbitsai/inference/compare/main...jackgogo360:inference:fix/rerank-top-n-validation?expand=1) | [#6563](https://github.com/xorbitsai/inference/pull/6563) | `Merged` | `dd4c47f` |
 | PR-02 | [InternLM/lmdeploy](https://github.com/InternLM/lmdeploy) | [#5349](https://github.com/InternLM/lmdeploy/issues/5349) | [jackgogo360/lmdeploy (`fix/anthropic-tool-choice-none`)](https://github.com/jackgogo360/lmdeploy/tree/fix/anthropic-tool-choice-none) | [Compare](https://github.com/InternLM/lmdeploy/compare/main...jackgogo360:lmdeploy:fix/anthropic-tool-choice-none?expand=1) | [#5375](https://github.com/InternLM/lmdeploy/pull/5375) | `Open` | `623b484` |
 | PR-03 | [EleutherAI/lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness) | [#4894](https://github.com/EleutherAI/lm-evaluation-harness/issues/4894) | [jackgogo360/lm-evaluation-harness (`fix/afrimgsm-group-metric`)](https://github.com/jackgogo360/lm-evaluation-harness/tree/fix/afrimgsm-group-metric) | [Compare](https://github.com/EleutherAI/lm-evaluation-harness/compare/main...jackgogo360:lm-evaluation-harness:fix/afrimgsm-group-metric?expand=1) | [#4895](https://github.com/EleutherAI/lm-evaluation-harness/pull/4895) | `Open` | `3f52a39` |
-| PR-04 | [MoonshotAI/kimi-code](https://github.com/MoonshotAI/kimi-code) | [#6570](https://github.com/MoonshotAI/kimi-code/issues/6570) | [jackgogo360/kimi-code (`fix/custom-registry-provider-display-name`)](https://github.com/jackgogo360/kimi-code/tree/fix/custom-registry-provider-display-name) | [Compare](https://github.com/MoonshotAI/kimi-code/compare/main...jackgogo360:kimi-code:fix/custom-registry-provider-display-name?expand=1) | [#6585](https://github.com/MoonshotAI/kimi-code/pull/6585) | `Open` | `e416ebf` |
+| PR-04 | [MoonshotAI/kimi-code](https://github.com/MoonshotAI/kimi-code) | [#6570](https://github.com/MoonshotAI/kimi-code/issues/6570) | [jackgogo360/kimi-code (`fix/custom-registry-provider-display-name`)](https://github.com/jackgogo360/kimi-code/tree/fix/custom-registry-provider-display-name) | [Compare](https://github.com/MoonshotAI/kimi-code/compare/main...jackgogo360:kimi-code:fix/custom-registry-provider-display-name?expand=1) | [#6585](https://github.com/MoonshotAI/kimi-code/pull/6585) | `Open` | `4c90c7f` |
 | PR-05 | [MoonshotAI/MoonEP](https://github.com/MoonshotAI/MoonEP) | [#19](https://github.com/MoonshotAI/MoonEP/issues/19) | [jackgogo360/MoonEP (`fix/readme-weight-contract-and-routing-seed`)](https://github.com/jackgogo360/MoonEP/tree/fix/readme-weight-contract-and-routing-seed) | [Compare](https://github.com/MoonshotAI/MoonEP/compare/master...jackgogo360:MoonEP:fix/readme-weight-contract-and-routing-seed?expand=1) | [#45](https://github.com/MoonshotAI/MoonEP/pull/45) | `Open` | `d3f1fa6` |
 | PR-06 | [modelscope/evalscope](https://github.com/modelscope/evalscope) | [#2514](https://github.com/modelscope/evalscope/issues/2514) | [jackgogo360/evalscope (`fix/perf-python311-warning-and-docs`)](https://github.com/jackgogo360/evalscope/tree/fix/perf-python311-warning-and-docs) | [Compare](https://github.com/modelscope/evalscope/compare/main...jackgogo360:evalscope:fix/perf-python311-warning-and-docs?expand=1) | [#2525](https://github.com/modelscope/evalscope/pull/2525) | `Closed` | `a4de7c7` |
 | PR-07 | [Tencent-Hunyuan/UniRL](https://github.com/Tencent-Hunyuan/UniRL) | [#709](https://github.com/Tencent-Hunyuan/UniRL/issues/709) | [jackgogo360/UniRL (`fix/reward-service-security-hardening`)](https://github.com/jackgogo360/UniRL/tree/fix/reward-service-security-hardening) | [Compare](https://github.com/Tencent-Hunyuan/UniRL/compare/main...jackgogo360:UniRL:fix/reward-service-security-hardening?expand=1) | [#723](https://github.com/Tencent-Hunyuan/UniRL/pull/723) | `Open` | `eb30dc5` |
@@ -248,23 +248,24 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - **Fork 仓库**：https://github.com/jackgogo360/kimi-code
 - **分支链接**：https://github.com/jackgogo360/kimi-code/tree/fix/custom-registry-provider-display-name
 - **上游 PR 链接**：https://github.com/MoonshotAI/kimi-code/pull/6585
-- **Commit SHA**：`e416ebfc1896704de116adc7202a6b529a0deab8`
+- **Commit SHA**：`4c90c7f4dd92c5ec661867f0f705c61c37dbe1ac`
 
 #### 问题背景与改动
 - `applyCustomRegistryProvider` 在写入 `config.toml` 的 `providers.<id>` 时未保存已校验的 `entry.name`。
-- 在 `packages/account/src/custom-registry.ts` 中保留任意已有字符串 `displayName`（含显式清空的 `""`），仅在缺失时将 `entry.name` 写入 `providerRecord['displayName']`；同时在 `packages/kap-server/src/routes/modelCatalog.ts` 的 `replaceRegistryProvider` 中保留 `display_name: ""` 哨兵以便刷新时不恢复 `entry.name`（接口响应仍由 `toProtocolProvider` 转回省略 `display_name`）。
-- 在 `packages/account/src/refreshProviderModels.ts` 增加 `configChanged` 标记并在 `packages/agent-core-v2/src/features/providerCatalog/config/discoveryService.ts` 发布 `ModelCatalogChanged`，确保仅迁移 `displayName` 时前端缓存也能及时失效刷新；同步补充并更新各测试文件。
+- 在 `packages/agent-core-v2/src/features/providerCatalog/config/custom-registry.ts` 中保留任意已有字符串 `displayName`（含显式清空的 `""`），仅在缺失时将 `entry.name` 写入 `providerRecord['displayName']`；同时在 `packages/kap-server/src/routes/modelCatalog.ts` 的 `replaceRegistryProvider` 中保留 `display_name: ""` 哨兵以便刷新时不恢复 `entry.name`（接口响应仍由 `catalog.ts` 转回省略 `display_name`）。
+- 在 `packages/agent-core-v2/src/features/providerCatalog/config/refreshProviderModels.ts` 增加 `configChanged` 标记并在 `packages/agent-core-v2/src/features/providerCatalog/config/discoveryService.ts` 发布 `ModelCatalogChanged`，确保仅迁移 `displayName` 时前端缓存也能及时失效刷新；同步补充并更新 `custom-registry.test.ts`、`refreshProviderModels.test.ts`、`discovery.test.ts`、`modelsDevImport.test.ts` 与 `modelCatalogCatalog.test.ts`。
 
 #### 验证结果
-- `vitest run --root packages/account`：**24 test files passed (463 passed / 1 skipped)**
-- `@moonshot-ai/kimi-code-account` `typecheck`：**通过**
-- `oxlint`：**0 warnings, 0 errors**
+- `vitest run`（`providerCatalog` 全套 + `kap-server` 模型目录/事件广播套件）：**30 test files passed (732 passed)**
+- `@moonshot-ai/agent-core-v2` 与 `@moonshot-ai/kap-server` `tsc --noEmit`：**0 errors**
+- `oxlint`（9 个改动文件）：**0 warnings, 0 errors**；`check-comments.mjs` 与 `check-import-boundaries.mjs`：**通过**
 
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/MoonshotAI/kimi-code/pull/6585
 - [x] 已按 Review 建议修复显式清空保留与 `ModelCatalogChanged` 触发逻辑并推送更新
 - [x] 2026-12-23：已回复并关闭（Resolve）`e416ebf` 对应的 2 条 Review 线程
-- [ ] 2026-12-24 15:30 CST 巡检：出现合并冲突（`CONFLICTING` / `dirty`，落后 `main` 273 个提交），4 项工作流（`pkg.pr.new`、`CI`、`Mutation testing`、`E2E`）待审批（`action_required`），需变基解决冲突
+- [x] 2026-12-24：已同步 Fork `main` 至上游 `32b1234` 并变基迁移至 `agent-core-v2/src/features/providerCatalog/config/`，推送 `4c90c7f` 解决合并冲突（`mergeable=true`），同步更新 PR 描述并留言（[issuecomment-8026014999](https://github.com/MoonshotAI/kimi-code/pull/6585#issuecomment-8026014999)）
+- [ ] 待维护者审批 CI（`action_required`）与评审
 
 ---
 
@@ -2068,7 +2069,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - `tests/ut/platform/test_platform.py`：补充 `cache_dtype="fp8"`、`indexer_kv_dtype="fp8"` 拒绝路径及支持路径单测。
 
 #### 验证结果
-- `py_compile` 通过；桩模块加载并直接执行 `validate_features()` 验证 3 组场景全部通过。待 CI 运行完整单测。
+- `py_compile` 通过；桩模块加载并直接执行 `validate_features()` 验证 3 组场景全部通过。待 CI 运行完整单测。（2026-12-24 确认：上游 `#28012` 已有他人在配方文件提交 `#28121`，但 `feature_validation.py` 空消息 `assert` 仍未修复；仍受缺 `workflow` 权限限制待手动 Sync fork 后重提。）
 
 ---
 
@@ -2204,7 +2205,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - `test/distributed/test_transport_cuda_stream.py`：新增无需 GPU 的 `TestStreamOrderingConcurrency` 覆盖并发首次创建、锁内快照、关闭期间拒绝新流及失败重试语义。
 
 #### 验证结果
-- `py_compile` 与 `ruff check --no-cache` 全通过；AST 提取执行 `TestStreamOrderingConcurrency` 4/4 通过（0.010s）。`EasyCLA` 已自动通过（`success`），无需手动点 CLA；等待维护者审批触发 `ciflow/torchtitan` / `ciflow/distributed-rdma`。2026-12-24 15:30 CST 巡检：`pytorch-bot` 提示缺少 `release notes:`（或 `topic: not user facing`）标签并标记 `missing actionable issue`。
+- `py_compile` 与 `ruff check --no-cache` 全通过；AST 提取执行 `TestStreamOrderingConcurrency` 4/4 通过（0.010s）。`EasyCLA` 已自动通过（`success`），无需手动点 CLA；等待维护者审批触发 `ciflow/torchtitan` / `ciflow/distributed-rdma`。2026-12-24 15:30 CST 巡检：`pytorch-bot` 提示缺少 `release notes:`（或 `topic: not user facing`）标签并标记 `missing actionable issue`；随后已评论 `@pytorchbot label "topic: not user facing"`（[issuecomment-8025668812](https://github.com/pytorch/pytorch/pull/211002#issuecomment-8025668812)），标签已生效并消除缺标签提示。
 
 ---
 
