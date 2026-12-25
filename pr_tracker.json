@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T15:48:00+08:00",
+  "updated_at": "2026-12-25T15:57:00+08:00",
   "prs": [
     {
       "id": "PR-01",
@@ -3047,6 +3047,141 @@
         "pure-Python algebraic simulation for divisible/indivisible shapes across dp=2 matched single-device reference (<1e-12)"
       ],
       "notes": "2026-12-25 高优巡检 PR-2（来源：零撞车未指派 Issue #6633，旧 PR #6641 已于 2026-12-24 无评审关闭）；git push 推送成功，GraphQL createPullRequest 受限后经 REST API 开启上游 PR #6661（+153/-43，mergeable=MERGEABLE，无需手动点 CLA）。已避开 #6548（CAME aliasing）与 #6537/#6539（Adafactor lr/RMS）改动行；离线环境无 torch，CI 待跑 test_dist_zero_base_factor.py。 2026-12-25 15:35 CST 巡检：pre-commit.ci - pr 已通过（SUCCESS），mergeable=true（BLOCKED，待评审与 CI）。"
+    },
+    {
+      "id": "PR-112",
+      "upstream_repo": "mlc-ai/xgrammar",
+      "issue_number": 1227,
+      "issue_url": "https://github.com/mlc-ai/xgrammar/issues/1227",
+      "issue_title": "[Bug] JSON Schema `format=\"ipv4\"` accepts leading zeros (`\"004.93.92.89\"`) and `format=\"date\"` accepts invalid calendar date `\"2025-02-30\"`",
+      "fork_repo": "jackgogo360/xgrammar",
+      "fork_url": "https://github.com/jackgogo360/xgrammar",
+      "branch": "fix/format-ipv4-date-validation",
+      "branch_url": "https://github.com/jackgogo360/xgrammar/tree/fix/format-ipv4-date-validation",
+      "compare_url": "https://github.com/mlc-ai/xgrammar/compare/main...jackgogo360:xgrammar:fix/format-ipv4-date-validation?expand=1",
+      "pr_number": 1234,
+      "pr_url": "https://github.com/mlc-ai/xgrammar/pull/1234",
+      "status": "open",
+      "commit_sha": "80b47c836be662e9e551c4bd24554531dd8fd834",
+      "pr_title": "fix(schema): validate ipv4 leading zeros and date calendar bounds",
+      "modified_files": [
+        "cpp/json_schema_converter.cc",
+        "tests/cpp/test_json.cc",
+        "tests/python/test_json_schema_converter.py"
+      ],
+      "verification": [
+        "xgrammar_test C++ suite passed (100/100 tests, including FormatIPv4RejectsLeadingZeros and FormatDateAndDateTimeValidateCalendarDates)",
+        "ruff check tests/python/test_json_schema_converter.py passed"
+      ],
+      "notes": "2026-12-25 中低优巡检 PR-1（来源：零撞车未指派 Issue #1227）；经 REST API 推送至 jackgogo360/xgrammar 并开启上游 PR #1234。"
+    },
+    {
+      "id": "PR-113",
+      "upstream_repo": "langchain-ai/langchain",
+      "issue_number": 42640,
+      "issue_url": "https://github.com/langchain-ai/langchain/issues/42640",
+      "issue_title": "UsageMetadataCallbackHandler records change when the original AIMessage is modified",
+      "fork_repo": "jackgogo360/langchain",
+      "fork_url": "https://github.com/jackgogo360/langchain",
+      "branch": "fix/usage-callback-copy-metadata",
+      "branch_url": "https://github.com/jackgogo360/langchain/tree/fix/usage-callback-copy-metadata",
+      "compare_url": "https://github.com/langchain-ai/langchain/compare/master...jackgogo360:langchain:fix/usage-callback-copy-metadata?expand=1",
+      "pr_number": 42644,
+      "pr_url": "https://github.com/langchain-ai/langchain/pull/42644",
+      "status": "open",
+      "commit_sha": "8d7054955890b358d5134b27b6e8a6fef0e827fe",
+      "pr_title": "fix(core): copy usage_metadata in UsageMetadataCallbackHandler",
+      "modified_files": [
+        "libs/core/langchain_core/callbacks/usage.py",
+        "libs/core/tests/unit_tests/callbacks/test_usage_callback.py"
+      ],
+      "verification": [
+        "uv run pytest tests/unit_tests/callbacks/ passed (24 passed)",
+        "ruff check and ruff format --check passed (libs/core)"
+      ],
+      "notes": "2026-12-25 中低优巡检 PR-2（来源：零撞车未指派 Issue #42640）；经 REST API 推送至 jackgogo360/langchain 并按模板规范开启上游 PR #42644。"
+    },
+    {
+      "id": "PR-114",
+      "upstream_repo": "ModelTC/LightLLM",
+      "issue_number": 2015,
+      "issue_url": "https://github.com/ModelTC/LightLLM/issues/2015",
+      "issue_title": "[BUG] [OpenAI][Streaming] Streaming /v1/chat/completions and /v1/completions always emit a usage chunk, ignoring stream_options.include_usage",
+      "fork_repo": "jackgogo360/LightLLM",
+      "fork_url": "https://github.com/jackgogo360/LightLLM",
+      "branch": "fix/streaming-usage-options",
+      "branch_url": "https://github.com/jackgogo360/LightLLM/tree/fix/streaming-usage-options",
+      "compare_url": "https://github.com/ModelTC/LightLLM/compare/main...jackgogo360:LightLLM:fix/streaming-usage-options?expand=1",
+      "pr_number": 2020,
+      "pr_url": "https://github.com/ModelTC/LightLLM/pull/2020",
+      "status": "open",
+      "commit_sha": "d0a96c9d02bc932c6dd520c6b244c7eb52f72755",
+      "pr_title": "fix(openai): respect stream_options.include_usage in streaming endpoints",
+      "modified_files": [
+        "lightllm/server/api_openai.py",
+        "lightllm/server/api_responses.py",
+        "test/test_api/test_completion_multiple_choices.py",
+        "unit_tests/server/test_streaming_usage_options.py"
+      ],
+      "verification": [
+        "pytest on modified and OpenAI server tests passed (68 passed)",
+        "black --line-length=120 --target-version=py310 --check clean on modified lines"
+      ],
+      "notes": "2026-12-25 中低优巡检 PR-3（来源：零撞车未指派 Issue #2015）；在 /v1/chat/completions 与 /v1/completions 流式结尾门控 usage 输出并在 /v1/responses 流式转发中保留 include_usage=True，已开启上游 PR #2020。"
+    },
+    {
+      "id": "PR-115",
+      "upstream_repo": "ModelTC/LightLLM",
+      "issue_number": 2008,
+      "issue_url": "https://github.com/ModelTC/LightLLM/issues/2008",
+      "issue_title": "[BUG] [PD Master][OpenAI] /v1/completions token-ID list prompts trigger AssertionError (HTTP 500) in PD-master mode",
+      "fork_repo": "jackgogo360/LightLLM",
+      "fork_url": "https://github.com/jackgogo360/LightLLM",
+      "branch": "fix/pd-master-token-id-prompt",
+      "branch_url": "https://github.com/jackgogo360/LightLLM/tree/fix/pd-master-token-id-prompt",
+      "compare_url": "https://github.com/ModelTC/LightLLM/compare/main...jackgogo360:LightLLM:fix/pd-master-token-id-prompt?expand=1",
+      "pr_number": 2021,
+      "pr_url": "https://github.com/ModelTC/LightLLM/pull/2021",
+      "status": "open",
+      "commit_sha": "a9cb37713ef6f7dde8f2a95bf9130799a0490424",
+      "pr_title": "fix(pd-master): support token ID list prompts in completion requests",
+      "modified_files": [
+        "lightllm/server/httpserver_for_pd_master/manager.py",
+        "lightllm/server/httpserver_for_pd_master/pd_selector/cache_aware.py",
+        "lightllm/server/httpserver_for_pd_master/pd_selector/pd_selector.py",
+        "unit_tests/server/test_pd_token_id_prompt.py"
+      ],
+      "verification": [
+        "pytest unit_tests/server/test_pd_token_id_prompt.py test_pd_master_mode.py test_pd_cache_aware.py test_pd_prefill_first_scenarios.py test_pd_node_stats.py passed (157 passed)",
+        "black --line-length=120 and ruff check passed on unit_tests/server/test_pd_token_id_prompt.py"
+      ],
+      "notes": "2026-12-25 中低优巡检 PR-4（来源：零撞车未指派 Issue #2008）；打通 PD Master 多分段续跑、负载字符估算及 Cache-Aware 选择器对 List[int]/single-token prompt 的端到端支持，已开启上游 PR #2021。"
+    },
+    {
+      "id": "PR-116",
+      "upstream_repo": "ModelTC/LightLLM",
+      "issue_number": 2009,
+      "issue_url": "https://github.com/ModelTC/LightLLM/issues/2009",
+      "issue_title": "[BUG] [Reasoning] DeepSeek-V3.2 thinking-mode renderer rejects assistant turns carrying reasoning_content instead of reasoning",
+      "fork_repo": "jackgogo360/LightLLM",
+      "fork_url": "https://github.com/jackgogo360/LightLLM",
+      "branch": "fix/dsv32-reasoning-content",
+      "branch_url": "https://github.com/jackgogo360/LightLLM/tree/fix/dsv32-reasoning-content",
+      "compare_url": "https://github.com/ModelTC/LightLLM/compare/main...jackgogo360:LightLLM:fix/dsv32-reasoning-content?expand=1",
+      "pr_number": 2022,
+      "pr_url": "https://github.com/ModelTC/LightLLM/pull/2022",
+      "status": "open",
+      "commit_sha": "9364c76410adc654e91c8029c03c1d8e29ffbae0",
+      "pr_title": "fix(deepseek3_2): support reasoning_content in thinking message encoding",
+      "modified_files": [
+        "lightllm/models/deepseek3_2/encoding_dsv32.py",
+        "unit_tests/models/deepseek3_2/test_encoding_dsv32.py"
+      ],
+      "verification": [
+        "pytest unit_tests/models/deepseek3_2/test_encoding_dsv32.py passed (5 passed)",
+        "black --diff and ruff check passed"
+      ],
+      "notes": "2026-12-25 中低优巡检 PR-5（来源：零撞车未指派 Issue #2009）；兼容 assistant 消息的 reasoning_content 字段并同步在 drop_thinking_messages 清理历史思考内容，已开启上游 PR #2022。"
     }
   ]
 }
