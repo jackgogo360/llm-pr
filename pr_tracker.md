@@ -125,6 +125,16 @@
 | PR-117 | [InternLM/lmdeploy](https://github.com/InternLM/lmdeploy) | [#5493](https://github.com/InternLM/lmdeploy/issues/5493) | [jackgogo360/lmdeploy (`fix/responses-prompt-cache-retention`)](https://github.com/jackgogo360/lmdeploy/tree/fix/responses-prompt-cache-retention) | [Compare](https://github.com/InternLM/lmdeploy/compare/main...jackgogo360:lmdeploy:fix/responses-prompt-cache-retention?expand=1) | —（API 建 PR 返回 404，已留言） | `Pushed to Fork` | `507f77b` |
 | PR-118 | [InternLM/lmdeploy](https://github.com/InternLM/lmdeploy) | [#5485](https://github.com/InternLM/lmdeploy/issues/5485) | [jackgogo360/lmdeploy (`fix/sampling-repetition-penalty-validation`)](https://github.com/jackgogo360/lmdeploy/tree/fix/sampling-repetition-penalty-validation) | [Compare](https://github.com/InternLM/lmdeploy/compare/main...jackgogo360:lmdeploy:fix/sampling-repetition-penalty-validation?expand=1) | —（API 建 PR 返回 404，已留言） | `Pushed to Fork` | `751ee43` |
 | PR-119 | [InternLM/lmdeploy](https://github.com/InternLM/lmdeploy) | [#5482](https://github.com/InternLM/lmdeploy/issues/5482) | [jackgogo360/lmdeploy (`fix/validate-pretokenized-input-ids`)](https://github.com/jackgogo360/lmdeploy/tree/fix/validate-pretokenized-input-ids) | [Compare](https://github.com/InternLM/lmdeploy/compare/main...jackgogo360:lmdeploy:fix/validate-pretokenized-input-ids?expand=1) | —（API 建 PR 返回 404，已留言） | `Pushed to Fork` | `fc93fd8` |
+| PR-120 | [stablyai/orca](https://github.com/stablyai/orca) | [#81930](https://github.com/stablyai/orca/issues/81930) | [jackgogo360/orca (`feat/add-taskaid-mcp-app`)](https://github.com/jackgogo360/orca/tree/feat/add-taskaid-mcp-app) | [Compare](https://github.com/stablyai/orca/compare/main...jackgogo360:orca:feat/add-taskaid-mcp-app?expand=1) | [#82098](https://github.com/stablyai/orca/pull/82098) | `Open` | `f3911a5` |
+| PR-121 | [stablyai/orca](https://github.com/stablyai/orca) | [#81479](https://github.com/stablyai/orca/issues/81479) | [jackgogo360/orca (`fix/codex-steer-after-model-switch`)](https://github.com/jackgogo360/orca/tree/fix/codex-steer-after-model-switch) | [Compare](https://github.com/stablyai/orca/compare/main...jackgogo360:orca:fix/codex-steer-after-model-switch?expand=1) | [#82155](https://github.com/stablyai/orca/pull/82155) | `Open` | `9fc8d24` |
+| PR-122 | [stablyai/orca](https://github.com/stablyai/orca) | [#81660](https://github.com/stablyai/orca/issues/81660) | [jackgogo360/orca (`feat/chat-history-rail-scroll`)](https://github.com/jackgogo360/orca/tree/feat/chat-history-rail-scroll) | [Compare](https://github.com/stablyai/orca/compare/main...jackgogo360:orca:feat/chat-history-rail-scroll?expand=1) | [#82216](https://github.com/stablyai/orca/pull/82216) | `Open` | `f9b1944` |
+| PR-123 | [stablyai/orca](https://github.com/stablyai/orca) | [#81795](https://github.com/stablyai/orca/issues/81795) | [jackgogo360/orca (`feat/workspace-done-shortcut`)](https://github.com/jackgogo360/orca/tree/feat/workspace-done-shortcut) | [Compare](https://github.com/stablyai/orca/compare/main...jackgogo360:orca:feat/workspace-done-shortcut?expand=1) | [#82229](https://github.com/stablyai/orca/pull/82229) | `Open` | `6b57c97` |
+| PR-124 | [stablyai/orca](https://github.com/stablyai/orca) | [#81758](https://github.com/stablyai/orca/issues/81758) | [jackgogo360/orca (`feat/linux-start-hidden-flag`)](https://github.com/jackgogo360/orca/tree/feat/linux-start-hidden-flag) | [Compare](https://github.com/stablyai/orca/compare/main...jackgogo360:orca:feat/linux-start-hidden-flag?expand=1) | [#82246](https://github.com/stablyai/orca/pull/82246) | `Open` | `9a88b60` |
+| PR-125 | [stablyai/orca](https://github.com/stablyai/orca) | [#81738](https://github.com/stablyai/orca/issues/81738) | [jackgogo360/orca (`feat/ssh-host-codex-usage-proxy`)](https://github.com/jackgogo360/orca/tree/feat/ssh-host-codex-usage-proxy) | [Compare](https://github.com/stablyai/orca/compare/main...jackgogo360:orca:feat/ssh-host-codex-usage-proxy?expand=1) | [#82274](https://github.com/stablyai/orca/pull/82274) | `Open` | `5454798` |
+| PR-126 | [stablyai/orca](https://github.com/stablyai/orca) | [#81287](https://github.com/stablyai/orca/issues/81287) | [jackgogo360/orca (`feat/cli-bot-ask-command`)](https://github.com/jackgogo360/orca/tree/feat/cli-bot-ask-command) | [Compare](https://github.com/stablyai/orca/compare/main...jackgogo360:orca:feat/cli-bot-ask-command?expand=1) | [#82307](https://github.com/stablyai/orca/pull/82307) | `Open` | `38aad70` |
+| PR-127 | [stablyai/orca](https://github.com/stablyai/orca) | [#82277](https://github.com/stablyai/orca/issues/82277) | [jackgogo360/orca (`fix/multi-question-answer-limit`)](https://github.com/jackgogo360/orca/tree/fix/multi-question-answer-limit) | [Compare](https://github.com/stablyai/orca/compare/main...jackgogo360:orca:fix/multi-question-answer-limit?expand=1) | [#82322](https://github.com/stablyai/orca/pull/82322) | `Merged` | `c0ef390` |
+| PR-128 | [stablyai/orca](https://github.com/stablyai/orca) | [#82219](https://github.com/stablyai/orca/issues/82219) | [jackgogo360/orca (`fix/mobile-auto-connect-host-limit`)](https://github.com/jackgogo360/orca/tree/fix/mobile-auto-connect-host-limit) | [Compare](https://github.com/stablyai/orca/compare/main...jackgogo360:orca:fix/mobile-auto-connect-host-limit?expand=1) | [#82348](https://github.com/stablyai/orca/pull/82348) | `Open` | `f68f046` |
+| PR-129 | [stablyai/orca](https://github.com/stablyai/orca) | [#82194](https://github.com/stablyai/orca/issues/82194) | [jackgogo360/orca (`fix/native-chat-command-tooltip`)](https://github.com/jackgogo360/orca/tree/fix/native-chat-command-tooltip) | [Compare](https://github.com/stablyai/orca/compare/main...jackgogo360:orca:fix/native-chat-command-tooltip?expand=1) | [#82385](https://github.com/stablyai/orca/pull/82385) | `Open` | `d10dc3f` |
 
 ---
 
@@ -2712,3 +2722,173 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 验证结果
 - `ruff check`、`python3 -m py_compile` 通过；带最小 stub 运行 `pytest -v -o addopts= --noconftest tests/test_lmdeploy/serve/openai/test_input_ids_validation.py`：**33 passed in 0.73s**。
+
+---
+
+### PR-120：`stablyai/orca` — `feat(bots): add Taskaid to MCP app catalog`
+- **当前状态**：`Open`
+- **上游 PR**：[#82098](https://github.com/stablyai/orca/pull/82098)
+- **关联 Issue**：[#81930](https://github.com/stablyai/orca/issues/81930)
+- **来源**：高优仓库手动巡检（`stablyai/orca`，零撞车未指派）
+- **Fork 分支**：[jackgogo360/orca (`feat/add-taskaid-mcp-app`)](https://github.com/jackgogo360/orca/tree/feat/add-taskaid-mcp-app)
+- **Commit SHA**：`f3911a5f2cf31b3bee66c76139b916e29d754145`
+
+#### 问题背景与改动
+- 根因：Taskaid MCP（`https://taskaid.ai/mcp`）使用标准浏览器 OAuth 2.1 + PKCE（S256），此前需手动添加为自定义 MCP 服务，未内置于 Add apps 目录。
+- 改动：在 `src/shared/bots/bot-mcp-apps.ts` 新增 `taskaid` 目录条目，捆绑 `taskaid.svg` 品牌图标并注册到 `BotAppBrandLogo.tsx`，同步全桌面端多语言目录及运行期必需词条。
+
+#### 验证结果
+- 已提交上游 PR #82098；PR 自述通过 `bot-app-catalog-smoke.mjs`（27/27）与 `pnpm check:changed`（42/42）。
+
+---
+
+### PR-121：`stablyai/orca` — `fix(codex): allow steering queued message after mid-turn model switch`
+- **当前状态**：`Open`
+- **上游 PR**：[#82155](https://github.com/stablyai/orca/pull/82155)
+- **关联 Issue**：[#81479](https://github.com/stablyai/orca/issues/81479)
+- **来源**：高优仓库手动巡检（`stablyai/orca`，零撞车未指派）
+- **Fork 分支**：[jackgogo360/orca (`fix/codex-steer-after-model-switch`)](https://github.com/jackgogo360/orca/tree/fix/codex-steer-after-model-switch)
+- **Commit SHA**：`9fc8d24bf97809fb4a5b1c1142dd5848071e65c9`
+
+#### 问题背景与改动
+- 根因：在 turn 进行中切换 Codex 模型后，排队消息的编译选项与运行中 turn 不同，点击 Steer 时 `prepareQueuedSendDispatch` 与 `waitsForCodexTurnOptions` 拦截了实时转向。
+- 改动：在 `canSteerStructuredQueuedMessage`、`prepareQueuedSendDispatch`、`structured-agent-session-dispatch-input.ts` 与 `structured-agent-session-delivery-loop.ts` 放行并标记带选项差异的单条 live steer 投递，并补充对应回归测试。
+
+#### 验证结果
+- 已提交上游 PR #82155；含新增回归单测 `structured-agent-session-queued-send-now-codex-options.test.ts`。
+
+---
+
+### PR-122：`stablyai/orca` — `feat(native-chat): make chat history rail search list natively scrollable`
+- **当前状态**：`Open`
+- **上游 PR**：[#82216](https://github.com/stablyai/orca/pull/82216)
+- **关联 Issue**：[#81660](https://github.com/stablyai/orca/issues/81660)
+- **来源**：高优仓库手动巡检（`stablyai/orca`，零撞车未指派）
+- **Fork 分支**：[jackgogo360/orca (`feat/chat-history-rail-scroll`)](https://github.com/jackgogo360/orca/tree/feat/chat-history-rail-scroll)
+- **Commit SHA**：`f9b1944c2632821f97d8c55454dc3cf7a8e16038`
+
+#### 问题背景与改动
+- 根因：长对话搜索/历史弹窗中的 `PreviewReel` 仅展示固定 12 条邻近消息且容器为 `overflow-hidden`，缺少原生滚动列表与可拖拽滚动条。
+- 改动：新增 `NativeChatRailSearchList`（带持久化滚动条与键盘选中自动 `scrollIntoView`），在搜索/历史打开时替换定长预览并在 `NativeChatMessageRail.tsx` 放行滚轮原生滚动，抽取 `NativeChatRailPromptAge.tsx` 并补充单测。
+
+#### 验证结果
+- 已提交上游 PR #82216；含新增组件单测 `NativeChatRailSearchList.test.tsx`。
+
+---
+
+### PR-123：`stablyai/orca` — `feat(shortcuts): add sidebar-focused workspace status and Done shortcuts`
+- **当前状态**：`Open`
+- **上游 PR**：[#82229](https://github.com/stablyai/orca/pull/82229)
+- **关联 Issue**：[#81795](https://github.com/stablyai/orca/issues/81795)
+- **来源**：高优仓库手动巡检（`stablyai/orca`，零撞车未指派）
+- **Fork 分支**：[jackgogo360/orca (`feat/workspace-done-shortcut`)](https://github.com/jackgogo360/orca/tree/feat/workspace-done-shortcut)
+- **Commit SHA**：`6b57c978975d0ac1a27d66ffe5ec8a2dc13a3d66`
+
+#### 问题背景与改动
+- 根因：侧边栏工作区缺少仅在列表聚焦时生效的改状态/移至 Done 快捷键动作，且键位校验默认拒绝无修饰键的单字母快捷键。
+- 改动：引入 `worktreeList` 作用域与受控 `allowSingleKeybindings` 校验规则，注册 `workspace.moveToDone` 与 `workspace.moveToStatus` 动作，新增状态选择弹窗及作用域键盘处理与多语言词条。
+
+#### 验证结果
+- 已提交上游 PR #82229；含 `normalization.test.ts` 与 `sidebar-workspace-status-shortcut.test.ts` 回归单测。
+
+---
+
+### PR-124：`stablyai/orca` — `feat(startup): support --start-hidden and --minimized background launch`
+- **当前状态**：`Open`
+- **上游 PR**：[#82246](https://github.com/stablyai/orca/pull/82246)
+- **关联 Issue**：[#81758](https://github.com/stablyai/orca/issues/81758)
+- **来源**：高优仓库手动巡检（`stablyai/orca`，零撞车未指派）
+- **Fork 分支**：[jackgogo360/orca (`feat/linux-start-hidden-flag`)](https://github.com/jackgogo360/orca/tree/feat/linux-start-hidden-flag)
+- **Commit SHA**：`9a88b603f86f68bfd8474f93affe3afcae43e8c1`
+
+#### 问题背景与改动
+- 根因：桌面端缺少 `--start-hidden` / `--minimized` 静默自启参数，且旧 `ORCA_BACKGROUND_LAUNCH=1` 策略长期保持生效导致二次拉起与托盘显示窗口受阻。
+- 改动：新增 `argvRequestsStartHidden` 解析并在 `DESKTOP_FLAGS` 放行，将首次后台隐藏启动改为一次性抑制策略，在二次激活与窗口重建时恢复前台显示并保留测试。
+
+#### 验证结果
+- 已提交上游 PR #82246；含新增主进程单测 `foreground-activation-policy.test.ts`。
+
+---
+
+### PR-125：`stablyai/orca` — `feat(network): configure outbound HTTP proxy per SSH host`
+- **当前状态**：`Open`
+- **上游 PR**：[#82274](https://github.com/stablyai/orca/pull/82274)
+- **关联 Issue**：[#81738](https://github.com/stablyai/orca/issues/81738)
+- **来源**：高优仓库手动巡检（`stablyai/orca`，零撞车未指派）
+- **Fork 分支**：[jackgogo360/orca (`feat/ssh-host-codex-usage-proxy`)](https://github.com/jackgogo360/orca/tree/feat/ssh-host-codex-usage-proxy)
+- **Commit SHA**：`54547984da3a3c21201c75e752b986be9c902752`
+
+#### 问题背景与改动
+- 根因：HTTP 代理及 bypass 规则仅存在桌面端本地配置中，无头端（`orcad` / `orca serve`）后台请求与 `requestCodexBackend()` 未按宿主代理配置路由。
+- 改动：在 `HostOwnedSettingsSchema` 声明每宿主 `httpProxyUrl` / `httpProxyBypassRules` 并做权限校验，接入 `nodeHttpClient.fetch`、Codex usage 请求及 Advanced > Network 宿主作用域设置界面。
+
+#### 验证结果
+- 已提交上游 PR #82274；PR 自述通过宿主/代理/UI 新增测试与 `pnpm check:changed`（48/48）。
+
+---
+
+### PR-126：`stablyai/orca` — `feat(cli): add synchronous one-shot orca bot ask command`
+- **当前状态**：`Open`
+- **上游 PR**：[#82307](https://github.com/stablyai/orca/pull/82307)
+- **关联 Issue**：[#81287](https://github.com/stablyai/orca/issues/81287)
+- **来源**：高优仓库手动巡检（`stablyai/orca`，零撞车未指派）
+- **Fork 分支**：[jackgogo360/orca (`feat/cli-bot-ask-command`)](https://github.com/jackgogo360/orca/tree/feat/cli-bot-ask-command)
+- **Commit SHA**：`38aad701e2a703002442643ac2d526cadeb558b0`
+
+#### 问题背景与改动
+- 根因：命令行单次调用已有 Bot 此前需手工创建侧边会话并串联 `send`/`wait`/`read`，且会残留一次性会话。
+- 改动：新增 `BotAskResult` / `BotAsk` 契约、`orca bot ask` CLI 命令、`--json` 输出、超时等待、`--ephemeral` 会话无感清理及 RPC/CLI 测试。
+
+#### 验证结果
+- 已提交上游 PR #82307；PR 自述通过 `bots-ask.test.ts`、`bot-ask.test.ts` 与 `pnpm run check:changed`。
+
+---
+
+### PR-127：`stablyai/orca` — `fix(prompts): raise structured question answer limit to match prompt cards`
+- **当前状态**：`Merged`
+- **上游 PR**：[#82322](https://github.com/stablyai/orca/pull/82322)
+- **关联 Issue**：[#82277](https://github.com/stablyai/orca/issues/82277)
+- **来源**：高优仓库手动巡检（`stablyai/orca`，零撞车未指派）
+- **Fork 分支**：[jackgogo360/orca (`fix/multi-question-answer-limit`)](https://github.com/jackgogo360/orca/tree/fix/multi-question-answer-limit)
+- **Commit SHA**：`c0ef390dceeec6e14aac4694f596056ece2fb40a`
+
+#### 问题背景与改动
+- 根因：`RespondToQuestionParams` 中的 `MAX_QUESTION_ANSWER_QUESTIONS = 4` 与支持最多 64 题的 Grok/Codex 多题卡片上限不一致，提交 5 题以上回答时 RPC 校验失败并向 Agent 返回取消。
+- 改动：抽离并复用 `AGENT_SESSION_QUESTION_MAX_QUESTIONS = 64` 同步请求体校验上限，补充 5 题通过 / 65 题拒绝 RPC 单测及 Grok 5 题端到端回归测试。
+
+#### 验证结果
+- 上游已**合并（Merged）**；通过 `oxfmt`/`oxlint`、`vitest` 2 文件 4 测试、以及 `pnpm run check:changed`（34/34，171.6s）。
+
+---
+
+### PR-128：`stablyai/orca` — `fix(mobile): raise and configure home auto-connect host limit`
+- **当前状态**：`Open`
+- **上游 PR**：[#82348](https://github.com/stablyai/orca/pull/82348)
+- **关联 Issue**：[#82219](https://github.com/stablyai/orca/issues/82219)
+- **来源**：高优仓库手动巡检（`stablyai/orca`，零撞车未指派）
+- **Fork 分支**：[jackgogo360/orca (`fix/mobile-auto-connect-host-limit`)](https://github.com/jackgogo360/orca/tree/fix/mobile-auto-connect-host-limit)
+- **Commit SHA**：`f68f046d76b83368facea5a246431aeb8c34f867`
+
+#### 问题背景与改动
+- 根因：移动端首页启动自连上限写死为 3 台，且未参与自连的已配对宿主被归入不可达集合，误显示为 `Offline` / `Can't reach`。
+- 改动：将默认上限提至 6 台并在 Computers Settings 新增 `3 / 6 / 10 / All` 偏好选项，区分 `Not connected` 与不可达状态投影及 Bot/Agent 列表呈现，补充单测与英文词条。
+
+#### 验证结果
+- 已提交上游 PR #82348；通过 `oxfmt`/`oxlint`、移动端源码/测试类型检查（6,959 / 7,124 文件 0 错）、mobile `vitest` 2 文件 5 测试与 `pnpm run check:changed`（22/22，37.9s）。
+
+---
+
+### PR-129：`stablyai/orca` — `fix(native-chat): replace raw command hover tooltips with bounded preview`
+- **当前状态**：`Open`
+- **上游 PR**：[#82385](https://github.com/stablyai/orca/pull/82385)
+- **关联 Issue**：[#82194](https://github.com/stablyai/orca/issues/82194)
+- **来源**：高优仓库手动巡检（`stablyai/orca`，零撞车未指派）
+- **Fork 分支**：[jackgogo360/orca (`fix/native-chat-command-tooltip`)](https://github.com/jackgogo360/orca/tree/fix/native-chat-command-tooltip)
+- **Commit SHA**：`d10dc3ff68786db70c09bfab24118ec037da595f`
+
+#### 问题背景与改动
+- 根因：`NativeChatToolLine` 与 `NativeChatToolRun` 直接向按钮原生 `title` 传入最多 4,000 字符的原始命令文本，导致长命令/任务描述悬停时出现大片系统灰色遮挡框，且展开详情区缺少复制按钮。
+- 改动：新增 `summarizeCommandHoverPreview`（上限 4 行 / 220 字符）与基于 Radix `TooltipContent`（`variant="tab-preview"`）的 `NativeChatCommandTooltip`，限制非命令回退 `title` 长度，并在展开区 `<pre>` 右上角接入 `NativeChatCopyButton` 复制完整原命令。
+
+#### 验证结果
+- 已提交上游 PR #82385；通过 `oxfmt`/`oxlint`、`vitest` 2 文件 7 测试、`pnpm run tc` 全仓类型检查与 `pnpm run check:changed`（44/44，100.2s）。
