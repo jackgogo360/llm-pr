@@ -1,32 +1,33 @@
-# 大模型与 Agent 开源项目 PR 机会清单（共 130 个，Star > 1000）
+# 大模型与 Agent 开源项目 PR 机会清单（共 131 个，Star > 1000）
 
-> 数据采集时间：`2026-12-22`（通过 GitHub GraphQL API 实时核验，全部活跃收录项目均满足 **Star > 1,000** 且未归档；已按巡检策略划分为 **高优 30 个** 与 **中低优 100 个**，结构化数据见 [projects.json](projects.json) / [projects.csv](projects.csv)）
+> 数据采集时间：`2026-12-22`（通过 GitHub GraphQL API 实时核验，全部活跃收录项目均满足 **Star > 1,000** 且未归档；已按巡检策略划分为 **高优 31 个** 与 **中低优 100 个**，结构化数据见 [projects.json](projects.json) / [projects.csv](projects.csv)）
 
 ## 一、统计概览
 
-- **收录活跃项目总数**：`130` 个（高优：`30` 个｜中低优：`100` 个；最低 Star：`1,020`，最高 Star：`396,376`）
+- **收录活跃项目总数**：`131` 个（高优：`31` 个｜中低优：`100` 个；最低 Star：`1,020`，最高 Star：`396,376`）
 - **涵盖方向**：
   - **推理引擎与分布式服务**：57 个
   - **GPU 算子与底层系统**：18 个
   - **训练/RL后训练与评测**：9 个
-  - **AI 编程 Agent 与 CLI**：11 个
+  - **AI 编程 Agent 与 CLI**：12 个
   - **Agent 框架与平台**：21 个
   - **RAG/记忆/MCP与网关**：14 个
-- **主要语言分布**：`Python` (72)、`TypeScript` (18)、`Go` (17)、`C++` (13)、`Cuda` (4)、`Rust` (4)、`C` (1)、`MLIR` (1)
+- **主要语言分布**：`Python` (72)、`TypeScript` (19)、`Go` (17)、`C++` (13)、`Cuda` (4)、`Rust` (4)、`C` (1)、`MLIR` (1)
 - **PR 切入难度分级**：
   - **A (活跃/流程规范)**：66 个
   - **B (中等/需挑Issue)**：32 个
   - **C (Issues关闭/源码PR)**：1 个
   - **C (较安静/门槛较高)**：9 个
-  - **S (极易切入/标签丰富)**：22 个
+  - **S (极易切入/标签丰富)**：23 个
 
-### 1.1 仓库巡检优先级分级（高优 30 个 vs 中低优 100 个）
+### 1.1 仓库巡检优先级分级（高优 31 个 vs 中低优 100 个）
 
-- **第一类：高优仓库（`priority_tier = "high"`，共 30 个活跃仓库）**
+- **第一类：高优仓库（`priority_tier = "high"`，共 31 个活跃仓库）**
   - **推理与服务**：[vllm-project/vllm](https://github.com/vllm-project/vllm)、[sgl-project/sglang](https://github.com/sgl-project/sglang)、[NVIDIA/TensorRT-LLM](https://github.com/NVIDIA/TensorRT-LLM)、[vllm-project/vllm-ascend](https://github.com/vllm-project/vllm-ascend)、[ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp)、[InternLM/lmdeploy](https://github.com/InternLM/lmdeploy)、[vllm-project/vllm-omni](https://github.com/vllm-project/vllm-omni)、[kvcache-ai/Mooncake](https://github.com/kvcache-ai/Mooncake)、[ai-dynamo/dynamo](https://github.com/ai-dynamo/dynamo) (Nvidia Dynamo)、[ray-project/ray](https://github.com/ray-project/ray) (Ray Serve)、[kvcache-ai/ktransformers](https://github.com/kvcache-ai/ktransformers)、[LMCache/LMCache](https://github.com/LMCache/LMCache)、[vllm-project/aibrix](https://github.com/vllm-project/aibrix)、[deepseek-ai/DeepInfer](https://github.com/deepseek-ai/DeepInfer)（注：Issues 已关闭，巡检时侧重最新源码提交缺陷排查）
   - **算子与编译器**：[tile-ai/tilelang](https://github.com/tile-ai/tilelang)、[triton-lang/triton](https://github.com/triton-lang/triton)、[deepseek-ai/DeepGEMM](https://github.com/deepseek-ai/DeepGEMM)、[flashinfer-ai/flashinfer](https://github.com/flashinfer-ai/flashinfer)、[deepseek-ai/DeepEP](https://github.com/deepseek-ai/DeepEP)、[deepseek-ai/FlashMLA](https://github.com/deepseek-ai/FlashMLA)、[Dao-AILab/flash-attention](https://github.com/Dao-AILab/flash-attention)、[NVIDIA/cutlass](https://github.com/NVIDIA/cutlass)、[flagos-ai/FlagGems](https://github.com/flagos-ai/FlagGems)、[safetensors/safetensors](https://github.com/safetensors/safetensors)
   - **分布式训练与 RL**：[pytorch/pytorch](https://github.com/pytorch/pytorch)（涵盖 PyTorch 与 `torch.distributed/DDP`）、[verl-project/verl](https://github.com/verl-project/verl)、[deepspeedai/DeepSpeed](https://github.com/deepspeedai/DeepSpeed)、[NVIDIA/Megatron-LM](https://github.com/NVIDIA/Megatron-LM)、[hpcaitech/ColossalAI](https://github.com/hpcaitech/ColossalAI)、[OpenRLHF/OpenRLHF](https://github.com/OpenRLHF/OpenRLHF)
-- **第二类：中低优仓库（`priority_tier = "medium_low"`，共 100 个）**：除上述 30 个高优仓库之外的其余全部收录仓库。
+  - **Multi-Agent 编排**：[stablyai/orca](https://github.com/stablyai/orca)（注：外部 PR 须用 `Fixes #<num>` 绑定 Issue，按 PR 模板填写必填章节并运行 `pnpm check:changed`）
+- **第二类：中低优仓库（`priority_tier = "medium_low"`，共 100 个）**：除上述 31 个高优仓库之外的其余全部收录仓库。
 
 ## 二、用户重点关注 & 优先推荐切入榜（S 级高机会项目）
 
@@ -58,6 +59,7 @@
 | 22 | [langgenius/dify](https://github.com/langgenius/dify) | Dify | 163,249 | Python | 715 | 919 | 11 / 0 | 2026-12-18 | 领先开源 LLMOps / 可视化 Agent 与 Workflow 平台，GFI(11) |
 | 23 | [Portkey-AI/gateway](https://github.com/Portkey-AI/gateway) | Portkey | 13,522 | TypeScript | 148 | 246 | 7 / 0 | 2026-11-20 | TypeScript 高性能多模型 AI 网关，GFI(7) |
 | 24 | [google-gemini/gemini-cli](https://github.com/google-gemini/gemini-cli) | Google | 110,043 | TypeScript | 529 | 342 | 1 / 9 | 2026-12-18 | Google 官方开源终端 AI Agent（TypeScript），HW(9)，极为活跃 |
+| 25 | [stablyai/orca](https://github.com/stablyai/orca) | Stably AI / Orca | 211,869 | TypeScript | 7957 | 6209 | 5 / 7 | 2026-12-25 | ★用户点名｜Multi-Agent 终端工作流与编排平台（GFI 5 / HW 7；外部 PR 须用 `Fixes #<num>` 绑定 Issue） |
 
 ---
 
@@ -164,21 +166,22 @@
 | 8 | [pytorch/pytorch](https://github.com/pytorch/pytorch) | Meta / PyTorch | 106,239 | Python | NOASSERTION | 15167 | 4390 | 39 / 0 | ✅ | 2026-12-22 | S (极易切入/标签丰富) | ★高优基石（含 torch.distributed/DDP）｜分布式通信/DDP/FSDP 与算子 Bug 修复机会极多，GFI(39) |
 | 9 | [hpcaitech/ColossalAI](https://github.com/hpcaitech/ColossalAI) | HPC-AI Tech | 41,420 | Python | Apache-2.0 | 293 | 97 | 0 / 0 | ✅ | 2026-12-21 | A (活跃/流程规范) | ★高优新增｜大模型分布式训练与推理并行基础设施（DP/PP/TP/Booster） |
 
-### 3.4 AI 编程 Agent 与 CLI（11 个）
+### 3.4 AI 编程 Agent 与 CLI（12 个）
 
 | # | 项目 | 组织/阵营 | Stars | 语言 | 协议 | Open Issues | Open PRs | GFI / HW | CONTRIB | 最近推送 | PR 评级 | 简介与切入方向 |
 |---:|---|---|---:|---|---|---:|---:|---:|:---:|---|---|---|
 | 1 | [anomalyco/opencode](https://github.com/anomalyco/opencode) | OpenCode | 233,926 | Rust | MIT | 3215 | 1467 | 0 / 0 | ✅ | 2026-12-18 | A (活跃/流程规范) | 极受欢迎的开源终端编程 Agent（TypeScript） |
-| 2 | [anthropics/claude-code](https://github.com/anthropics/claude-code) | Anthropic | 159,533 | TypeScript | - | 11908 | 619 | 0 / 0 | ❌ | 2026-12-17 | B (中等/需挑Issue) | Anthropic 官方代理式编程终端工具与插件生态 |
-| 3 | [openai/codex](https://github.com/openai/codex) | OpenAI | 138,954 | Rust | Apache-2.0 | 31307 | 157 | 0 / 0 | ❌ | 2026-12-18 | B (中等/需挑Issue) | OpenAI 官方开源终端编程 Agent（Rust） |
-| 4 | [google-gemini/gemini-cli](https://github.com/google-gemini/gemini-cli) | Google | 110,043 | TypeScript | Apache-2.0 | 529 | 342 | 1 / 9 | ✅ | 2026-12-18 | S (极易切入/标签丰富) | Google 官方开源终端 AI Agent（TypeScript），HW(9)，极为活跃 |
-| 5 | [OpenHands/OpenHands](https://github.com/OpenHands/OpenHands) | OpenHands | 95,784 | TypeScript | MIT | 741 | 712 | 20 / 0 | ❌ | 2026-12-18 | S (极易切入/标签丰富) | 头部开源软件工程自治 Agent，GFI(20)，贡献指引完善 |
-| 6 | [cline/cline](https://github.com/cline/cline) | Cline | 72,246 | TypeScript | Apache-2.0 | 943 | 969 | 1 / 3 | ✅ | 2026-12-16 | A (活跃/流程规范) | VS Code 最热门开源自主编程 Agent 插件（TypeScript） |
-| 7 | [QwenLM/qwen-code](https://github.com/QwenLM/qwen-code) | 阿里巴巴 Qwen | 31,446 | TypeScript | Apache-2.0 | 1977 | 721 | 0 / 0 | ✅ | 2026-12-18 | A (活跃/流程规范) | 阿里通义千问开源终端 AI 编程 Agent（TypeScript），Issue/PR 活跃 |
-| 8 | [XiaomiMiMo/MiMo-Code](https://github.com/XiaomiMiMo/MiMo-Code) | 小米 MiMo | 13,813 | TypeScript | MIT | 875 | 340 | 0 / 0 | ✅ | 2026-12-16 | A (活跃/流程规范) | 小米 MiMo 开源模型与 Agent 协同编程工具 |
-| 9 | [MoonshotAI/kimi-code](https://github.com/MoonshotAI/kimi-code) | Moonshot / Kimi | 8,457 | TypeScript | MIT | 1429 | 634 | 0 / 0 | ✅ | 2026-12-17 | A (活跃/流程规范) | Kimi 官方开源编程 Agent CLI（TypeScript），社区活跃 |
-| 10 | [Tencent/LoopForge](https://github.com/Tencent/LoopForge) | 腾讯 | 6,867 | Go | NOASSERTION | 276 | 399 | 0 / 0 | ✅ | 2026-12-17 | A (活跃/流程规范) | 自托管多编程 Agent 交付编排平台（Go，编排 Codex/Claude Code 等） |
-| 11 | [MiniMax-AI/minimax-code](https://github.com/MiniMax-AI/minimax-code) | MiniMax | 3,766 | TypeScript | MIT | 237 | 14 | 0 / 0 | ✅ | 2026-12-12 | A (活跃/流程规范) | MiniMax 开源 AI 编程 Agent（TypeScript） |
+| 2 | [stablyai/orca](https://github.com/stablyai/orca) | Stably AI / Orca | 211,869 | TypeScript | MIT | 7957 | 6209 | 5 / 7 | ✅ | 2026-12-25 | S (极易切入/标签丰富) | ★高优新增｜Multi-Agent 终端工作流与编排平台（外部 PR 须用 `Fixes #<num>` 绑定 Issue） |
+| 3 | [anthropics/claude-code](https://github.com/anthropics/claude-code) | Anthropic | 159,533 | TypeScript | - | 11908 | 619 | 0 / 0 | ❌ | 2026-12-17 | B (中等/需挑Issue) | Anthropic 官方代理式编程终端工具与插件生态 |
+| 4 | [openai/codex](https://github.com/openai/codex) | OpenAI | 138,954 | Rust | Apache-2.0 | 31307 | 157 | 0 / 0 | ❌ | 2026-12-18 | B (中等/需挑Issue) | OpenAI 官方开源终端编程 Agent（Rust） |
+| 5 | [google-gemini/gemini-cli](https://github.com/google-gemini/gemini-cli) | Google | 110,043 | TypeScript | Apache-2.0 | 529 | 342 | 1 / 9 | ✅ | 2026-12-18 | S (极易切入/标签丰富) | Google 官方开源终端 AI Agent（TypeScript），HW(9)，极为活跃 |
+| 6 | [OpenHands/OpenHands](https://github.com/OpenHands/OpenHands) | OpenHands | 95,784 | TypeScript | MIT | 741 | 712 | 20 / 0 | ❌ | 2026-12-18 | S (极易切入/标签丰富) | 头部开源软件工程自治 Agent，GFI(20)，贡献指引完善 |
+| 7 | [cline/cline](https://github.com/cline/cline) | Cline | 72,246 | TypeScript | Apache-2.0 | 943 | 969 | 1 / 3 | ✅ | 2026-12-16 | A (活跃/流程规范) | VS Code 最热门开源自主编程 Agent 插件（TypeScript） |
+| 8 | [QwenLM/qwen-code](https://github.com/QwenLM/qwen-code) | 阿里巴巴 Qwen | 31,446 | TypeScript | Apache-2.0 | 1977 | 721 | 0 / 0 | ✅ | 2026-12-18 | A (活跃/流程规范) | 阿里通义千问开源终端 AI 编程 Agent（TypeScript），Issue/PR 活跃 |
+| 9 | [XiaomiMiMo/MiMo-Code](https://github.com/XiaomiMiMo/MiMo-Code) | 小米 MiMo | 13,813 | TypeScript | MIT | 875 | 340 | 0 / 0 | ✅ | 2026-12-16 | A (活跃/流程规范) | 小米 MiMo 开源模型与 Agent 协同编程工具 |
+| 10 | [MoonshotAI/kimi-code](https://github.com/MoonshotAI/kimi-code) | Moonshot / Kimi | 8,457 | TypeScript | MIT | 1429 | 634 | 0 / 0 | ✅ | 2026-12-17 | A (活跃/流程规范) | Kimi 官方开源编程 Agent CLI（TypeScript），社区活跃 |
+| 11 | [Tencent/LoopForge](https://github.com/Tencent/LoopForge) | 腾讯 | 6,867 | Go | NOASSERTION | 276 | 399 | 0 / 0 | ✅ | 2026-12-17 | A (活跃/流程规范) | 自托管多编程 Agent 交付编排平台（Go，编排 Codex/Claude Code 等） |
+| 12 | [MiniMax-AI/minimax-code](https://github.com/MiniMax-AI/minimax-code) | MiniMax | 3,766 | TypeScript | MIT | 237 | 14 | 0 / 0 | ✅ | 2026-12-12 | A (活跃/流程规范) | MiniMax 开源 AI 编程 Agent（TypeScript） |
 
 ### 3.5 Agent 框架与平台（21 个）
 
