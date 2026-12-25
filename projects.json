@@ -83,7 +83,7 @@
         "audio-generation"
       ],
       "description": "A framework for efficient model inference with omni-modality models",
-      "note": "vLLM 全模态推理框架，GFI(67)/HW(138) 极其丰富，新手友好度极高",
+      "note": "vLLM 全模态推理框架，GFI(67)/HW(138) 极其丰富，新手友好度极高｜⚠️ 强制披露AI辅助信息且限非写权限贡献者最多 5 个 Open PR：当前 5 个 Open PR 占满，已暂存 Fork（PR-106）待现有 5 个消化后再发，后续亦须先做本地补丁待用户确认",
       "priority_tier": "high"
     },
     {
@@ -342,7 +342,7 @@
         "vllm"
       ],
       "description": "Mooncake is the serving platform for Kimi, a leading LLM service provided by Moonshot AI.",
-      "note": "★用户点名｜Kimi 底层 PD 分离与以 KV Cache 为中心的推理平台（Transfer Engine / Store）",
+      "note": "★用户点名｜Kimi 底层 PD 分离与以 KV Cache 为中心的推理平台（Transfer Engine / Store）｜⚠️ 强制要求填写AI辅助信息披露（AGENTS.md/PR模板）：禁止自动提PR，先做本地补丁与验证，待用户确认后再提交",
       "priority_tier": "high"
     },
     {
@@ -395,7 +395,7 @@
         "pytorch"
       ],
       "description": "LMCache: Supercharge Your LLM with the Fastest KV Cache Layer",
-      "note": "★KV Cache 核心层｜跨请求 KV 缓存共享与多级卸载，与 vLLM/SGLang 集成 PR 多",
+      "note": "★KV Cache 核心层｜跨请求 KV 缓存共享与多级卸载，与 vLLM/SGLang 集成 PR 多｜⚠️ 强制要求PR说明与人工确认就绪（AGENTS.md/CONTRIBUTING.md）：后续禁止自动提PR，先做本地补丁与验证，待用户确认后再提交",
       "priority_tier": "high"
     },
     {
@@ -572,7 +572,7 @@
         "ggml"
       ],
       "description": "LLM inference in C/C++",
-      "note": "端侧与 C/C++ LLM 推理基石，GFI(14)/HW(25)，新模型/量化/Server PR 极活跃",
+      "note": "端侧与 C/C++ LLM 推理基石，GFI(14)/HW(25)，新模型/量化/Server PR 极活跃｜⚠️ 强制要求披露AI辅助信息与人工确认（AGENTS.md/PR模板），且新贡献者限 1 个 Open PR：禁止自动提PR，发现问题先做本地补丁与验证，待用户确认后再提交",
       "priority_tier": "high"
     },
     {
@@ -1062,7 +1062,7 @@
       "pr_tier": "A (活跃/流程规范)",
       "topics": [],
       "description": "verl/HybridFlow: A Flexible and Efficient RL Post-Training Framework",
-      "note": "字节跳动发起的 HybridFlow LLM RL 后训练核心框架（GRPO/PPO）",
+      "note": "字节跳动发起的 HybridFlow LLM RL 后训练核心框架（GRPO/PPO）｜⚠️ 强制要求披露AI辅助信息与人工确认（AGENTS.md/CLAUDE.md）：禁止自动提PR，先做本地补丁与验证，待用户确认后再提交",
       "priority_tier": "high"
     },
     {
@@ -1235,7 +1235,7 @@
         "data-parallelism"
       ],
       "description": "DeepSpeed is a deep learning optimization library that makes distributed training and inference easy, efficient, and effective.",
-      "note": "ZeRO 分布式训练与优化系统库",
+      "note": "ZeRO 分布式训练与优化系统库｜⚠️ 强制要求披露AI辅助信息与人工确认（AGENTS.md）：后续禁止自动提PR，先做本地补丁与验证，待用户确认后再提交",
       "priority_tier": "high"
     },
     {
@@ -2544,7 +2544,7 @@
         "optimization"
       ],
       "description": "Ray is an AI compute engine. Ray consists of a core distributed runtime and a set of AI Libraries for accelerating ML workloads.",
-      "note": "分布式计算与 Ray Serve / RayLLM 大规模推理服务底座",
+      "note": "分布式计算与 Ray Serve / RayLLM 大规模推理服务底座｜⚠️ 强制要求披露AI辅助信息与人工确认（AGENTS.md）：后续禁止自动提PR，先做本地补丁与验证，待用户确认后再提交",
       "priority_tier": "high"
     },
     {
@@ -3576,7 +3576,7 @@
         "machine-learning"
       ],
       "description": "Tensors and Dynamic neural networks in Python with strong GPU acceleration",
-      "note": "★高优基石（含 torch.distributed/DDP）｜分布式通信/DDP/FSDP 与算子 Bug 修复机会极多，GFI(39)",
+      "note": "★高优基石（含 torch.distributed/DDP）｜分布式通信/DDP/FSDP 与算子 Bug 修复机会极多，GFI(39)｜⚠️ 强制要求披露AI辅助信息与人工确认（AGENTS.md/CLAUDE.md/AI_POLICY.md 禁止全自动开PR）：禁止自动提PR，先做本地补丁与验证，待用户确认后再提交",
       "priority_tier": "high"
     },
     {
