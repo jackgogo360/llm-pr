@@ -1,6 +1,6 @@
 # PR 跟踪档案（PR Tracker）
 
-> 最后更新时间：`2026-12-24`｜维护脚本/数据：[pr_tracker.json](pr_tracker.json)
+> 最后更新时间：`2026-12-25`｜维护脚本/数据：[pr_tracker.json](pr_tracker.json)
 
 ## 一、总览表
 
@@ -109,6 +109,10 @@
 | PR-101 | [OpenNMT/CTranslate2](https://github.com/OpenNMT/CTranslate2) | [#2292](https://github.com/OpenNMT/CTranslate2/issues/2292) | [jackgogo360/CTranslate2 (`fix/reject-zero-inter-threads`)](https://github.com/jackgogo360/CTranslate2/tree/fix/reject-zero-inter-threads) | [Compare](https://github.com/OpenNMT/CTranslate2/compare/master...jackgogo360:CTranslate2:fix/reject-zero-inter-threads?expand=1) | [#2294](https://github.com/OpenNMT/CTranslate2/pull/2294) | `Open` | `364b5c3` |
 | PR-102 | [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) | [#35783](https://github.com/ggml-org/llama.cpp/issues/35783) | [jackgogo360/llama.cpp (`fix/mtmd-parakeet-subsampling-factor`)](https://github.com/jackgogo360/llama.cpp/tree/fix/mtmd-parakeet-subsampling-factor) | [Compare](https://github.com/ggml-org/llama.cpp/compare/master...jackgogo360:llama.cpp:fix/mtmd-parakeet-subsampling-factor?expand=1) | [#35786](https://github.com/ggml-org/llama.cpp/pull/35786) | `Open` | `db3b248` |
 | PR-103 | [vllm-project/vllm](https://github.com/vllm-project/vllm) | [#77489](https://github.com/vllm-project/vllm/issues/77489) | [jackgogo360/vllm (`fix/muse-handoff-header-buffer`)](https://github.com/jackgogo360/vllm/tree/fix/muse-handoff-header-buffer) | [Compare](https://github.com/vllm-project/vllm/compare/main...jackgogo360:vllm:fix/muse-handoff-header-buffer?expand=1) | [#77492](https://github.com/vllm-project/vllm/pull/77492) | `Open` | `6532729` |
+| PR-104 | [deepspeedai/DeepSpeed](https://github.com/deepspeedai/DeepSpeed) | [Follow-up #9396](https://github.com/deepspeedai/DeepSpeed/pull/9396) | [jackgogo360/DeepSpeed (`fix/zero12-inf-norm-nan-to-inf`)](https://github.com/jackgogo360/DeepSpeed/tree/fix/zero12-inf-norm-nan-to-inf) | [Compare](https://github.com/deepspeedai/DeepSpeed/compare/master...jackgogo360:DeepSpeed:fix/zero12-inf-norm-nan-to-inf?expand=1) | [#9411](https://github.com/deepspeedai/DeepSpeed/pull/9411) | `Open` | `135992f` |
+| PR-105 | [OpenRLHF/OpenRLHF](https://github.com/OpenRLHF/OpenRLHF) | 源码审计（`agent.py`） | [jackgogo360/OpenRLHF (`fix/agent-rollout-logprobs-missing-token`)](https://github.com/jackgogo360/OpenRLHF/tree/fix/agent-rollout-logprobs-missing-token) | [Compare](https://github.com/OpenRLHF/OpenRLHF/compare/main...jackgogo360:OpenRLHF:fix/agent-rollout-logprobs-missing-token?expand=1) | [#1531](https://github.com/OpenRLHF/OpenRLHF/pull/1531) | `Open` | `33170c7` |
+| PR-106 | [vllm-project/vllm-omni](https://github.com/vllm-project/vllm-omni) | [#13012](https://github.com/vllm-project/vllm-omni/issues/13012) | [jackgogo360/vllm-omni (`fix/chat-audio-only-usage-finish-reason`)](https://github.com/jackgogo360/vllm-omni/tree/fix/chat-audio-only-usage-finish-reason) | [Compare](https://github.com/vllm-project/vllm-omni/compare/main...jackgogo360:vllm-omni:fix/chat-audio-only-usage-finish-reason?expand=1) | —（满 5 Open PR 上限暂存 Fork） | `Pushed to Fork` | `b2854cc` |
+
 ---
 
 ## 二、PR 详细信息与上下文
@@ -2407,3 +2411,53 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 #### 验证结果
 - `python3 -m py_compile` 通过；基于真实 `MuseStreamingParserEngine` 与 `StreamingParserEngine` 的双阶段隔离测试覆盖全部 219 个切分点：修复前 24 处失败，修复后 0 处失败（`content == ""` 且完整解析 `["Paris", "Rome"]`）；同时验证 `to=developer` 丢弃体、无工具截断 header 与纯未包裹文本行为不变。
 - `DCO` 与 `Meta Internal-Only Changes Check` 已自动通过，无需 CLA。
+---
+
+### PR-104：`deepspeedai/DeepSpeed` — `ZeRO-1/2: preserve NaN in distributed infinity norm reduction`
+- **当前状态**：`Open`
+- **来源**：近期提交审计（已合入 [#9396](https://github.com/deepspeedai/DeepSpeed/pull/9396) 明确遗留的 ZeRO-1/2 同源缺陷）
+- **Fork 分支**：[jackgogo360/DeepSpeed (`fix/zero12-inf-norm-nan-to-inf`)](https://github.com/jackgogo360/DeepSpeed/tree/fix/zero12-inf-norm-nan-to-inf)
+- **上游 PR**：https://github.com/deepspeedai/DeepSpeed/pull/9411
+- **Commit SHA**：`135992f21a6b9495dc0fa2e60ae339381baf161b`
+
+#### 问题背景与改动
+- 根因：`deepspeed/runtime/zero/stage_1_and_2.py` 的 `get_grad_norm_direct` 在 `norm_type == inf` 分支直接执行 `torch.stack(all_norms).max()` 与 `dist.all_reduce(..., op=dist.ReduceOp.MAX)`，未复用 `#9396` 引入的 `_nan_to_inf`，导致单 rank 出现 `NaN` 时在 Gloo MAX 规约下可能被有限值吞掉。
+- 复用 `deepspeed.runtime.utils` 中的 `_get_local_norm_contribution` 与 `_nan_to_inf`（同时兼容混合设备与空梯度张量），并在 `tests/unit/runtime/zero/test_zero_grad_clip.py` 新增 2-rank `TestZero12InfNormKeepsNaNAcrossRanks`（ZeRO-1/2、`nan_rank=0/1`）。与在途 PR `#9399`（仅修改非 `inf` 分支）完全正交。
+
+#### 验证结果
+- `python3 -m py_compile` 通过；AST 隔离模拟 Gloo `MAX` 规约验证 `nan_rank=0/1`（修复前 `nan_rank=1` 得 `3.0`，修复后均得 `inf`）及空张量安全。
+- `DCO` 已自动通过，无需 CLA；本地无 `torch`，完整 `pytest` 交由 CI 执行。
+
+---
+
+### PR-105：`OpenRLHF/OpenRLHF` — `fix(agent): guard multi-turn rollout_log_probs against missing or toggled logprobs`
+- **当前状态**：`Open`
+- **来源**：源码缺陷审计（`openrlhf/utils/agent.py`）
+- **Fork 分支**：[jackgogo360/OpenRLHF (`fix/agent-rollout-logprobs-missing-token`)](https://github.com/jackgogo360/OpenRLHF/tree/fix/agent-rollout-logprobs-missing-token)
+- **上游 PR**：https://github.com/OpenRLHF/OpenRLHF/pull/1531
+- **Commit SHA**：`33170c7f9bbba3ab8349b35ca4efa6cb584ffe05`
+
+#### 问题背景与改动
+- 根因：`MultiTurnAgentExecutor.execute` 直接以 `logprob[action_tokens[i]].logprob` 索引（与同文件 `SingleTurnAgentExecutor` 使用 `.get()` 不同），在 token 缺失、`logprob` 项或 `outputs[0].logprobs` 为 `None`、长度不一致或 `step_result["sampling_params"]` 跨轮切换 `logprobs` 时会抛出 `KeyError`/`TypeError`/`IndexError`/`AttributeError` 或导致 `rollout_log_probs` 与 `observation_tokens` 错位。
+- 改为基于 `rollout_log_probs is not None` 门控、`output_logprobs is None` 时重置为 `None`、使用 `zip` + `.get()` 回退 `0.0` 并对过短列表补零对齐；在 `tests/test_agent.py` 新增 6 组回归用例。
+
+#### 验证结果
+- `python3 -m py_compile`、`ruff format --check` 通过；`ruff check` 改动行零错误（仅 3 条既有警告）。
+- 直接执行 `MultiTurnAgentExecutor.execute`（stub `aiohttp`/`init_logger`/`torch.tensor`）通过全部 6 组边界用例。无需 CLA，`pre-commit.ci` 排队中。
+
+---
+
+### PR-106：`vllm-project/vllm-omni` — `[Bugfix] Report stage-0 usage and finish_reason for audio-only chat completions`
+- **当前状态**：`Pushed to Fork`（待任一 Open PR 合入或关闭后提 PR）
+- **关联 Issue**：[#13012](https://github.com/vllm-project/vllm-omni/issues/13012)
+- **Fork 分支**：[jackgogo360/vllm-omni (`fix/chat-audio-only-usage-finish-reason`)](https://github.com/jackgogo360/vllm-omni/tree/fix/chat-audio-only-usage-finish-reason)
+- **Compare 链接**：https://github.com/vllm-project/vllm-omni/compare/main...jackgogo360:vllm-omni:fix/chat-audio-only-usage-finish-reason?expand=1
+- **Commit SHA**：`b2854cc58a325e15f43aed02d4de8acf2dff0504`
+
+#### 问题背景与改动
+- 根因：`/v1/chat/completions` 在 `modalities: ["audio"]` 时无文本输出，`chat_completion_full_generator` 与 `chat_completion_stream_generator` 仅从文本分支更新 `usage` 和 `text_finish_reason`，导致返回 `0/0/0` 与硬编码 `"stop"`（即便 stage 0 因 `max_tokens` 以 `"length"` 截断）。
+- 在 `vllm_omni/entrypoints/openai/serving_chat.py` 新增 `_extract_stage0_usage_and_finish_reason` 读取 `stage_metrics["0"]`（避免误取 stage 1 音频编码 token），仅在未产生文本输出时回退填充 `usage` 与 `finish_reason`；在 `tests/entrypoints/openai_api/test_serving_chat_metrics.py` 新增回归测试。
+- **暂缓提 PR 原因**：上游模板限制非写权限贡献者最多 5 个 Open PR，当前账号已有 5 个 Open（`#12824`、`#12886`、`#12898`、`#12903`、`#12904`）。
+
+#### 验证结果
+- `python3 -m py_compile`、`ruff check`、`ruff format --check` 全部通过；AST 加载验证 `_extract_stage0_usage_and_finish_reason` 全部 7 组边界用例及两个生成器变量作用域通过。
