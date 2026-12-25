@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25",
+  "updated_at": "2026-12-25T10:55:00+08:00",
   "prs": [
     {
       "id": "PR-01",
@@ -97,7 +97,7 @@
       "pr_number": 6585,
       "pr_url": "https://github.com/MoonshotAI/kimi-code/pull/6585",
       "status": "open",
-      "commit_sha": "4c90c7f4dd92c5ec661867f0f705c61c37dbe1ac",
+      "commit_sha": "ce5ca6269f87deddadaec12d9ac85981abac0b85",
       "pr_title": "fix(account): preserve custom registry entry name as provider displayName",
       "modified_files": [
         "packages/agent-core-v2/src/features/providerCatalog/config/custom-registry.ts",
@@ -111,12 +111,13 @@
         "packages/kap-server/test/modelCatalogCatalog.test.ts"
       ],
       "verification": [
-        "vitest run packages/agent-core-v2/test/features/providerCatalog/ + kap-server modelCatalog/sessionEventBroadcaster suites (30 files / 732 passed)",
+        "vitest run packages/agent-core-v2/test/features/providerCatalog/ (24 test files, 506 passed)",
+        "vitest run packages/kap-server/test/sessionEventBroadcaster.test.ts test/modelCatalogCatalog.test.ts (2 test files, 114 passed)",
         "tsc -p packages/agent-core-v2/tsconfig.json --noEmit & packages/kap-server/tsconfig.json --noEmit (0 errors)",
         "oxlint on all 9 modified files (0 warnings, 0 errors)",
-        "node scripts/check-comments.mjs & node packages/agent-core-v2/scripts/check-import-boundaries.mjs (OK)"
+        "node scripts/check-comments.mjs (7482 files OK) & node packages/agent-core-v2/scripts/check-import-boundaries.mjs (1795 files OK)"
       ],
-      "notes": "2026-12-23：已回复并关闭（Resolve）e416ebf 对应的 2 条 Review 线程。 2026-12-24：已同步 jackgogo360/kimi-code:main 至上游 main（32b1234）并完成变基，将原 packages/account 下 4 个文件迁移适配至 packages/agent-core-v2/src|test/features/providerCatalog/config/ 并补充 modelsDevImport.test.ts 断言；推送 4c90c7f，mergeable=true（冲突已解决），已同步刷新 PR 描述并留言（#issuecomment-8026014999）；本地 30 个测试文件 / 732 用例及 tsc/oxlint/边界检查全过，待审批 CI。 2026-12-25 09:30 CST 巡检：上游 main 继续推进，当前再次出现冲突（mergeable=false / dirty），4 项工作流（CI、E2E、Mutation testing、pkg.pr.new）仍为 action_required 待审批。"
+      "notes": "2026-12-23：已回复并关闭（Resolve）e416ebf 对应的 2 条 Review 线程。 2026-12-24：已同步 jackgogo360/kimi-code:main 至上游 main（32b1234）并完成变基，将原 packages/account 下 4 个文件迁移适配至 packages/agent-core-v2/src|test/features/providerCatalog/config/ 并补充 modelsDevImport.test.ts 断言；推送 4c90c7f，mergeable=true（冲突已解决），已同步刷新 PR 描述并留言（#issuecomment-8026014999）；本地 30 个测试文件 / 732 用例及 tsc/oxlint/边界检查全过，待审批 CI。 2026-12-25 10:55 CST：已变基至最新 upstream/main（1b73a93），解决 packages/agent-core-v2/src/features/providerCatalog/config/refreshProviderModels.ts 两处冲突并强推 ce5ca62；mergeable=MERGEABLE，已重跑上述全部本地测试与静态检查并留言说明（#issuecomment-8053081346），工作流待维护者审批触发。"
     },
     {
       "id": "PR-05",
@@ -2114,7 +2115,7 @@
       "pr_number": 4576,
       "pr_url": "https://github.com/lemonade-sdk/lemonade/pull/4576",
       "status": "open",
-      "commit_sha": "7f11779a19ad838ce01e9927f5d0c9a944b786b2",
+      "commit_sha": "7853336f0a9323a4178d214cb903492d78526842",
       "pr_title": "fix(openmoss): apply openmoss_device visibility env to voice design",
       "modified_files": [
         "CMakeLists.txt",
@@ -2125,11 +2126,11 @@
         "test/cpp/test_openmoss_device_env.cpp"
       ],
       "verification": [
-        "cmake --build /tmp/lemonade-build --target test_openmoss_device_env test_backend_utils_gpu_env test_sdcpp_backend -j4 passed",
-        "ctest --test-dir /tmp/lemonade-build -R \"OpenMossDeviceEnvTest|GpuEnv|SdcppBackendTest\" --output-on-failure: 3/3 passed (BackendUtilsGpuEnvTest 0.01s, SdcppBackendTest 28.57s, OpenMossDeviceEnvTest 0.03s)",
-        "/tmp/lemonade-build/test_openmoss_device_env passed all 6 assertions"
+        "cmake --build .../lemonade-build --target test_openmoss_device_env -j 6 passed",
+        "ctest --test-dir .../lemonade-build -R OpenMossDeviceEnvTest --output-on-failure: 1/1 passed",
+        "test_openmoss_device_env binary passed all 6 assertions after rebase onto f3fbf79"
       ],
-      "notes": "2026-12-23 中低优巡检 Top 1；已通过 REST API 推送 Fork 并开启上游 PR #4576，遵守 docs/dev/ai-content-policy.md。 2026-12-23 12:14Z：已按自动评审 Major 意见完成修复并推送 7f11779（提取 protected virtual WrappedServer::resolve_common_gpu_visibility_backend 钩子并在 TestOpenMossServer 覆写以彻底脱离宿主默认后端探测），本地重新编译并运行 test_openmoss_device_env 全部 6 项通过；已回复（#discussion_r5032317896）并关闭 Review 线程。 2026-12-24 15:30 CST 巡检：mergeable=true / behind（落后 main 3 个提交）。"
+      "notes": "2026-12-23 中低优巡检 Top 1；已通过 REST API 推送 Fork 并开启上游 PR #4576，遵守 docs/dev/ai-content-policy.md。 2026-12-23 12:14Z：已按自动评审 Major 意见完成修复并推送 7f11779（提取 protected virtual WrappedServer::resolve_common_gpu_visibility_backend 钩子并在 TestOpenMossServer 覆写以彻底脱离宿主默认后端探测），本地重新编译并运行 test_openmoss_device_env 全部 6 项通过；已回复（#discussion_r5032317896）并关闭 Review 线程。 2026-12-25 10:55 CST：已变基至最新 upstream/main（f3fbf79），重新编译并运行 test_openmoss_device_env 全部 6 项断言通过，已通过 Git Data API 重放强推 7853336 消除 behind 状态（mergeable=MERGEABLE）。"
     },
     {
       "id": "PR-79",
@@ -2204,7 +2205,7 @@
       "pr_number": 8874,
       "pr_url": "https://github.com/google/adk-python/pull/8874",
       "status": "open",
-      "commit_sha": "f379b7e3c5dfcb0563644ec6bd2bb5106ec2017a",
+      "commit_sha": "bc22321c9042b1bdf83964c3e87ea8798fb5b554",
       "pr_title": "fix(teams): support microsoft-agents-hosting-core>=1.11 proactive identity validation",
       "modified_files": [
         "src/google/adk/integrations/teams/_teams_runner.py",
@@ -2214,7 +2215,7 @@
         "pytest tests/unittests/integrations/teams/ -v: 13 passed (4.60s)",
         "isort, pyink, and ruff check passed"
       ],
-      "notes": "2026-12-23 中低优巡检 Top 3（对应 main CI 失败运行 51258927606）；已使用绑定 Google CLA 与 GitHub 账号的个人邮箱签名提交并开启上游 PR #8874。 2026-12-23 12:00Z：已变基至最新 upstream/main（636c3bc77）并强推 f379b7e3 消除 BEHIND 状态，cla/google、header-check 与 check-changes 均已通过（pass）。 2026-12-24 15:30 CST 巡检：上游继续推进导致再次落后（mergeable=true / behind，落后 main 10 个提交），7/7 检查（含 cla/google）仍通过。"
+      "notes": "2026-12-23 中低优巡检 Top 3（对应 main CI 失败运行 51258927606）；已使用绑定 Google CLA 与 GitHub 账号的个人邮箱签名提交并开启上游 PR #8874。 2026-12-23 12:00Z：已变基至最新 upstream/main（636c3bc77）并强推 f379b7e3 消除 BEHIND 状态，cla/google、header-check 与 check-changes 均已通过（pass）。 2026-12-25 10:55 CST：已变基至最新 upstream/main（229e79b）并统一 Author/Committer 为 Google CLA 邮箱（jackgogo360@gmail.com）强推 bc22321；mergeable=MERGEABLE，cla/google、header-check 与 check-changes 均已通过（pass）。"
     },
     {
       "id": "PR-82",
@@ -2240,7 +2241,7 @@
         "pytest --collect-only tests/gptq collected 31 tests cleanly without torchvision::nms ImportError",
         "pytest tests/gptq -k GPTQUtilsTest -v: 6 passed, 25 deselected"
       ],
-      "notes": "2026-12-23 中低优巡检 Top 5（对应 nightly CI 失败运行 51205983187）；本地分支 fix/gptq-cu128-torch-pin 已签发提交 5d02b5c8 且已建 Fork，因当前 Token 仅含 public_repo scope（缺少修改 .github/workflows/* 所需的 workflow scope）且 GitHub App 尚未对该新建 Fork 授权直接 git push，暂待补齐 workflow 权限后推送并发起 PR。 2026-12-24 巡检补充：上游已存在同根因 Open PR #2554（Fix GPTQ CI dependency compatibility，由 GPT-AGI 于 2026-11-09 提交，同样将 gptqmodel 限制在 <7.7.0），后续补齐权限时应避免重复提交。"
+      "notes": "2026-12-23 中低优巡检 Top 5（对应 nightly CI 失败运行 51205983187）；本地分支 fix/gptq-cu128-torch-pin 已签发提交 5d02b5c8 且已建 Fork，因当前 Token 仅含 public_repo scope（缺少修改 .github/workflows/* 所需的 workflow scope）且 GitHub App 尚未对该新建 Fork 授权直接 git push，暂待补齐 workflow 权限后推送并发起 PR。 2026-12-24 巡检补充：上游已存在同根因 Open PR #2554（Fix GPTQ CI dependency compatibility，由 GPT-AGI 于 2026-11-09 提交，同样将 gptqmodel 限制在 <7.7.0），后续补齐权限时应避免重复提交。 2026-12-25 10:55 CST 复核：上游 Open PR #2554 仍处于开放状态，且 Token 仍缺 workflow scope，继续暂缓防撞车。"
     },
     {
       "id": "PR-83",
@@ -2282,17 +2283,18 @@
       "pr_number": 28015,
       "pr_url": "https://github.com/vllm-project/vllm-ascend/pull/28015",
       "status": "closed",
-      "commit_sha": "fb0db60ed141ec965be857c66e98326a01b3c739",
+      "commit_sha": "c519e59e5adbb8872a2a5bb03df1c180193d63b4",
       "pr_title": "[BugFix][Config] Report actionable message when FP8 attention is unsupported",
       "modified_files": [
         "vllm_ascend/feature_validation.py",
         "tests/ut/platform/test_platform.py"
       ],
       "verification": [
+        "ruff check & ruff format --check passed on vllm_ascend/feature_validation.py and tests/ut/platform/test_platform.py",
         "python3 -m py_compile vllm_ascend/feature_validation.py tests/ut/platform/test_platform.py passed",
-        "Stubbed direct execution of validate_features() verified ValueError reporting cache_dtype, indexer_kv_dtype, and HardwareCapability.FP8_ATTENTION for both ('fp8','int8') and ('auto','fp8') when unsupported, and clean pass when supported"
+        "Stubbed direct execution of validate_features() with SimpleNamespace(kvpp_config=SimpleNamespace()) verified ValueError for ('fp8','int8') and ('auto','fp8') when unsupported, and clean pass when supported"
       ],
-      "notes": "2026-12-23 高优巡检 Top 2（零撞车 Issue，避开开放 PR #27995 修改的 DeepSeek-V4-Flash.yaml）；已通过 REST API 推送开启 PR #28015（DCO pass），但随后发现 Fork main 停留在 e5bdf431（早于 feature_validation.py 拆分），造成 PR 显示 +452/-100 与 CONFLICTING。尝试 merge-upstream 时因上游 main 含 .github/workflows/_collect_build_info.yaml 改动且当前 Token 缺少 workflow scope（HTTP 422）无法同步 Fork main，故已留言说明并主动关闭 PR #28015。本地分支 fix/fp8-attention-validation-message 已基于上游 b2a5e624 干净提交 fb0db60（+81/-1），待用户手动 Sync fork 或补充 workflow scope 后重新提交。 2026-12-24 巡检补充：关联 Issue #28012 已有他人针对配方文件提交 PR #28121，但 vllm_ascend/feature_validation.py 空消息 assert 仍未修复；当前环境缺少 workflow 权限/App 授权，仍待手动 Sync fork 后重提。"
+      "notes": "2026-12-23 高优巡检 Top 2（零撞车 Issue，避开开放 PR #27995 修改的 DeepSeek-V4-Flash.yaml）；已通过 REST API 推送开启 PR #28015（DCO pass），但随后发现 Fork main 停留在 e5bdf431（早于 feature_validation.py 拆分），造成 PR 显示 +452/-100 与 CONFLICTING。尝试 merge-upstream 时因上游 main 含 .github/workflows/_collect_build_info.yaml 改动且当前 Token 缺少 workflow scope（HTTP 422）无法同步 Fork main，故已留言说明并主动关闭 PR #28015。本地分支 fix/fp8-attention-validation-message 已基于上游 b2a5e624 干净提交 fb0db60（+81/-1），待用户手动 Sync fork 或补充 workflow scope 后重新提交。 2026-12-25 10:55 CST 复核：关联 Issue #28012 仍开放（#28121 仅改配方文档）；已基于最新 upstream/main（1b918945）在本地分支 fix/fp8-attention-error-message 重建干净签名提交 c519e59（+81/-1，补全测试 mock 的 kvpp_config 属性并通过 ruff 与 validate_features 校验）。实测 merge-upstream（HTTP 422）与创建/更新分支 ref（HTTP 404）均因缺 workflow scope 且未获 GitHub App 授权推送受阻，待用户手动 Sync fork 后基于 fix/fp8-attention-error-message 重提新 PR。"
     },
     {
       "id": "PR-85",
@@ -2444,24 +2446,34 @@
       "pr_number": 12893,
       "pr_url": "https://github.com/flagos-ai/FlagGems/pull/12893",
       "status": "open",
-      "commit_sha": "4a4d7468a5ba3519808464c6357904e290fa3187",
+      "commit_sha": "ebbd6033c87135f8dae12de5651e44ae8b8cc6fc",
       "pr_title": "[BugFix] Tag autograd-owning ops to avoid leaking Autograd<Key> to forward-only overrides",
       "modified_files": [
+        "src/flag_gems/__init__.py",
         "src/flag_gems/ops/neg.py",
         "src/flag_gems/ops/silu.py",
         "src/flag_gems/ops/softplus.py",
         "src/flag_gems/ops/softshrink.py",
         "src/flag_gems/ops/sort.py",
+        "src/flag_gems/runtime/backend/_ascend/ops/silu.py",
+        "src/flag_gems/runtime/backend/_ascend/ops/sort.py",
         "src/flag_gems/runtime/backend/_enflame/gcu400/ops/neg.py",
+        "src/flag_gems/runtime/backend/_enflame/gcu400/ops/silu.py",
+        "src/flag_gems/runtime/backend/_enflame/gcu400/ops/softplus.py",
+        "src/flag_gems/runtime/backend/_enflame/gcu400/ops/softshrink.py",
+        "src/flag_gems/runtime/backend/_enflame/gcu400/ops/sort.py",
+        "src/flag_gems/runtime/backend/_kunlunxin/ops/sort.py",
+        "src/flag_gems/runtime/backend/_nvidia/hopper/ops/sort.py",
+        "src/flag_gems/runtime/backend/_nvidia/ops/bf16_sort.py",
         "src/flag_gems/runtime/backend/_spacemit/ops/silu.py",
         "tests/test_autograd_override_guard.py"
       ],
       "verification": [
-        "python3 -m py_compile passed on all 8 modified/added files",
-        "ruff check --no-cache and ruff format --check --no-cache passed on tests/test_autograd_override_guard.py (0 new issues on modified production files)",
-        "AST-extracted GeneralOpRegistrar._normalized_config check passed (6/6 ops strip AutogradPrivateUse1 on forward-only override and retain it when attaches_autograd=True)"
+        "black --check & isort --check --profile black -o packaging passed on all changed files",
+        "python3 -m py_compile & tools/ci_checks/{check_init_exports,check_fullwidth_punct,check_no_torch_fallback,check_backend_imports,check_kernelgen_tests}.py passed",
+        "Stubbed real flag_gems import + full execution of tests/test_autograd_override_guard.py (6 generic ops, _FULL_CONFIG preservation, AST checks across 16 generic+vendor files, and simulated Ascend forward-only/tagged overrides) passed"
       ],
-      "notes": "2026-12-24 高优巡检 PR-3（来源：零撞车 Issue #12856）；通过 git push + REST API 开启 PR #12893，license/cla 已自动通过（success），无需手动点 CLA。 2026-12-24 15:30 CST 巡检：mergeable=true / behind（落后 master 43 个提交）。 2026-12-25 09:30 CST 巡检：rule-check-required（pre-commit 代码风格检查）、backend-tests / ascend-cann900 / test 与 backend-tests / enflame-tops1929 / test 失败，triton-test / test 处于 queued；PR Patrol 状态更新为 status/no-ci-results，license/cla 通过。"
+      "notes": "2026-12-24 高优巡检 PR-3（来源：零撞车 Issue #12856）；通过 git push + REST API 开启 PR #12893，license/cla 已自动通过（success），无需手动点 CLA。 2026-12-24 15:30 CST 巡检：mergeable=true / behind（落后 master 43 个提交）。 2026-12-25 10:55 CST：已定位并修复 ascend-cann900 失败与 black 检查失败：（1）在 src/flag_gems/__init__.py 执行 SpecOpRegistrar 前保留 _generic_{neg,silu,softplus,softshrink,sort,sort_stable} 绑定到 _FULL_CONFIG；（2）为全部保留/委托 autograd 的后端覆写（_ascend silu/sort、_enflame/gcu400 neg/silu/softplus/softshrink/sort、_kunlunxin sort、_nvidia bf16_sort/hopper/ops/sort、_spacemit silu）补齐 attaches_autograd = True（_metax forward-only silu 保持未标记）；（3）扩展 tests/test_autograd_override_guard.py 并完成 black/isort 格式化。已变基至 cb45281 强推 ebbd603 并留言（#issuecomment-8053681141），license/cla 通过、mergeable=MERGEABLE。"
     },
     {
       "id": "PR-91",
@@ -2529,7 +2541,7 @@
       "pr_number": 5419,
       "pr_url": "https://github.com/tile-ai/tilelang/pull/5419",
       "status": "open",
-      "commit_sha": "a25a280b9adaf9c4cbf68f05df6a12b203cabb62",
+      "commit_sha": "513f60fa58a76ddb947047ce3b3e960635bab605",
       "pr_title": "[BugFix][Example] Decode OCP FP4 E2M1 zero and subnormal codes",
       "modified_files": [
         "examples/dequantize_gemm/dequantize_utils.py",
@@ -2537,15 +2549,16 @@
         "examples/dequantize_gemm/example_dequant_gemm_bf16_mxfp4_cdna4.py",
         "examples/dequantize_gemm/example_dequant_gemm_bf16_mxfp4_hopper.py",
         "examples/dequantize_gemm/example_dequant_gemm_fp4_hopper.py",
-        "examples/dequantize_gemm/quantize/quantization.py"
+        "examples/dequantize_gemm/quantize/quantization.py",
+        "testing/python/issue/test_tilelang_bf16_fp4_simple_dequant.py"
       ],
       "verification": [
-        "python3 -m py_compile, ruff check --no-cache, and ruff format --check passed on modified files",
-        "CPU torch_convert bit-exact check across all 256 packed bytes (512 nibbles) for FP16 and BF16 (with Scale in {None, 0, 1, 10, 129, 255}) passed",
-        "Offline TileLang lowering, nvcc 13.5 PTX/CUBIN, and tvm_ffi compilation passed on sm_90a (including full bf16_fp4_hopper.matmul(fast_dequant=False)) and HIP gfx950 lowering passed on mxfp4_cdna4",
+        "python3 -m py_compile, ruff check, and ruff format --check passed on modified & added files; GitHub pre-commit.ci - pr passed",
+        "CPU torch_convert bit-exact check across all 256 packed bytes (512 nibbles) & independent 16-code OCP FP4 E2M1 -> BF16 LUT verification passed (covering ±0.0, ±0.5, scale=1, saturating scale=200)",
+        "Added testing/python/issue/test_tilelang_bf16_fp4_simple_dequant.py covering torch_convert, tir_u8_to_f4_to_bf16, and fast_dequant=False matmul",
         "testing/python/issue/test_tilelang_issue_2615.py passed (2 passed)"
       ],
-      "notes": "2026-12-24 巡检 PR-3（来源：零撞车 Issue #5406）；经 REST API 推送至 jackgogo360/tilelang 并开启 PR #5419，mergeable=True，无 CLA 门禁；与在审 PR #5418 修改行完全不重叠。2026-12-24 17:30 CST 补充提交 a25a280 修复 example_dequant_gemm_bf16_fp4_hopper.py 中 T.min(e_bf16 + T.cast(scale, T.uint16), ...) 缺失 uint16 强转导致 fast_dequant=False 时 tirx.Select(int32 vs uint16) 报错的问题；pre-commit.ci 已通过（success）。 2026-12-25 09:30 CST 巡检：2026-12-24T09:33Z 自动评审新增 1 条 Minor 未关闭线程（example_dequant_gemm_bf16_fp4_hopper.py:254），建议补充简易 BF16 FP4 解码器的独立期望值回归测试（含 ±0.0）。"
+      "notes": "2026-12-24 巡检 PR-3（来源：零撞车 Issue #5406）；经 REST API 推送至 jackgogo360/tilelang 并开启 PR #5419，mergeable=True，无 CLA 门禁；与在审 PR #5418 修改行完全不重叠。2026-12-24 17:30 CST 补充提交 a25a280 修复 example_dequant_gemm_bf16_fp4_hopper.py 中 T.min(e_bf16 + T.cast(scale, T.uint16), ...) 缺失 uint16 强转导致 fast_dequant=False 时 tirx.Select(int32 vs uint16) 报错的问题；pre-commit.ci 已通过（success）。 2026-12-25 10:55 CST：已响应 5044596253 评审建议，将 tir_u8_to_f4_to_bf16 抽至 example_dequant_gemm_bf16_fp4_hopper.py 模块级并新增 testing/python/issue/test_tilelang_bf16_fp4_simple_dequant.py（按独立 FP4 E2M1 BF16 预期位模式表校验全部 16 个码字含 ±0.0 与 ±0.5、scale 夹断及 fast_dequant=False matmul）。已推送 513f60f（pre-commit.ci 已通过），并回复（#discussion_r5051850353）且 Resolve 该线程。"
     },
     {
       "id": "PR-94",
@@ -2560,7 +2573,7 @@
       "compare_url": "https://github.com/verl-project/verl/compare/main...jackgogo360:verl:fix/mini-batch-trace-get-world-size-mock?expand=1",
       "pr_number": 9490,
       "pr_url": "https://github.com/verl-project/verl/pull/9490",
-      "status": "closed",
+      "status": "closed_superseded",
       "commit_sha": "f4d63e55cc2fa00a88cc23d2fb02548c1876ea67",
       "pr_title": "[test] fix: accept default group=None in get_world_size mock",
       "modified_files": [
@@ -2572,7 +2585,7 @@
         "python3 -m py_compile tests/workers/test_engine_workers_mini_batch_trace_on_cpu.py (passed)",
         "Local closure check covering no-arg, group=None, group=dp_group, and invalid group (passed)"
       ],
-      "notes": "2026-12-24 巡检发现 main 分支 cpu_unit_tests 回归（run 51502394905，3147 passed / 1 failed）。license/cla 已自动通过；但 jackgogo360/verl:main 落后上游且上游含 .github/workflows/docker-build-ascend-a2.yml 变更，因 PAT 缺少 workflow 权限无法 merge-upstream，导致 PR #9490 出现冲突（86+/17-）。已留言并主动关闭 PR #9490，本地已保留干净签名提交 f4d63e5，待在 GitHub 页面手动 Sync fork 后即可重提。"
+      "notes": "2026-12-24 巡检发现 main 分支 cpu_unit_tests 回归（run 51502394905，3147 passed / 1 failed）。license/cla 已自动通过；但 jackgogo360/verl:main 落后上游且上游含 .github/workflows/docker-build-ascend-a2.yml 变更，因 PAT 缺少 workflow 权限无法 merge-upstream，导致 PR #9490 出现冲突（86+/17-）。已留言并主动关闭 PR #9490，本地已保留干净签名提交 f4d63e5，待在 GitHub 页面手动 Sync fork 后即可重提。 2026-12-25 10:55 CST 复核：上游 verl-project/verl 已于 2026-12-24T15:00:26Z 合入同修复 PR #9451（57e365a0，第 141 行已改为 lambda group=None: 2），该问题已在上游解决，不再重开（Closed (Superseded by #9451)）。"
     },
     {
       "id": "PR-95",
@@ -2692,16 +2705,18 @@
       "pr_number": 9731,
       "pr_url": "https://github.com/bytedance/deer-flow/pull/9731",
       "status": "open",
-      "commit_sha": "4ef7f71d673037c89ba52c3bb9665e2e9ad3b8d6",
+      "commit_sha": "0e2aee7339e5c500dc9e1234588e32e195a41cd8",
       "pr_title": "fix(ci): fall back to DEFAULT_REPORT_URL when REPORT_URL is empty",
       "modified_files": [
         "scripts/validate_extension_compat.py",
         "backend/tests/test_extension_compat_watch_script.py"
       ],
       "verification": [
-        "uv run --project backend pytest backend/tests/test_extension_compat_watch_script.py: 32 passed"
+        "make lint in backend (uv run ruff check . & uv run ruff format --check . across 2625 files): passed",
+        "uv run pytest tests/test_extension_compat_watch_script.py -q: 32 passed",
+        "Frozen watcher.dt.datetime at NOW verified against simulated 2026-12-26 clock: passed"
       ],
-      "notes": "2026-12-24 中低优巡检 PR-3（来源：scheduled Extension Compat Watch 失败运行 #51515413187）；mergeable=True，license/cla 已通过（pass）。 2026-12-25 09:30 CST 巡检：维护者 WillemJiang 于 2026-12-24T12:18Z 留言请修复 lint 错误；CI 中 lint-backend 失败（8 项 backend-unit-tests 及 license/cla 均通过）；另于 12:09Z 自动评审新增 1 条 P1 未关闭线程（backend/tests/test_extension_compat_watch_script.py:353），提示需将测试时钟冻结为 NOW，避免 2026-12-25T07:49Z 后因 48 小时新鲜度校验失效。"
+      "notes": "2026-12-24 中低优巡检 PR-3（来源：scheduled Extension Compat Watch 失败运行 #51515413187）；mergeable=True，license/cla 已通过（pass）。 2026-12-25 10:55 CST：已按 WillemJiang 与自动评审意见在 backend/tests/test_extension_compat_watch_script.py 将 watcher.dt.datetime 冻结为 NOW 并通过 make lint（ruff check/format），推送 0e2aee7；已 Resolve 评审线程 PRRT_kwDOOlwd1c7IlLSE 并留言说明（#issuecomment-8052951544），license/cla 通过。"
     },
     {
       "id": "PR-100",
@@ -2782,7 +2797,7 @@
         "./build/bin/test-mtmd-model -p parakeet (1 OK, 0 FAIL, 0 TODO, 0 not covered)",
         "Synthetic Parakeet GGUF v3 with clip.audio.subsampling_factor=4: mtmd_init_from_file returned nullptr cleanly without SIGABRT and logged 'load_hparams: unsupported subsampling factor 4'"
       ],
-      "notes": "2026-12-24 高优巡检 PR-1（来源：零撞车 Issue #35783）；mergeable=true，convert-to-draft/labeler/video-demo-label 已通过，无需 CLA。2026-12-25：已按 .github/pull_request_template.md 补全 PR 描述（含 Overview、Additional information/Verification 及 Requirements 两项勾选与 AI usage disclosure: YES）。"
+      "notes": "2026-12-24 高优巡检 PR-1（来源：零撞车 Issue #35783）；mergeable=true，convert-to-draft/labeler/video-demo-label 已通过，无需 CLA。2026-12-25：已按 .github/pull_request_template.md 补全 PR 描述（含 Overview、Additional information/Verification 及 Requirements 两项勾选与 AI usage disclosure: YES）。 2026-12-25 10:55 CST：已按 AGENTS.md 调整 PR 描述格式（补充 permalink 与 <details> 测试命令块，保留 Requirements 勾选及模板披露字段），并通过 GraphQL markPullRequestReadyForReview 将 PR 转为 Ready for Review（isDraft=false，mergeable=MERGEABLE，自动化标签检查通过）。"
     },
     {
       "id": "PR-103",
@@ -2832,10 +2847,11 @@
         "tests/unit/runtime/zero/test_zero_grad_clip.py"
       ],
       "verification": [
-        "python3 -m py_compile deepspeed/runtime/zero/stage_1_and_2.py tests/unit/runtime/zero/test_zero_grad_clip.py (passed)",
+        "python3 -m py_compile deepspeed/runtime/utils.py deepspeed/runtime/zero/stage_1_and_2.py tests/unit/runtime/zero/test_zero_grad_clip.py (passed)",
+        "Verified deepspeed/runtime/utils.py defines _nan_to_inf (L508) & _get_local_norm_contribution (L1178) on 45de30b (c437ad8 base)",
         "AST-loaded _get_local_norm_contribution + _nan_to_inf simulated Gloo MAX reduction (nan_rank=0 and nan_rank=1, plus empty tensor): raw_gloo_max=3.0 -> fixed_gloo_max=inf on both ranks"
       ],
-      "notes": "2026-12-25 高优巡检 PR-1（来源：近期提交审计，#9396 合并提交明确遗留的 ZeRO-1/2 同源缺陷）；已通过 gh api merge-upstream 将 Fork master 同步至上游最新 c437ad8 并重推 45de30b（+37/-4，MERGEABLE，DCO 与 modal-torch-latest / collect tests 通过），已回复旧基线误报评审线程。与在途 PR #9399（仅改非 inf 分支）完全正交。"
+      "notes": "2026-12-25 高优巡检 PR-1（来源：近期提交审计，#9396 合并提交明确遗留的 ZeRO-1/2 同源缺陷）；已通过 gh api merge-upstream 将 Fork master 同步至上游最新 c437ad8 并重推 45de30b（+37/-4，MERGEABLE，DCO 与 modal-torch-latest / collect tests 通过），已回复旧基线误报评审线程。与在途 PR #9399（仅改非 inf 分支）完全正交。 2026-12-25 10:55 CST：已复核 45de30b 下 3 个改动文件 py_compile 全过并确认 _nan_to_inf 与 _get_local_norm_contribution 定义无误，已通过 GraphQL Resolve 原 P0 误报线程 PRRT_kwDODg7w7M7IxtPp（isResolved=true）；mergeable=MERGEABLE，DCO 与 modal-torch-latest / collect tests 通过。"
     },
     {
       "id": "PR-105",
