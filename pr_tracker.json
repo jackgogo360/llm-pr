@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T12:15:00+08:00",
+  "updated_at": "2026-12-25T15:11:00+08:00",
   "prs": [
     {
       "id": "PR-01",
@@ -2988,6 +2988,64 @@
         "Extracted helper logic verified against SimpleNamespace and MagicMock embedding-only/legacy cases"
       ],
       "notes": "2026-12-25 高优巡检（来源：零撞车 Issue #28414）；因 fork main（e5bdf43）落后于上游 main（5459753）且 merge-upstream 报缺少 workflow scope（422），REST 推送落在陈旧父提交上导致 #28422 冲突（+354/-210 dirty），已主动留言关闭 #28422。干净提交 2c3bdb1（基于 5459753，+124/-8）保留在本地分支 fix/ascend-store-embedding-only-prompt，待用户在 GitHub 同步 fork 后推送重开 PR。"
+    },
+    {
+      "id": "PR-110",
+      "upstream_repo": "vllm-project/vllm",
+      "issue_number": 77767,
+      "issue_url": "https://github.com/vllm-project/vllm/issues/77767",
+      "issue_title": "[Bug] [Multimodal] moss_transcribe_diarize._get_required_token_id silently resolves missing special tokens to unk_token_id",
+      "fork_repo": "jackgogo360/vllm",
+      "fork_url": "https://github.com/jackgogo360/vllm",
+      "branch": "fix/moss-required-token-unk",
+      "branch_url": "https://github.com/jackgogo360/vllm/tree/fix/moss-required-token-unk",
+      "compare_url": "https://github.com/vllm-project/vllm/compare/main...jackgogo360:vllm:fix/moss-required-token-unk?expand=1",
+      "pr_number": 77772,
+      "pr_url": "https://github.com/vllm-project/vllm/pull/77772",
+      "status": "open",
+      "commit_sha": "a119cfbb178b09fb88023a04ca9fd499d3959a9f",
+      "pr_title": "[Bugfix][Multimodal] Reject unk_token_id fallback in MOSS _get_required_token_id",
+      "modified_files": [
+        "vllm/model_executor/models/moss_transcribe_diarize.py",
+        "tests/models/multimodal/processing/test_moss_transcribe_diarize.py"
+      ],
+      "verification": [
+        "ruff check passed (both modified files)",
+        "ruff format --check passed (2 files already formatted)",
+        "python3 -m py_compile passed (both modified files)",
+        "AST-extracted _get_required_token_id unit assertions passed (unk fallback, explicit unk_token, None/-1, valid token)"
+      ],
+      "notes": "2026-12-25 高优巡检 PR-1（来源：零撞车未指派 Issue #77767）；git push 返回 403 且 GraphQL createPullRequest 受限，已通过 REST API 推送至 jackgogo360/vllm 并开启上游 PR #77772（+41/-0，mergeable=MERGEABLE，DCO 与 Meta Internal-Only Changes Check 已通过，无需手动点 CLA）。离线环境无 torch/transformers，已交由 CI 运行 pytest。"
+    },
+    {
+      "id": "PR-111",
+      "upstream_repo": "hpcaitech/ColossalAI",
+      "issue_number": 6633,
+      "issue_url": "https://github.com/hpcaitech/ColossalAI/issues/6633",
+      "issue_title": "[BUG]: LowLevelZeroPlugin inflates the Adafactor and CAME column statistics under ZeRO-2",
+      "fork_repo": "jackgogo360/ColossalAI",
+      "fork_url": "https://github.com/hpcaitech/ColossalAI",
+      "branch": "fix/zero-base-factor-col-stats",
+      "branch_url": "https://github.com/jackgogo360/ColossalAI/tree/fix/zero-base-factor-col-stats",
+      "compare_url": "https://github.com/hpcaitech/ColossalAI/compare/main...jackgogo360:ColossalAI:fix/zero-base-factor-col-stats?expand=1",
+      "pr_number": 6661,
+      "pr_url": "https://github.com/hpcaitech/ColossalAI/pull/6661",
+      "status": "open",
+      "commit_sha": "9ed79d9bbb6911e7186b05cf1bff1f634efdac75",
+      "pr_title": "[optimizer] Fix ZeRO-only column and row stat reductions in Adafactor and CAME",
+      "modified_files": [
+        "colossalai/nn/optimizer/distributed_adafactor.py",
+        "colossalai/nn/optimizer/distributed_came.py",
+        "tests/test_optimizer/test_dist_zero_base_factor.py"
+      ],
+      "verification": [
+        "isort --check --profile black passed (all 3 files)",
+        "black --check --line-length=120 passed (all 3 files)",
+        "python3 -m py_compile passed (all 3 files)",
+        "python3 .github/scripts/ci/check_no_hardcoded_device.py passed",
+        "pure-Python algebraic simulation for divisible/indivisible shapes across dp=2 matched single-device reference (<1e-12)"
+      ],
+      "notes": "2026-12-25 高优巡检 PR-2（来源：零撞车未指派 Issue #6633，旧 PR #6641 已于 2026-12-24 无评审关闭）；git push 推送成功，GraphQL createPullRequest 受限后经 REST API 开启上游 PR #6661（+153/-43，mergeable=MERGEABLE，无需手动点 CLA）。已避开 #6548（CAME aliasing）与 #6537/#6539（Adafactor lr/RMS）改动行；离线环境无 torch，CI 待跑 test_dist_zero_base_factor.py。"
     }
   ]
 }

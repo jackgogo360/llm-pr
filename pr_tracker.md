@@ -115,6 +115,8 @@
 | PR-107 | [NVIDIA/cutlass](https://github.com/NVIDIA/cutlass) | [#4110](https://github.com/NVIDIA/cutlass/issues/4110) | [jackgogo360/cutlass (`fix/permute-bmm0213-batch-stride-overflow`)](https://github.com/jackgogo360/cutlass/tree/fix/permute-bmm0213-batch-stride-overflow) | [Compare](https://github.com/NVIDIA/cutlass/compare/main...jackgogo360:cutlass:fix/permute-bmm0213-batch-stride-overflow?expand=1) | [#4155](https://github.com/NVIDIA/cutlass/pull/4155) | `Open` | `0010c3b` |
 | PR-108 | [InternLM/lmdeploy](https://github.com/InternLM/lmdeploy) | [#5484](https://github.com/InternLM/lmdeploy/issues/5484) | [jackgogo360/lmdeploy (`fix/moe-gate-zero-router-n-groups`)](https://github.com/jackgogo360/lmdeploy/tree/fix/moe-gate-zero-router-n-groups) | [Compare](https://github.com/InternLM/lmdeploy/compare/main...jackgogo360:lmdeploy:fix/moe-gate-zero-router-n-groups?expand=1) | —（REST 创建 PR 返回 404，待手动提交） | `Pushed to Fork` | `f077401` |
 | PR-109 | [vllm-project/vllm-ascend](https://github.com/vllm-project/vllm-ascend) | [#28414](https://github.com/vllm-project/vllm-ascend/issues/28414) | 本地分支 `fix/ascend-store-embedding-only-prompt`（待同步 fork 后推送） | —（fork 同步需 `workflow` scope） | [#28422](https://github.com/vllm-project/vllm-ascend/pull/28422)（因陈旧父提交已主动关闭） | `Closed (Local Ready)` | `2c3bdb1` |
+| PR-110 | [vllm-project/vllm](https://github.com/vllm-project/vllm) | [#77767](https://github.com/vllm-project/vllm/issues/77767) | [jackgogo360/vllm (`fix/moss-required-token-unk`)](https://github.com/jackgogo360/vllm/tree/fix/moss-required-token-unk) | [Compare](https://github.com/vllm-project/vllm/compare/main...jackgogo360:vllm:fix/moss-required-token-unk?expand=1) | [#77772](https://github.com/vllm-project/vllm/pull/77772) | `Open` | `a119cfb` |
+| PR-111 | [hpcaitech/ColossalAI](https://github.com/hpcaitech/ColossalAI) | [#6633](https://github.com/hpcaitech/ColossalAI/issues/6633) | [jackgogo360/ColossalAI (`fix/zero-base-factor-col-stats`)](https://github.com/jackgogo360/ColossalAI/tree/fix/zero-base-factor-col-stats) | [Compare](https://github.com/hpcaitech/ColossalAI/compare/main...jackgogo360:ColossalAI:fix/zero-base-factor-col-stats?expand=1) | [#6661](https://github.com/hpcaitech/ColossalAI/pull/6661) | `Open` | `9ed79d9` |
 
 ---
 
@@ -2530,3 +2532,36 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 验证结果
 - `ruff format --check`、`ruff check` 与 `python3 -m py_compile` 全部通过；提取两个辅助函数本地验证 `SimpleNamespace`/`MagicMock` 全部边界用例通过，并核验其余 `len(...prompt_token_ids)` 均位于保护分支内。
+---
+
+### PR-110：`vllm-project/vllm` — `[Bugfix][Multimodal] Reject unk_token_id fallback in MOSS _get_required_token_id`
+- **当前状态**：`Open`（`MERGEABLE`，`DCO` 与 `Meta Internal-Only Changes Check` 已通过，无需手动点 CLA）
+- **关联 Issue**：[#77767](https://github.com/vllm-project/vllm/issues/77767)
+- **来源**：零撞车未指派 Issue
+- **上游 PR**：https://github.com/vllm-project/vllm/pull/77772
+- **Fork 分支**：[jackgogo360/vllm (`fix/moss-required-token-unk`)](https://github.com/jackgogo360/vllm/tree/fix/moss-required-token-unk)
+- **Commit SHA**：`a119cfbb178b09fb88023a04ca9fd499d3959a9f`（`+41/-0`）
+
+#### 问题背景与改动
+- 根因：`_get_required_token_id()` 仅拦截 `None` 或负数 ID；对于配置了 `unk_token_id` 的分词器（如 `PreTrainedTokenizerFast`），缺失的音频边界 token 会静默回退为 `unk_token_id`。
+- 在 `vllm/model_executor/models/moss_transcribe_diarize.py` 中补充 `unk_token_id` 回退校验（仅当 `token != getattr(tokenizer, "unk_token", None)` 时抛 `ValueError`），并在 `tests/models/multimodal/processing/test_moss_transcribe_diarize.py` 新增回归测试。
+
+#### 验证结果
+- `ruff check`、`ruff format --check` 与 `python3 -m py_compile` 全部通过；提取 `_get_required_token_id` 验证 `unk_token_id` 回退（含 `unk_token=None`）、显式 `unk_token`、`None`/`-1` 与正常 token 全部分支通过（离线环境无 `torch`/`transformers`，pytest 由 CI 执行）。
+
+---
+
+### PR-111：`hpcaitech/ColossalAI` — `[optimizer] Fix ZeRO-only column and row stat reductions in Adafactor and CAME`
+- **当前状态**：`Open`（`MERGEABLE`，`pre-commit.ci - pr` 运行中，无需手动点 CLA）
+- **关联 Issue**：[#6633](https://github.com/hpcaitech/ColossalAI/issues/6633)
+- **来源**：零撞车未指派 Issue（旧 PR `#6641` 已于 2026-12-24 无评审关闭）
+- **上游 PR**：https://github.com/hpcaitech/ColossalAI/pull/6661
+- **Fork 分支**：[jackgogo360/ColossalAI (`fix/zero-base-factor-col-stats`)](https://github.com/jackgogo360/ColossalAI/tree/fix/zero-base-factor-col-stats)
+- **Commit SHA**：`9ed79d9bbb6911e7186b05cf1bff1f634efdac75`（`+153/-43`）
+
+#### 问题背景与改动
+- 根因：`LowLevelZeroPlugin` 调用 `setup_distributed(None, dp_group, ...)`，导致 `_base_factor` 与 `_base_res_factor` 在 `tp_group=None` 时误走 `WORLD` 归约并除以 `tp_size=1`，使 `exp_avg_sq_col` 每步按 `dp_size` 膨胀。
+- 不可整除分支（`grad_shape[0] % dp_size != 0`）已在各 rank 收集完整 `[H, W]`，移除多余归约并修正 `[H]` 注释；可整除分支在 `dp_size > 1` 时改用 `dp_group` 对 `exp_avg_sq_col` 与全局行均值 `sq_row_mean` 取平均并调用 `_approx_sq_grad_row_parallel`。避开 `#6548`、`#6537`、`#6539` 涉及行，并新增 `tests/test_optimizer/test_dist_zero_base_factor.py` 回归测试。
+
+#### 验证结果
+- `isort --check --profile black`、`black --check --line-length=120`、`python3 -m py_compile`、`check_no_hardcoded_device.py` 全部通过；纯 Python 代数仿真验证 `dp=2` 下整除/非整除矩阵多步统计与单卡误差 `< 1e-12`（离线环境无 `torch`，pytest 由 CI 执行）。
