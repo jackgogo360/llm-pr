@@ -112,6 +112,9 @@
 | PR-104 | [deepspeedai/DeepSpeed](https://github.com/deepspeedai/DeepSpeed) | [Follow-up #9396](https://github.com/deepspeedai/DeepSpeed/pull/9396) | [jackgogo360/DeepSpeed (`fix/zero12-inf-norm-nan-to-inf`)](https://github.com/jackgogo360/DeepSpeed/tree/fix/zero12-inf-norm-nan-to-inf) | [Compare](https://github.com/deepspeedai/DeepSpeed/compare/master...jackgogo360:DeepSpeed:fix/zero12-inf-norm-nan-to-inf?expand=1) | [#9411](https://github.com/deepspeedai/DeepSpeed/pull/9411) | `Open` | `45de30b` |
 | PR-105 | [OpenRLHF/OpenRLHF](https://github.com/OpenRLHF/OpenRLHF) | 源码审计（`agent.py`） | [jackgogo360/OpenRLHF (`fix/agent-rollout-logprobs-missing-token`)](https://github.com/jackgogo360/OpenRLHF/tree/fix/agent-rollout-logprobs-missing-token) | [Compare](https://github.com/OpenRLHF/OpenRLHF/compare/main...jackgogo360:OpenRLHF:fix/agent-rollout-logprobs-missing-token?expand=1) | [#1531](https://github.com/OpenRLHF/OpenRLHF/pull/1531) | `Open` | `33170c7` |
 | PR-106 | [vllm-project/vllm-omni](https://github.com/vllm-project/vllm-omni) | [#13012](https://github.com/vllm-project/vllm-omni/issues/13012) | [jackgogo360/vllm-omni (`fix/chat-audio-only-usage-finish-reason`)](https://github.com/jackgogo360/vllm-omni/tree/fix/chat-audio-only-usage-finish-reason) | [Compare](https://github.com/vllm-project/vllm-omni/compare/main...jackgogo360:vllm-omni:fix/chat-audio-only-usage-finish-reason?expand=1) | —（满 5 Open PR 上限暂存 Fork） | `Pushed to Fork` | `b2854cc` |
+| PR-107 | [NVIDIA/cutlass](https://github.com/NVIDIA/cutlass) | [#4110](https://github.com/NVIDIA/cutlass/issues/4110) | [jackgogo360/cutlass (`fix/permute-bmm0213-batch-stride-overflow`)](https://github.com/jackgogo360/cutlass/tree/fix/permute-bmm0213-batch-stride-overflow) | [Compare](https://github.com/NVIDIA/cutlass/compare/main...jackgogo360:cutlass:fix/permute-bmm0213-batch-stride-overflow?expand=1) | [#4155](https://github.com/NVIDIA/cutlass/pull/4155) | `Open` | `0010c3b` |
+| PR-108 | [InternLM/lmdeploy](https://github.com/InternLM/lmdeploy) | [#5484](https://github.com/InternLM/lmdeploy/issues/5484) | [jackgogo360/lmdeploy (`fix/moe-gate-zero-router-n-groups`)](https://github.com/jackgogo360/lmdeploy/tree/fix/moe-gate-zero-router-n-groups) | [Compare](https://github.com/InternLM/lmdeploy/compare/main...jackgogo360:lmdeploy:fix/moe-gate-zero-router-n-groups?expand=1) | —（REST 创建 PR 返回 404，待手动提交） | `Pushed to Fork` | `f077401` |
+| PR-109 | [vllm-project/vllm-ascend](https://github.com/vllm-project/vllm-ascend) | [#28414](https://github.com/vllm-project/vllm-ascend/issues/28414) | 本地分支 `fix/ascend-store-embedding-only-prompt`（待同步 fork 后推送） | —（fork 同步需 `workflow` scope） | [#28422](https://github.com/vllm-project/vllm-ascend/pull/28422)（因陈旧父提交已主动关闭） | `Closed (Local Ready)` | `2c3bdb1` |
 
 ---
 
@@ -2475,3 +2478,55 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 验证结果
 - `python3 -m py_compile`、`ruff check`、`ruff format --check` 全部通过；AST 加载验证 `_extract_stage0_usage_and_finish_reason` 全部 7 组边界用例及两个生成器变量作用域通过。
+---
+
+### PR-107：`NVIDIA/cutlass` — `[Layout] Widen batch_stride_ to LongIndex in Tensor4DPermuteBMM layouts`
+- **当前状态**：`Open`
+- **关联 Issue**：[#4110](https://github.com/NVIDIA/cutlass/issues/4110)
+- **来源**：零撞车未指派 Issue
+- **Fork 分支**：[jackgogo360/cutlass (`fix/permute-bmm0213-batch-stride-overflow`)](https://github.com/jackgogo360/cutlass/tree/fix/permute-bmm0213-batch-stride-overflow)
+- **上游 PR**：https://github.com/NVIDIA/cutlass/pull/4155
+- **Commit SHA**：`0010c3b5b9731a69ab931f0745cb407edc51256b`
+
+#### 问题背景与改动
+- 根因：`include/cutlass/layout/permute.h` 中 4 个 `Tensor4DPermuteBMM*` 布局（`BMM0213RowMajor`、`BMM0213RowMajorInverse`、`BMM0321ColumnMajor`、`BMM0321ColumnMajorInverse`）将 `batch_stride_` 存为 32 位 `Index` 并以 32 位乘法计算，当单组/单批跨距超过 `INT32_MAX` 时静默溢出（导致越界写或漏写 D）。
+- 将 4 个布局的 `batch_stride_` 扩宽为 `LongIndex`（`int64_t`），乘法前将因子转为 `LongIndex`，并移除 `operator()` 中多余强转（`+12/-12`）。
+
+#### 验证结果
+- 使用主机端 C++17 测试程序 + 最小 CUDA stub 头文件直接编译运行 `include/cutlass/layout/permute.h`：修复前复现 `BMM0213RowMajor(19200x19200, D1=12) -> 128712704` 与 `(13440x13440, D1=12) -> -2127364096` 及 `BMM0321ColumnMajor` 溢出；修复后全部 16/16 断言通过（含 `50000x50000` Inverse 布局）。
+- 无 CUDA GPU，未执行 example 39 GPU 运行；已附 `Signed-off-by`，暂未触发 CLA bot。
+
+---
+
+### PR-108：`InternLM/lmdeploy` — `fix(pytorch): guard router_n_groups divisibility check for non-positive values`
+- **当前状态**：`Pushed to Fork`（待用户在 Compare 页面一键发起 PR）
+- **关联 Issue**：[#5484](https://github.com/InternLM/lmdeploy/issues/5484)
+- **来源**：零撞车未指派 Issue
+- **Fork 分支**：[jackgogo360/lmdeploy (`fix/moe-gate-zero-router-n-groups`)](https://github.com/jackgogo360/lmdeploy/tree/fix/moe-gate-zero-router-n-groups)
+- **Compare 链接**：https://github.com/InternLM/lmdeploy/compare/main...jackgogo360:lmdeploy:fix/moe-gate-zero-router-n-groups?expand=1
+- **Commit SHA**：`f07740109aae414733ff92b35122b6091696c1e9`
+
+#### 问题背景与改动
+- 根因：`MoEGate.__init__` 与 `DefaultSoftmaxTopKImpl.__init__` 无条件执行 `assert self.top_k % self.router_n_groups == 0` / `n_groups == 0`，而 `forward()` 将 `<= 0` 视为非分组 top-k，导致 `router_n_groups=0` 直接抛出 `ZeroDivisionError`。
+- 在两处构造断言前增加 `> 0` 保护，并在 `tests/pytorch/backends/test_default_softmax_topk.py` 新增回归测试覆盖 `0, -1, -2` 及不可整除正数 `2`。
+- **暂未建 PR 原因**：分支已推送至 fork；`gh pr create` GraphQL 返回 403 且 REST `POST /repos/InternLM/lmdeploy/pulls` 返回 HTTP 404（`public_repo` scope；账号当前在 `lmdeploy` 已有 4 个 Open PR），待用户在 Compare 页面手动确认创建。
+
+#### 验证结果
+- `ruff check` 与 `python3 -m py_compile` 全部通过；使用最小 `torch` stub 验证 `DefaultSoftmaxTopKImpl` 与 `MoEGate` 保护逻辑（`0/-1/-2` 通过，`2` 抛出 `AssertionError: 3 cannot be divided by 2`）。
+
+---
+
+### PR-109：`vllm-project/vllm-ascend` — `[BugFix][KV Pool] Handle embedding-only prompts with prompt_token_ids=None`
+- **当前状态**：`Closed (Local Ready)`（已主动关闭陈旧基线 PR `#28422`，待同步 fork 后推送重开）
+- **关联 Issue**：[#28414](https://github.com/vllm-project/vllm-ascend/issues/28414)
+- **来源**：零撞车未指派 Issue
+- **已关闭 PR**：https://github.com/vllm-project/vllm-ascend/pull/28422
+- **本地分支**：`fix/ascend-store-embedding-only-prompt`（Commit `2c3bdb1a4526cab415f9a99e1a97317dd392d060`，基于上游 `5459753`，`+124/-8`）
+
+#### 问题背景与改动
+- 根因：纯 embedding prompt 下 `prompt_token_ids=None`，AscendStore 在 bulk/layerwise lookup、`_process_new_request`、`_process_preempted_cached_request` 与 `_process_async_load_request` 处直接调用 `len(request.prompt_token_ids)` 引发 `TypeError`。
+- 在 `pool_scheduler.py` 新增 `_request_num_prompt_tokens` 与 `_new_req_prompt_len` 辅助函数并替换上述 5 处调用（保持 `prefill_end_tokens` 独立），同时在 `tests/ut/distributed/ascend_store/test_pool_scheduler.py` 追加回归用例。
+- **关闭原因**：`jackgogo360/vllm-ascend:main`（`e5bdf43`）落后于上游 `main`（`5459753`）且 `merge-upstream` 因 PAT 缺 `workflow` scope（更新 `.github/workflows/_collect_build_info.yaml`）返回 422，导致 REST 推送落到旧基线并冲突（`+354/-210 dirty`）；已立即留言关闭 `#28422` 避免污染上游。
+
+#### 验证结果
+- `ruff format --check`、`ruff check` 与 `python3 -m py_compile` 全部通过；提取两个辅助函数本地验证 `SimpleNamespace`/`MagicMock` 全部边界用例通过，并核验其余 `len(...prompt_token_ids)` 均位于保护分支内。

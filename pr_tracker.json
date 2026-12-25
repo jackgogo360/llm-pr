@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T10:55:00+08:00",
+  "updated_at": "2026-12-25T12:15:00+08:00",
   "prs": [
     {
       "id": "PR-01",
@@ -2907,6 +2907,87 @@
         "AST-loaded _extract_stage0_usage_and_finish_reason verification (7 cases passed) & generator variable scope check"
       ],
       "notes": "2026-12-25 高优巡检（来源：零撞车 Issue #13012）；因上游对非写权限贡献者限制最多 5 个 Open PR（当前已有 #12824/#12886/#12898/#12903/#12904 共 5 个 Open），已推送至 Fork 暂存；用户已确认等现有 5 个 Open PR 消化后再提交。"
+    },
+    {
+      "id": "PR-107",
+      "upstream_repo": "NVIDIA/cutlass",
+      "issue_number": 4110,
+      "issue_url": "https://github.com/NVIDIA/cutlass/issues/4110",
+      "issue_title": "[BUG] Tensor4DPermuteBMM0213RowMajor keeps batch_stride_ in 32-bit int: OOB write or unwritten D",
+      "fork_repo": "jackgogo360/cutlass",
+      "fork_url": "https://github.com/jackgogo360/cutlass",
+      "branch": "fix/permute-bmm0213-batch-stride-overflow",
+      "branch_url": "https://github.com/jackgogo360/cutlass/tree/fix/permute-bmm0213-batch-stride-overflow",
+      "compare_url": "https://github.com/NVIDIA/cutlass/compare/main...jackgogo360:cutlass:fix/permute-bmm0213-batch-stride-overflow?expand=1",
+      "pr_number": 4155,
+      "pr_url": "https://github.com/NVIDIA/cutlass/pull/4155",
+      "status": "open",
+      "commit_sha": "0010c3b5b9731a69ab931f0745cb407edc51256b",
+      "pr_title": "[Layout] Widen batch_stride_ to LongIndex in Tensor4DPermuteBMM layouts",
+      "modified_files": [
+        "include/cutlass/layout/permute.h"
+      ],
+      "verification": [
+        "Standalone host C++17 test with minimal CUDA header stubs: reproduced overflow before fix (19200x19200 D1=12 -> 128712704; 13440x13440 D1=12 -> -2127364096)",
+        "After fix: 16/16 checks passed across all 4 Tensor4DPermuteBMM* layouts including 50000x50000 inverse layouts (> INT32_MAX)"
+      ],
+      "notes": "2026-12-25 高优巡检 PR-1（来源：零撞车 Issue #4110）；git push + REST API open-pr 提交（+12/-12，mergeable=true）。无 CUDA GPU，未运行 example 39 GPU 用例；暂未出现 CLA bot 要求（已附 Signed-off-by）。"
+    },
+    {
+      "id": "PR-108",
+      "upstream_repo": "InternLM/lmdeploy",
+      "issue_number": 5484,
+      "issue_url": "https://github.com/InternLM/lmdeploy/issues/5484",
+      "issue_title": "[Bug] [Model][MoE] MoEGate.__init__ and DefaultSoftmaxTopKImpl.__init__ raise ZeroDivisionError when router_n_groups=0",
+      "fork_repo": "jackgogo360/lmdeploy",
+      "fork_url": "https://github.com/jackgogo360/lmdeploy",
+      "branch": "fix/moe-gate-zero-router-n-groups",
+      "branch_url": "https://github.com/jackgogo360/lmdeploy/tree/fix/moe-gate-zero-router-n-groups",
+      "compare_url": "https://github.com/InternLM/lmdeploy/compare/main...jackgogo360:lmdeploy:fix/moe-gate-zero-router-n-groups?expand=1",
+      "pr_number": null,
+      "pr_url": null,
+      "status": "pushed_fork_only",
+      "commit_sha": "f07740109aae414733ff92b35122b6091696c1e9",
+      "pr_title": "fix(pytorch): guard router_n_groups divisibility check for non-positive values",
+      "modified_files": [
+        "lmdeploy/pytorch/backends/default/moe.py",
+        "lmdeploy/pytorch/models/deepseek_v2.py",
+        "tests/pytorch/backends/test_default_softmax_topk.py"
+      ],
+      "verification": [
+        "ruff check passed (all 3 files)",
+        "python3 -m py_compile passed (all 3 files)",
+        "Stubbed torch execution of DefaultSoftmaxTopKImpl and MoEGate guard (0/-1/-2 pass; 2 raises AssertionError)"
+      ],
+      "notes": "2026-12-25 高优巡检（来源：零撞车 Issue #5484）；已推送至 jackgogo360/lmdeploy:fix/moe-gate-zero-router-n-groups，但 GraphQL createPullRequest 返回 403 且 REST POST /repos/InternLM/lmdeploy/pulls 返回 HTTP 404（public_repo scope；账号在 lmdeploy 已有 4 个 Open PR），待用户在 Compare 页面手动一键发起 PR。"
+    },
+    {
+      "id": "PR-109",
+      "upstream_repo": "vllm-project/vllm-ascend",
+      "issue_number": 28414,
+      "issue_url": "https://github.com/vllm-project/vllm-ascend/issues/28414",
+      "issue_title": "[Bug]: AscendStore scheduler calls len(None) for embedding-only prompts",
+      "fork_repo": "jackgogo360/vllm-ascend",
+      "fork_url": "https://github.com/jackgogo360/vllm-ascend",
+      "branch": "fix/ascend-store-embedding-only-prompt",
+      "branch_url": null,
+      "compare_url": null,
+      "pr_number": 28422,
+      "pr_url": "https://github.com/vllm-project/vllm-ascend/pull/28422",
+      "status": "closed",
+      "commit_sha": "2c3bdb1a4526cab415f9a99e1a97317dd392d060",
+      "pr_title": "[BugFix][KV Pool] Handle embedding-only prompts with prompt_token_ids=None",
+      "modified_files": [
+        "vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/pool_scheduler.py",
+        "vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/layerwise/pool_scheduler.py",
+        "tests/ut/distributed/ascend_store/test_pool_scheduler.py"
+      ],
+      "verification": [
+        "ruff format --check and ruff check passed (all 3 files)",
+        "python3 -m py_compile passed (all 3 files)",
+        "Extracted helper logic verified against SimpleNamespace and MagicMock embedding-only/legacy cases"
+      ],
+      "notes": "2026-12-25 高优巡检（来源：零撞车 Issue #28414）；因 fork main（e5bdf43）落后于上游 main（5459753）且 merge-upstream 报缺少 workflow scope（422），REST 推送落在陈旧父提交上导致 #28422 冲突（+354/-210 dirty），已主动留言关闭 #28422。干净提交 2c3bdb1（基于 5459753，+124/-8）保留在本地分支 fix/ascend-store-embedding-only-prompt，待用户在 GitHub 同步 fork 后推送重开 PR。"
     }
   ]
 }
