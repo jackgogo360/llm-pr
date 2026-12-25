@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T15:35:00+08:00",
+  "updated_at": "2026-12-25T15:48:00+08:00",
   "prs": [
     {
       "id": "PR-01",
@@ -1282,7 +1282,7 @@
       "pr_number": 12824,
       "pr_url": "https://github.com/vllm-project/vllm-omni/pull/12824",
       "status": "open",
-      "commit_sha": "30365eac840578288ba5203457c1bebd54866b0f",
+      "commit_sha": "e74a361bd7b6fdabec66a3fe80ec3e25e05f77ce",
       "pr_title": "[Bugfix][Realtime] Resolve live predecessor item when previous_item_id is deleted during tool calls",
       "modified_files": [
         "vllm_omni/entrypoints/openai/realtime/connection.py",
@@ -1290,9 +1290,10 @@
       ],
       "verification": [
         "ast.parse passed",
-        "AudioFullDuplexSessionState deletion/chaining scenarios passed"
+        "AudioFullDuplexSessionState deletion/chaining scenarios passed",
+        "ruff check, ruff format --check, and python3 -m py_compile passed on modified files after parse_delta test update"
       ],
-      "notes": "DCO 与 ReadTheDocs 已通过，无需手动签 CLA；2026-12-23 巡检：已打上 bug 标签（08:39Z），vllm-omni-review-bot 已路由模块负责人（@alex-jw-brooks @linyueqian @NickCao），同时要求作者先补充简短自审（self-review）评论后再分配评审者。 2026-12-23 12:15Z：已补充作者自审说明（#issuecomment-7992159262）以解锁评审者分配。 2026-12-25 15:35 CST 巡检：新增人工 Review（twu3202，#pullrequestreview-6503477076 / #discussion_r5052038385，未 Resolve）：测试桩未覆写 parse_delta，导致响应循环未真正触发 msg_1 删除；建议覆写 parse_delta 先删除 msg_1 再调用 super().parse_delta(*args, **kwargs) 并补充 assert connection.session.find_item(\"msg_1\") is None（评审者本地改后验证基线报错、PR 100/100 通过）。"
+      "notes": "DCO 与 ReadTheDocs 已通过，无需手动签 CLA；2026-12-23 巡检：已打上 bug 标签（08:39Z），vllm-omni-review-bot 已路由模块负责人（@alex-jw-brooks @linyueqian @NickCao），同时要求作者先补充简短自审（self-review）评论后再分配评审者。 2026-12-23 12:15Z：已补充作者自审说明（#issuecomment-7992159262）以解锁评审者分配。 2026-12-25 15:35 CST 巡检：新增人工 Review（twu3202，#pullrequestreview-6503477076 / #discussion_r5052038385，未 Resolve）：测试桩未覆写 parse_delta，导致响应循环未真正触发 msg_1 删除；建议覆写 parse_delta 先删除 msg_1 再调用 super().parse_delta(*args, **kwargs) 并补充 assert connection.session.find_item(\"msg_1\") is None（评审者本地改后验证基线报错、PR 100/100 通过）。 2026-12-25 15:48 CST：已按 twu3202 意见修改 _DeletingDuringToolCallParser 改为覆写 parse_delta（移除 msg_1 后调用 super().parse_delta(*args, **kwargs)）并补充 assert connection.session.find_item(\"msg_1\") is None；通过 ruff check/format 与 py_compile 后推送 e74a361（DCO 通过），已回复（#discussion_r5053550623）并 Resolve 该 Review 线程。"
     },
     {
       "id": "PR-48",
@@ -2446,7 +2447,7 @@
       "pr_number": 12893,
       "pr_url": "https://github.com/flagos-ai/FlagGems/pull/12893",
       "status": "open",
-      "commit_sha": "ebbd6033c87135f8dae12de5651e44ae8b8cc6fc",
+      "commit_sha": "e186c6d13c3feb3fde7853ed964f384c592a7359",
       "pr_title": "[BugFix] Tag autograd-owning ops to avoid leaking Autograd<Key> to forward-only overrides",
       "modified_files": [
         "src/flag_gems/__init__.py",
@@ -2473,7 +2474,7 @@
         "python3 -m py_compile & tools/ci_checks/{check_init_exports,check_fullwidth_punct,check_no_torch_fallback,check_backend_imports,check_kernelgen_tests}.py passed",
         "Stubbed real flag_gems import + full execution of tests/test_autograd_override_guard.py (6 generic ops, _FULL_CONFIG preservation, AST checks across 16 generic+vendor files, and simulated Ascend forward-only/tagged overrides) passed"
       ],
-      "notes": "2026-12-24 高优巡检 PR-3（来源：零撞车 Issue #12856）；通过 git push + REST API 开启 PR #12893，license/cla 已自动通过（success），无需手动点 CLA。 2026-12-24 15:30 CST 巡检：mergeable=true / behind（落后 master 43 个提交）。 2026-12-25 10:55 CST：已定位并修复 ascend-cann900 失败与 black 检查失败：（1）在 src/flag_gems/__init__.py 执行 SpecOpRegistrar 前保留 _generic_{neg,silu,softplus,softshrink,sort,sort_stable} 绑定到 _FULL_CONFIG；（2）为全部保留/委托 autograd 的后端覆写（_ascend silu/sort、_enflame/gcu400 neg/silu/softplus/softshrink/sort、_kunlunxin sort、_nvidia bf16_sort/hopper/ops/sort、_spacemit silu）补齐 attaches_autograd = True（_metax forward-only silu 保持未标记）；（3）扩展 tests/test_autograd_override_guard.py 并完成 black/isort 格式化。已变基至 cb45281 强推 ebbd603 并留言（#issuecomment-8053681141），license/cla 通过、mergeable=MERGEABLE。 2026-12-25 15:35 CST 巡检：分支再次落后 master 75 个提交（mergeable=true / mergeable_state=behind），license/cla 仍通过，暂无新增 CI 失败或评论。"
+      "notes": "2026-12-24 高优巡检 PR-3（来源：零撞车 Issue #12856）；通过 git push + REST API 开启 PR #12893，license/cla 已自动通过（success），无需手动点 CLA。 2026-12-24 15:30 CST 巡检：mergeable=true / behind（落后 master 43 个提交）。 2026-12-25 10:55 CST：已定位并修复 ascend-cann900 失败与 black 检查失败：（1）在 src/flag_gems/__init__.py 执行 SpecOpRegistrar 前保留 _generic_{neg,silu,softplus,softshrink,sort,sort_stable} 绑定到 _FULL_CONFIG；（2）为全部保留/委托 autograd 的后端覆写（_ascend silu/sort、_enflame/gcu400 neg/silu/softplus/softshrink/sort、_kunlunxin sort、_nvidia bf16_sort/hopper/ops/sort、_spacemit silu）补齐 attaches_autograd = True（_metax forward-only silu 保持未标记）；（3）扩展 tests/test_autograd_override_guard.py 并完成 black/isort 格式化。已变基至 cb45281 强推 ebbd603 并留言（#issuecomment-8053681141），license/cla 通过、mergeable=MERGEABLE。 2026-12-25 15:35 CST 巡检：分支再次落后 master 75 个提交（mergeable=true / mergeable_state=behind），license/cla 仍通过，暂无新增 CI 失败或评论。 2026-12-25 15:48 CST：已变基至最新 upstream/master（fd5c620）并重跑 black --check、isort --check、py_compile、check_init_exports/check_fullwidth_punct/check_no_torch_fallback 与 AST tag 校验全部通过；通过 Git Data API 强推 e186c6d（+204/-6，18 个文件，license/cla 通过）。"
     },
     {
       "id": "PR-91",
