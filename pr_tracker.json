@@ -2825,7 +2825,7 @@
       "pr_number": 9411,
       "pr_url": "https://github.com/deepspeedai/DeepSpeed/pull/9411",
       "status": "open",
-      "commit_sha": "135992f21a6b9495dc0fa2e60ae339381baf161b",
+      "commit_sha": "45de30b0d80b9daf505fd3c188a0b07346db65d5",
       "pr_title": "ZeRO-1/2: preserve NaN in distributed infinity norm reduction",
       "modified_files": [
         "deepspeed/runtime/zero/stage_1_and_2.py",
@@ -2835,7 +2835,7 @@
         "python3 -m py_compile deepspeed/runtime/zero/stage_1_and_2.py tests/unit/runtime/zero/test_zero_grad_clip.py (passed)",
         "AST-loaded _get_local_norm_contribution + _nan_to_inf simulated Gloo MAX reduction (nan_rank=0 and nan_rank=1, plus empty tensor): raw_gloo_max=3.0 -> fixed_gloo_max=inf on both ranks"
       ],
-      "notes": "2026-12-25 高优巡检 PR-1（来源：近期提交审计，#9396 合并提交明确遗留的 ZeRO-1/2 同源缺陷）；DCO 已通过，无需 CLA。与在途 PR #9399（仅改非 inf 分支）完全正交。本地环境无 torch，pytest 交由 CI 验证。 2026-12-25 09:30 CST 巡检：mergeable=false / dirty（与 master 存在冲突）；2026-12-25T01:16Z 自动评审新增 1 条 P0 未关闭线程（deepspeed/runtime/zero/stage_1_and_2.py:31），指出从 deepspeed.runtime.utils 导入的 5 个符号（含 _nan_to_inf 等）不存在，会导致 import deepspeed 触发 ImportError；modal-torch-latest / collect tests 与 DeepSpeedAI CI 存在 cancelled 运行，DCO 已通过。"
+      "notes": "2026-12-25 高优巡检 PR-1（来源：近期提交审计，#9396 合并提交明确遗留的 ZeRO-1/2 同源缺陷）；已通过 gh api merge-upstream 将 Fork master 同步至上游最新 c437ad8 并重推 45de30b（+37/-4，MERGEABLE，DCO 与 modal-torch-latest / collect tests 通过），已回复旧基线误报评审线程。与在途 PR #9399（仅改非 inf 分支）完全正交。"
     },
     {
       "id": "PR-105",

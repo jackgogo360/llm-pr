@@ -109,7 +109,7 @@
 | PR-101 | [OpenNMT/CTranslate2](https://github.com/OpenNMT/CTranslate2) | [#2292](https://github.com/OpenNMT/CTranslate2/issues/2292) | [jackgogo360/CTranslate2 (`fix/reject-zero-inter-threads`)](https://github.com/jackgogo360/CTranslate2/tree/fix/reject-zero-inter-threads) | [Compare](https://github.com/OpenNMT/CTranslate2/compare/master...jackgogo360:CTranslate2:fix/reject-zero-inter-threads?expand=1) | [#2294](https://github.com/OpenNMT/CTranslate2/pull/2294) | `Merged` | `364b5c3` |
 | PR-102 | [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) | [#35783](https://github.com/ggml-org/llama.cpp/issues/35783) | [jackgogo360/llama.cpp (`fix/mtmd-parakeet-subsampling-factor`)](https://github.com/jackgogo360/llama.cpp/tree/fix/mtmd-parakeet-subsampling-factor) | [Compare](https://github.com/ggml-org/llama.cpp/compare/master...jackgogo360:llama.cpp:fix/mtmd-parakeet-subsampling-factor?expand=1) | [#35786](https://github.com/ggml-org/llama.cpp/pull/35786) | `Open` | `db3b248` |
 | PR-103 | [vllm-project/vllm](https://github.com/vllm-project/vllm) | [#77489](https://github.com/vllm-project/vllm/issues/77489) | [jackgogo360/vllm (`fix/muse-handoff-header-buffer`)](https://github.com/jackgogo360/vllm/tree/fix/muse-handoff-header-buffer) | [Compare](https://github.com/vllm-project/vllm/compare/main...jackgogo360:vllm:fix/muse-handoff-header-buffer?expand=1) | [#77492](https://github.com/vllm-project/vllm/pull/77492) | `Open` | `6532729` |
-| PR-104 | [deepspeedai/DeepSpeed](https://github.com/deepspeedai/DeepSpeed) | [Follow-up #9396](https://github.com/deepspeedai/DeepSpeed/pull/9396) | [jackgogo360/DeepSpeed (`fix/zero12-inf-norm-nan-to-inf`)](https://github.com/jackgogo360/DeepSpeed/tree/fix/zero12-inf-norm-nan-to-inf) | [Compare](https://github.com/deepspeedai/DeepSpeed/compare/master...jackgogo360:DeepSpeed:fix/zero12-inf-norm-nan-to-inf?expand=1) | [#9411](https://github.com/deepspeedai/DeepSpeed/pull/9411) | `Open` | `135992f` |
+| PR-104 | [deepspeedai/DeepSpeed](https://github.com/deepspeedai/DeepSpeed) | [Follow-up #9396](https://github.com/deepspeedai/DeepSpeed/pull/9396) | [jackgogo360/DeepSpeed (`fix/zero12-inf-norm-nan-to-inf`)](https://github.com/jackgogo360/DeepSpeed/tree/fix/zero12-inf-norm-nan-to-inf) | [Compare](https://github.com/deepspeedai/DeepSpeed/compare/master...jackgogo360:DeepSpeed:fix/zero12-inf-norm-nan-to-inf?expand=1) | [#9411](https://github.com/deepspeedai/DeepSpeed/pull/9411) | `Open` | `45de30b` |
 | PR-105 | [OpenRLHF/OpenRLHF](https://github.com/OpenRLHF/OpenRLHF) | 源码审计（`agent.py`） | [jackgogo360/OpenRLHF (`fix/agent-rollout-logprobs-missing-token`)](https://github.com/jackgogo360/OpenRLHF/tree/fix/agent-rollout-logprobs-missing-token) | [Compare](https://github.com/OpenRLHF/OpenRLHF/compare/main...jackgogo360:OpenRLHF:fix/agent-rollout-logprobs-missing-token?expand=1) | [#1531](https://github.com/OpenRLHF/OpenRLHF/pull/1531) | `Open` | `33170c7` |
 | PR-106 | [vllm-project/vllm-omni](https://github.com/vllm-project/vllm-omni) | [#13012](https://github.com/vllm-project/vllm-omni/issues/13012) | [jackgogo360/vllm-omni (`fix/chat-audio-only-usage-finish-reason`)](https://github.com/jackgogo360/vllm-omni/tree/fix/chat-audio-only-usage-finish-reason) | [Compare](https://github.com/vllm-project/vllm-omni/compare/main...jackgogo360:vllm-omni:fix/chat-audio-only-usage-finish-reason?expand=1) | —（满 5 Open PR 上限暂存 Fork） | `Pushed to Fork` | `b2854cc` |
 
@@ -2422,7 +2422,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - **来源**：近期提交审计（已合入 [#9396](https://github.com/deepspeedai/DeepSpeed/pull/9396) 明确遗留的 ZeRO-1/2 同源缺陷）
 - **Fork 分支**：[jackgogo360/DeepSpeed (`fix/zero12-inf-norm-nan-to-inf`)](https://github.com/jackgogo360/DeepSpeed/tree/fix/zero12-inf-norm-nan-to-inf)
 - **上游 PR**：https://github.com/deepspeedai/DeepSpeed/pull/9411
-- **Commit SHA**：`135992f21a6b9495dc0fa2e60ae339381baf161b`
+- **Commit SHA**：`45de30b0d80b9daf505fd3c188a0b07346db65d5`
 
 #### 问题背景与改动
 - 根因：`deepspeed/runtime/zero/stage_1_and_2.py` 的 `get_grad_norm_direct` 在 `norm_type == inf` 分支直接执行 `torch.stack(all_norms).max()` 与 `dist.all_reduce(..., op=dist.ReduceOp.MAX)`，未复用 `#9396` 引入的 `_nan_to_inf`，导致单 rank 出现 `NaN` 时在 Gloo MAX 规约下可能被有限值吞掉。
@@ -2430,7 +2430,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 验证结果
 - `python3 -m py_compile` 通过；AST 隔离模拟 Gloo `MAX` 规约验证 `nan_rank=0/1`（修复前 `nan_rank=1` 得 `3.0`，修复后均得 `inf`）及空张量安全。
-- `DCO` 已自动通过，无需 CLA；本地无 `torch`，完整 `pytest` 交由 CI 执行。
+- 已通过 `gh api merge-upstream` 将 Fork `master` 同步至 `c437ad8` 并重推 `45de30b`（`+37/-4`，`MERGEABLE`），`DCO` 与 `modal-torch-latest / collect tests` 已通过，无需 CLA；已回复旧基线评审线程。
 - 2026-12-25 09:30 CST 巡检：`mergeable=false` / `dirty`（与 `master` 存在冲突）；2026-12-25T01:16Z 自动评审新增 1 条 P0 未关闭线程（`deepspeed/runtime/zero/stage_1_and_2.py:31`），指出从 `deepspeed.runtime.utils` 导入的 5 个符号（含 `_nan_to_inf` 等）不存在，会导致 `import deepspeed` 触发 `ImportError`；`modal-torch-latest / collect tests` 与 `DeepSpeedAI CI` 存在 `cancelled` 运行。
 
 ---
