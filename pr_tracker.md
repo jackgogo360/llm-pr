@@ -122,6 +122,9 @@
 | PR-114 | [ModelTC/LightLLM](https://github.com/ModelTC/LightLLM) | [#2015](https://github.com/ModelTC/LightLLM/issues/2015) | [jackgogo360/LightLLM (`fix/streaming-usage-options`)](https://github.com/jackgogo360/LightLLM/tree/fix/streaming-usage-options) | [Compare](https://github.com/ModelTC/LightLLM/compare/main...jackgogo360:LightLLM:fix/streaming-usage-options?expand=1) | [#2020](https://github.com/ModelTC/LightLLM/pull/2020) | `Open` | `d0a96c9` |
 | PR-115 | [ModelTC/LightLLM](https://github.com/ModelTC/LightLLM) | [#2008](https://github.com/ModelTC/LightLLM/issues/2008) | [jackgogo360/LightLLM (`fix/pd-master-token-id-prompt`)](https://github.com/jackgogo360/LightLLM/tree/fix/pd-master-token-id-prompt) | [Compare](https://github.com/ModelTC/LightLLM/compare/main...jackgogo360:LightLLM:fix/pd-master-token-id-prompt?expand=1) | [#2021](https://github.com/ModelTC/LightLLM/pull/2021) | `Open` | `a9cb377` |
 | PR-116 | [ModelTC/LightLLM](https://github.com/ModelTC/LightLLM) | [#2009](https://github.com/ModelTC/LightLLM/issues/2009) | [jackgogo360/LightLLM (`fix/dsv32-reasoning-content`)](https://github.com/jackgogo360/LightLLM/tree/fix/dsv32-reasoning-content) | [Compare](https://github.com/ModelTC/LightLLM/compare/main...jackgogo360:LightLLM:fix/dsv32-reasoning-content?expand=1) | [#2022](https://github.com/ModelTC/LightLLM/pull/2022) | `Open` | `9364c76` |
+| PR-117 | [InternLM/lmdeploy](https://github.com/InternLM/lmdeploy) | [#5493](https://github.com/InternLM/lmdeploy/issues/5493) | [jackgogo360/lmdeploy (`fix/responses-prompt-cache-retention`)](https://github.com/jackgogo360/lmdeploy/tree/fix/responses-prompt-cache-retention) | [Compare](https://github.com/InternLM/lmdeploy/compare/main...jackgogo360:lmdeploy:fix/responses-prompt-cache-retention?expand=1) | —（API 建 PR 返回 404，已留言） | `Pushed to Fork` | `507f77b` |
+| PR-118 | [InternLM/lmdeploy](https://github.com/InternLM/lmdeploy) | [#5485](https://github.com/InternLM/lmdeploy/issues/5485) | [jackgogo360/lmdeploy (`fix/sampling-repetition-penalty-validation`)](https://github.com/jackgogo360/lmdeploy/tree/fix/sampling-repetition-penalty-validation) | [Compare](https://github.com/InternLM/lmdeploy/compare/main...jackgogo360:lmdeploy:fix/sampling-repetition-penalty-validation?expand=1) | —（API 建 PR 返回 404，已留言） | `Pushed to Fork` | `751ee43` |
+| PR-119 | [InternLM/lmdeploy](https://github.com/InternLM/lmdeploy) | [#5482](https://github.com/InternLM/lmdeploy/issues/5482) | [jackgogo360/lmdeploy (`fix/validate-pretokenized-input-ids`)](https://github.com/jackgogo360/lmdeploy/tree/fix/validate-pretokenized-input-ids) | [Compare](https://github.com/InternLM/lmdeploy/compare/main...jackgogo360:lmdeploy:fix/validate-pretokenized-input-ids?expand=1) | —（API 建 PR 返回 404，已留言） | `Pushed to Fork` | `fc93fd8` |
 
 ---
 
@@ -2659,3 +2662,53 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 验证结果
 - `pytest unit_tests/models/deepseek3_2/test_encoding_dsv32.py`（5 passed）、`black --diff` 与 `ruff check` 全部通过。
+---
+
+### PR-117：`InternLM/lmdeploy` — `fix(responses): accept 'in_memory' for prompt_cache_retention`
+- **当前状态**：`Pushed to Fork`（`POST /repos/InternLM/lmdeploy/pulls` 返回 HTTP 404 Not Found；已留言贴出 Compare 链接）
+- **关联 Issue**：[#5493](https://github.com/InternLM/lmdeploy/issues/5493)（[留言](https://github.com/InternLM/lmdeploy/issues/5493#issuecomment-8063195178)）
+- **来源**：零撞车未指派 Issue
+- **Compare 链接**：https://github.com/InternLM/lmdeploy/compare/main...jackgogo360:lmdeploy:fix/responses-prompt-cache-retention?expand=1
+- **Fork 分支**：[jackgogo360/lmdeploy (`fix/responses-prompt-cache-retention`)](https://github.com/jackgogo360/lmdeploy/tree/fix/responses-prompt-cache-retention)
+- **Commit SHA**：`507f77bb430d15e411d8b956d985b87aa87aa3b7`
+
+#### 问题背景与改动
+- 根因：`ResponsesRequest.prompt_cache_retention` 与 `ResponsesResponse.prompt_cache_retention` 仅允许 `Literal['in-memory', '24h']`，导致 OpenAI SDK 标准拼写 `'in_memory'` 在进入 `warn_ignored_request_fields` 前即触发 422 校验失败。
+- 将两处字段扩展为 `Literal['in_memory', 'in-memory', '24h'] | None = None` 保持向后兼容，并在 `test_responses_request.py` 补充参数化回归测试。
+
+#### 验证结果
+- `ruff check`、`python3 -m py_compile` 通过；基于 `pydantic 2.14.3`（stub `openai`/`shortuuid`）验证 6/6 通过。
+
+---
+
+### PR-118：`InternLM/lmdeploy` — `fix(sampling): reject non-finite or non-positive repetition_penalty`
+- **当前状态**：`Pushed to Fork`（`POST /repos/InternLM/lmdeploy/pulls` 返回 HTTP 404 Not Found；已留言贴出 Compare 链接）
+- **关联 Issue**：[#5485](https://github.com/InternLM/lmdeploy/issues/5485)（[留言](https://github.com/InternLM/lmdeploy/issues/5485#issuecomment-8063195330)）
+- **来源**：零撞车未指派 Issue
+- **Compare 链接**：https://github.com/InternLM/lmdeploy/compare/main...jackgogo360:lmdeploy:fix/sampling-repetition-penalty-validation?expand=1
+- **Fork 分支**：[jackgogo360/lmdeploy (`fix/sampling-repetition-penalty-validation`)](https://github.com/jackgogo360/lmdeploy/tree/fix/sampling-repetition-penalty-validation)
+- **Commit SHA**：`751ee43adadf8f9aa4276b7c99d495ed369330e0`
+
+#### 问题背景与改动
+- 根因：上游 5 个 HTTP 协议模型已包含 `gt=0, allow_inf_nan=False`，但 `GenerationConfig.__post_init__` 未校验 `repetition_penalty`，且 `SamplingParam.from_gen_config` 的 `<= 0` / `< 0` / `> 1.0` 比较会被 IEEE-754 `NaN`/`inf` 绕过。
+- 在 `GenerationConfig.__post_init__` 拒绝 `bool`、非有限或非正 `repetition_penalty`；在 `SamplingParam.from_gen_config` 使用取反区间判断与 `math.isfinite` 拦截 `top_p`/`min_p`/`temperature`/`repetition_penalty` 的 `NaN`/`inf` 并拒绝 `bool`；补充 `test_messages.py` 回归测试。
+
+#### 验证结果
+- `ruff check`、`python3 -m py_compile` 通过；加载真实模块（stub `torch`/`numpy`）验证合法值透传、非法值拒绝与清洗逻辑全部通过。
+
+---
+
+### PR-119：`InternLM/lmdeploy` — `fix(serve): validate pre-tokenized input_ids bounds and types`
+- **当前状态**：`Pushed to Fork`（`POST /repos/InternLM/lmdeploy/pulls` 返回 HTTP 404 Not Found；已留言贴出 Compare 链接）
+- **关联 Issue**：[#5482](https://github.com/InternLM/lmdeploy/issues/5482)（[留言](https://github.com/InternLM/lmdeploy/issues/5482#issuecomment-8063195483)）
+- **来源**：零撞车未指派 Issue
+- **Compare 链接**：https://github.com/InternLM/lmdeploy/compare/main...jackgogo360:lmdeploy:fix/validate-pretokenized-input-ids?expand=1
+- **Fork 分支**：[jackgogo360/lmdeploy (`fix/validate-pretokenized-input-ids`)](https://github.com/jackgogo360/lmdeploy/tree/fix/validate-pretokenized-input-ids)
+- **Commit SHA**：`fc93fd8314395221400160ae992d0456067c1102`
+
+#### 问题背景与改动
+- 根因：`/generate`、`/pooling`、`/get_ppl`、`/v1/chat/completions` 的预分词入口未校验 token ID 范围与类型，负数、`>= vocab_size`、`bool` 及 `/pooling` 嵌套空列表可直达 Embedding 查找。
+- 在 `lmdeploy/serve/openai/utils.py` 新增 `get_engine_vocab_size` 与 `validate_token_ids` 并在上述 4 个入口接入校验（非法返回 HTTP 400），保留 tokenizer 编码路径不动；新增 `tests/test_lmdeploy/serve/openai/test_input_ids_validation.py`（33 项单测）。
+
+#### 验证结果
+- `ruff check`、`python3 -m py_compile` 通过；带最小 stub 运行 `pytest -v -o addopts= --noconftest tests/test_lmdeploy/serve/openai/test_input_ids_validation.py`：**33 passed in 0.73s**。

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T15:57:00+08:00",
+  "updated_at": "2026-12-25T18:13:00+08:00",
   "prs": [
     {
       "id": "PR-01",
@@ -3182,6 +3182,94 @@
         "black --diff and ruff check passed"
       ],
       "notes": "2026-12-25 中低优巡检 PR-5（来源：零撞车未指派 Issue #2009）；兼容 assistant 消息的 reasoning_content 字段并同步在 drop_thinking_messages 清理历史思考内容，已开启上游 PR #2022。"
+    },
+    {
+      "id": "PR-117",
+      "upstream_repo": "InternLM/lmdeploy",
+      "issue_number": 5493,
+      "issue_url": "https://github.com/InternLM/lmdeploy/issues/5493",
+      "issue_title": "[Bug] [Responses] ResponsesRequest.prompt_cache_retention rejects the OpenAI API spelling \"in_memory\"",
+      "fork_repo": "jackgogo360/lmdeploy",
+      "fork_url": "https://github.com/jackgogo360/lmdeploy",
+      "branch": "fix/responses-prompt-cache-retention",
+      "branch_url": "https://github.com/jackgogo360/lmdeploy/tree/fix/responses-prompt-cache-retention",
+      "compare_url": "https://github.com/InternLM/lmdeploy/compare/main...jackgogo360:lmdeploy:fix/responses-prompt-cache-retention?expand=1",
+      "pr_number": null,
+      "pr_url": null,
+      "status": "pushed_fork_only",
+      "commit_sha": "507f77bb430d15e411d8b956d985b87aa87aa3b7",
+      "pr_title": "fix(responses): accept 'in_memory' for prompt_cache_retention",
+      "modified_files": [
+        "lmdeploy/serve/openai/responses/protocol.py",
+        "tests/test_lmdeploy/serve/openai/responses/test_responses_request.py"
+      ],
+      "verification": [
+        "ruff check passed (both files)",
+        "python3 -m py_compile passed (both files)",
+        "pydantic 2.14.3 check with stubs for openai/shortuuid (6/6 passed: 'in_memory', 'in-memory', '24h', None accepted; '1h' rejected on both models)"
+      ],
+      "issue_comment_url": "https://github.com/InternLM/lmdeploy/issues/5493#issuecomment-8063195178",
+      "notes": "2026-12-25 高优巡检（来源：零撞车未指派 Issue #5493）；POST /repos/InternLM/lmdeploy/pulls 返回 HTTP 404 Not Found（同期 vllm/orca/FlagGems 空 POST 均返回 422 且 lmdeploy Issue 评论返回 422），已推送至 Fork 分支并在 Issue #5493 贴出 Compare 链接待维护者或手动建 PR。"
+    },
+    {
+      "id": "PR-118",
+      "upstream_repo": "InternLM/lmdeploy",
+      "issue_number": 5485,
+      "issue_url": "https://github.com/InternLM/lmdeploy/issues/5485",
+      "issue_title": "[Bug] [Sampling] repetition_penalty=NaN bypasses request and SamplingParam validation and propagates NaN into logits",
+      "fork_repo": "jackgogo360/lmdeploy",
+      "fork_url": "https://github.com/jackgogo360/lmdeploy",
+      "branch": "fix/sampling-repetition-penalty-validation",
+      "branch_url": "https://github.com/jackgogo360/lmdeploy/tree/fix/sampling-repetition-penalty-validation",
+      "compare_url": "https://github.com/InternLM/lmdeploy/compare/main...jackgogo360:lmdeploy:fix/sampling-repetition-penalty-validation?expand=1",
+      "pr_number": null,
+      "pr_url": null,
+      "status": "pushed_fork_only",
+      "commit_sha": "751ee43adadf8f9aa4276b7c99d495ed369330e0",
+      "pr_title": "fix(sampling): reject non-finite or non-positive repetition_penalty",
+      "modified_files": [
+        "lmdeploy/messages.py",
+        "lmdeploy/pytorch/messages.py",
+        "tests/test_lmdeploy/test_messages.py"
+      ],
+      "verification": [
+        "ruff check passed (all 3 files)",
+        "python3 -m py_compile passed (all 3 files)",
+        "direct module check with minimal torch/numpy stubs (GenerationConfig rejects nan/inf/-inf/0/-0.5/True/False; SamplingParam.from_gen_config sanitizes nan/inf/-inf/bool/-1.0 and preserves temperature=0.0 greedy)"
+      ],
+      "issue_comment_url": "https://github.com/InternLM/lmdeploy/issues/5485#issuecomment-8063195330",
+      "notes": "2026-12-25 高优巡检（来源：零撞车未指派 Issue #5485）；POST /repos/InternLM/lmdeploy/pulls 返回 HTTP 404 Not Found，已推送至 Fork 分支并在 Issue #5485 贴出 Compare 链接待维护者或手动建 PR。"
+    },
+    {
+      "id": "PR-119",
+      "upstream_repo": "InternLM/lmdeploy",
+      "issue_number": 5482,
+      "issue_url": "https://github.com/InternLM/lmdeploy/issues/5482",
+      "issue_title": "[Bug] [Serving] Pre-tokenized endpoints (/generate, /pooling, /get_ppl, /v1/chat/completions) accept negative token IDs without bounds validation",
+      "fork_repo": "jackgogo360/lmdeploy",
+      "fork_url": "https://github.com/jackgogo360/lmdeploy",
+      "branch": "fix/validate-pretokenized-input-ids",
+      "branch_url": "https://github.com/jackgogo360/lmdeploy/tree/fix/validate-pretokenized-input-ids",
+      "compare_url": "https://github.com/InternLM/lmdeploy/compare/main...jackgogo360:lmdeploy:fix/validate-pretokenized-input-ids?expand=1",
+      "pr_number": null,
+      "pr_url": null,
+      "status": "pushed_fork_only",
+      "commit_sha": "fc93fd8314395221400160ae992d0456067c1102",
+      "pr_title": "fix(serve): validate pre-tokenized input_ids bounds and types",
+      "modified_files": [
+        "lmdeploy/serve/openai/utils.py",
+        "lmdeploy/serve/openai/endpoints/generate.py",
+        "lmdeploy/serve/openai/chat_completions/validation.py",
+        "lmdeploy/serve/openai/endpoints/auxiliary.py",
+        "tests/test_lmdeploy/serve/openai/test_input_ids_validation.py"
+      ],
+      "verification": [
+        "ruff check passed (all 5 files)",
+        "python3 -m py_compile passed (all 5 files)",
+        "pytest -v -o addopts= --noconftest tests/test_lmdeploy/serve/openai/test_input_ids_validation.py with minimal stubs for torch/shortuuid/engine helpers (33 passed in 0.73s)"
+      ],
+      "issue_comment_url": "https://github.com/InternLM/lmdeploy/issues/5482#issuecomment-8063195483",
+      "notes": "2026-12-25 高优巡检（来源：零撞车未指派 Issue #5482）；POST /repos/InternLM/lmdeploy/pulls 返回 HTTP 404 Not Found，已推送至 Fork 分支并在 Issue #5482 贴出 Compare 链接待维护者或手动建 PR。"
     }
   ]
 }
