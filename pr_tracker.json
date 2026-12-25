@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24",
+  "updated_at": "2026-12-25",
   "prs": [
     {
       "id": "PR-01",
@@ -2810,6 +2810,87 @@
         "Verified to=developer dropped body, no-tool truncated header, and plain unframed text remain intact"
       ],
       "notes": "2026-12-24 高优巡检 PR-2（来源：零撞车 Issue #77489）；经 REST API 推送并开启上游 PR #77492，mergeable=true，DCO 与 Meta Internal-Only Changes Check 已通过，无需 CLA。"
+    },
+    {
+      "id": "PR-104",
+      "upstream_repo": "deepspeedai/DeepSpeed",
+      "issue_number": null,
+      "issue_url": null,
+      "issue_title": "Follow-up to #9396: ZeRO-1/2 get_grad_norm_direct omits NaN-to-inf mapping before MAX all-reduce",
+      "fork_repo": "jackgogo360/DeepSpeed",
+      "fork_url": "https://github.com/jackgogo360/DeepSpeed",
+      "branch": "fix/zero12-inf-norm-nan-to-inf",
+      "branch_url": "https://github.com/jackgogo360/DeepSpeed/tree/fix/zero12-inf-norm-nan-to-inf",
+      "compare_url": "https://github.com/deepspeedai/DeepSpeed/compare/master...jackgogo360:DeepSpeed:fix/zero12-inf-norm-nan-to-inf?expand=1",
+      "pr_number": 9411,
+      "pr_url": "https://github.com/deepspeedai/DeepSpeed/pull/9411",
+      "status": "open",
+      "commit_sha": "135992f21a6b9495dc0fa2e60ae339381baf161b",
+      "pr_title": "ZeRO-1/2: preserve NaN in distributed infinity norm reduction",
+      "modified_files": [
+        "deepspeed/runtime/zero/stage_1_and_2.py",
+        "tests/unit/runtime/zero/test_zero_grad_clip.py"
+      ],
+      "verification": [
+        "python3 -m py_compile deepspeed/runtime/zero/stage_1_and_2.py tests/unit/runtime/zero/test_zero_grad_clip.py (passed)",
+        "AST-loaded _get_local_norm_contribution + _nan_to_inf simulated Gloo MAX reduction (nan_rank=0 and nan_rank=1, plus empty tensor): raw_gloo_max=3.0 -> fixed_gloo_max=inf on both ranks"
+      ],
+      "notes": "2026-12-25 高优巡检 PR-1（来源：近期提交审计，#9396 合并提交明确遗留的 ZeRO-1/2 同源缺陷）；DCO 已通过，无需 CLA。与在途 PR #9399（仅改非 inf 分支）完全正交。本地环境无 torch，pytest 交由 CI 验证。"
+    },
+    {
+      "id": "PR-105",
+      "upstream_repo": "OpenRLHF/OpenRLHF",
+      "issue_number": null,
+      "issue_url": null,
+      "issue_title": "MultiTurnAgentExecutor rollout_log_probs crashes/misaligns on missing tokens, None/mismatched logprobs, or mid-episode sampling_params toggles",
+      "fork_repo": "jackgogo360/OpenRLHF",
+      "fork_url": "https://github.com/jackgogo360/OpenRLHF",
+      "branch": "fix/agent-rollout-logprobs-missing-token",
+      "branch_url": "https://github.com/jackgogo360/OpenRLHF/tree/fix/agent-rollout-logprobs-missing-token",
+      "compare_url": "https://github.com/OpenRLHF/OpenRLHF/compare/main...jackgogo360:OpenRLHF:fix/agent-rollout-logprobs-missing-token?expand=1",
+      "pr_number": 1531,
+      "pr_url": "https://github.com/OpenRLHF/OpenRLHF/pull/1531",
+      "status": "open",
+      "commit_sha": "33170c7f9bbba3ab8349b35ca4efa6cb584ffe05",
+      "pr_title": "fix(agent): guard multi-turn rollout_log_probs against missing or toggled logprobs",
+      "modified_files": [
+        "openrlhf/utils/agent.py",
+        "tests/test_agent.py"
+      ],
+      "verification": [
+        "python3 -m py_compile openrlhf/utils/agent.py tests/test_agent.py (passed)",
+        "ruff format --check (2 files already formatted)",
+        "ruff check (no errors in modified lines; 3 pre-existing warnings at lines 315/362/368)",
+        "Direct MultiTurnAgentExecutor.execute runtime harness across 6 edge cases (stubbed aiohttp/init_logger/torch): ALL 6 PASSED"
+      ],
+      "notes": "2026-12-25 高优巡检 PR-2（来源：源码缺陷审计）；零撞车（#1478/#1479 仅针对 OpenAI server executor），无需 CLA；pre-commit.ci 检查排队中。"
+    },
+    {
+      "id": "PR-106",
+      "upstream_repo": "vllm-project/vllm-omni",
+      "issue_number": 13012,
+      "issue_url": "https://github.com/vllm-project/vllm-omni/issues/13012",
+      "issue_title": "[Bug]: chat completions with `modalities: [\"audio\"]` report zero token usage, and `finish_reason: \"stop\"` when `max_tokens` cut the reply",
+      "fork_repo": "jackgogo360/vllm-omni",
+      "fork_url": "https://github.com/jackgogo360/vllm-omni",
+      "branch": "fix/chat-audio-only-usage-finish-reason",
+      "branch_url": "https://github.com/jackgogo360/vllm-omni/tree/fix/chat-audio-only-usage-finish-reason",
+      "compare_url": "https://github.com/vllm-project/vllm-omni/compare/main...jackgogo360:vllm-omni:fix/chat-audio-only-usage-finish-reason?expand=1",
+      "pr_number": null,
+      "pr_url": null,
+      "status": "pushed_fork_only",
+      "commit_sha": "b2854cc58a325e15f43aed02d4de8acf2dff0504",
+      "pr_title": "[Bugfix] Report stage-0 usage and finish_reason for audio-only chat completions",
+      "modified_files": [
+        "vllm_omni/entrypoints/openai/serving_chat.py",
+        "tests/entrypoints/openai_api/test_serving_chat_metrics.py"
+      ],
+      "verification": [
+        "python3 -m py_compile vllm_omni/entrypoints/openai/serving_chat.py tests/entrypoints/openai_api/test_serving_chat_metrics.py (passed)",
+        "ruff check & ruff format --check (All checks passed; 2 files already formatted)",
+        "AST-loaded _extract_stage0_usage_and_finish_reason verification (7 cases passed) & generator variable scope check"
+      ],
+      "notes": "2026-12-25 高优巡检（来源：零撞车 Issue #13012）；因上游对非写权限贡献者限制最多 5 个 Open PR（当前已有 #12824/#12886/#12898/#12903/#12904 共 5 个 Open），仅推送至 Fork 备发，待任一 PR 合入或关闭后直接点 Compare 发起。"
     }
   ]
 }
