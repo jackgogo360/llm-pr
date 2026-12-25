@@ -117,6 +117,11 @@
 | PR-109 | [vllm-project/vllm-ascend](https://github.com/vllm-project/vllm-ascend) | [#28414](https://github.com/vllm-project/vllm-ascend/issues/28414) | 本地分支 `fix/ascend-store-embedding-only-prompt`（待同步 fork 后推送） | —（fork 同步需 `workflow` scope） | [#28422](https://github.com/vllm-project/vllm-ascend/pull/28422)（因陈旧父提交已主动关闭） | `Closed (Local Ready)` | `2c3bdb1` |
 | PR-110 | [vllm-project/vllm](https://github.com/vllm-project/vllm) | [#77767](https://github.com/vllm-project/vllm/issues/77767) | [jackgogo360/vllm (`fix/moss-required-token-unk`)](https://github.com/jackgogo360/vllm/tree/fix/moss-required-token-unk) | [Compare](https://github.com/vllm-project/vllm/compare/main...jackgogo360:vllm:fix/moss-required-token-unk?expand=1) | [#77772](https://github.com/vllm-project/vllm/pull/77772) | `Open` | `a119cfb` |
 | PR-111 | [hpcaitech/ColossalAI](https://github.com/hpcaitech/ColossalAI) | [#6633](https://github.com/hpcaitech/ColossalAI/issues/6633) | [jackgogo360/ColossalAI (`fix/zero-base-factor-col-stats`)](https://github.com/jackgogo360/ColossalAI/tree/fix/zero-base-factor-col-stats) | [Compare](https://github.com/hpcaitech/ColossalAI/compare/main...jackgogo360:ColossalAI:fix/zero-base-factor-col-stats?expand=1) | [#6661](https://github.com/hpcaitech/ColossalAI/pull/6661) | `Open` | `9ed79d9` |
+| PR-112 | [mlc-ai/xgrammar](https://github.com/mlc-ai/xgrammar) | [#1227](https://github.com/mlc-ai/xgrammar/issues/1227) | [jackgogo360/xgrammar (`fix/format-ipv4-date-validation`)](https://github.com/jackgogo360/xgrammar/tree/fix/format-ipv4-date-validation) | [Compare](https://github.com/mlc-ai/xgrammar/compare/main...jackgogo360:xgrammar:fix/format-ipv4-date-validation?expand=1) | [#1234](https://github.com/mlc-ai/xgrammar/pull/1234) | `Open` | `80b47c8` |
+| PR-113 | [langchain-ai/langchain](https://github.com/langchain-ai/langchain) | [#42640](https://github.com/langchain-ai/langchain/issues/42640) | [jackgogo360/langchain (`fix/usage-callback-copy-metadata`)](https://github.com/jackgogo360/langchain/tree/fix/usage-callback-copy-metadata) | [Compare](https://github.com/langchain-ai/langchain/compare/master...jackgogo360:langchain:fix/usage-callback-copy-metadata?expand=1) | [#42644](https://github.com/langchain-ai/langchain/pull/42644) | `Open` | `8d70549` |
+| PR-114 | [ModelTC/LightLLM](https://github.com/ModelTC/LightLLM) | [#2015](https://github.com/ModelTC/LightLLM/issues/2015) | [jackgogo360/LightLLM (`fix/streaming-usage-options`)](https://github.com/jackgogo360/LightLLM/tree/fix/streaming-usage-options) | [Compare](https://github.com/ModelTC/LightLLM/compare/main...jackgogo360:LightLLM:fix/streaming-usage-options?expand=1) | [#2020](https://github.com/ModelTC/LightLLM/pull/2020) | `Open` | `d0a96c9` |
+| PR-115 | [ModelTC/LightLLM](https://github.com/ModelTC/LightLLM) | [#2008](https://github.com/ModelTC/LightLLM/issues/2008) | [jackgogo360/LightLLM (`fix/pd-master-token-id-prompt`)](https://github.com/jackgogo360/LightLLM/tree/fix/pd-master-token-id-prompt) | [Compare](https://github.com/ModelTC/LightLLM/compare/main...jackgogo360:LightLLM:fix/pd-master-token-id-prompt?expand=1) | [#2021](https://github.com/ModelTC/LightLLM/pull/2021) | `Open` | `a9cb377` |
+| PR-116 | [ModelTC/LightLLM](https://github.com/ModelTC/LightLLM) | [#2009](https://github.com/ModelTC/LightLLM/issues/2009) | [jackgogo360/LightLLM (`fix/dsv32-reasoning-content`)](https://github.com/jackgogo360/LightLLM/tree/fix/dsv32-reasoning-content) | [Compare](https://github.com/ModelTC/LightLLM/compare/main...jackgogo360:LightLLM:fix/dsv32-reasoning-content?expand=1) | [#2022](https://github.com/ModelTC/LightLLM/pull/2022) | `Open` | `9364c76` |
 
 ---
 
@@ -2570,3 +2575,87 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 #### 验证结果
 - `isort --check --profile black`、`black --check --line-length=120`、`python3 -m py_compile`、`check_no_hardcoded_device.py` 全部通过；纯 Python 代数仿真验证 `dp=2` 下整除/非整除矩阵多步统计与单卡误差 `< 1e-12`（离线环境无 `torch`，pytest 由 CI 执行）。
 - 2026-12-25 15:35 CST 巡检：`pre-commit.ci - pr` 已通过（`SUCCESS`），`mergeable=true`（`BLOCKED`，待评审与 CI）。
+---
+
+### PR-112：`mlc-ai/xgrammar` — `fix(schema): validate ipv4 leading zeros and date calendar bounds`
+- **当前状态**：`Open`
+- **关联 Issue**：[#1227](https://github.com/mlc-ai/xgrammar/issues/1227)
+- **来源**：零撞车未指派 Issue
+- **上游 PR**：https://github.com/mlc-ai/xgrammar/pull/1234
+- **Fork 分支**：[jackgogo360/xgrammar (`fix/format-ipv4-date-validation`)](https://github.com/jackgogo360/xgrammar/tree/fix/format-ipv4-date-validation)
+- **Commit SHA**：`80b47c836be662e9e551c4bd24554531dd8fd834`
+
+#### 问题背景与改动
+- 根因：`cpp/json_schema_converter.cc` 中 `ipv4` 规则允许八位组前导零（如 `004.93.92.89`、`192.168.01.1`），而 `date` 与 `date-time` 规则对所有月份统一允许 `01-31` 日。
+- 收紧 `decbyte` 正则拒绝多位数前导零（仅保留单个 `0`），并将 `date`/`date-time` 日期部分拆分为大月 31 日、小月 30 日、平年 2 月 28 日与闰年 2 月 29 日的日历约束；同步补充 C++（`tests/cpp/test_json.cc`）与 Python（`tests/python/test_json_schema_converter.py`）测试。
+
+#### 验证结果
+- C++ 全量测试集 `xgrammar_test` `100/100` 通过（含 `JSONTest.FormatIPv4RejectsLeadingZeros`、`JSONTest.FormatDateAndDateTimeValidateCalendarDates`）；`ruff check` 通过。
+
+---
+
+### PR-113：`langchain-ai/langchain` — `fix(core): copy usage_metadata in UsageMetadataCallbackHandler`
+- **当前状态**：`Open`
+- **关联 Issue**：[#42640](https://github.com/langchain-ai/langchain/issues/42640)
+- **来源**：零撞车未指派 Issue
+- **上游 PR**：https://github.com/langchain-ai/langchain/pull/42644
+- **Fork 分支**：[jackgogo360/langchain (`fix/usage-callback-copy-metadata`)](https://github.com/jackgogo360/langchain/tree/fix/usage-callback-copy-metadata)
+- **Commit SHA**：`8d7054955890b358d5134b27b6e8a6fef0e827fe`
+
+#### 问题背景与改动
+- 根因：`UsageMetadataCallbackHandler.on_llm_end` 在首次写入模型键时直接存储了原始 `usage_metadata` 字典引用，外部后续原地修改 `AIMessage.usage_metadata` 会直接污染回调汇总记录。
+- 在 `libs/core/langchain_core/callbacks/usage.py` 改为深拷贝存储（`copy.deepcopy(usage_metadata)`），并在 `libs/core/tests/unit_tests/callbacks/test_usage_callback.py` 新增隔离性回归测试；PR 正文严格遵循 `langchain` 模板（`Fixes #42640` + `Release note`）。
+
+#### 验证结果
+- `uv run pytest tests/unit_tests/callbacks/`（24 passed）、`ruff check`、`ruff format --check` 全部通过。
+
+---
+
+### PR-114：`ModelTC/LightLLM` — `fix(openai): respect stream_options.include_usage in streaming endpoints`
+- **当前状态**：`Open`
+- **关联 Issue**：[#2015](https://github.com/ModelTC/LightLLM/issues/2015)
+- **来源**：零撞车未指派 Issue
+- **上游 PR**：https://github.com/ModelTC/LightLLM/pull/2020
+- **Fork 分支**：[jackgogo360/LightLLM (`fix/streaming-usage-options`)](https://github.com/jackgogo360/LightLLM/tree/fix/streaming-usage-options)
+- **Commit SHA**：`d0a96c9d02bc932c6dd520c6b244c7eb52f72755`
+
+#### 问题背景与改动
+- 根因：`lightllm/server/api_openai.py` 中 `chat_completions_impl` 与 `_handle_streaming_completion` 在流式结束时无条件发送带 `usage` 的 chunk，违背 OpenAI 默认及 `include_usage=False` 行为。
+- 将两处流式结尾 `usage` 发送逻辑改为受 `request.stream_options and request.stream_options.include_usage` 门控；在 `lightllm/server/api_responses.py` 的 `_responses_to_chat_request` 流式转发时显式注入 `stream_options={"include_usage": True}` 保障 `/v1/responses` 用量统计不受影响；更新 `test/test_api/test_completion_multiple_choices.py` 并新增 `unit_tests/server/test_streaming_usage_options.py`。
+
+#### 验证结果
+- pytest 68 passed；`black --line-length=120 --target-version=py310 --check` 改动行零格式问题。
+
+---
+
+### PR-115：`ModelTC/LightLLM` — `fix(pd-master): support token ID list prompts in completion requests`
+- **当前状态**：`Open`
+- **关联 Issue**：[#2008](https://github.com/ModelTC/LightLLM/issues/2008)
+- **来源**：零撞车未指派 Issue
+- **上游 PR**：https://github.com/ModelTC/LightLLM/pull/2021
+- **Fork 分支**：[jackgogo360/LightLLM (`fix/pd-master-token-id-prompt`)](https://github.com/jackgogo360/LightLLM/tree/fix/pd-master-token-id-prompt)
+- **Commit SHA**：`a9cb37713ef6f7dde8f2a95bf9130799a0490424`
+
+#### 问题背景与改动
+- 根因：`HttpServerManagerForPDMaster._generate_choices` 强断言 `isinstance(prompt, str)`，且负载统计、多分段续跑 `block_prompt` 拼接以及 `LoadBalancedCacheAwareSelector` / `CacheAwarePolicy` 均假定 prompt 为长度 `> 1` 的字符串。
+- 放开并规范化 `str`/`List[int]`/`np.ndarray` 校验（拒绝空列表与非整数/布尔元素），新增 `_prompt_load_chars` 与 `_build_block_prompt` 处理 token ID 列表续跑拼接，为 cache-aware 树键补充独立前缀隔离及单 token/单字符非空校验；新增 `unit_tests/server/test_pd_token_id_prompt.py` 覆盖 `/v1/completions` 端到端与多段续跑流程。
+
+#### 验证结果
+- pytest 157 passed（含新增 10 项与全部 PD server 回归用例）；`black` 与 `ruff check` 通过。
+
+---
+
+### PR-116：`ModelTC/LightLLM` — `fix(deepseek3_2): support reasoning_content in thinking message encoding`
+- **当前状态**：`Open`
+- **关联 Issue**：[#2009](https://github.com/ModelTC/LightLLM/issues/2009)
+- **来源**：零撞车未指派 Issue
+- **上游 PR**：https://github.com/ModelTC/LightLLM/pull/2022
+- **Fork 分支**：[jackgogo360/LightLLM (`fix/dsv32-reasoning-content`)](https://github.com/jackgogo360/LightLLM/tree/fix/dsv32-reasoning-content)
+- **Commit SHA**：`9364c76410adc654e91c8029c03c1d8e29ffbae0`
+
+#### 问题背景与改动
+- 根因：`lightllm/models/deepseek3_2/encoding_dsv32.py` 在 `render_message` 仅读取 `msg.get("reasoning")`，在 `drop_thinking_messages` 仅清理 `"reasoning"`，导致传入 OpenAI 标准 `reasoning_content` 时在 `thinking` 模式报错且历史思维链未被正确剥离。
+- 兼容 `msg.get("reasoning") or msg.get("reasoning_content")`，并在 `drop_thinking_messages` 同步移除 `"reasoning_content"`，同时保留 `"reasoning"` 优先级；新增 `unit_tests/models/deepseek3_2/test_encoding_dsv32.py` 覆盖全路径。
+
+#### 验证结果
+- `pytest unit_tests/models/deepseek3_2/test_encoding_dsv32.py`（5 passed）、`black --diff` 与 `ruff check` 全部通过。
