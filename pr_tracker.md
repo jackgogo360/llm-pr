@@ -2396,7 +2396,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 #### 验证结果
 - CPU 构建 `test-mtmd-model` 与 `llama-mtmd-cli` 成功；`./build/bin/test-mtmd-model -p parakeet` 通过（`1 OK, 0 FAIL`）。
 - 构造 `clip.audio.subsampling_factor = 4` 的最小 Parakeet GGUF v3 文件调用 `mtmd_init_from_file()`：干净返回 `nullptr`（无 `SIGABRT`），并输出 `load_hparams: unsupported subsampling factor 4`。
-- 说明：无需 CLA；机器人提示按 `.github/pull_request_template.md` 补齐必填项。
+- 说明：无需 CLA；2026-12-25 已按 `.github/pull_request_template.md` 补全 PR 描述（含 `## Overview`、`## Additional information`、`## Requirements` 勾选及 `AI usage disclosure: YES`）。
 
 ---
 
@@ -2462,7 +2462,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 #### 问题背景与改动
 - 根因：`/v1/chat/completions` 在 `modalities: ["audio"]` 时无文本输出，`chat_completion_full_generator` 与 `chat_completion_stream_generator` 仅从文本分支更新 `usage` 和 `text_finish_reason`，导致返回 `0/0/0` 与硬编码 `"stop"`（即便 stage 0 因 `max_tokens` 以 `"length"` 截断）。
 - 在 `vllm_omni/entrypoints/openai/serving_chat.py` 新增 `_extract_stage0_usage_and_finish_reason` 读取 `stage_metrics["0"]`（避免误取 stage 1 音频编码 token），仅在未产生文本输出时回退填充 `usage` 与 `finish_reason`；在 `tests/entrypoints/openai_api/test_serving_chat_metrics.py` 新增回归测试。
-- **暂缓提 PR 原因**：上游模板限制非写权限贡献者最多 5 个 Open PR，当前账号已有 5 个 Open（`#12824`、`#12886`、`#12898`、`#12903`、`#12904`）。
+- **暂缓提 PR 原因**：上游模板限制非写权限贡献者最多 5 个 Open PR，当前账号已有 5 个 Open（`#12824`、`#12886`、`#12898`、`#12903`、`#12904`）；用户已确认待现有 5 个 Open PR 消化后再发。
 
 #### 验证结果
 - `python3 -m py_compile`、`ruff check`、`ruff format --check` 全部通过；AST 加载验证 `_extract_stage0_usage_and_finish_reason` 全部 7 组边界用例及两个生成器变量作用域通过。

@@ -2782,7 +2782,7 @@
         "./build/bin/test-mtmd-model -p parakeet (1 OK, 0 FAIL, 0 TODO, 0 not covered)",
         "Synthetic Parakeet GGUF v3 with clip.audio.subsampling_factor=4: mtmd_init_from_file returned nullptr cleanly without SIGABRT and logged 'load_hparams: unsupported subsampling factor 4'"
       ],
-      "notes": "2026-12-24 高优巡检 PR-1（来源：零撞车 Issue #35783）；mergeable=true，convert-to-draft/labeler/video-demo-label 已通过，无需 CLA。机器人提示需按 .github/pull_request_template.md 补齐必填项（CONTRIBUTING 确认与说明字段）。"
+      "notes": "2026-12-24 高优巡检 PR-1（来源：零撞车 Issue #35783）；mergeable=true，convert-to-draft/labeler/video-demo-label 已通过，无需 CLA。2026-12-25：已按 .github/pull_request_template.md 补全 PR 描述（含 Overview、Additional information/Verification 及 Requirements 两项勾选与 AI usage disclosure: YES）。"
     },
     {
       "id": "PR-103",
@@ -2890,7 +2890,7 @@
         "ruff check & ruff format --check (All checks passed; 2 files already formatted)",
         "AST-loaded _extract_stage0_usage_and_finish_reason verification (7 cases passed) & generator variable scope check"
       ],
-      "notes": "2026-12-25 高优巡检（来源：零撞车 Issue #13012）；因上游对非写权限贡献者限制最多 5 个 Open PR（当前已有 #12824/#12886/#12898/#12903/#12904 共 5 个 Open），仅推送至 Fork 备发，待任一 PR 合入或关闭后直接点 Compare 发起。"
+      "notes": "2026-12-25 高优巡检（来源：零撞车 Issue #13012）；因上游对非写权限贡献者限制最多 5 个 Open PR（当前已有 #12824/#12886/#12898/#12903/#12904 共 5 个 Open），已推送至 Fork 暂存；用户已确认等现有 5 个 Open PR 消化后再提交。"
     }
   ]
 }
