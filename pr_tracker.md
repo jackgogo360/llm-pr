@@ -106,7 +106,7 @@
 | PR-98 | [langchain-ai/langchain](https://github.com/langchain-ai/langchain) | [#42626](https://github.com/langchain-ai/langchain/issues/42626) | [jackgogo360/langchain (`fix/bm25-tool-retriever-no-properties`)](https://github.com/jackgogo360/langchain/tree/fix/bm25-tool-retriever-no-properties) | [Compare](https://github.com/langchain-ai/langchain/compare/master...jackgogo360:langchain:fix/bm25-tool-retriever-no-properties?expand=1) | [#42629](https://github.com/langchain-ai/langchain/pull/42629) | `Closed` | `faf7b9c` |
 | PR-99 | [bytedance/deer-flow](https://github.com/bytedance/deer-flow) | [CI Run #51515413187](https://github.com/bytedance/deer-flow/actions/runs/51515413187) | [jackgogo360/deer-flow (`fix/extension-compat-watch-empty-report-url`)](https://github.com/jackgogo360/deer-flow/tree/fix/extension-compat-watch-empty-report-url) | [Compare](https://github.com/bytedance/deer-flow/compare/main...jackgogo360:deer-flow:fix/extension-compat-watch-empty-report-url?expand=1) | [#9731](https://github.com/bytedance/deer-flow/pull/9731) | `Open` | `4ef7f71` |
 | PR-100 | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | [#175635](https://github.com/NousResearch/hermes-agent/issues/175635) | [jackgogo360/hermes-agent (`fix/settled-result-corrupt-json`)](https://github.com/jackgogo360/hermes-agent/tree/fix/settled-result-corrupt-json) | [Compare](https://github.com/NousResearch/hermes-agent/compare/main...jackgogo360:hermes-agent:fix/settled-result-corrupt-json?expand=1) | [#175692](https://github.com/NousResearch/hermes-agent/pull/175692) | `Open` | `862150c` |
-| PR-101 | [OpenNMT/CTranslate2](https://github.com/OpenNMT/CTranslate2) | [#2292](https://github.com/OpenNMT/CTranslate2/issues/2292) | [jackgogo360/CTranslate2 (`fix/reject-zero-inter-threads`)](https://github.com/jackgogo360/CTranslate2/tree/fix/reject-zero-inter-threads) | [Compare](https://github.com/OpenNMT/CTranslate2/compare/master...jackgogo360:CTranslate2:fix/reject-zero-inter-threads?expand=1) | [#2294](https://github.com/OpenNMT/CTranslate2/pull/2294) | `Open` | `364b5c3` |
+| PR-101 | [OpenNMT/CTranslate2](https://github.com/OpenNMT/CTranslate2) | [#2292](https://github.com/OpenNMT/CTranslate2/issues/2292) | [jackgogo360/CTranslate2 (`fix/reject-zero-inter-threads`)](https://github.com/jackgogo360/CTranslate2/tree/fix/reject-zero-inter-threads) | [Compare](https://github.com/OpenNMT/CTranslate2/compare/master...jackgogo360:CTranslate2:fix/reject-zero-inter-threads?expand=1) | [#2294](https://github.com/OpenNMT/CTranslate2/pull/2294) | `Merged` | `364b5c3` |
 | PR-102 | [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) | [#35783](https://github.com/ggml-org/llama.cpp/issues/35783) | [jackgogo360/llama.cpp (`fix/mtmd-parakeet-subsampling-factor`)](https://github.com/jackgogo360/llama.cpp/tree/fix/mtmd-parakeet-subsampling-factor) | [Compare](https://github.com/ggml-org/llama.cpp/compare/master...jackgogo360:llama.cpp:fix/mtmd-parakeet-subsampling-factor?expand=1) | [#35786](https://github.com/ggml-org/llama.cpp/pull/35786) | `Open` | `db3b248` |
 | PR-103 | [vllm-project/vllm](https://github.com/vllm-project/vllm) | [#77489](https://github.com/vllm-project/vllm/issues/77489) | [jackgogo360/vllm (`fix/muse-handoff-header-buffer`)](https://github.com/jackgogo360/vllm/tree/fix/muse-handoff-header-buffer) | [Compare](https://github.com/vllm-project/vllm/compare/main...jackgogo360:vllm:fix/muse-handoff-header-buffer?expand=1) | [#77492](https://github.com/vllm-project/vllm/pull/77492) | `Open` | `6532729` |
 | PR-104 | [deepspeedai/DeepSpeed](https://github.com/deepspeedai/DeepSpeed) | [Follow-up #9396](https://github.com/deepspeedai/DeepSpeed/pull/9396) | [jackgogo360/DeepSpeed (`fix/zero12-inf-norm-nan-to-inf`)](https://github.com/jackgogo360/DeepSpeed/tree/fix/zero12-inf-norm-nan-to-inf) | [Compare](https://github.com/deepspeedai/DeepSpeed/compare/master...jackgogo360:DeepSpeed:fix/zero12-inf-norm-nan-to-inf?expand=1) | [#9411](https://github.com/deepspeedai/DeepSpeed/pull/9411) | `Open` | `135992f` |
@@ -271,7 +271,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - [x] 已按 Review 建议修复显式清空保留与 `ModelCatalogChanged` 触发逻辑并推送更新
 - [x] 2026-12-23：已回复并关闭（Resolve）`e416ebf` 对应的 2 条 Review 线程
 - [x] 2026-12-24：已同步 Fork `main` 至上游 `32b1234` 并变基迁移至 `agent-core-v2/src/features/providerCatalog/config/`，推送 `4c90c7f` 解决合并冲突（`mergeable=true`），同步更新 PR 描述并留言（[issuecomment-8026014999](https://github.com/MoonshotAI/kimi-code/pull/6585#issuecomment-8026014999)）
-- [ ] 待维护者审批 CI（`action_required`）与评审
+- [ ] 2026-12-25 09:30 CST 巡检：上游 `main` 继续推进，再次出现冲突（`mergeable=false` / `dirty`），需再次变基解决冲突；4 项工作流（CI、E2E、Mutation testing、pkg.pr.new）仍待维护者审批（`action_required`）
 
 ---
 
@@ -1635,6 +1635,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - [x] 已提交上游 PR 并跟进修复 Review 意见（`634d38d`、`32cd020c`）：https://github.com/flashinfer-ai/flashinfer/pull/11210（无需手动签 CLA；已回复并关闭全部 3 条 Review 线程，`13 passed, 1 skipped`）
 - [x] 2026-12-23：已在 `cb26c36` 补充 `TorchDistBackend.Split()` Gloo 前置检查文档与运行时校验及父组异常传播（`14 passed, 1 skipped` + `ruff` 通过），同步更新 PR 描述并回复说明 `MnnvlMemory.comm`（`mnnvl.py`）有意保留在本 PR 范围外（https://github.com/flashinfer-ai/flashinfer/pull/11210#issuecomment-7984655796）
 - [x] 2026-12-23：已回复 `Aphelios183`（[comment](https://github.com/flashinfer-ai/flashinfer/pull/11210#issuecomment-7991660710)）确认与关联 PR `#11224` 无文件或范围重叠；12:06Z 对方回复确认并已将 `#11224` 标记 ready for review（[comment](https://github.com/flashinfer-ai/flashinfer/pull/11210#issuecomment-7991891142)）；08:09Z 自动评审 Minor 架构提示（`cuMemAddressReserve` 预留协调）属范围外
+- [x] 2026-12-25 09:30 CST 巡检：新增 2 条社区验证（`hello-peter-tang` 8 进程 CPU/Gloo 验证通过；`fordbmorris` 在 RTX 3090 复现基线 5 项失败并确认 `cb26c36eb` 下 14 passed / 1 skipped）
 - [ ] 待 GPU CI 验证 `moe_ep` 与 `test_comm_backend.py`
 
 ---
@@ -2194,7 +2195,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - 新增 `tests/test_autograd_override_guard.py`，校验前向覆盖剥离 `AutogradPrivateUse1`、自带标记覆盖保留 `AutogradPrivateUse1`，并以 AST 检查全部涉及文件。
 
 #### 验证结果
-- 全部 8 个文件 `py_compile` 通过，新增测试 `ruff check` 与 `ruff format --check` 通过；AST 提取执行 `GeneralOpRegistrar._normalized_config` 全部 6 个算子（前向/autograd 双场景）均通过。`license/cla` 已自动通过（`success`），无需手动点 CLA。2026-12-24 15:30 CST 巡检：`mergeable=true` / `behind`（落后 `master` 43 个提交）。
+- 全部 8 个文件 `py_compile` 通过，新增测试 `ruff check` 与 `ruff format --check` 通过；AST 提取执行 `GeneralOpRegistrar._normalized_config` 全部 6 个算子（前向/autograd 双场景）均通过。`license/cla` 已自动通过（`success`），无需手动点 CLA。2026-12-24 15:30 CST 巡检：`mergeable=true` / `behind`（落后 `master` 43 个提交）。2026-12-25 09:30 CST 巡检：`rule-check-required`（pre-commit 代码风格检查）、`backend-tests / ascend-cann900 / test` 与 `backend-tests / enflame-tops1929 / test` 失败，`triton-test / test` 处于 `queued`；PR Patrol 状态更新为 `status/no-ci-results`，`license/cla` 通过。
 
 ---
 
@@ -2246,7 +2247,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 验证结果
 - 全部修改文件通过 `py_compile`、`ruff check --no-cache` 与 `ruff format --check`；CPU `torch_convert` 覆盖全部 256 个打包字节（512 个 nibble，含 `+0.0`/`-0.0` 与多组 `Scale`）精确位级校验通过。
-- 离线 TileLang lowering、`nvcc 13.5` PTX/CUBIN 与 `tvm_ffi` 编译在 `sm_90a`（含完整 `bf16_fp4_hopper.matmul(fast_dequant=False)`）及 HIP `gfx950` 上均通过；`testing/python/issue/test_tilelang_issue_2615.py` 通过（2 passed）。`pre-commit.ci - pr` 已通过（`success`），无 CLA 门禁；`CI` 仍待上游触发审批。
+- 离线 TileLang lowering、`nvcc 13.5` PTX/CUBIN 与 `tvm_ffi` 编译在 `sm_90a`（含完整 `bf16_fp4_hopper.matmul(fast_dequant=False)`）及 HIP `gfx950` 上均通过；`testing/python/issue/test_tilelang_issue_2615.py` 通过（2 passed）。`pre-commit.ci - pr` 已通过（`success`），无 CLA 门禁；`CI` 仍待上游触发审批。2026-12-25 09:30 CST 巡检：自动评审于 2026-12-24T09:33Z 新增 1 条 Minor 未关闭线程（`example_dequant_gemm_bf16_fp4_hopper.py:254`），建议补充简易 BF16 FP4 解码器的独立期望值回归测试（含 `±0.0`）。
 ---
 
 ### PR-94：`verl-project/verl` — `[test] fix: accept default group=None in get_world_size mock`
@@ -2342,6 +2343,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 验证结果
 - `uv run --project backend pytest backend/tests/test_extension_compat_watch_script.py` 全部 32 项测试通过；`license/cla` 已自动通过（`pass`）。
+- 2026-12-25 09:30 CST 巡检：维护者 `WillemJiang` 于 2026-12-24T12:18Z 留言请修复 lint 错误；CI 中 `lint-backend` 失败（8 项 `backend-unit-tests` 与 `license/cla` 均通过）；另于 12:09Z 自动评审新增 1 条 P1 未关闭线程（`backend/tests/test_extension_compat_watch_script.py:353`），提示需将测试时钟冻结为 `NOW`，避免 `2026-12-25T07:49Z` 后因 48 小时新鲜度校验失效。
 
 ---
 
@@ -2359,11 +2361,12 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 验证结果
 - 运行 7 个 `authority`/`retirement`/`housekeeping`/`gateway` 相关测试集，共 94 项测试全部通过。
+- 2026-12-25 09:30 CST 巡检：2026-12-24T08:49Z 社区成员 `whyyagswhy` 留言验证通过（`VERIFIED — no blocking defects found`）；6 项工作流仍为 `action_required` 待审批。
 
 ---
 
 ### PR-101：`OpenNMT/CTranslate2` — `fix: reject zero inter_threads and empty replica pools`
-- **当前状态**：`Open`
+- **当前状态**：`Merged`（2026-12-24T20:40:49Z 由维护者 `jordimas` 留言致谢并合入，merge commit `98de93e`）
 - **关联 Issue**：[#2292](https://github.com/OpenNMT/CTranslate2/issues/2292)
 - **Fork 分支**：[jackgogo360/CTranslate2 (`fix/reject-zero-inter-threads`)](https://github.com/jackgogo360/CTranslate2/tree/fix/reject-zero-inter-threads)
 - **上游 PR**：https://github.com/OpenNMT/CTranslate2/pull/2294
@@ -2375,6 +2378,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 验证结果
 - C++ `ctranslate2_test --gtest_filter='*Translator*'` 64 项全部通过（含新增 `TranslatorTest.InvalidZeroReplicas`）；编译 Python `_ext` 后验证 `Translator(..., inter_threads=0)` 与 `Generator(..., inter_threads=0)` 均立即抛出 `ValueError` 且 `test_translator_properties` 通过。
+- 2026-12-24T20:40:49Z 上游全量 CI（多平台 C++/Python wheel、ASan/TSan、代码风格与文档）通过后正式合入（`98de93e`）。
 
 ---
 
@@ -2427,6 +2431,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 #### 验证结果
 - `python3 -m py_compile` 通过；AST 隔离模拟 Gloo `MAX` 规约验证 `nan_rank=0/1`（修复前 `nan_rank=1` 得 `3.0`，修复后均得 `inf`）及空张量安全。
 - `DCO` 已自动通过，无需 CLA；本地无 `torch`，完整 `pytest` 交由 CI 执行。
+- 2026-12-25 09:30 CST 巡检：`mergeable=false` / `dirty`（与 `master` 存在冲突）；2026-12-25T01:16Z 自动评审新增 1 条 P0 未关闭线程（`deepspeed/runtime/zero/stage_1_and_2.py:31`），指出从 `deepspeed.runtime.utils` 导入的 5 个符号（含 `_nan_to_inf` 等）不存在，会导致 `import deepspeed` 触发 `ImportError`；`modal-torch-latest / collect tests` 与 `DeepSpeedAI CI` 存在 `cancelled` 运行。
 
 ---
 
@@ -2443,7 +2448,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 验证结果
 - `python3 -m py_compile`、`ruff format --check` 通过；`ruff check` 改动行零错误（仅 3 条既有警告）。
-- 直接执行 `MultiTurnAgentExecutor.execute`（stub `aiohttp`/`init_logger`/`torch.tensor`）通过全部 6 组边界用例。无需 CLA，`pre-commit.ci` 排队中。
+- 直接执行 `MultiTurnAgentExecutor.execute`（stub `aiohttp`/`init_logger`/`torch.tensor`）通过全部 6 组边界用例。无需 CLA；2026-12-25 09:30 CST 巡检确认 `pre-commit.ci - pr` 已通过（`success`）。
 
 ---
 

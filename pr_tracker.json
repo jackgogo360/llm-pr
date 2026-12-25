@@ -116,7 +116,7 @@
         "oxlint on all 9 modified files (0 warnings, 0 errors)",
         "node scripts/check-comments.mjs & node packages/agent-core-v2/scripts/check-import-boundaries.mjs (OK)"
       ],
-      "notes": "2026-12-23：已回复并关闭（Resolve）e416ebf 对应的 2 条 Review 线程。 2026-12-24：已同步 jackgogo360/kimi-code:main 至上游 main（32b1234）并完成变基，将原 packages/account 下 4 个文件迁移适配至 packages/agent-core-v2/src|test/features/providerCatalog/config/ 并补充 modelsDevImport.test.ts 断言；推送 4c90c7f，mergeable=true（冲突已解决），已同步刷新 PR 描述并留言（#issuecomment-8026014999）；本地 30 个测试文件 / 732 用例及 tsc/oxlint/边界检查全过，待审批 CI。"
+      "notes": "2026-12-23：已回复并关闭（Resolve）e416ebf 对应的 2 条 Review 线程。 2026-12-24：已同步 jackgogo360/kimi-code:main 至上游 main（32b1234）并完成变基，将原 packages/account 下 4 个文件迁移适配至 packages/agent-core-v2/src|test/features/providerCatalog/config/ 并补充 modelsDevImport.test.ts 断言；推送 4c90c7f，mergeable=true（冲突已解决），已同步刷新 PR 描述并留言（#issuecomment-8026014999）；本地 30 个测试文件 / 732 用例及 tsc/oxlint/边界检查全过，待审批 CI。 2026-12-25 09:30 CST 巡检：上游 main 继续推进，当前再次出现冲突（mergeable=false / dirty），4 项工作流（CI、E2E、Mutation testing、pkg.pr.new）仍为 action_required 待审批。"
     },
     {
       "id": "PR-05",
@@ -1768,7 +1768,7 @@
         "python3 -m py_compile, ruff check, and ruff format --check passed on both modified files",
         "PyTorch 2.16.0+cpu venv: pytest --noconftest -c /dev/null --rootdir=/tmp --import-mode=importlib tests/comm/test_comm_backend.py -v -> 13 passed, 1 skipped (mpi4py required), including real 4-rank Gloo multi-process equal-key tie-break on reordered parent subgroup q_sub"
       ],
-      "notes": "已按 Review 意见完成重构（634d38d）、等 key 决胜修正（32cd020c）及 Gloo 前置检查与父组异常传播（cb26c36）；真实多进程 Gloo 测试（14 passed, 1 skipped without mpi4py）与 ruff check/format 全过；已同步刷新 PR 描述并回复说明 MnnvlMemory.comm（mnnvl.py）有意保留在本 PR 范围外；无需手动签 CLA，待 GPU CI。 2026-12-23T08:20Z Aphelios183 回复确认范围拆分并提交关联修复 PR #11224（#issuecomment-7985266068）；11:58Z 已回复确认与 #11224 无文件或范围重叠（#issuecomment-7991660710）。 2026-12-23T12:06Z Aphelios183 回复确认 Split() 处理正确，并已将关联 PR #11224 标记 ready for review（#issuecomment-7991891142）。"
+      "notes": "已按 Review 意见完成重构（634d38d）、等 key 决胜修正（32cd020c）及 Gloo 前置检查与父组异常传播（cb26c36）；真实多进程 Gloo 测试（14 passed, 1 skipped without mpi4py）与 ruff check/format 全过；已同步刷新 PR 描述并回复说明 MnnvlMemory.comm（mnnvl.py）有意保留在本 PR 范围外；无需手动签 CLA，待 GPU CI。 2026-12-23T08:20Z Aphelios183 回复确认范围拆分并提交关联修复 PR #11224（#issuecomment-7985266068）；11:58Z 已回复确认与 #11224 无文件或范围重叠（#issuecomment-7991660710）。 2026-12-23T12:06Z Aphelios183 回复确认 Split() 处理正确，并已将关联 PR #11224 标记 ready for review（#issuecomment-7991891142）。 2026-12-25 09:30 CST 巡检：新增 2 条社区验证记录——2026-12-24T10:59Z hello-peter-tang 在 8 进程 CPU/Gloo 下验证 TorchDistBackend.Split 成员与 key 排序符合预期；2026-12-24T12:14Z fordbmorris 在 RTX 3090（SM86）独立复现基线 5 项失败并确认 cb26c36eb 下 14 passed / 1 skipped（mpi4py）。"
     },
     {
       "id": "PR-66",
@@ -2461,7 +2461,7 @@
         "ruff check --no-cache and ruff format --check --no-cache passed on tests/test_autograd_override_guard.py (0 new issues on modified production files)",
         "AST-extracted GeneralOpRegistrar._normalized_config check passed (6/6 ops strip AutogradPrivateUse1 on forward-only override and retain it when attaches_autograd=True)"
       ],
-      "notes": "2026-12-24 高优巡检 PR-3（来源：零撞车 Issue #12856）；通过 git push + REST API 开启 PR #12893，license/cla 已自动通过（success），无需手动点 CLA。 2026-12-24 15:30 CST 巡检：mergeable=true / behind（落后 master 43 个提交）。"
+      "notes": "2026-12-24 高优巡检 PR-3（来源：零撞车 Issue #12856）；通过 git push + REST API 开启 PR #12893，license/cla 已自动通过（success），无需手动点 CLA。 2026-12-24 15:30 CST 巡检：mergeable=true / behind（落后 master 43 个提交）。 2026-12-25 09:30 CST 巡检：rule-check-required（pre-commit 代码风格检查）、backend-tests / ascend-cann900 / test 与 backend-tests / enflame-tops1929 / test 失败，triton-test / test 处于 queued；PR Patrol 状态更新为 status/no-ci-results，license/cla 通过。"
     },
     {
       "id": "PR-91",
@@ -2545,7 +2545,7 @@
         "Offline TileLang lowering, nvcc 13.5 PTX/CUBIN, and tvm_ffi compilation passed on sm_90a (including full bf16_fp4_hopper.matmul(fast_dequant=False)) and HIP gfx950 lowering passed on mxfp4_cdna4",
         "testing/python/issue/test_tilelang_issue_2615.py passed (2 passed)"
       ],
-      "notes": "2026-12-24 巡检 PR-3（来源：零撞车 Issue #5406）；经 REST API 推送至 jackgogo360/tilelang 并开启 PR #5419，mergeable=True，无 CLA 门禁；与在审 PR #5418 修改行完全不重叠。2026-12-24 17:30 CST 补充提交 a25a280 修复 example_dequant_gemm_bf16_fp4_hopper.py 中 T.min(e_bf16 + T.cast(scale, T.uint16), ...) 缺失 uint16 强转导致 fast_dequant=False 时 tirx.Select(int32 vs uint16) 报错的问题；pre-commit.ci 已通过（success）。"
+      "notes": "2026-12-24 巡检 PR-3（来源：零撞车 Issue #5406）；经 REST API 推送至 jackgogo360/tilelang 并开启 PR #5419，mergeable=True，无 CLA 门禁；与在审 PR #5418 修改行完全不重叠。2026-12-24 17:30 CST 补充提交 a25a280 修复 example_dequant_gemm_bf16_fp4_hopper.py 中 T.min(e_bf16 + T.cast(scale, T.uint16), ...) 缺失 uint16 强转导致 fast_dequant=False 时 tirx.Select(int32 vs uint16) 报错的问题；pre-commit.ci 已通过（success）。 2026-12-25 09:30 CST 巡检：2026-12-24T09:33Z 自动评审新增 1 条 Minor 未关闭线程（example_dequant_gemm_bf16_fp4_hopper.py:254），建议补充简易 BF16 FP4 解码器的独立期望值回归测试（含 ±0.0）。"
     },
     {
       "id": "PR-94",
@@ -2701,7 +2701,7 @@
       "verification": [
         "uv run --project backend pytest backend/tests/test_extension_compat_watch_script.py: 32 passed"
       ],
-      "notes": "2026-12-24 中低优巡检 PR-3（来源：scheduled Extension Compat Watch 失败运行 #51515413187）；mergeable=True，license/cla 已通过（pass）。"
+      "notes": "2026-12-24 中低优巡检 PR-3（来源：scheduled Extension Compat Watch 失败运行 #51515413187）；mergeable=True，license/cla 已通过（pass）。 2026-12-25 09:30 CST 巡检：维护者 WillemJiang 于 2026-12-24T12:18Z 留言请修复 lint 错误；CI 中 lint-backend 失败（8 项 backend-unit-tests 及 license/cla 均通过）；另于 12:09Z 自动评审新增 1 条 P1 未关闭线程（backend/tests/test_extension_compat_watch_script.py:353），提示需将测试时钟冻结为 NOW，避免 2026-12-25T07:49Z 后因 48 小时新鲜度校验失效。"
     },
     {
       "id": "PR-100",
@@ -2726,7 +2726,7 @@
       "verification": [
         "pytest across 7 authority/retirement/housekeeping/gateway suites including test_settled_result_corruption.py: 94 passed"
       ],
-      "notes": "2026-12-24 中低优巡检 PR-4（来源：零撞车 Issue #175635）；mergeable=True，同源 #175634/#175638 因已有社区 PR #175684 而未重复提交。"
+      "notes": "2026-12-24 中低优巡检 PR-4（来源：零撞车 Issue #175635）；mergeable=True，同源 #175634/#175638 因已有社区 PR #175684 而未重复提交。 2026-12-25 09:30 CST 巡检：2026-12-24T08:49Z 社区成员 whyyagswhy 留言验证通过（VERIFIED — no blocking defects found）；6 项工作流仍为 action_required 待审批。"
     },
     {
       "id": "PR-101",
@@ -2741,7 +2741,7 @@
       "compare_url": "https://github.com/OpenNMT/CTranslate2/compare/master...jackgogo360:CTranslate2:fix/reject-zero-inter-threads?expand=1",
       "pr_number": 2294,
       "pr_url": "https://github.com/OpenNMT/CTranslate2/pull/2294",
-      "status": "open",
+      "status": "merged",
       "commit_sha": "364b5c3ba8fe41a516a7e76167c55626c557eaa3",
       "pr_title": "fix: reject zero inter_threads and empty replica pools",
       "modified_files": [
@@ -2756,7 +2756,7 @@
         "python setup.py build_ext --inplace + pytest python/tests/test_translator.py -k test_translator_properties: passed",
         "Python repro confirmed Translator(..., inter_threads=0) and Generator(..., inter_threads=0) raise ValueError immediately"
       ],
-      "notes": "2026-12-24 中低优巡检 PR-5（来源：零撞车 Issue #2292）；已获用户审阅确认并经 REST API 开启上游 PR #2294，mergeable=True，CI 工作流已触发运行中。"
+      "notes": "2026-12-24 中低优巡检 PR-5（来源：零撞车 Issue #2292）；已获用户审阅确认并经 REST API 开启上游 PR #2294，mergeable=True，CI 工作流已触发运行中。 2026-12-24T20:40:49Z 全部 CI（多平台 C++/Python wheel、ASan/TSan、代码风格与文档）通过后，由维护者 jordimas 留言致谢并正式合入（merge commit 98de93e）。"
     },
     {
       "id": "PR-102",
@@ -2835,7 +2835,7 @@
         "python3 -m py_compile deepspeed/runtime/zero/stage_1_and_2.py tests/unit/runtime/zero/test_zero_grad_clip.py (passed)",
         "AST-loaded _get_local_norm_contribution + _nan_to_inf simulated Gloo MAX reduction (nan_rank=0 and nan_rank=1, plus empty tensor): raw_gloo_max=3.0 -> fixed_gloo_max=inf on both ranks"
       ],
-      "notes": "2026-12-25 高优巡检 PR-1（来源：近期提交审计，#9396 合并提交明确遗留的 ZeRO-1/2 同源缺陷）；DCO 已通过，无需 CLA。与在途 PR #9399（仅改非 inf 分支）完全正交。本地环境无 torch，pytest 交由 CI 验证。"
+      "notes": "2026-12-25 高优巡检 PR-1（来源：近期提交审计，#9396 合并提交明确遗留的 ZeRO-1/2 同源缺陷）；DCO 已通过，无需 CLA。与在途 PR #9399（仅改非 inf 分支）完全正交。本地环境无 torch，pytest 交由 CI 验证。 2026-12-25 09:30 CST 巡检：mergeable=false / dirty（与 master 存在冲突）；2026-12-25T01:16Z 自动评审新增 1 条 P0 未关闭线程（deepspeed/runtime/zero/stage_1_and_2.py:31），指出从 deepspeed.runtime.utils 导入的 5 个符号（含 _nan_to_inf 等）不存在，会导致 import deepspeed 触发 ImportError；modal-torch-latest / collect tests 与 DeepSpeedAI CI 存在 cancelled 运行，DCO 已通过。"
     },
     {
       "id": "PR-105",
@@ -2863,7 +2863,7 @@
         "ruff check (no errors in modified lines; 3 pre-existing warnings at lines 315/362/368)",
         "Direct MultiTurnAgentExecutor.execute runtime harness across 6 edge cases (stubbed aiohttp/init_logger/torch): ALL 6 PASSED"
       ],
-      "notes": "2026-12-25 高优巡检 PR-2（来源：源码缺陷审计）；零撞车（#1478/#1479 仅针对 OpenAI server executor），无需 CLA；pre-commit.ci 检查排队中。"
+      "notes": "2026-12-25 高优巡检 PR-2（来源：源码缺陷审计）；零撞车（#1478/#1479 仅针对 OpenAI server executor），无需 CLA；2026-12-25 09:30 CST 巡检：pre-commit.ci - pr 已通过（success）。"
     },
     {
       "id": "PR-106",
