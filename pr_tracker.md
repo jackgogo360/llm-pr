@@ -1238,6 +1238,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/vllm-project/vllm-omni/pull/12824（`DCO` 与 ReadTheDocs 已通过，无需手动签 CLA）
 - [x] 2026-12-23 12:15Z：已按 `vllm-omni-review-bot` 要求补充作者自审说明（[comment](https://github.com/vllm-project/vllm-omni/pull/12824#issuecomment-7992159262)），已打上 `bug` 标签并路由 `@alex-jw-brooks @linyueqian @NickCao`
+- [ ] 2026-12-25 15:35 CST 巡检：新增人工 Review（`twu3202`，[review](https://github.com/vllm-project/vllm-omni/pull/12824#pullrequestreview-6503477076) / [discussion_r5052038385](https://github.com/vllm-project/vllm-omni/pull/12824#discussion_r5052038385)，未 Resolve）：测试桩未覆写 `parse_delta`，导致响应循环未触发 `msg_1` 删除；需改为覆写 `parse_delta`（先删除 `msg_1` 再返回 `super().parse_delta(*args, **kwargs)`）并补充 `assert connection.session.find_item("msg_1") is None`
 
 ---
 
@@ -2206,6 +2207,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 #### 验证结果
 - 全部 8 个文件 `py_compile` 通过，新增测试 `ruff check` 与 `ruff format --check` 通过；AST 提取执行 `GeneralOpRegistrar._normalized_config` 全部 6 个算子（前向/autograd 双场景）均通过。`license/cla` 已自动通过（`success`），无需手动点 CLA。2026-12-24 15:30 CST 巡检：`mergeable=true` / `behind`（落后 `master` 43 个提交）。2026-12-25 09:30 CST 巡检：`rule-check-required`（pre-commit 代码风格检查）、`backend-tests / ascend-cann900 / test` 与 `backend-tests / enflame-tops1929 / test` 失败，`triton-test / test` 处于 `queued`；PR Patrol 状态更新为 `status/no-ci-results`，`license/cla` 通过。
 - 2026-12-25 10:55 CST：已修复 `ascend-cann900` 与 `black` 失败：（1）在 `src/flag_gems/__init__.py` 执行 `SpecOpRegistrar` 前保留 `_generic_*` 引用绑定 `_FULL_CONFIG`；（2）为所有保留/委托 autograd 的后端覆写（`_ascend` `silu`/`sort`、`_enflame/gcu400` `neg`/`silu`/`softplus`/`softshrink`/`sort`、`_kunlunxin` `sort`、`_nvidia` `bf16_sort`/`hopper/ops/sort`、`_spacemit` `silu`）打上 `attaches_autograd = True`；（3）通过 `black`/`isort`、`tools/ci_checks/*` 与完整桩模块执行 `tests/test_autograd_override_guard.py`，变基至 `cb45281` 并强推 `ebbd603`、留言（[#issuecomment-8053681141](https://github.com/flagos-ai/FlagGems/pull/12893#issuecomment-8053681141)），`license/cla` 通过、`mergeable=MERGEABLE`。
+- 2026-12-25 15:35 CST 巡检：分支再次落后 `master` 75 个提交（`mergeable=true` / `mergeable_state=behind`），`license/cla` 仍通过，暂无新增 CI 失败或评论。
 
 ---
 
@@ -2535,7 +2537,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 ---
 
 ### PR-110：`vllm-project/vllm` — `[Bugfix][Multimodal] Reject unk_token_id fallback in MOSS _get_required_token_id`
-- **当前状态**：`Open`（`MERGEABLE`，`DCO` 与 `Meta Internal-Only Changes Check` 已通过，无需手动点 CLA）
+- **当前状态**：`Open`（`MERGEABLE`，`DCO` / `Meta Internal-Only Changes Check` / `Summary` / `docs/readthedocs.org:vllm` 已通过，`update-description` / `reminder-comment` 排队中，无需手动点 CLA）
 - **关联 Issue**：[#77767](https://github.com/vllm-project/vllm/issues/77767)
 - **来源**：零撞车未指派 Issue
 - **上游 PR**：https://github.com/vllm-project/vllm/pull/77772
@@ -2548,11 +2550,12 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 验证结果
 - `ruff check`、`ruff format --check` 与 `python3 -m py_compile` 全部通过；提取 `_get_required_token_id` 验证 `unk_token_id` 回退（含 `unk_token=None`）、显式 `unk_token`、`None`/`-1` 与正常 token 全部分支通过（离线环境无 `torch`/`transformers`，pytest 由 CI 执行）。
+- 2026-12-25 15:35 CST 巡检：`Summary` 与 `docs/readthedocs.org:vllm` 已通过，`update-description` 与 `reminder-comment` 处于 `QUEUED`。
 
 ---
 
 ### PR-111：`hpcaitech/ColossalAI` — `[optimizer] Fix ZeRO-only column and row stat reductions in Adafactor and CAME`
-- **当前状态**：`Open`（`MERGEABLE`，`pre-commit.ci - pr` 运行中，无需手动点 CLA）
+- **当前状态**：`Open`（`MERGEABLE`，`pre-commit.ci - pr` 已通过，无需手动点 CLA）
 - **关联 Issue**：[#6633](https://github.com/hpcaitech/ColossalAI/issues/6633)
 - **来源**：零撞车未指派 Issue（旧 PR `#6641` 已于 2026-12-24 无评审关闭）
 - **上游 PR**：https://github.com/hpcaitech/ColossalAI/pull/6661
@@ -2565,3 +2568,4 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 验证结果
 - `isort --check --profile black`、`black --check --line-length=120`、`python3 -m py_compile`、`check_no_hardcoded_device.py` 全部通过；纯 Python 代数仿真验证 `dp=2` 下整除/非整除矩阵多步统计与单卡误差 `< 1e-12`（离线环境无 `torch`，pytest 由 CI 执行）。
+- 2026-12-25 15:35 CST 巡检：`pre-commit.ci - pr` 已通过（`SUCCESS`），`mergeable=true`（`BLOCKED`，待评审与 CI）。
