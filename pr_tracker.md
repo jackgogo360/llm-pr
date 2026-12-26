@@ -1,6 +1,6 @@
 # PR 跟踪档案（PR Tracker）
 
-> 最后更新时间：`2026-12-25`｜维护脚本/数据：[pr_tracker.json](pr_tracker.json)
+> 最后更新时间：`2026-12-26`｜维护脚本/数据：[pr_tracker.json](pr_tracker.json)
 
 ## 一、总览表
 
@@ -113,12 +113,12 @@
 | PR-105 | [OpenRLHF/OpenRLHF](https://github.com/OpenRLHF/OpenRLHF) | 源码审计（`agent.py`） | [jackgogo360/OpenRLHF (`fix/agent-rollout-logprobs-missing-token`)](https://github.com/jackgogo360/OpenRLHF/tree/fix/agent-rollout-logprobs-missing-token) | [Compare](https://github.com/OpenRLHF/OpenRLHF/compare/main...jackgogo360:OpenRLHF:fix/agent-rollout-logprobs-missing-token?expand=1) | [#1531](https://github.com/OpenRLHF/OpenRLHF/pull/1531) | `Open` | `33170c7` |
 | PR-106 | [vllm-project/vllm-omni](https://github.com/vllm-project/vllm-omni) | [#13012](https://github.com/vllm-project/vllm-omni/issues/13012) | [jackgogo360/vllm-omni (`fix/chat-audio-only-usage-finish-reason`)](https://github.com/jackgogo360/vllm-omni/tree/fix/chat-audio-only-usage-finish-reason) | [Compare](https://github.com/vllm-project/vllm-omni/compare/main...jackgogo360:vllm-omni:fix/chat-audio-only-usage-finish-reason?expand=1) | —（满 5 Open PR 上限暂存 Fork） | `Pushed to Fork` | `b2854cc` |
 | PR-107 | [NVIDIA/cutlass](https://github.com/NVIDIA/cutlass) | [#4110](https://github.com/NVIDIA/cutlass/issues/4110) | [jackgogo360/cutlass (`fix/permute-bmm0213-batch-stride-overflow`)](https://github.com/jackgogo360/cutlass/tree/fix/permute-bmm0213-batch-stride-overflow) | [Compare](https://github.com/NVIDIA/cutlass/compare/main...jackgogo360:cutlass:fix/permute-bmm0213-batch-stride-overflow?expand=1) | [#4155](https://github.com/NVIDIA/cutlass/pull/4155) | `Open` | `0010c3b` |
-| PR-108 | [InternLM/lmdeploy](https://github.com/InternLM/lmdeploy) | [#5484](https://github.com/InternLM/lmdeploy/issues/5484) | [jackgogo360/lmdeploy (`fix/moe-gate-zero-router-n-groups`)](https://github.com/jackgogo360/lmdeploy/tree/fix/moe-gate-zero-router-n-groups) | [Compare](https://github.com/InternLM/lmdeploy/compare/main...jackgogo360:lmdeploy:fix/moe-gate-zero-router-n-groups?expand=1) | —（REST 创建 PR 返回 404，待手动提交） | `Pushed to Fork` | `f077401` |
+| PR-108 | [InternLM/lmdeploy](https://github.com/InternLM/lmdeploy) | [#5484](https://github.com/InternLM/lmdeploy/issues/5484) | [jackgogo360/lmdeploy (`fix/moe-gate-zero-router-n-groups`)](https://github.com/jackgogo360/lmdeploy/tree/fix/moe-gate-zero-router-n-groups) | [Compare](https://github.com/InternLM/lmdeploy/compare/main...jackgogo360:lmdeploy:fix/moe-gate-zero-router-n-groups?expand=1) | [#5492](https://github.com/InternLM/lmdeploy/pull/5492) | `Open` (`Draft`) | `f077401` |
 | PR-109 | [vllm-project/vllm-ascend](https://github.com/vllm-project/vllm-ascend) | [#28414](https://github.com/vllm-project/vllm-ascend/issues/28414) | 本地分支 `fix/ascend-store-embedding-only-prompt`（待同步 fork 后推送） | —（fork 同步需 `workflow` scope） | [#28422](https://github.com/vllm-project/vllm-ascend/pull/28422)（因陈旧父提交已主动关闭） | `Closed (Local Ready)` | `2c3bdb1` |
 | PR-110 | [vllm-project/vllm](https://github.com/vllm-project/vllm) | [#77767](https://github.com/vllm-project/vllm/issues/77767) | [jackgogo360/vllm (`fix/moss-required-token-unk`)](https://github.com/jackgogo360/vllm/tree/fix/moss-required-token-unk) | [Compare](https://github.com/vllm-project/vllm/compare/main...jackgogo360:vllm:fix/moss-required-token-unk?expand=1) | [#77772](https://github.com/vllm-project/vllm/pull/77772) | `Open` | `a119cfb` |
 | PR-111 | [hpcaitech/ColossalAI](https://github.com/hpcaitech/ColossalAI) | [#6633](https://github.com/hpcaitech/ColossalAI/issues/6633) | [jackgogo360/ColossalAI (`fix/zero-base-factor-col-stats`)](https://github.com/jackgogo360/ColossalAI/tree/fix/zero-base-factor-col-stats) | [Compare](https://github.com/hpcaitech/ColossalAI/compare/main...jackgogo360:ColossalAI:fix/zero-base-factor-col-stats?expand=1) | [#6661](https://github.com/hpcaitech/ColossalAI/pull/6661) | `Open` | `9ed79d9` |
 | PR-112 | [mlc-ai/xgrammar](https://github.com/mlc-ai/xgrammar) | [#1227](https://github.com/mlc-ai/xgrammar/issues/1227) | [jackgogo360/xgrammar (`fix/format-ipv4-date-validation`)](https://github.com/jackgogo360/xgrammar/tree/fix/format-ipv4-date-validation) | [Compare](https://github.com/mlc-ai/xgrammar/compare/main...jackgogo360:xgrammar:fix/format-ipv4-date-validation?expand=1) | [#1234](https://github.com/mlc-ai/xgrammar/pull/1234) | `Open` | `80b47c8` |
-| PR-113 | [langchain-ai/langchain](https://github.com/langchain-ai/langchain) | [#42640](https://github.com/langchain-ai/langchain/issues/42640) | [jackgogo360/langchain (`fix/usage-callback-copy-metadata`)](https://github.com/jackgogo360/langchain/tree/fix/usage-callback-copy-metadata) | [Compare](https://github.com/langchain-ai/langchain/compare/master...jackgogo360:langchain:fix/usage-callback-copy-metadata?expand=1) | [#42644](https://github.com/langchain-ai/langchain/pull/42644) | `Open` | `8d70549` |
+| PR-113 | [langchain-ai/langchain](https://github.com/langchain-ai/langchain) | [#42640](https://github.com/langchain-ai/langchain/issues/42640) | [jackgogo360/langchain (`fix/usage-callback-copy-metadata`)](https://github.com/jackgogo360/langchain/tree/fix/usage-callback-copy-metadata) | [Compare](https://github.com/langchain-ai/langchain/compare/master...jackgogo360:langchain:fix/usage-callback-copy-metadata?expand=1) | [#42644](https://github.com/langchain-ai/langchain/pull/42644) | `Closed` | `8d70549` |
 | PR-114 | [ModelTC/LightLLM](https://github.com/ModelTC/LightLLM) | [#2015](https://github.com/ModelTC/LightLLM/issues/2015) | [jackgogo360/LightLLM (`fix/streaming-usage-options`)](https://github.com/jackgogo360/LightLLM/tree/fix/streaming-usage-options) | [Compare](https://github.com/ModelTC/LightLLM/compare/main...jackgogo360:LightLLM:fix/streaming-usage-options?expand=1) | [#2020](https://github.com/ModelTC/LightLLM/pull/2020) | `Open` | `d0a96c9` |
 | PR-115 | [ModelTC/LightLLM](https://github.com/ModelTC/LightLLM) | [#2008](https://github.com/ModelTC/LightLLM/issues/2008) | [jackgogo360/LightLLM (`fix/pd-master-token-id-prompt`)](https://github.com/jackgogo360/LightLLM/tree/fix/pd-master-token-id-prompt) | [Compare](https://github.com/ModelTC/LightLLM/compare/main...jackgogo360:LightLLM:fix/pd-master-token-id-prompt?expand=1) | [#2021](https://github.com/ModelTC/LightLLM/pull/2021) | `Open` | `a9cb377` |
 | PR-116 | [ModelTC/LightLLM](https://github.com/ModelTC/LightLLM) | [#2009](https://github.com/ModelTC/LightLLM/issues/2009) | [jackgogo360/LightLLM (`fix/dsv32-reasoning-content`)](https://github.com/jackgogo360/LightLLM/tree/fix/dsv32-reasoning-content) | [Compare](https://github.com/ModelTC/LightLLM/compare/main...jackgogo360:LightLLM:fix/dsv32-reasoning-content?expand=1) | [#2022](https://github.com/ModelTC/LightLLM/pull/2022) | `Open` | `9364c76` |
@@ -126,7 +126,7 @@
 | PR-118 | [InternLM/lmdeploy](https://github.com/InternLM/lmdeploy) | [#5485](https://github.com/InternLM/lmdeploy/issues/5485) | [jackgogo360/lmdeploy (`fix/sampling-repetition-penalty-validation`)](https://github.com/jackgogo360/lmdeploy/tree/fix/sampling-repetition-penalty-validation) | [Compare](https://github.com/InternLM/lmdeploy/compare/main...jackgogo360:lmdeploy:fix/sampling-repetition-penalty-validation?expand=1) | —（API 建 PR 返回 404，已留言） | `Pushed to Fork` | `751ee43` |
 | PR-119 | [InternLM/lmdeploy](https://github.com/InternLM/lmdeploy) | [#5482](https://github.com/InternLM/lmdeploy/issues/5482) | [jackgogo360/lmdeploy (`fix/validate-pretokenized-input-ids`)](https://github.com/jackgogo360/lmdeploy/tree/fix/validate-pretokenized-input-ids) | [Compare](https://github.com/InternLM/lmdeploy/compare/main...jackgogo360:lmdeploy:fix/validate-pretokenized-input-ids?expand=1) | —（API 建 PR 返回 404，已留言） | `Pushed to Fork` | `fc93fd8` |
 | PR-120 | [stablyai/orca](https://github.com/stablyai/orca) | [#81930](https://github.com/stablyai/orca/issues/81930) | [jackgogo360/orca (`feat/add-taskaid-mcp-app`)](https://github.com/jackgogo360/orca/tree/feat/add-taskaid-mcp-app) | [Compare](https://github.com/stablyai/orca/compare/main...jackgogo360:orca:feat/add-taskaid-mcp-app?expand=1) | [#82098](https://github.com/stablyai/orca/pull/82098) | `Open` | `f3911a5` |
-| PR-121 | [stablyai/orca](https://github.com/stablyai/orca) | [#81479](https://github.com/stablyai/orca/issues/81479) | [jackgogo360/orca (`fix/codex-steer-after-model-switch`)](https://github.com/jackgogo360/orca/tree/fix/codex-steer-after-model-switch) | [Compare](https://github.com/stablyai/orca/compare/main...jackgogo360:orca:fix/codex-steer-after-model-switch?expand=1) | [#82155](https://github.com/stablyai/orca/pull/82155) | `Open` | `9fc8d24` |
+| PR-121 | [stablyai/orca](https://github.com/stablyai/orca) | [#81479](https://github.com/stablyai/orca/issues/81479) | [jackgogo360/orca (`fix/codex-steer-after-model-switch`)](https://github.com/jackgogo360/orca/tree/fix/codex-steer-after-model-switch) | [Compare](https://github.com/stablyai/orca/compare/main...jackgogo360:orca:fix/codex-steer-after-model-switch?expand=1) | [#82155](https://github.com/stablyai/orca/pull/82155) | `Merged` | `9fc8d24` |
 | PR-122 | [stablyai/orca](https://github.com/stablyai/orca) | [#81660](https://github.com/stablyai/orca/issues/81660) | [jackgogo360/orca (`feat/chat-history-rail-scroll`)](https://github.com/jackgogo360/orca/tree/feat/chat-history-rail-scroll) | [Compare](https://github.com/stablyai/orca/compare/main...jackgogo360:orca:feat/chat-history-rail-scroll?expand=1) | [#82216](https://github.com/stablyai/orca/pull/82216) | `Open` | `f9b1944` |
 | PR-123 | [stablyai/orca](https://github.com/stablyai/orca) | [#81795](https://github.com/stablyai/orca/issues/81795) | [jackgogo360/orca (`feat/workspace-done-shortcut`)](https://github.com/jackgogo360/orca/tree/feat/workspace-done-shortcut) | [Compare](https://github.com/stablyai/orca/compare/main...jackgogo360:orca:feat/workspace-done-shortcut?expand=1) | [#82229](https://github.com/stablyai/orca/pull/82229) | `Open` | `6b57c97` |
 | PR-124 | [stablyai/orca](https://github.com/stablyai/orca) | [#81758](https://github.com/stablyai/orca/issues/81758) | [jackgogo360/orca (`feat/linux-start-hidden-flag`)](https://github.com/jackgogo360/orca/tree/feat/linux-start-hidden-flag) | [Compare](https://github.com/stablyai/orca/compare/main...jackgogo360:orca:feat/linux-start-hidden-flag?expand=1) | [#82246](https://github.com/stablyai/orca/pull/82246) | `Open` | `9a88b60` |
@@ -809,6 +809,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/antirez/ds4/pull/1483
 - [ ] 关注 CI 与 Reviewer 反馈
+- **2026-12-26 巡检**：当前存在与 `main` 分支的合并冲突（`CONFLICTING`/`DIRTY`），暂无新评论或评审，需变基解决冲突。
 
 ---
 
@@ -1257,6 +1258,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - [x] 已提交上游 PR：https://github.com/vllm-project/vllm-omni/pull/12824（`DCO` 与 ReadTheDocs 已通过，无需手动签 CLA）
 - [x] 2026-12-23 12:15Z：已按 `vllm-omni-review-bot` 要求补充作者自审说明（[comment](https://github.com/vllm-project/vllm-omni/pull/12824#issuecomment-7992159262)），已打上 `bug` 标签并路由 `@alex-jw-brooks @linyueqian @NickCao`
 - [x] 2026-12-25 15:48 CST：已按 `twu3202` 意见（[review](https://github.com/vllm-project/vllm-omni/pull/12824#pullrequestreview-6503477076) / [discussion_r5052038385](https://github.com/vllm-project/vllm-omni/pull/12824#discussion_r5052038385)）将 `_DeletingDuringToolCallParser` 改为覆写 `parse_delta`（移除 `msg_1` 后返回 `super().parse_delta(*args, **kwargs)`）并补充 `assert connection.session.find_item("msg_1") is None`，推送 `e74a361`（`DCO` 通过），已回复（[#discussion_r5053550623](https://github.com/vllm-project/vllm-omni/pull/12824#discussion_r5053550623)）并 Resolve 该线程
+- **2026-12-26 巡检**：`vllm-omni-review-bot` 已对提交 `e74a361` 发出分诊备注（`Priority: high`），等待维护者评审。
 
 ---
 
@@ -1475,6 +1477,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 #### 后续跟踪事项
 - [x] 已提交上游 PR：https://github.com/pytorch/pytorch/pull/210789（`EasyCLA` 已通过，无需手动签 CLA）
 - [ ] 2026-12-23 巡检：2 个 CI job 失败（`linux-jammy-py3.14-clang21 / test (default, 5, 10)` 与 `dynamo-cpython-test / test (dynamo_core, 1, 1)`），注解均为 runner/codeload 基础设施故障（`System.OutOfMemoryException` 与 HTTP `429`），与本改动无关；自动分类标记 `missing actionable issue`
+- **2026-12-26 巡检**：仅剩 `dynamo-cpython-test / test (dynamo_core, 1, 1)` 失败（`codeload` HTTP 429 基础设施故障），其余 99 项通过，EasyCLA 通过。
 
 ---
 
@@ -2227,6 +2230,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - 2026-12-25 10:55 CST：已修复 `ascend-cann900` 与 `black` 失败：（1）在 `src/flag_gems/__init__.py` 执行 `SpecOpRegistrar` 前保留 `_generic_*` 引用绑定 `_FULL_CONFIG`；（2）为所有保留/委托 autograd 的后端覆写（`_ascend` `silu`/`sort`、`_enflame/gcu400` `neg`/`silu`/`softplus`/`softshrink`/`sort`、`_kunlunxin` `sort`、`_nvidia` `bf16_sort`/`hopper/ops/sort`、`_spacemit` `silu`）打上 `attaches_autograd = True`；（3）通过 `black`/`isort`、`tools/ci_checks/*` 与完整桩模块执行 `tests/test_autograd_override_guard.py`，变基至 `cb45281` 并强推 `ebbd603`、留言（[#issuecomment-8053681141](https://github.com/flagos-ai/FlagGems/pull/12893#issuecomment-8053681141)），`license/cla` 通过、`mergeable=MERGEABLE`。
 - 2026-12-25 15:35 CST 巡检：分支再次落后 `master` 75 个提交（`mergeable=true` / `mergeable_state=behind`），`license/cla` 仍通过，暂无新增 CI 失败或评论。
 - 2026-12-25 15:48 CST：已变基至最新 `upstream/master`（`fd5c620`）并重跑 `black --check`、`isort --check`、`py_compile`、`check_init_exports` / `check_fullwidth_punct` / `check_no_torch_fallback` 与 AST tag 校验全部通过；强推 `e186c6d`（`+204/-6`，18 个文件，`license/cla` 通过）。
+- **2026-12-26 巡检**：提交 `e186c6d`（run `51749952420`）有 3 项后端检查失败（`enflame-tops1929` 为容器 GPU 检查失败；`ascend-cann900` 与 `kunlunxin-xre5371` 在 `Run backend tests` 阶段失败），`nvidia-cuda133` 处于 `queued`；`license/cla` 通过、`mergeable=MERGEABLE`。
 
 ---
 
@@ -2378,6 +2382,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 #### 验证结果
 - `uv run --project backend pytest backend/tests/test_extension_compat_watch_script.py` 全部 32 项测试通过；`license/cla` 已自动通过（`pass`）。
 - 2026-12-25 10:55 CST：已冻结 `watcher.dt.datetime` 为 `NOW` 并通过 `make lint`（`ruff check`/`format` 2625 文件全过）与 `pytest` 32 用例（含 `2026-12-26` 时钟仿真），推送 `0e2aee7`；已 Resolve 评审线程 `PRRT_kwDOOlwd1c7IlLSE` 并留言回复（[#issuecomment-8052951544](https://github.com/bytedance/deer-flow/pull/9731#issuecomment-8052951544)），`license/cla` 通过。
+- **2026-12-26 巡检**：出现与 `main` 分支的合并冲突（`CONFLICTING`/`DIRTY`）；`WillemJiang` 于 `2026-12-26T01:05:32Z` 留言要求解决冲突。
 
 ---
 
@@ -2467,6 +2472,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - `python3 -m py_compile` 通过；AST 隔离模拟 Gloo `MAX` 规约验证 `nan_rank=0/1`（修复前 `nan_rank=1` 得 `3.0`，修复后均得 `inf`）及空张量安全。
 - 已通过 `gh api merge-upstream` 将 Fork `master` 同步至 `c437ad8` 并重推 `45de30b`（`+37/-4`，`MERGEABLE`），`DCO` 与 `modal-torch-latest / collect tests` 已通过，无需 CLA；已回复旧基线评审线程。
 - 2026-12-25 10:55 CST：已验证 `45de30b`（`c437ad8` 基线）中 `deepspeed/runtime/utils.py` 已包含 `_nan_to_inf`（L508）与 `_get_local_norm_contribution`（L1178），3 个改动文件 `py_compile` 全过，并已通过 GraphQL Resolve 原 P0 误报线程 `PRRT_kwDODg7w7M7IxtPp`（`isResolved=true`）；`mergeable=MERGEABLE`，`DCO` 与 `modal-torch-latest / collect tests` 通过。
+- **2026-12-26 巡检**：新增审阅留言（`Sergey-Bar`，`CONTRIBUTOR`，`2026-12-25T17:17:29Z`，`COMMENTED`，LGTM），仍待写权限维护者正式 Approve。
 
 ---
 
@@ -2501,6 +2507,8 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 验证结果
 - `python3 -m py_compile`、`ruff check`、`ruff format --check` 全部通过；AST 加载验证 `_extract_stage0_usage_and_finish_reason` 全部 7 组边界用例及两个生成器变量作用域通过。
+- **2026-12-26 巡检**：上游 Issue `#13012` 仍 Open，但已有两份竞争性 Open PR（`#13028` 与 `#13038`），`YiboZh` 已完成实机并排验证；继续 Fork 暂存，建议评估放弃或改选其他 Issue。
+
 ---
 
 ### PR-107：`NVIDIA/cutlass` — `[Layout] Widen batch_stride_ to LongIndex in Tensor4DPermuteBMM layouts`
@@ -2522,7 +2530,8 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 ---
 
 ### PR-108：`InternLM/lmdeploy` — `fix(pytorch): guard router_n_groups divisibility check for non-positive values`
-- **当前状态**：`Pushed to Fork`（待用户在 Compare 页面一键发起 PR）
+- **当前状态**：`Open` (`Draft`)
+- **上游 PR**：[#5492](https://github.com/InternLM/lmdeploy/pull/5492)
 - **关联 Issue**：[#5484](https://github.com/InternLM/lmdeploy/issues/5484)
 - **来源**：零撞车未指派 Issue
 - **Fork 分支**：[jackgogo360/lmdeploy (`fix/moe-gate-zero-router-n-groups`)](https://github.com/jackgogo360/lmdeploy/tree/fix/moe-gate-zero-router-n-groups)
@@ -2536,6 +2545,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 验证结果
 - `ruff check` 与 `python3 -m py_compile` 全部通过；使用最小 `torch` stub 验证 `DefaultSoftmaxTopKImpl` 与 `MoEGate` 保护逻辑（`0/-1/-2` 通过，`2` 抛出 `AssertionError: 3 cannot be divided by 2`）。
+- **2026-12-26 巡检**：已于 `2026-12-25T07:51:10Z` 创建上游 Draft PR `#5492`（`docs/readthedocs.org:lmdeploy-zh-cn` 通过，`MERGEABLE`/`BLOCKED`）。
 
 ---
 
@@ -2570,6 +2580,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 #### 验证结果
 - `ruff check`、`ruff format --check` 与 `python3 -m py_compile` 全部通过；提取 `_get_required_token_id` 验证 `unk_token_id` 回退（含 `unk_token=None`）、显式 `unk_token`、`None`/`-1` 与正常 token 全部分支通过（离线环境无 `torch`/`transformers`，pytest 由 CI 执行）。
 - 2026-12-25 15:35 CST 巡检：`Summary` 与 `docs/readthedocs.org:vllm` 已通过，`update-description` 与 `reminder-comment` 处于 `QUEUED`。
+- **2026-12-26 巡检**：新增正向验证审阅（`wjunLu`，`2026-12-25T07:50:57Z`，`COMMENTED`，62 项测试通过且确认回退可复现；顺带提示附近两处类似调用不在本 PR 范围）；CI 全绿等待评审。
 
 ---
 
@@ -2608,7 +2619,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 ---
 
 ### PR-113：`langchain-ai/langchain` — `fix(core): copy usage_metadata in UsageMetadataCallbackHandler`
-- **当前状态**：`Open`
+- **当前状态**：`Closed`（2026-12-25T07:56:28Z 由 `github-actions` 自动关闭：`require-issue-link`，未获指派关联 Issue #42640）
 - **关联 Issue**：[#42640](https://github.com/langchain-ai/langchain/issues/42640)
 - **来源**：零撞车未指派 Issue
 - **上游 PR**：https://github.com/langchain-ai/langchain/pull/42644
@@ -2688,6 +2699,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 验证结果
 - `ruff check`、`python3 -m py_compile` 通过；基于 `pydantic 2.14.3`（stub `openai`/`shortuuid`）验证 6/6 通过。
+- **2026-12-26 巡检**：上游 Issue `#5493` 仍 Open（暂无回复），近期外部 PR（如 `#5495–#5503`）可正常提交且账号已有 `#5492` Draft PR，可尝试从 Compare 页面手动创建 Draft PR。
 
 ---
 
@@ -2705,6 +2717,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 验证结果
 - `ruff check`、`python3 -m py_compile` 通过；加载真实模块（stub `torch`/`numpy`）验证合法值透传、非法值拒绝与清洗逻辑全部通过。
+- **2026-12-26 巡检**：上游 Issue `#5485` 仍 Open（暂无回复），近期外部 PR（如 `#5495–#5503`）可正常提交且账号已有 `#5492` Draft PR，可尝试从 Compare 页面手动创建 Draft PR。
 
 ---
 
@@ -2722,6 +2735,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 验证结果
 - `ruff check`、`python3 -m py_compile` 通过；带最小 stub 运行 `pytest -v -o addopts= --noconftest tests/test_lmdeploy/serve/openai/test_input_ids_validation.py`：**33 passed in 0.73s**。
+- **2026-12-26 巡检**：上游 Issue `#5482` 仍 Open（暂无回复），近期外部 PR（如 `#5495–#5503`）可正常提交且账号已有 `#5492` Draft PR，可尝试从 Compare 页面手动创建 Draft PR。
 
 ---
 
@@ -2739,11 +2753,12 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 验证结果
 - 已提交上游 PR #82098；PR 自述通过 `bot-app-catalog-smoke.mjs`（27/27）与 `pnpm check:changed`（42/42）。
+- **2026-12-26 巡检**：CI 通过；自动评审（`coderabbitai`）无未解决行内线程。
 
 ---
 
 ### PR-121：`stablyai/orca` — `fix(codex): allow steering queued message after mid-turn model switch`
-- **当前状态**：`Open`
+- **当前状态**：`Merged`（2026-12-25T13:06:47Z 由 `nwparker` 合并，merge commit `3210c60`）
 - **上游 PR**：[#82155](https://github.com/stablyai/orca/pull/82155)
 - **关联 Issue**：[#81479](https://github.com/stablyai/orca/issues/81479)
 - **来源**：高优仓库手动巡检（`stablyai/orca`，零撞车未指派）
@@ -2773,6 +2788,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 验证结果
 - 已提交上游 PR #82216；含新增组件单测 `NativeChatRailSearchList.test.tsx`。
+- **2026-12-26 巡检**：CI 通过；自动评审（`coderabbitai`）无未解决行内线程。
 
 ---
 
@@ -2790,6 +2806,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 验证结果
 - 已提交上游 PR #82229；含 `normalization.test.ts` 与 `sidebar-workspace-status-shortcut.test.ts` 回归单测。
+- **2026-12-26 巡检**：CI 通过；自动评审（`coderabbitai`）留下 5 条未解决 Minor 线程（已标记 outdated）。
 
 ---
 
@@ -2807,6 +2824,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 验证结果
 - 已提交上游 PR #82246；含新增主进程单测 `foreground-activation-policy.test.ts`。
+- **2026-12-26 巡检**：CI 通过；自动评审（`coderabbitai`）留下 2 条未解决线程（1 Major + 1 Minor，已标记 outdated）。
 
 ---
 
@@ -2824,6 +2842,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 验证结果
 - 已提交上游 PR #82274；PR 自述通过宿主/代理/UI 新增测试与 `pnpm check:changed`（48/48）。
+- **2026-12-26 巡检**：CI 通过；自动评审（`coderabbitai`）留下 2 条未解决线程（1 Major + 1 Minor，已标记 outdated）。
 
 ---
 
@@ -2841,6 +2860,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 验证结果
 - 已提交上游 PR #82307；PR 自述通过 `bots-ask.test.ts`、`bot-ask.test.ts` 与 `pnpm run check:changed`。
+- **2026-12-26 巡检**：CI 通过；自动评审（`coderabbitai`）留下 5 条实时未解决线程（1 Major：`src/cli/bots/bot-ask.ts:63`；4 Minor：`bots-ask.ts`）。
 
 ---
 
@@ -2875,6 +2895,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 验证结果
 - 已提交上游 PR #82348；通过 `oxfmt`/`oxlint`、移动端源码/测试类型检查（6,959 / 7,124 文件 0 错）、mobile `vitest` 2 文件 5 测试与 `pnpm run check:changed`（22/22，37.9s）。
+- **2026-12-26 巡检**：CI 通过；自动评审（`coderabbitai`）留下 2 条实时未解决 Minor 线程（`home-host-connection-projection.ts:47`、`home-host-auto-connect.ts:219`）。
 
 ---
 
@@ -2892,3 +2913,4 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 
 #### 验证结果
 - 已提交上游 PR #82385；通过 `oxfmt`/`oxlint`、`vitest` 2 文件 7 测试、`pnpm run tc` 全仓类型检查与 `pnpm run check:changed`（44/44，100.2s）。
+- **2026-12-26 巡检**：CI 通过；自动评审（`coderabbitai`）留下 3 条实时未解决 Minor 线程（`NativeChatCommandTooltip.tsx:28/63`、`native-chat-command-hover-preview.ts:21`）。
