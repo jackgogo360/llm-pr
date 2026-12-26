@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T09:36:00+08:00",
+  "updated_at": "2026-12-26T15:36:00+08:00",
   "prs": [
     {
       "id": "PR-01",
@@ -1558,7 +1558,7 @@
         "clang-format checked on modified lines of FileStore.cpp and FileStoreTest.cpp",
         "Standalone g++ -std=c++17 -O2 -Wall -Wextra -Werror test of wait loop: old(100ms)=1009ms new(100ms)=101ms new(250ms)=253ms new(0ms)=10ms"
       ],
-      "notes": "EasyCLA 已通过（success），无需手动签 CLA；2026-12-23 巡检：2 个 CI job 失败（linux-jammy-py3.14-clang21 / test (default, 5, 10) 与 dynamo-cpython-test / test (dynamo_core, 1, 1)），注解均为 runner/codeload 基础设施故障（System.OutOfMemoryException 与 HTTP 429），与本改动无关；自动分类标记 missing actionable issue。 2026-12-26 09:36 CST 巡检：仅剩 dynamo-cpython-test / test (dynamo_core, 1, 1) 失败（codeload HTTP 429 基础设施故障），其余 99 项已通过，EasyCLA 通过。"
+      "notes": "EasyCLA 已通过（success），无需手动签 CLA；2026-12-23 巡检：2 个 CI job 失败（linux-jammy-py3.14-clang21 / test (default, 5, 10) 与 dynamo-cpython-test / test (dynamo_core, 1, 1)），注解均为 runner/codeload 基础设施故障（System.OutOfMemoryException 与 HTTP 429），与本改动无关；自动分类标记 missing actionable issue。 2026-12-26 09:36 CST 巡检：仅剩 dynamo-cpython-test / test (dynamo_core, 1, 1) 失败（codeload HTTP 429 基础设施故障），其余 99 项已通过，EasyCLA 通过。 2026-12-26 15:36 CST 巡检（REST 全量校验 179 项 check-runs）：实际仍存在 2 项基础设施失败（linux-jammy-py3.14-clang21 / test (default, 5, 10) 为 System.OutOfMemoryException；dynamo-cpython-test / test (dynamo_core, 1, 1) 为 codeload HTTP 429），其余 141 项通过、35 项跳过、1 项 neutral，EasyCLA 通过。"
     },
     {
       "id": "PR-58",
@@ -1849,7 +1849,7 @@
         "Standalone asyncio harness extracting _cancel_active_response passed 4/4 scenarios (connected+closing waits without abort/cancel; disconnected+closing aborts/cancels; SimpleNamespace mock without .closing backward compat; transition to closing during engine.abort skips cancel)",
         "Full pytest suite not run locally (offline CPU VM lacks torch/vllm/openai/fastapi)"
       ],
-      "notes": "通过 Method B（REST API push-commit & open-pr）提交；DCO 与 ReadTheDocs 已通过，无需手动签 CLA。2026-12-23 巡检：已打上 bug 标签（08:42Z），自动分诊标记 Priority: high 并由 vllm-omni-review-bot 路由模块负责人（@alex-jw-brooks @linyueqian @NickCao），同时要求作者先补充简短自审（self-review）评论后再分配评审者。 2026-12-23 12:15Z：已补充作者自审说明（#issuecomment-7992159592）以解锁评审者分配。 2026-12-23 14:45Z 收到 Mark-cyber-cmd Review（#pullrequestreview-6481329676），指出两处连接存活且处于 closing 阶段的 bare await self._response_task 在 cancel handler 本身被取消时仍可能把取消传播进 response task，建议改用 await asyncio.shield(response_task) 并补充 blocked-send 取消 waiter 单测；21:04Z YiboZh 实机验证（RTX A6000，vLLM 0.35.0）确认 7b15098487 可修复 #12880，response.cancel 场景下正确保留输出 item 并可正常 truncate（#issuecomment-8008775786）。 2026-12-24 04:33Z：已按建议将两处连接存活的 closing 等待改用 await asyncio.shield(self._response_task)，并在 blocked-send 单测中补充取消 waiter 的验证，推送 e45c0ac 并回复确认（#issuecomment-8020615038），DCO 已通过。"
+      "notes": "通过 Method B（REST API push-commit & open-pr）提交；DCO 与 ReadTheDocs 已通过，无需手动签 CLA。2026-12-23 巡检：已打上 bug 标签（08:42Z），自动分诊标记 Priority: high 并由 vllm-omni-review-bot 路由模块负责人（@alex-jw-brooks @linyueqian @NickCao），同时要求作者先补充简短自审（self-review）评论后再分配评审者。 2026-12-23 12:15Z：已补充作者自审说明（#issuecomment-7992159592）以解锁评审者分配。 2026-12-23 14:45Z 收到 Mark-cyber-cmd Review（#pullrequestreview-6481329676），指出两处连接存活且处于 closing 阶段的 bare await self._response_task 在 cancel handler 本身被取消时仍可能把取消传播进 response task，建议改用 await asyncio.shield(response_task) 并补充 blocked-send 取消 waiter 单测；21:04Z YiboZh 实机验证（RTX A6000，vLLM 0.35.0）确认 7b15098487 可修复 #12880，response.cancel 场景下正确保留输出 item 并可正常 truncate（#issuecomment-8008775786）。 2026-12-24 04:33Z：已按建议将两处连接存活的 closing 等待改用 await asyncio.shield(self._response_task)，并在 blocked-send 单测中补充取消 waiter 的验证，推送 e45c0ac 并回复确认（#issuecomment-8020615038），DCO 已通过。 2026-12-26 15:36 CST 巡检：新增社区验证留言（twu3202，2026-12-26T05:49:53Z，#issuecomment-8085912719），在 e45c0aced 上完成 CPU 回放验证（顺序对照 24/24、暂停发送期间 cancel 24/24 均正常完成双响应且 0 次 engine abort），DCO 通过、mergeable=MERGEABLE。"
     },
     {
       "id": "PR-69",
@@ -2475,7 +2475,7 @@
         "python3 -m py_compile & tools/ci_checks/{check_init_exports,check_fullwidth_punct,check_no_torch_fallback,check_backend_imports,check_kernelgen_tests}.py passed",
         "Stubbed real flag_gems import + full execution of tests/test_autograd_override_guard.py (6 generic ops, _FULL_CONFIG preservation, AST checks across 16 generic+vendor files, and simulated Ascend forward-only/tagged overrides) passed"
       ],
-      "notes": "2026-12-24 高优巡检 PR-3（来源：零撞车 Issue #12856）；通过 git push + REST API 开启 PR #12893，license/cla 已自动通过（success），无需手动点 CLA。 2026-12-24 15:30 CST 巡检：mergeable=true / behind（落后 master 43 个提交）。 2026-12-25 10:55 CST：已定位并修复 ascend-cann900 失败与 black 检查失败：（1）在 src/flag_gems/__init__.py 执行 SpecOpRegistrar 前保留 _generic_{neg,silu,softplus,softshrink,sort,sort_stable} 绑定到 _FULL_CONFIG；（2）为全部保留/委托 autograd 的后端覆写（_ascend silu/sort、_enflame/gcu400 neg/silu/softplus/softshrink/sort、_kunlunxin sort、_nvidia bf16_sort/hopper/ops/sort、_spacemit silu）补齐 attaches_autograd = True（_metax forward-only silu 保持未标记）；（3）扩展 tests/test_autograd_override_guard.py 并完成 black/isort 格式化。已变基至 cb45281 强推 ebbd603 并留言（#issuecomment-8053681141），license/cla 通过、mergeable=MERGEABLE。 2026-12-25 15:35 CST 巡检：分支再次落后 master 75 个提交（mergeable=true / mergeable_state=behind），license/cla 仍通过，暂无新增 CI 失败或评论。 2026-12-25 15:48 CST：已变基至最新 upstream/master（fd5c620）并重跑 black --check、isort --check、py_compile、check_init_exports/check_fullwidth_punct/check_no_torch_fallback 与 AST tag 校验全部通过；通过 Git Data API 强推 e186c6d（+204/-6，18 个文件，license/cla 通过）。 2026-12-26 09:36 CST 巡检：提交 e186c6d（run 51749952420）有 3 项后端检查失败（enflame-tops1929 为自托管容器 GPU 可用性检查失败；ascend-cann900 与 kunlunxin-xre5371 在 Run backend tests 阶段失败），nvidia-cuda133 仍处于 queued（整轮运行未完成前暂无法拉取失败日志）；license/cla 通过、mergeable=MERGEABLE。"
+      "notes": "2026-12-24 高优巡检 PR-3（来源：零撞车 Issue #12856）；通过 git push + REST API 开启 PR #12893，license/cla 已自动通过（success），无需手动点 CLA。 2026-12-24 15:30 CST 巡检：mergeable=true / behind（落后 master 43 个提交）。 2026-12-25 10:55 CST：已定位并修复 ascend-cann900 失败与 black 检查失败：（1）在 src/flag_gems/__init__.py 执行 SpecOpRegistrar 前保留 _generic_{neg,silu,softplus,softshrink,sort,sort_stable} 绑定到 _FULL_CONFIG；（2）为全部保留/委托 autograd 的后端覆写（_ascend silu/sort、_enflame/gcu400 neg/silu/softplus/softshrink/sort、_kunlunxin sort、_nvidia bf16_sort/hopper/ops/sort、_spacemit silu）补齐 attaches_autograd = True（_metax forward-only silu 保持未标记）；（3）扩展 tests/test_autograd_override_guard.py 并完成 black/isort 格式化。已变基至 cb45281 强推 ebbd603 并留言（#issuecomment-8053681141），license/cla 通过、mergeable=MERGEABLE。 2026-12-25 15:35 CST 巡检：分支再次落后 master 75 个提交（mergeable=true / mergeable_state=behind），license/cla 仍通过，暂无新增 CI 失败或评论。 2026-12-25 15:48 CST：已变基至最新 upstream/master（fd5c620）并重跑 black --check、isort --check、py_compile、check_init_exports/check_fullwidth_punct/check_no_torch_fallback 与 AST tag 校验全部通过；通过 Git Data API 强推 e186c6d（+204/-6，18 个文件，license/cla 通过）。 2026-12-26 09:36 CST 巡检：提交 e186c6d（run 51749952420）有 3 项后端检查失败（enflame-tops1929 为自托管容器 GPU 可用性检查失败；ascend-cann900 与 kunlunxin-xre5371 在 Run backend tests 阶段失败），nvidia-cuda133 仍处于 queued（整轮运行未完成前暂无法拉取失败日志）；license/cla 通过、mergeable=MERGEABLE。 2026-12-26 15:36 CST 巡检：unit-test（run 51749952420）已于 2026-12-26T03:02:41Z 完成，nvidia-cuda133 已通过（02:43:56Z）；enflame-tops1929 与 kunlunxin-xre5371 注解均为自托管容器执行失败（infrastructure error）；ascend-cann900 在 Run backend tests 失败（exit code 1），导致 unittest-required 失败（\"Targeted Ascend regression did not pass\"）；license/cla 通过。"
     },
     {
       "id": "PR-91",
@@ -2853,7 +2853,7 @@
         "Verified deepspeed/runtime/utils.py defines _nan_to_inf (L508) & _get_local_norm_contribution (L1178) on 45de30b (c437ad8 base)",
         "AST-loaded _get_local_norm_contribution + _nan_to_inf simulated Gloo MAX reduction (nan_rank=0 and nan_rank=1, plus empty tensor): raw_gloo_max=3.0 -> fixed_gloo_max=inf on both ranks"
       ],
-      "notes": "2026-12-25 高优巡检 PR-1（来源：近期提交审计，#9396 合并提交明确遗留的 ZeRO-1/2 同源缺陷）；已通过 gh api merge-upstream 将 Fork master 同步至上游最新 c437ad8 并重推 45de30b（+37/-4，MERGEABLE，DCO 与 modal-torch-latest / collect tests 通过），已回复旧基线误报评审线程。与在途 PR #9399（仅改非 inf 分支）完全正交。 2026-12-25 10:55 CST：已复核 45de30b 下 3 个改动文件 py_compile 全过并确认 _nan_to_inf 与 _get_local_norm_contribution 定义无误，已通过 GraphQL Resolve 原 P0 误报线程 PRRT_kwDODg7w7M7IxtPp（isResolved=true）；mergeable=MERGEABLE，DCO 与 modal-torch-latest / collect tests 通过。 2026-12-26 09:36 CST 巡检：新增审阅留言（Sergey-Bar，CONTRIBUTOR，2026-12-25T17:17:29Z，COMMENTED 状态，LGTM），仍待具有写权限的维护者正式 Approve（reviewDecision=REVIEW_REQUIRED）。"
+      "notes": "2026-12-25 高优巡检 PR-1（来源：近期提交审计，#9396 合并提交明确遗留的 ZeRO-1/2 同源缺陷）；已通过 gh api merge-upstream 将 Fork master 同步至上游最新 c437ad8 并重推 45de30b（+37/-4，MERGEABLE，DCO 与 modal-torch-latest / collect tests 通过），已回复旧基线误报评审线程。与在途 PR #9399（仅改非 inf 分支）完全正交。 2026-12-25 10:55 CST：已复核 45de30b 下 3 个改动文件 py_compile 全过并确认 _nan_to_inf 与 _get_local_norm_contribution 定义无误，已通过 GraphQL Resolve 原 P0 误报线程 PRRT_kwDODg7w7M7IxtPp（isResolved=true）；mergeable=MERGEABLE，DCO 与 modal-torch-latest / collect tests 通过。 2026-12-26 09:36 CST 巡检：新增审阅留言（Sergey-Bar，CONTRIBUTOR，2026-12-25T17:17:29Z，COMMENTED 状态，LGTM），仍待具有写权限的维护者正式 Approve（reviewDecision=REVIEW_REQUIRED）。 2026-12-26 15:36 CST 巡检：新增自动评审（2026-12-26T03:13:48Z，#pullrequestreview-6512053236，Changes recommended），留下 3 条未解决线程（2 High + 1 Medium）：（1）deepspeed/runtime/zero/stage_1_and_2.py:2801（High）：ZeRO-Offload 下 self.device 为 CPU，GPU 梯度传入时将规约张量搬至 CPU 导致 NCCL all_reduce 失败；（2）tests/unit/runtime/zero/test_zero_grad_clip.py:106（High）：torch.distributed 调用未通过 check-torchdist 钩子，应改用 deepspeed.comm.get_rank()；（3）tests/unit/runtime/zero/test_zero_grad_clip.py:87（Medium）：PR 多卡 CI 仅覆盖 tests/unit/v1，需合入 tests/unit/v1/zero/test_invalid_grad_norm.py 或加入选择器。"
     },
     {
       "id": "PR-105",
@@ -3309,7 +3309,7 @@
         "node config/scripts/bot-apps/bot-app-catalog-smoke.mjs passed (taskaid [browser] https://taskaid.ai/mcp; 27/27 servers pass)",
         "pnpm check:changed passed (42/42 checks)"
       ],
-      "notes": "2026-12-25 高优仓库手动巡检（stablyai/orca，关联未指派零撞车 Issue #81930）；已开启上游 PR #82098。 2026-12-26 09:36 CST 巡检：CI 通过；新增自动评审（coderabbitai，2026-12-25T08:14:02Z，无未解决行内线程）。"
+      "notes": "2026-12-25 高优仓库手动巡检（stablyai/orca，关联未指派零撞车 Issue #81930）；已开启上游 PR #82098。 2026-12-26 09:36 CST 巡检：CI 通过；新增自动评审（coderabbitai，2026-12-25T08:14:02Z，无未解决行内线程）。 2026-12-26 15:36 CST 巡检：当前存在与主分支的合并冲突（mergeable=false / dirty），需变基解决冲突。"
     },
     {
       "id": "PR-121",
@@ -3487,7 +3487,7 @@
         "Added host-setting, Codex backend proxy, and Settings UI tests",
         "pnpm check:changed passed (48 check(s))"
       ],
-      "notes": "2026-12-25 高优仓库手动巡检（stablyai/orca，关联未指派零撞车 Issue #81738）；已开启上游 PR #82274。 2026-12-26 09:36 CST 巡检：CI 通过；自动评审（coderabbitai，2026-12-25T09:44:24Z）留下 2 条未解决线程（1 Major + 1 Minor，已标记 outdated，建议优先核查 Major 项）。"
+      "notes": "2026-12-25 高优仓库手动巡检（stablyai/orca，关联未指派零撞车 Issue #81738）；已开启上游 PR #82274。 2026-12-26 09:36 CST 巡检：CI 通过；自动评审（coderabbitai，2026-12-25T09:44:24Z）留下 2 条未解决线程（1 Major + 1 Minor，已标记 outdated，建议优先核查 Major 项）。 2026-12-26 15:36 CST 巡检：当前存在与主分支的合并冲突（mergeable=false / dirty），需变基解决冲突。"
     },
     {
       "id": "PR-126",
@@ -3526,7 +3526,7 @@
         "Added RPC and CLI tests in src/main/runtime/rpc/methods/bots-ask.test.ts and src/cli/bots/bot-ask.test.ts",
         "pnpm run check:changed passed"
       ],
-      "notes": "2026-12-25 高优仓库手动巡检（stablyai/orca，关联未指派零撞车 Issue #81287）；已开启上游 PR #82307。 2026-12-26 09:36 CST 巡检：CI 通过；自动评审（coderabbitai，2026-12-25T10:11:29Z）留下 5 条实时未解决线程（1 Major：src/cli/bots/bot-ask.ts:63 主机等待超时预算与客户端对齐；4 Minor：bots-ask.ts 清理归属、断连取消、不可读回复提示、最终清理状态）。"
+      "notes": "2026-12-25 高优仓库手动巡检（stablyai/orca，关联未指派零撞车 Issue #81287）；已开启上游 PR #82307。 2026-12-26 09:36 CST 巡检：CI 通过；自动评审（coderabbitai，2026-12-25T10:11:29Z）留下 5 条实时未解决线程（1 Major：src/cli/bots/bot-ask.ts:63 主机等待超时预算与客户端对齐；4 Minor：bots-ask.ts 清理归属、断连取消、不可读回复提示、最终清理状态）。 2026-12-26 15:36 CST 巡检：当前存在与主分支的合并冲突（mergeable=false / dirty），需变基解决冲突（同时仍有 5 条未解决实时评审线程）。"
     },
     {
       "id": "PR-127",
@@ -3604,7 +3604,7 @@
         "mobile vitest passed 2 files (home-host-auto-connect.test.ts, home-host-connection-projection.test.ts), 5 tests passed",
         "pnpm run check:changed passed (22 check(s) in 37.9s)"
       ],
-      "notes": "2026-12-25 高优仓库手动巡检（stablyai/orca，关联未指派零撞车 Issue #82219）；已开启上游 PR #82348。 2026-12-26 09:36 CST 巡检：CI 通过；自动评审（coderabbitai，2026-12-25T10:35:00Z）留下 2 条实时未解决 Minor 线程（home-host-connection-projection.ts:47、home-host-auto-connect.ts:219）。"
+      "notes": "2026-12-25 高优仓库手动巡检（stablyai/orca，关联未指派零撞车 Issue #82219）；已开启上游 PR #82348。 2026-12-26 09:36 CST 巡检：CI 通过；自动评审（coderabbitai，2026-12-25T10:35:00Z）留下 2 条实时未解决 Minor 线程（home-host-connection-projection.ts:47、home-host-auto-connect.ts:219）。 2026-12-26 15:36 CST 巡检：当前存在与主分支的合并冲突（mergeable=false / dirty），需变基解决冲突（同时仍有 2 条未解决实时评审线程）。"
     },
     {
       "id": "PR-129",
