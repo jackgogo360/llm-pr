@@ -1478,6 +1478,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - [x] 已提交上游 PR：https://github.com/pytorch/pytorch/pull/210789（`EasyCLA` 已通过，无需手动签 CLA）
 - [ ] 2026-12-23 巡检：2 个 CI job 失败（`linux-jammy-py3.14-clang21 / test (default, 5, 10)` 与 `dynamo-cpython-test / test (dynamo_core, 1, 1)`），注解均为 runner/codeload 基础设施故障（`System.OutOfMemoryException` 与 HTTP `429`），与本改动无关；自动分类标记 `missing actionable issue`
 - **2026-12-26 巡检**：仅剩 `dynamo-cpython-test / test (dynamo_core, 1, 1)` 失败（`codeload` HTTP 429 基础设施故障），其余 99 项通过，EasyCLA 通过。
+- **2026-12-26 15:36 巡检（REST 全量 179 项核验）**：实际仍存在 2 项基础设施失败（`linux-jammy-py3.14-clang21 / test (default, 5, 10)` 为 `System.OutOfMemoryException`；`dynamo-cpython-test / test (dynamo_core, 1, 1)` 为 `codeload` HTTP 429），其余 141 项通过、35 项跳过、1 项 `neutral`，`EasyCLA` 通过。
 
 ---
 
@@ -1732,6 +1733,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - [x] 2026-12-23 12:15Z：已按 `vllm-omni-review-bot` 要求补充作者自审说明（[comment](https://github.com/vllm-project/vllm-omni/pull/12886#issuecomment-7992159592)），已标记 `Priority: high` 并路由 `@alex-jw-brooks @linyueqian @NickCao`
 - [x] 2026-12-24 04:33Z：已按 `Mark-cyber-cmd` Review（[review](https://github.com/vllm-project/vllm-omni/pull/12886#pullrequestreview-6481329676)）将两处连接存活的 `closing` 等待改用 `await asyncio.shield(self._response_task)` 并更新 blocked-send 单测，推送 `e45c0ac` 并回复确认（[comment](https://github.com/vllm-project/vllm-omni/pull/12886#issuecomment-8020615038)），`DCO` 已通过；`YiboZh` 已在 RTX A6000 实机验证修复 `#12880`（[comment](https://github.com/vllm-project/vllm-omni/pull/12886#issuecomment-8008775786)）
 - [ ] 待上游 CI 运行 `test_realtime_prompt_preflight.py`
+- **2026-12-26 15:36 巡检**：新增社区验证留言（`twu3202`，`2026-12-26T05:49:53Z`，[#issuecomment-8085912719](https://github.com/vllm-project/vllm-omni/pull/12886#issuecomment-8085912719)），`e45c0aced` CPU 回放验证通过（顺序对照 `24/24`、暂停发送期间 `cancel` `24/24` 均完成双响应且 `0` 次 engine abort）。
 
 ---
 
@@ -2231,6 +2233,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - 2026-12-25 15:35 CST 巡检：分支再次落后 `master` 75 个提交（`mergeable=true` / `mergeable_state=behind`），`license/cla` 仍通过，暂无新增 CI 失败或评论。
 - 2026-12-25 15:48 CST：已变基至最新 `upstream/master`（`fd5c620`）并重跑 `black --check`、`isort --check`、`py_compile`、`check_init_exports` / `check_fullwidth_punct` / `check_no_torch_fallback` 与 AST tag 校验全部通过；强推 `e186c6d`（`+204/-6`，18 个文件，`license/cla` 通过）。
 - **2026-12-26 巡检**：提交 `e186c6d`（run `51749952420`）有 3 项后端检查失败（`enflame-tops1929` 为容器 GPU 检查失败；`ascend-cann900` 与 `kunlunxin-xre5371` 在 `Run backend tests` 阶段失败），`nvidia-cuda133` 处于 `queued`；`license/cla` 通过、`mergeable=MERGEABLE`。
+- **2026-12-26 15:36 巡检**：`unit-test`（run `51749952420`）已于 `03:02Z` 结束，`nvidia-cuda133` 已通过；`enflame-tops1929` 与 `kunlunxin-xre5371` 注解均为自托管容器执行失败；`ascend-cann900` 退出码 `1`，导致 `unittest-required` 失败（`Targeted Ascend regression did not pass`）；`license/cla` 通过。
 
 ---
 
@@ -2473,6 +2476,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 - 已通过 `gh api merge-upstream` 将 Fork `master` 同步至 `c437ad8` 并重推 `45de30b`（`+37/-4`，`MERGEABLE`），`DCO` 与 `modal-torch-latest / collect tests` 已通过，无需 CLA；已回复旧基线评审线程。
 - 2026-12-25 10:55 CST：已验证 `45de30b`（`c437ad8` 基线）中 `deepspeed/runtime/utils.py` 已包含 `_nan_to_inf`（L508）与 `_get_local_norm_contribution`（L1178），3 个改动文件 `py_compile` 全过，并已通过 GraphQL Resolve 原 P0 误报线程 `PRRT_kwDODg7w7M7IxtPp`（`isResolved=true`）；`mergeable=MERGEABLE`，`DCO` 与 `modal-torch-latest / collect tests` 通过。
 - **2026-12-26 巡检**：新增审阅留言（`Sergey-Bar`，`CONTRIBUTOR`，`2026-12-25T17:17:29Z`，`COMMENTED`，LGTM），仍待写权限维护者正式 Approve。
+- **2026-12-26 15:36 巡检**：新增自动评审（`2026-12-26T03:13:48Z`，[#pullrequestreview-6512053236](https://github.com/deepspeedai/DeepSpeed/pull/9411#pullrequestreview-6512053236)，`Changes recommended`），留下 3 条未解决线程（2 High + 1 Medium）：（1）`stage_1_and_2.py:2801` ZeRO-Offload 下 `self.device` 为 CPU，GPU 梯度会破坏 NCCL `all_reduce`；（2）`test_zero_grad_clip.py:106` `torch.distributed` 触发 `check-torchdist` 钩子失败，应改用 `deepspeed.comm.get_rank()`；（3）`test_zero_grad_clip.py:87` PR 多卡 CI 仅包含 `tests/unit/v1`，需迁移或加入选择器。
 
 ---
 
@@ -2754,6 +2758,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 #### 验证结果
 - 已提交上游 PR #82098；PR 自述通过 `bot-app-catalog-smoke.mjs`（27/27）与 `pnpm check:changed`（42/42）。
 - **2026-12-26 巡检**：CI 通过；自动评审（`coderabbitai`）无未解决行内线程。
+- **2026-12-26 15:36 巡检**：当前存在与主分支的合并冲突（`mergeable=false` / `dirty`），需变基解决冲突。
 
 ---
 
@@ -2843,6 +2848,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 #### 验证结果
 - 已提交上游 PR #82274；PR 自述通过宿主/代理/UI 新增测试与 `pnpm check:changed`（48/48）。
 - **2026-12-26 巡检**：CI 通过；自动评审（`coderabbitai`）留下 2 条未解决线程（1 Major + 1 Minor，已标记 outdated）。
+- **2026-12-26 15:36 巡检**：当前存在与主分支的合并冲突（`mergeable=false` / `dirty`），需变基解决冲突。
 
 ---
 
@@ -2861,6 +2867,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 #### 验证结果
 - 已提交上游 PR #82307；PR 自述通过 `bots-ask.test.ts`、`bot-ask.test.ts` 与 `pnpm run check:changed`。
 - **2026-12-26 巡检**：CI 通过；自动评审（`coderabbitai`）留下 5 条实时未解决线程（1 Major：`src/cli/bots/bot-ask.ts:63`；4 Minor：`bots-ask.ts`）。
+- **2026-12-26 15:36 巡检**：当前存在与主分支的合并冲突（`mergeable=false` / `dirty`），需变基解决冲突（同时仍有 5 条未解决实时评审线程）。
 
 ---
 
@@ -2896,6 +2903,7 @@ Currently, the Anthropic `/v1/messages` layer only models `auto`, `any`, and `to
 #### 验证结果
 - 已提交上游 PR #82348；通过 `oxfmt`/`oxlint`、移动端源码/测试类型检查（6,959 / 7,124 文件 0 错）、mobile `vitest` 2 文件 5 测试与 `pnpm run check:changed`（22/22，37.9s）。
 - **2026-12-26 巡检**：CI 通过；自动评审（`coderabbitai`）留下 2 条实时未解决 Minor 线程（`home-host-connection-projection.ts:47`、`home-host-auto-connect.ts:219`）。
+- **2026-12-26 15:36 巡检**：当前存在与主分支的合并冲突（`mergeable=false` / `dirty`），需变基解决冲突（同时仍有 2 条未解决实时评审线程）。
 
 ---
 
